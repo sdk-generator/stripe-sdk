@@ -40,9 +40,6 @@ final class Meters extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class Meters extends \StripeSDK\Client
      *
      * <p>Retrieve a list of billing meters.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Billing\Meters $params = null): \StripeSDK\Responses\V1\Billing\Meters\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Billing\Meters\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\Meters\Get $query = null): \StripeSDK\Responses\V1\Billing\Meters\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Billing\Meters\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,12 +90,6 @@ final class Meters extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'customer_mapping' => 'nested',
-            'default_aggregation' => 'nested',
-            'expand' => 'nested',
-            'value_settings' => 'nested',
-        ],
     ];
 
     /**
@@ -106,10 +97,10 @@ final class Meters extends \StripeSDK\Client
      *
      * <p>Creates a billing meter.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Billing\Meters\Post $payload): \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Billing\Meters\Post $body): \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -152,9 +143,6 @@ final class Meters extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -163,10 +151,10 @@ final class Meters extends \StripeSDK\Client
      *
      * <p>Retrieves a billing meter given an ID.</p>
      */
-    public function getById(string $id, ?\StripeSDK\GetParams\V1\Billing\Meters\ById $params = null): \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null
+    public function getById(string $id, \StripeSDK\Bodies\Form\V1\Billing\Meters\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\Meters\ById\Get $query = null): \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], body: $body, query: $query);
         return $result;
     }
 
@@ -210,9 +198,6 @@ final class Meters extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -220,10 +205,10 @@ final class Meters extends \StripeSDK\Client
      *
      * <p>Updates a billing meter.</p>
      */
-    public function postById(string $id, ?\StripeSDK\Requests\V1\Billing\Meters\ById\Post $payload = null): \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null
+    public function postById(string $id, \StripeSDK\Bodies\Form\V1\Billing\Meters\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

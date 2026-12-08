@@ -46,9 +46,6 @@ final class Cancel extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class Cancel extends \StripeSDK\Client
      *
      * <p>Cancels a subscription schedule and its associated subscription immediately (if the subscription schedule has an active subscription). A subscription schedule can only be canceled if its status is <code>not_started</code> or <code>active</code>.</p>
      */
-    public function post(string $schedule, ?\StripeSDK\Requests\V1\SubscriptionSchedules\BySchedule\Cancel\Post $payload = null): \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null
+    public function post(string $schedule, \StripeSDK\Bodies\Form\V1\SubscriptionSchedules\BySchedule\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['schedule' => $schedule], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['schedule' => $schedule], body: $body);
         return $result;
     }
 }

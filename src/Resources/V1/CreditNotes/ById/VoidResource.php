@@ -46,9 +46,6 @@ final class VoidResource extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class VoidResource extends \StripeSDK\Client
      *
      * <p>Marks a credit note as void. Learn more about <a href="/docs/billing/invoices/credit-notes#voiding">voiding credit notes</a>.</p>
      */
-    public function post(string $id, ?\StripeSDK\Requests\V1\CreditNotes\ById\VoidResource\Post $payload = null): \StripeSDK\DTOs\Credit\Note|\StripeSDK\DTOs\Error|null
+    public function post(string $id, \StripeSDK\Bodies\Form\V1\CreditNotes\ById\VoidResource\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Credit\Note|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Credit\Note|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['id' => $id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['id' => $id], body: $body);
         return $result;
     }
 }

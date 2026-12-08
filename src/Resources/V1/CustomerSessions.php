@@ -41,10 +41,6 @@ final class CustomerSessions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'components' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -52,10 +48,10 @@ final class CustomerSessions extends \StripeSDK\Client
      *
      * <p>Creates a Customer Session object that includes a single-use client secret that you can use on your front-end to grant client-side API access for certain customer resources.</p>
      */
-    public function post(\StripeSDK\Requests\V1\CustomerSessions\Post $payload): \StripeSDK\DTOs\Customer\Session|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\CustomerSessions\Post $body): \StripeSDK\DTOs\Customer\Session|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Customer\Session|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\ExternalAccounts\ById\Post;
+
+final class ByIdMetadataDTO extends \SDKGenerator\Runtime\AnyOf
+{
+    protected const array TYPES = [\StripeSDK\DTOs\DTO8Variant1Map::class, \StripeSDK\Enums\ByIdMetadataDTO8Variant2\DTO8Variant2Enum::class];
+    protected const array SELECTOR = [
+        [
+            'json' => [
+                'object',
+            ],
+        ],
+        [
+            'json' => [
+                'string',
+            ],
+            'rules' => [
+                'enum' => [
+                    '',
+                ],
+            ],
+        ],
+    ];
+}

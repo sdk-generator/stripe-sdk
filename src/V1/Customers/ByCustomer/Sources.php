@@ -10,9 +10,9 @@ final class Sources extends \StripeSDK\StripeAPISDK
     /**
      * <p>List sources for a specified customer.</p>
      */
-    public static function get(string $customer, ?\StripeSDK\GetParams\V1\Customers\ByCustomer\Sources $params = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Sources\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Sources\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->get($customer, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->get($customer, $body, $query);
     }
 
     /** POST /v1/customers/{customer}/sources [operationId: PostCustomersCustomerSources] */
@@ -25,9 +25,9 @@ final class Sources extends \StripeSDK\StripeAPISDK
      * However, if the owner already has a default, then it will not change.
      * To change the default, you should <a href="/api/customers/update">update the customer</a> to have a new <code>default_source</code>.</p>
      */
-    public static function post(string $customer, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Sources\Post $payload = null): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
+    public static function post(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Sources\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->post($customer, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->post($customer, $body);
     }
 
     /** DELETE /v1/customers/{customer}/sources/{id} [operationId: DeleteCustomersCustomerSourcesId] */
@@ -36,18 +36,18 @@ final class Sources extends \StripeSDK\StripeAPISDK
      *
      * <p>Delete a specified source for a given customer.</p>
      */
-    public static function deleteById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Sources\ById\Delete $payload = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\ById\DeleteStatus200\ByIdDeleteStatus200Response|\StripeSDK\DTOs\Error|null
+    public static function deleteById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Sources\ById\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\ById\DeleteStatus200\ByIdDeleteStatus200Response|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->deleteById($identifier, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->deleteById($identifier, $body);
     }
 
     /** GET /v1/customers/{customer}/sources/{id} [operationId: GetCustomersCustomerSourcesId] */
     /**
      * <p>Retrieve a specified source for a given customer.</p>
      */
-    public static function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, ?\StripeSDK\GetParams\V1\Customers\ByCustomer\Sources\ById $params = null): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
+    public static function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Sources\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Sources\ById\Get $query = null): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->getById($identifier, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->getById($identifier, $body, $query);
     }
 
     /** POST /v1/customers/{customer}/sources/{id} [operationId: PostCustomersCustomerSourcesId] */
@@ -56,8 +56,8 @@ final class Sources extends \StripeSDK\StripeAPISDK
      *
      * <p>Update a specified source for a given customer.</p>
      */
-    public static function postById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Sources\ById\Post $payload = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\ById\PostStatus200\ByIdPostStatus200Response|\StripeSDK\DTOs\Error|null
+    public static function postById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Sources\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\ById\PostStatus200\ByIdPostStatus200Response|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->postById($identifier, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->postById($identifier, $body);
     }
 }

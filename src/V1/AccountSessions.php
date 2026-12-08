@@ -12,8 +12,8 @@ final class AccountSessions extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates an AccountSession object that includes a single-use token that the platform can use on their front-end to grant client-side API access.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\AccountSessions\Post $payload): \StripeSDK\DTOs\Account\Session|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\AccountSessions\Post $body): \StripeSDK\DTOs\Account\Session|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\AccountSessions::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\AccountSessions::class)->post($body);
     }
 }

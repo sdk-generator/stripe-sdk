@@ -40,10 +40,6 @@ final class FinancialAccounts extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class FinancialAccounts extends \StripeSDK\Client
      *
      * <p>Returns a list of FinancialAccounts.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Treasury\FinancialAccounts $params = null): \StripeSDK\Responses\V1\Treasury\FinancialAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\FinancialAccounts\Get $query = null): \StripeSDK\Responses\V1\Treasury\FinancialAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Treasury\FinancialAccounts\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,14 +90,6 @@ final class FinancialAccounts extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'features' => 'nested',
-            'metadata' => 'deepObject',
-            'nickname' => 'nested',
-            'platform_restrictions' => 'nested',
-            'supported_currencies' => 'nested',
-        ],
     ];
 
     /**
@@ -109,10 +97,10 @@ final class FinancialAccounts extends \StripeSDK\Client
      *
      * <p>Creates a new FinancialAccount. Each connected account can have up to three FinancialAccounts by default.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Treasury\FinancialAccounts\Post $payload): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\Post $body): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -155,9 +143,6 @@ final class FinancialAccounts extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -166,10 +151,10 @@ final class FinancialAccounts extends \StripeSDK\Client
      *
      * <p>Retrieves the details of a FinancialAccount.</p>
      */
-    public function getByFinancialAccount(string $financial_account, ?\StripeSDK\GetParams\V1\Treasury\FinancialAccounts\ByFinancialAccount $params = null): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
+    public function getByFinancialAccount(string $financial_account, \StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\ByFinancialAccount\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\FinancialAccounts\ByFinancialAccount\Get $query = null): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_FINANCIAL_ACCOUNT), path: ['financial_account' => $financial_account], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_FINANCIAL_ACCOUNT), path: ['financial_account' => $financial_account], body: $body, query: $query);
         return $result;
     }
 
@@ -213,14 +198,6 @@ final class FinancialAccounts extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'features' => 'nested',
-            'forwarding_settings' => 'nested',
-            'metadata' => 'deepObject',
-            'nickname' => 'nested',
-            'platform_restrictions' => 'nested',
-        ],
     ];
 
     /**
@@ -228,10 +205,10 @@ final class FinancialAccounts extends \StripeSDK\Client
      *
      * <p>Updates the details of a FinancialAccount.</p>
      */
-    public function postByFinancialAccount(string $financial_account, ?\StripeSDK\Requests\V1\Treasury\FinancialAccounts\ByFinancialAccount\Post $payload = null): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
+    public function postByFinancialAccount(string $financial_account, \StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\ByFinancialAccount\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_FINANCIAL_ACCOUNT), path: ['financial_account' => $financial_account], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_FINANCIAL_ACCOUNT), path: ['financial_account' => $financial_account], body: $body);
         return $result;
     }
 }

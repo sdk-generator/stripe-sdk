@@ -46,9 +46,6 @@ final class Attach extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -68,10 +65,10 @@ final class Attach extends \StripeSDK\Client
      * set <a href="/docs/api/customers/update#update_customer-invoice_settings-default_payment_method"><code>invoice_settings.default_payment_method</code></a>,
      * on the Customer to the PaymentMethod’s ID.</p>
      */
-    public function post(string $payment_method, ?\StripeSDK\Requests\V1\PaymentMethods\ByPaymentMethod\Attach\Post $payload = null): \StripeSDK\DTOs\Payment\Method|\StripeSDK\DTOs\Error|null
+    public function post(string $payment_method, \StripeSDK\Bodies\Form\V1\PaymentMethods\ByPaymentMethod\Attach\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Method|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Method|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['payment_method' => $payment_method], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['payment_method' => $payment_method], body: $body);
         return $result;
     }
 }

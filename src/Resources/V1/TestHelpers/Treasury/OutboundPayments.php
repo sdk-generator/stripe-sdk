@@ -46,10 +46,6 @@ final class OutboundPayments extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'tracking_details' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +53,10 @@ final class OutboundPayments extends \StripeSDK\Client
      *
      * <p>Updates a test mode created OutboundPayment with tracking details. The OutboundPayment must not be cancelable, and cannot be in the <code>canceled</code> or <code>failed</code> states.</p>
      */
-    public function postById(string $id, \StripeSDK\Requests\V1\TestHelpers\Treasury\OutboundPayments\ById\Post $payload): \StripeSDK\DTOs\Treasury\OutboundPayment|\StripeSDK\DTOs\Error|null
+    public function postById(string $id, \StripeSDK\Bodies\Form\V1\TestHelpers\Treasury\OutboundPayments\ById\Post $body): \StripeSDK\DTOs\Treasury\OutboundPayment|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\OutboundPayment|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

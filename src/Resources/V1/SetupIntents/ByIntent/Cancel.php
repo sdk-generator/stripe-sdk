@@ -46,9 +46,6 @@ final class Cancel extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -58,10 +55,10 @@ final class Cancel extends \StripeSDK\Client
      *
      * <p>After you cancel it, setup is abandoned and any operations on the SetupIntent fail with an error. You can’t cancel the SetupIntent for a Checkout Session. <a href="/docs/api/checkout/sessions/expire">Expire the Checkout Session</a> instead.</p>
      */
-    public function post(string $intent, ?\StripeSDK\Requests\V1\SetupIntents\ByIntent\Cancel\Post $payload = null): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
+    public function post(string $intent, \StripeSDK\Bodies\Form\V1\SetupIntents\ByIntent\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['intent' => $intent], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['intent' => $intent], body: $body);
         return $result;
     }
 }

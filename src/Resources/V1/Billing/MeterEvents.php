@@ -41,10 +41,6 @@ final class MeterEvents extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'payload' => 'deepObject',
-        ],
     ];
 
     /**
@@ -52,10 +48,10 @@ final class MeterEvents extends \StripeSDK\Client
      *
      * <p>Creates a billing meter event.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Billing\MeterEvents\Post $payload): \StripeSDK\DTOs\Billing\MeterEvent|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Billing\MeterEvents\Post $body): \StripeSDK\DTOs\Billing\MeterEvent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\MeterEvent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

@@ -40,10 +40,6 @@ final class Customers extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class Customers extends \StripeSDK\Client
      *
      * <p>Returns a list of your customers. The customers are returned sorted by creation date, with the most recent customers appearing first.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Customers $params = null): \StripeSDK\Responses\V1\Customers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Customers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\Get $query = null): \StripeSDK\Responses\V1\Customers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,19 +90,6 @@ final class Customers extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'address' => 'nested',
-            'business_name' => 'nested',
-            'cash_balance' => 'nested',
-            'expand' => 'nested',
-            'individual_name' => 'nested',
-            'invoice_settings' => 'nested',
-            'metadata' => 'nested',
-            'preferred_locales' => 'nested',
-            'shipping' => 'nested',
-            'tax' => 'nested',
-            'tax_id_data' => 'nested',
-        ],
     ];
 
     /**
@@ -114,10 +97,10 @@ final class Customers extends \StripeSDK\Client
      *
      * <p>Creates a new customer object.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\Customers\Post $payload = null): \StripeSDK\DTOs\Customer|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Customers\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Customer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Customer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -168,10 +151,10 @@ final class Customers extends \StripeSDK\Client
      *
      * <p>Permanently deletes a customer. It cannot be undone. Also immediately cancels any active subscriptions on the customer.</p>
      */
-    public function deleteByCustomer(string $customer, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Delete $payload = null): \StripeSDK\DTOs\Deleted\Customer|\StripeSDK\DTOs\Error|null
+    public function deleteByCustomer(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Customer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\Customer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_CUSTOMER), path: ['customer' => $customer], body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_CUSTOMER), path: ['customer' => $customer], body: $body);
         return $result;
     }
 
@@ -214,9 +197,6 @@ final class Customers extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -225,10 +205,10 @@ final class Customers extends \StripeSDK\Client
      *
      * <p>Retrieves a Customer object.</p>
      */
-    public function getByCustomer(string $customer, ?\StripeSDK\GetParams\V1\Customers\ByCustomer $params = null): \StripeSDK\Responses\V1\Customers\ByCustomer\GetStatus200\ByCustomerGetStatus200Response|\StripeSDK\DTOs\Error|null
+    public function getByCustomer(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\GetStatus200\ByCustomerGetStatus200Response|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\ByCustomer\GetStatus200\ByCustomerGetStatus200Response|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CUSTOMER), path: ['customer' => $customer], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CUSTOMER), path: ['customer' => $customer], body: $body, query: $query);
         return $result;
     }
 
@@ -272,20 +252,6 @@ final class Customers extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'address' => 'nested',
-            'bank_account' => 'nested',
-            'business_name' => 'nested',
-            'card' => 'nested',
-            'cash_balance' => 'nested',
-            'expand' => 'nested',
-            'individual_name' => 'nested',
-            'invoice_settings' => 'nested',
-            'metadata' => 'nested',
-            'preferred_locales' => 'nested',
-            'shipping' => 'nested',
-            'tax' => 'nested',
-        ],
     ];
 
     /**
@@ -295,10 +261,10 @@ final class Customers extends \StripeSDK\Client
      *
      * <p>This request accepts mostly the same arguments as the customer creation call.</p>
      */
-    public function postByCustomer(string $customer, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Post $payload = null): \StripeSDK\DTOs\Customer|\StripeSDK\DTOs\Error|null
+    public function postByCustomer(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Customer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Customer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_CUSTOMER), path: ['customer' => $customer], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_CUSTOMER), path: ['customer' => $customer], body: $body);
         return $result;
     }
 }

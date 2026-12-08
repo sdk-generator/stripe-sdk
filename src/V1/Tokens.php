@@ -13,9 +13,9 @@ final class Tokens extends \StripeSDK\StripeAPISDK
      * <p>Creates a single-use token that represents a bank account’s details.
      * You can use this token with any v1 API method in place of a bank account dictionary. You can only use this token once. To do so, attach it to a <a href="#accounts">connected account</a> where <a href="/api/accounts/object#account_object-controller-requirement_collection">controller.requirement_collection</a> is <code>application</code>, which includes Custom accounts.</p>
      */
-    public static function post(?\StripeSDK\Requests\V1\Tokens\Post $payload = null): \StripeSDK\DTOs\Token|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Tokens\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Token|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tokens::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tokens::class)->post($body);
     }
 
     /** GET /v1/tokens/{token} [operationId: GetTokensToken] */
@@ -24,8 +24,8 @@ final class Tokens extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the token with the given ID.</p>
      */
-    public static function getByToken(string $token, ?\StripeSDK\GetParams\V1\Tokens\ByToken $params = null): \StripeSDK\DTOs\Token|\StripeSDK\DTOs\Error|null
+    public static function getByToken(string $token, \StripeSDK\Bodies\Form\V1\Tokens\ByToken\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tokens\ByToken\Get $query = null): \StripeSDK\DTOs\Token|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tokens::class)->getByToken($token, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tokens::class)->getByToken($token, $body, $query);
     }
 }

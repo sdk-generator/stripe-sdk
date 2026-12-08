@@ -12,8 +12,8 @@ final class AddLines extends \StripeSDK\StripeAPISDK
      *
      * <p>Adds multiple line items to an invoice. This is only possible when an invoice is still a draft.</p>
      */
-    public static function post(string $invoice, \StripeSDK\Requests\V1\Invoices\ByInvoice\AddLines\Post $payload): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
+    public static function post(string $invoice, \StripeSDK\Bodies\Form\V1\Invoices\ByInvoice\AddLines\Post $body): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoices\ByInvoice\AddLines::class)->post($invoice, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoices\ByInvoice\AddLines::class)->post($invoice, $body);
     }
 }

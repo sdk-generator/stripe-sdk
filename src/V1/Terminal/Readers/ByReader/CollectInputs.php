@@ -12,8 +12,8 @@ final class CollectInputs extends \StripeSDK\StripeAPISDK
      *
      * <p>Initiates an <a href="/docs/terminal/features/collect-inputs">input collection flow</a> on a Reader to display input forms and collect information from your customers.</p>
      */
-    public static function post(string $reader, \StripeSDK\Requests\V1\Terminal\Readers\ByReader\CollectInputs\Post $payload): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
+    public static function post(string $reader, \StripeSDK\Bodies\Form\V1\Terminal\Readers\ByReader\CollectInputs\Post $body): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers\ByReader\CollectInputs::class)->post($reader, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers\ByReader\CollectInputs::class)->post($reader, $body);
     }
 }

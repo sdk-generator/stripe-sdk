@@ -12,8 +12,8 @@ final class CreateForceCapture extends \StripeSDK\StripeAPISDK
      *
      * <p>Allows the user to capture an arbitrary amount, also known as a forced capture.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\TestHelpers\Issuing\Transactions\CreateForceCapture\Post $payload): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\Transactions\CreateForceCapture\Post $body): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\Transactions\CreateForceCapture::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\Transactions\CreateForceCapture::class)->post($body);
     }
 }

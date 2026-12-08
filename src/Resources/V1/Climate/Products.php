@@ -40,9 +40,6 @@ final class Products extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class Products extends \StripeSDK\Client
      *
      * <p>Lists all available Climate product objects.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Climate\Products $params = null): \StripeSDK\Responses\V1\Climate\Products\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Climate\Products\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Climate\Products\Get $query = null): \StripeSDK\Responses\V1\Climate\Products\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Climate\Products\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -97,9 +94,6 @@ final class Products extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -108,10 +102,10 @@ final class Products extends \StripeSDK\Client
      *
      * <p>Retrieves the details of a Climate product with the given ID.</p>
      */
-    public function getByProduct(string $product, ?\StripeSDK\GetParams\V1\Climate\Products\ByProduct $params = null): \StripeSDK\DTOs\Climate\Product|\StripeSDK\DTOs\Error|null
+    public function getByProduct(string $product, \StripeSDK\Bodies\Form\V1\Climate\Products\ByProduct\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Climate\Products\ByProduct\Get $query = null): \StripeSDK\DTOs\Climate\Product|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Climate\Product|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_PRODUCT), path: ['product' => $product], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PRODUCT), path: ['product' => $product], body: $body, query: $query);
         return $result;
     }
 }

@@ -12,9 +12,9 @@ final class EphemeralKeys extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a short-lived API key for a given resource.</p>
      */
-    public static function post(?\StripeSDK\Requests\V1\EphemeralKeys\Post $payload = null): \StripeSDK\DTOs\EphemeralKey|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\EphemeralKeys\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\EphemeralKey|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\EphemeralKeys::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\EphemeralKeys::class)->post($body);
     }
 
     /** DELETE /v1/ephemeral_keys/{key} [operationId: DeleteEphemeralKeysKey] */
@@ -23,8 +23,8 @@ final class EphemeralKeys extends \StripeSDK\StripeAPISDK
      *
      * <p>Invalidates a short-lived API key for a given resource.</p>
      */
-    public static function deleteByKey(string $key, ?\StripeSDK\Requests\V1\EphemeralKeys\ByKey\Delete $payload = null): \StripeSDK\DTOs\EphemeralKey|\StripeSDK\DTOs\Error|null
+    public static function deleteByKey(string $key, \StripeSDK\Bodies\Form\V1\EphemeralKeys\ByKey\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\EphemeralKey|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\EphemeralKeys::class)->deleteByKey($key, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\EphemeralKeys::class)->deleteByKey($key, $body);
     }
 }

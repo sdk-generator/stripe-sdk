@@ -45,9 +45,6 @@ final class Refunds extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,10 @@ final class Refunds extends \StripeSDK\Client
      *
      * <p>You can see a list of the refunds belonging to a specific application fee. Note that the 10 most recent refunds are always available by default on the application fee object. If you need more than those 10, you can use this API method and the <code>limit</code> and <code>starting_after</code> parameters to page through additional refunds.</p>
      */
-    public function get(string $id, ?\StripeSDK\GetParams\V1\ApplicationFees\ById\Refunds $params = null): \StripeSDK\Responses\V1\ApplicationFees\ById\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $id, \StripeSDK\Bodies\Form\V1\ApplicationFees\ById\Refunds\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ApplicationFees\ById\Refunds\Get $query = null): \StripeSDK\Responses\V1\ApplicationFees\ById\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\ApplicationFees\ById\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['id' => $id], body: $body, query: $query);
         return $result;
     }
 
@@ -103,10 +100,6 @@ final class Refunds extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -122,10 +115,10 @@ final class Refunds extends \StripeSDK\Client
      * This method will raise an error when called on an already-refunded application fee,
      * or when trying to refund more money than is left on an application fee.</p>
      */
-    public function post(string $id, ?\StripeSDK\Requests\V1\ApplicationFees\ById\Refunds\Post $payload = null): \StripeSDK\DTOs\FeeRefund|\StripeSDK\DTOs\Error|null
+    public function post(string $id, \StripeSDK\Bodies\Form\V1\ApplicationFees\ById\Refunds\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\FeeRefund|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\FeeRefund|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['id' => $id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['id' => $id], body: $body);
         return $result;
     }
 }

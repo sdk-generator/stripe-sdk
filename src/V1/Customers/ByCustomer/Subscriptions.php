@@ -12,9 +12,9 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      *
      * <p>You can see a list of the customer’s active subscriptions. Note that the 10 most recent active subscriptions are always available by default on the customer object. If you need more than those 10, you can use the limit and starting_after parameters to page through additional subscriptions.</p>
      */
-    public static function get(string $customer, ?\StripeSDK\GetParams\V1\Customers\ByCustomer\Subscriptions $params = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Subscriptions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Subscriptions\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->get($customer, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->get($customer, $body, $query);
     }
 
     /** POST /v1/customers/{customer}/subscriptions [operationId: PostCustomersCustomerSubscriptions] */
@@ -23,9 +23,9 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a new subscription on an existing customer.</p>
      */
-    public static function post(string $customer, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Subscriptions\Post $payload = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public static function post(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Subscriptions\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->post($customer, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->post($customer, $body);
     }
 
     /** DELETE /v1/customers/{customer}/subscriptions/{subscription_exposed_id} [operationId: DeleteCustomersCustomerSubscriptionsSubscriptionExposedId] */
@@ -38,9 +38,9 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      *
      * <p>By default, upon subscription cancellation, Stripe will stop automatic collection of all finalized invoices for the customer. This is intended to prevent unexpected payment attempts after the customer has canceled a subscription. However, you can resume automatic collection of the invoices manually after subscription cancellation to have us proceed. Or, you could check for unpaid invoices before allowing the customer to cancel the subscription at all.</p>
      */
-    public static function deleteBySubscriptionExposedId(\StripeSDK\PathParams\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId $identifier, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Delete $payload = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public static function deleteBySubscriptionExposedId(\StripeSDK\PathParams\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->deleteBySubscriptionExposedId($identifier, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->deleteBySubscriptionExposedId($identifier, $body);
     }
 
     /** GET /v1/customers/{customer}/subscriptions/{subscription_exposed_id} [operationId: GetCustomersCustomerSubscriptionsSubscriptionExposedId] */
@@ -49,9 +49,9 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the subscription with the given ID.</p>
      */
-    public static function getBySubscriptionExposedId(\StripeSDK\PathParams\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId $identifier, ?\StripeSDK\GetParams\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId $params = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public static function getBySubscriptionExposedId(\StripeSDK\PathParams\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Get $query = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->getBySubscriptionExposedId($identifier, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->getBySubscriptionExposedId($identifier, $body, $query);
     }
 
     /** POST /v1/customers/{customer}/subscriptions/{subscription_exposed_id} [operationId: PostCustomersCustomerSubscriptionsSubscriptionExposedId] */
@@ -60,8 +60,8 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates an existing subscription on a customer to match the specified parameters. When changing plans or quantities, we will optionally prorate the price we charge next month to make up for any price changes. To preview how the proration will be calculated, use the <a href="#upcoming_invoice">upcoming invoice</a> endpoint.</p>
      */
-    public static function postBySubscriptionExposedId(\StripeSDK\PathParams\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId $identifier, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post $payload = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public static function postBySubscriptionExposedId(\StripeSDK\PathParams\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->postBySubscriptionExposedId($identifier, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->postBySubscriptionExposedId($identifier, $body);
     }
 }

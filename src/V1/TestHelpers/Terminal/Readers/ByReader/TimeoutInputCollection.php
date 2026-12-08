@@ -12,8 +12,8 @@ final class TimeoutInputCollection extends \StripeSDK\StripeAPISDK
      *
      * <p>Use this endpoint to complete an input collection with a timeout error on a simulated reader.</p>
      */
-    public static function post(string $reader, ?\StripeSDK\Requests\V1\TestHelpers\Terminal\Readers\ByReader\TimeoutInputCollection\Post $payload = null): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
+    public static function post(string $reader, \StripeSDK\Bodies\Form\V1\TestHelpers\Terminal\Readers\ByReader\TimeoutInputCollection\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Terminal\Readers\ByReader\TimeoutInputCollection::class)->post($reader, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Terminal\Readers\ByReader\TimeoutInputCollection::class)->post($reader, $body);
     }
 }

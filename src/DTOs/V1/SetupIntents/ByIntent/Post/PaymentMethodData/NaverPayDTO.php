@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\PaymentMethodData;
+
+/**
+ * param
+ */
+final class NaverPayDTO extends \SDKGenerator\Runtime\DTO
+{
+    public \StripeSDK\Enums\V1\SetupIntents\ByIntent\Post\PaymentMethodData\NaverPay\PayFundingEnum $funding;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'funding' => is_string($value) ? $this->funding = \StripeSDK\Enums\V1\SetupIntents\ByIntent\Post\PaymentMethodData\NaverPay\PayFundingEnum::from($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
+}

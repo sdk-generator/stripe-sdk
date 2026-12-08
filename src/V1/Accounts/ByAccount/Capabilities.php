@@ -12,9 +12,9 @@ final class Capabilities extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of capabilities associated with the account. The capabilities are returned sorted by creation date, with the most recent capability appearing first.</p>
      */
-    public static function get(string $account, ?\StripeSDK\GetParams\V1\Accounts\ByAccount\Capabilities $params = null): \StripeSDK\Responses\V1\Accounts\ByAccount\Capabilities\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Capabilities\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\Capabilities\Get $query = null): \StripeSDK\Responses\V1\Accounts\ByAccount\Capabilities\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\Capabilities::class)->get($account, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\Capabilities::class)->get($account, $body, $query);
     }
 
     /** GET /v1/accounts/{account}/capabilities/{capability} [operationId: GetAccountsAccountCapabilitiesCapability] */
@@ -23,9 +23,9 @@ final class Capabilities extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves information about the specified Account Capability.</p>
      */
-    public static function getByCapability(\StripeSDK\PathParams\V1\Accounts\ByAccount\Capabilities\ByCapability $identifier, ?\StripeSDK\GetParams\V1\Accounts\ByAccount\Capabilities\ByCapability $params = null): \StripeSDK\DTOs\Capability|\StripeSDK\DTOs\Error|null
+    public static function getByCapability(\StripeSDK\PathParams\V1\Accounts\ByAccount\Capabilities\ByCapability $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Capabilities\ByCapability\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\Capabilities\ByCapability\Get $query = null): \StripeSDK\DTOs\Capability|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\Capabilities::class)->getByCapability($identifier, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\Capabilities::class)->getByCapability($identifier, $body, $query);
     }
 
     /** POST /v1/accounts/{account}/capabilities/{capability} [operationId: PostAccountsAccountCapabilitiesCapability] */
@@ -34,8 +34,8 @@ final class Capabilities extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates an existing Account Capability. Request or remove a capability by updating its <code>requested</code> parameter.</p>
      */
-    public static function postByCapability(\StripeSDK\PathParams\V1\Accounts\ByAccount\Capabilities\ByCapability $identifier, ?\StripeSDK\Requests\V1\Accounts\ByAccount\Capabilities\ByCapability\Post $payload = null): \StripeSDK\DTOs\Capability|\StripeSDK\DTOs\Error|null
+    public static function postByCapability(\StripeSDK\PathParams\V1\Accounts\ByAccount\Capabilities\ByCapability $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Capabilities\ByCapability\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Capability|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\Capabilities::class)->postByCapability($identifier, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\Capabilities::class)->postByCapability($identifier, $body);
     }
 }

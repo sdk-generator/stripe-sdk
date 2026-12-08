@@ -46,9 +46,6 @@ final class Cancel extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class Cancel extends \StripeSDK\Client
      *
      * <p>An OutboundTransfer can be canceled if the funds have not yet been paid out.</p>
      */
-    public function post(string $outbound_transfer, ?\StripeSDK\Requests\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Cancel\Post $payload = null): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
+    public function post(string $outbound_transfer, \StripeSDK\Bodies\Form\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['outbound_transfer' => $outbound_transfer], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['outbound_transfer' => $outbound_transfer], body: $body);
         return $result;
     }
 }

@@ -41,10 +41,6 @@ final class ReceivedDebits extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'initiating_payment_method_details' => 'nested',
-        ],
     ];
 
     /**
@@ -52,10 +48,10 @@ final class ReceivedDebits extends \StripeSDK\Client
      *
      * <p>Use this endpoint to simulate a test mode ReceivedDebit initiated by a third party. In live mode, you can’t directly create ReceivedDebits initiated by third parties.</p>
      */
-    public function post(\StripeSDK\Requests\V1\TestHelpers\Treasury\ReceivedDebits\Post $payload): \StripeSDK\DTOs\Treasury\ReceivedDebit|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\TestHelpers\Treasury\ReceivedDebits\Post $body): \StripeSDK\DTOs\Treasury\ReceivedDebit|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\ReceivedDebit|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

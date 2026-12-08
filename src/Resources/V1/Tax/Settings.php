@@ -40,9 +40,6 @@ final class Settings extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class Settings extends \StripeSDK\Client
      *
      * <p>Retrieves Tax <code>Settings</code> for a merchant.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Tax\Settings $params = null): \StripeSDK\DTOs\Tax\Settings|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Tax\Settings\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Settings\Get $query = null): \StripeSDK\DTOs\Tax\Settings|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Tax\Settings|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,11 +90,6 @@ final class Settings extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'defaults' => 'nested',
-            'expand' => 'nested',
-            'head_office' => 'nested',
-        ],
     ];
 
     /**
@@ -105,10 +97,10 @@ final class Settings extends \StripeSDK\Client
      *
      * <p>Updates Tax <code>Settings</code> parameters used in tax calculations. All parameters are editable but none can be removed once set. Check the returned Tax <code>Settings</code> object and validate that its status is <code>active</code>.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\Tax\Settings\Post $payload = null): \StripeSDK\DTOs\Tax\Settings|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Tax\Settings\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Tax\Settings|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Tax\Settings|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

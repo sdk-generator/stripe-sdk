@@ -48,9 +48,6 @@ final class MandateNotifications extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -59,10 +56,10 @@ final class MandateNotifications extends \StripeSDK\Client
      *
      * <p>Retrieves a new Source MandateNotification.</p>
      */
-    public function getByMandateNotification(\StripeSDK\PathParams\V1\Sources\BySource\MandateNotifications\ByMandateNotification $identifier, ?\StripeSDK\GetParams\V1\Sources\BySource\MandateNotifications\ByMandateNotification $params = null): \StripeSDK\DTOs\Source\MandateNotification|\StripeSDK\DTOs\Error|null
+    public function getByMandateNotification(\StripeSDK\PathParams\V1\Sources\BySource\MandateNotifications\ByMandateNotification $identifier, \StripeSDK\Bodies\Form\V1\Sources\BySource\MandateNotifications\ByMandateNotification\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Sources\BySource\MandateNotifications\ByMandateNotification\Get $query = null): \StripeSDK\DTOs\Source\MandateNotification|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Source\MandateNotification|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_MANDATE_NOTIFICATION), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_MANDATE_NOTIFICATION), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

@@ -41,12 +41,6 @@ final class ConfirmationTokens extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'payment_method_data' => 'nested',
-            'payment_method_options' => 'nested',
-            'shipping' => 'nested',
-        ],
     ];
 
     /**
@@ -54,10 +48,10 @@ final class ConfirmationTokens extends \StripeSDK\Client
      *
      * <p>Creates a test mode Confirmation Token server side for your integration tests.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\TestHelpers\ConfirmationTokens\Post $payload = null): \StripeSDK\DTOs\ConfirmationToken|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\TestHelpers\ConfirmationTokens\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\ConfirmationToken|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ConfirmationToken|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

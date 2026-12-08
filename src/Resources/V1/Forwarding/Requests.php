@@ -40,10 +40,6 @@ final class Requests extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class Requests extends \StripeSDK\Client
      *
      * <p>Lists all ForwardingRequest objects.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Forwarding\Requests $params = null): \StripeSDK\Responses\V1\Forwarding\Requests\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Forwarding\Requests\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Forwarding\Requests\Get $query = null): \StripeSDK\Responses\V1\Forwarding\Requests\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Forwarding\Requests\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,12 +90,6 @@ final class Requests extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-            'replacements' => 'nested',
-            'request' => 'nested',
-        ],
     ];
 
     /**
@@ -107,10 +97,10 @@ final class Requests extends \StripeSDK\Client
      *
      * <p>Creates a ForwardingRequest object.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Forwarding\Requests\Post $payload): \StripeSDK\DTOs\Forwarding\Request|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Forwarding\Requests\Post $body): \StripeSDK\DTOs\Forwarding\Request|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Forwarding\Request|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -153,9 +143,6 @@ final class Requests extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -164,10 +151,10 @@ final class Requests extends \StripeSDK\Client
      *
      * <p>Retrieves a ForwardingRequest object.</p>
      */
-    public function getById(string $id, ?\StripeSDK\GetParams\V1\Forwarding\Requests\ById $params = null): \StripeSDK\DTOs\Forwarding\Request|\StripeSDK\DTOs\Error|null
+    public function getById(string $id, \StripeSDK\Bodies\Form\V1\Forwarding\Requests\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Forwarding\Requests\ById\Get $query = null): \StripeSDK\DTOs\Forwarding\Request|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Forwarding\Request|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], body: $body, query: $query);
         return $result;
     }
 }

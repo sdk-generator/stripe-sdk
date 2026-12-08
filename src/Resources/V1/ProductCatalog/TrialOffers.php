@@ -40,11 +40,6 @@ final class TrialOffers extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-            'prices' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -53,10 +48,10 @@ final class TrialOffers extends \StripeSDK\Client
      *
      * <p>Returns a list of trial offers.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\ProductCatalog\TrialOffers $params = null): \StripeSDK\Responses\V1\ProductCatalog\TrialOffers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\ProductCatalog\TrialOffers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ProductCatalog\TrialOffers\Get $query = null): \StripeSDK\Responses\V1\ProductCatalog\TrialOffers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\ProductCatalog\TrialOffers\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -95,11 +90,6 @@ final class TrialOffers extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'duration' => 'nested',
-            'end_behavior' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -107,10 +97,10 @@ final class TrialOffers extends \StripeSDK\Client
      *
      * <p>Creates a trial offer.</p>
      */
-    public function post(\StripeSDK\Requests\V1\ProductCatalog\TrialOffers\Post $payload): \StripeSDK\DTOs\ProductCatalog\TrialOffer|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\ProductCatalog\TrialOffers\Post $body): \StripeSDK\DTOs\ProductCatalog\TrialOffer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ProductCatalog\TrialOffer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -153,9 +143,6 @@ final class TrialOffers extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -164,10 +151,10 @@ final class TrialOffers extends \StripeSDK\Client
      *
      * <p>Retrieves the trial offer with the given ID.</p>
      */
-    public function getById(string $id, ?\StripeSDK\GetParams\V1\ProductCatalog\TrialOffers\ById $params = null): \StripeSDK\DTOs\ProductCatalog\TrialOffer|\StripeSDK\DTOs\Error|null
+    public function getById(string $id, \StripeSDK\Bodies\Form\V1\ProductCatalog\TrialOffers\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ProductCatalog\TrialOffers\ById\Get $query = null): \StripeSDK\DTOs\ProductCatalog\TrialOffer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ProductCatalog\TrialOffer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], body: $body, query: $query);
         return $result;
     }
 
@@ -211,9 +198,6 @@ final class TrialOffers extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -221,10 +205,10 @@ final class TrialOffers extends \StripeSDK\Client
      *
      * <p>Updates the specified trial offer by setting the values of the parameters passed. Any parameters not provided are left unchanged.</p>
      */
-    public function postById(string $id, ?\StripeSDK\Requests\V1\ProductCatalog\TrialOffers\ById\Post $payload = null): \StripeSDK\DTOs\ProductCatalog\TrialOffer|\StripeSDK\DTOs\Error|null
+    public function postById(string $id, \StripeSDK\Bodies\Form\V1\ProductCatalog\TrialOffers\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\ProductCatalog\TrialOffer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ProductCatalog\TrialOffer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

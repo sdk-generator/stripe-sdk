@@ -40,9 +40,6 @@ final class Search extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -54,10 +51,13 @@ final class Search extends \StripeSDK\Client
      * conditions, data is searchable in less than a minute. Occasionally, propagation of new or updated data can be up
      * to an hour behind during outages. Search functionality is not available to merchants in India.</p>
      */
-    public function get(\StripeSDK\GetParams\V1\Subscriptions\Search $params): \StripeSDK\Responses\V1\Subscriptions\Search\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Subscriptions\Search\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Subscriptions\Search\Get $query = null): \StripeSDK\Responses\V1\Subscriptions\Search\GetStatus200|\StripeSDK\DTOs\Error|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \StripeSDK\Responses\V1\Subscriptions\Search\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 }

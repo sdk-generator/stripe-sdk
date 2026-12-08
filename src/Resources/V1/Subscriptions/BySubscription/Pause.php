@@ -46,10 +46,6 @@ final class Pause extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'bill_for' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +53,10 @@ final class Pause extends \StripeSDK\Client
      *
      * <p>Pauses a subscription by transitioning it to the paused status. A paused subscription does not generate invoices and will not advance to new billing periods. The subscription can be resumed later using the resume endpoint. Cannot pause subscriptions with attached schedules.</p>
      */
-    public function post(string $subscription, ?\StripeSDK\Requests\V1\Subscriptions\BySubscription\Pause\Post $payload = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public function post(string $subscription, \StripeSDK\Bodies\Form\V1\Subscriptions\BySubscription\Pause\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['subscription' => $subscription], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['subscription' => $subscription], body: $body);
         return $result;
     }
 }

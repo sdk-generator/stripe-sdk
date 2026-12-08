@@ -12,9 +12,9 @@ final class SubscriptionItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your subscription items for a given subscription.</p>
      */
-    public static function get(\StripeSDK\GetParams\V1\SubscriptionItems $params): \StripeSDK\Responses\V1\SubscriptionItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\SubscriptionItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SubscriptionItems\Get $query = null): \StripeSDK\Responses\V1\SubscriptionItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->get($body, $query);
     }
 
     /** POST /v1/subscription_items [operationId: PostSubscriptionItems] */
@@ -23,9 +23,9 @@ final class SubscriptionItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Adds a new item to an existing subscription. No existing items will be changed or replaced.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\SubscriptionItems\Post $payload): \StripeSDK\DTOs\Subscription\Item|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\SubscriptionItems\Post $body): \StripeSDK\DTOs\Subscription\Item|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->post($body);
     }
 
     /** DELETE /v1/subscription_items/{item} [operationId: DeleteSubscriptionItemsItem] */
@@ -34,9 +34,9 @@ final class SubscriptionItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Deletes an item from the subscription. Removing a subscription item from a subscription will not cancel the subscription.</p>
      */
-    public static function deleteByItem(string $item, ?\StripeSDK\Requests\V1\SubscriptionItems\ByItem\Delete $payload = null): \StripeSDK\DTOs\Deleted\SubscriptionItem|\StripeSDK\DTOs\Error|null
+    public static function deleteByItem(string $item, \StripeSDK\Bodies\Form\V1\SubscriptionItems\ByItem\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\SubscriptionItem|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->deleteByItem($item, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->deleteByItem($item, $body);
     }
 
     /** GET /v1/subscription_items/{item} [operationId: GetSubscriptionItemsItem] */
@@ -45,9 +45,9 @@ final class SubscriptionItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the subscription item with the given ID.</p>
      */
-    public static function getByItem(string $item, ?\StripeSDK\GetParams\V1\SubscriptionItems\ByItem $params = null): \StripeSDK\DTOs\Subscription\Item|\StripeSDK\DTOs\Error|null
+    public static function getByItem(string $item, \StripeSDK\Bodies\Form\V1\SubscriptionItems\ByItem\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SubscriptionItems\ByItem\Get $query = null): \StripeSDK\DTOs\Subscription\Item|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->getByItem($item, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->getByItem($item, $body, $query);
     }
 
     /** POST /v1/subscription_items/{item} [operationId: PostSubscriptionItemsItem] */
@@ -56,8 +56,8 @@ final class SubscriptionItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates the plan or quantity of an item on a current subscription.</p>
      */
-    public static function postByItem(string $item, ?\StripeSDK\Requests\V1\SubscriptionItems\ByItem\Post $payload = null): \StripeSDK\DTOs\Subscription\Item|\StripeSDK\DTOs\Error|null
+    public static function postByItem(string $item, \StripeSDK\Bodies\Form\V1\SubscriptionItems\ByItem\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription\Item|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->postByItem($item, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->postByItem($item, $body);
     }
 }

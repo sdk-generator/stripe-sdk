@@ -40,9 +40,6 @@ final class Registrations extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class Registrations extends \StripeSDK\Client
      *
      * <p>Returns a list of Tax <code>Registration</code> objects.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Tax\Registrations $params = null): \StripeSDK\Responses\V1\Tax\Registrations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Tax\Registrations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Registrations\Get $query = null): \StripeSDK\Responses\V1\Tax\Registrations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Tax\Registrations\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,11 +90,6 @@ final class Registrations extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'active_from' => 'nested',
-            'country_options' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -105,10 +97,10 @@ final class Registrations extends \StripeSDK\Client
      *
      * <p>Creates a new Tax <code>Registration</code> object.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Tax\Registrations\Post $payload): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Tax\Registrations\Post $body): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -151,9 +143,6 @@ final class Registrations extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -162,10 +151,10 @@ final class Registrations extends \StripeSDK\Client
      *
      * <p>Returns a Tax <code>Registration</code> object.</p>
      */
-    public function getById(string $id, ?\StripeSDK\GetParams\V1\Tax\Registrations\ById $params = null): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
+    public function getById(string $id, \StripeSDK\Bodies\Form\V1\Tax\Registrations\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Registrations\ById\Get $query = null): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], body: $body, query: $query);
         return $result;
     }
 
@@ -209,11 +198,6 @@ final class Registrations extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'active_from' => 'nested',
-            'expand' => 'nested',
-            'expires_at' => 'nested',
-        ],
     ];
 
     /**
@@ -223,10 +207,10 @@ final class Registrations extends \StripeSDK\Client
      *
      * <p>A registration cannot be deleted after it has been created. If you wish to end a registration you may do so by setting <code>expires_at</code>.</p>
      */
-    public function postById(string $id, ?\StripeSDK\Requests\V1\Tax\Registrations\ById\Post $payload = null): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
+    public function postById(string $id, \StripeSDK\Bodies\Form\V1\Tax\Registrations\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

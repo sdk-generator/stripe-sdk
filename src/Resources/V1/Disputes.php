@@ -40,10 +40,6 @@ final class Disputes extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class Disputes extends \StripeSDK\Client
      *
      * <p>Returns a list of your disputes.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Disputes $params = null): \StripeSDK\Responses\V1\Disputes\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Disputes\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Disputes\Get $query = null): \StripeSDK\Responses\V1\Disputes\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Disputes\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -98,9 +94,6 @@ final class Disputes extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -109,10 +102,10 @@ final class Disputes extends \StripeSDK\Client
      *
      * <p>Retrieves the dispute with the given ID.</p>
      */
-    public function getByDispute(string $dispute, ?\StripeSDK\GetParams\V1\Disputes\ByDispute $params = null): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
+    public function getByDispute(string $dispute, \StripeSDK\Bodies\Form\V1\Disputes\ByDispute\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Disputes\ByDispute\Get $query = null): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_DISPUTE), path: ['dispute' => $dispute], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_DISPUTE), path: ['dispute' => $dispute], body: $body, query: $query);
         return $result;
     }
 
@@ -156,11 +149,6 @@ final class Disputes extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'evidence' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -170,10 +158,10 @@ final class Disputes extends \StripeSDK\Client
      *
      * <p>Depending on your dispute type, different evidence fields will give you a better chance of winning your dispute. To figure out which evidence fields to provide, see our <a href="/docs/disputes/categories">guide to dispute types</a>.</p>
      */
-    public function postByDispute(string $dispute, ?\StripeSDK\Requests\V1\Disputes\ByDispute\Post $payload = null): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
+    public function postByDispute(string $dispute, \StripeSDK\Bodies\Form\V1\Disputes\ByDispute\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_DISPUTE), path: ['dispute' => $dispute], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_DISPUTE), path: ['dispute' => $dispute], body: $body);
         return $result;
     }
 }

@@ -40,11 +40,6 @@ final class Payouts extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'arrival_date' => 'nested',
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -53,10 +48,10 @@ final class Payouts extends \StripeSDK\Client
      *
      * <p>Returns a list of existing payouts sent to third-party bank accounts or payouts that Stripe sent to you. The payouts return in sorted order, with the most recently created payouts appearing first.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Payouts $params = null): \StripeSDK\Responses\V1\Payouts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Payouts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Payouts\Get $query = null): \StripeSDK\Responses\V1\Payouts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Payouts\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -95,10 +90,6 @@ final class Payouts extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -110,10 +101,10 @@ final class Payouts extends \StripeSDK\Client
      *
      * <p>If you create a manual payout on a Stripe account that uses multiple payment source types, you need to specify the source type balance that the payout draws from. The <a href="/api/balances/object">balance object</a> details available and pending amounts by source type.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Payouts\Post $payload): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Payouts\Post $body): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -156,9 +147,6 @@ final class Payouts extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -167,10 +155,10 @@ final class Payouts extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an existing payout. Supply the unique payout ID from either a payout creation request or the payout list. Stripe returns the corresponding payout information.</p>
      */
-    public function getByPayout(string $payout, ?\StripeSDK\GetParams\V1\Payouts\ByPayout $params = null): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
+    public function getByPayout(string $payout, \StripeSDK\Bodies\Form\V1\Payouts\ByPayout\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Payouts\ByPayout\Get $query = null): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_PAYOUT), path: ['payout' => $payout], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PAYOUT), path: ['payout' => $payout], body: $body, query: $query);
         return $result;
     }
 
@@ -214,10 +202,6 @@ final class Payouts extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -225,10 +209,10 @@ final class Payouts extends \StripeSDK\Client
      *
      * <p>Updates the specified payout by setting the values of the parameters you pass. We don’t change parameters that you don’t provide. This request only accepts the metadata as arguments.</p>
      */
-    public function postByPayout(string $payout, ?\StripeSDK\Requests\V1\Payouts\ByPayout\Post $payload = null): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
+    public function postByPayout(string $payout, \StripeSDK\Bodies\Form\V1\Payouts\ByPayout\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_PAYOUT), path: ['payout' => $payout], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_PAYOUT), path: ['payout' => $payout], body: $body);
         return $result;
     }
 }

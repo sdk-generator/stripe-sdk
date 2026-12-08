@@ -45,9 +45,6 @@ final class CashBalanceTransactions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,10 @@ final class CashBalanceTransactions extends \StripeSDK\Client
      *
      * <p>Returns a list of transactions that modified the customer’s <a href="/docs/payments/customer-balance">cash balance</a>.</p>
      */
-    public function get(string $customer, ?\StripeSDK\GetParams\V1\Customers\ByCustomer\CashBalanceTransactions $params = null): \StripeSDK\Responses\V1\Customers\ByCustomer\CashBalanceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\CashBalanceTransactions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\CashBalanceTransactions\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\CashBalanceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\ByCustomer\CashBalanceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['customer' => $customer], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], body: $body, query: $query);
         return $result;
     }
 
@@ -102,9 +99,6 @@ final class CashBalanceTransactions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -113,10 +107,10 @@ final class CashBalanceTransactions extends \StripeSDK\Client
      *
      * <p>Retrieves a specific cash balance transaction, which updated the customer’s <a href="/docs/payments/customer-balance">cash balance</a>.</p>
      */
-    public function getByTransaction(\StripeSDK\PathParams\V1\Customers\ByCustomer\CashBalanceTransactions\ByTransaction $identifier, ?\StripeSDK\GetParams\V1\Customers\ByCustomer\CashBalanceTransactions\ByTransaction $params = null): \StripeSDK\DTOs\Customer\CashBalanceTransaction|\StripeSDK\DTOs\Error|null
+    public function getByTransaction(\StripeSDK\PathParams\V1\Customers\ByCustomer\CashBalanceTransactions\ByTransaction $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\CashBalanceTransactions\ByTransaction\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\CashBalanceTransactions\ByTransaction\Get $query = null): \StripeSDK\DTOs\Customer\CashBalanceTransaction|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Customer\CashBalanceTransaction|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_TRANSACTION), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TRANSACTION), path: $identifier, body: $body, query: $query);
         return $result;
     }
 }

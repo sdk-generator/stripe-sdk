@@ -12,8 +12,8 @@ final class Detach extends \StripeSDK\StripeAPISDK
      *
      * <p>Detaches a PaymentMethod object from a Customer. Detachment is permanent and irreversible — once detached, a PaymentMethod can no longer be used for payments or re-attached to a Customer.</p>
      */
-    public static function post(string $payment_method, ?\StripeSDK\Requests\V1\PaymentMethods\ByPaymentMethod\Detach\Post $payload = null): \StripeSDK\DTOs\Payment\Method|\StripeSDK\DTOs\Error|null
+    public static function post(string $payment_method, \StripeSDK\Bodies\Form\V1\PaymentMethods\ByPaymentMethod\Detach\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Method|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethods\ByPaymentMethod\Detach::class)->post($payment_method, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethods\ByPaymentMethod\Detach::class)->post($payment_method, $body);
     }
 }

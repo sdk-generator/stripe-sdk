@@ -12,8 +12,8 @@ final class OutboundTransfers extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates a test mode created OutboundTransfer with tracking details. The OutboundTransfer must not be cancelable, and cannot be in the <code>canceled</code> or <code>failed</code> states.</p>
      */
-    public static function postByOutboundTransfer(string $outbound_transfer, \StripeSDK\Requests\V1\TestHelpers\Treasury\OutboundTransfers\ByOutboundTransfer\Post $payload): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
+    public static function postByOutboundTransfer(string $outbound_transfer, \StripeSDK\Bodies\Form\V1\TestHelpers\Treasury\OutboundTransfers\ByOutboundTransfer\Post $body): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Treasury\OutboundTransfers::class)->postByOutboundTransfer($outbound_transfer, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Treasury\OutboundTransfers::class)->postByOutboundTransfer($outbound_transfer, $body);
     }
 }

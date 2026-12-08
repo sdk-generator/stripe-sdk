@@ -45,9 +45,6 @@ final class Transactions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,10 @@ final class Transactions extends \StripeSDK\Client
      *
      * <p>Retrieves a Tax <code>Transaction</code> object.</p>
      */
-    public function getByTransaction(string $transaction, ?\StripeSDK\GetParams\V1\Tax\Transactions\ByTransaction $params = null): \StripeSDK\DTOs\Tax\Transaction|\StripeSDK\DTOs\Error|null
+    public function getByTransaction(string $transaction, \StripeSDK\Bodies\Form\V1\Tax\Transactions\ByTransaction\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Transactions\ByTransaction\Get $query = null): \StripeSDK\DTOs\Tax\Transaction|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Tax\Transaction|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_TRANSACTION), path: ['transaction' => $transaction], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TRANSACTION), path: ['transaction' => $transaction], body: $body, query: $query);
         return $result;
     }
 }

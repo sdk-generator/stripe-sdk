@@ -12,8 +12,8 @@ final class Settlements extends \StripeSDK\StripeAPISDK
      *
      * <p>Allows the user to create an Issuing settlement.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\TestHelpers\Issuing\Settlements\Post $payload): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\Settlements\Post $body): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\Settlements::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\Settlements::class)->post($body);
     }
 }

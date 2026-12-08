@@ -41,12 +41,6 @@ final class CreateReversal extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'line_items' => 'nested',
-            'metadata' => 'deepObject',
-            'shipping_cost' => 'nested',
-        ],
     ];
 
     /**
@@ -54,10 +48,10 @@ final class CreateReversal extends \StripeSDK\Client
      *
      * <p>Partially or fully reverses a previously created <code>Transaction</code>.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Tax\Transactions\CreateReversal\Post $payload): \StripeSDK\DTOs\Tax\Transaction|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Tax\Transactions\CreateReversal\Post $body): \StripeSDK\DTOs\Tax\Transaction|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Tax\Transaction|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

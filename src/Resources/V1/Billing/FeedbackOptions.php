@@ -40,9 +40,6 @@ final class FeedbackOptions extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class FeedbackOptions extends \StripeSDK\Client
      *
      * <p>Returns a list of your feedback options.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Billing\FeedbackOptions $params = null): \StripeSDK\Responses\V1\Billing\FeedbackOptions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Billing\FeedbackOptions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\FeedbackOptions\Get $query = null): \StripeSDK\Responses\V1\Billing\FeedbackOptions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Billing\FeedbackOptions\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,9 +90,6 @@ final class FeedbackOptions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -103,10 +97,10 @@ final class FeedbackOptions extends \StripeSDK\Client
      *
      * <p>Creates a new feedback option.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Billing\FeedbackOptions\Post $payload): \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Billing\FeedbackOptions\Post $body): \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -149,9 +143,6 @@ final class FeedbackOptions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -160,10 +151,10 @@ final class FeedbackOptions extends \StripeSDK\Client
      *
      * <p>Retrieves a feedback option object given an ID.</p>
      */
-    public function getById(string $id, ?\StripeSDK\GetParams\V1\Billing\FeedbackOptions\ById $params = null): \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null
+    public function getById(string $id, \StripeSDK\Bodies\Form\V1\Billing\FeedbackOptions\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\FeedbackOptions\ById\Get $query = null): \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], body: $body, query: $query);
         return $result;
     }
 
@@ -207,9 +198,6 @@ final class FeedbackOptions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -217,10 +205,10 @@ final class FeedbackOptions extends \StripeSDK\Client
      *
      * <p>Updates the description of an existing feedback option.</p>
      */
-    public function postById(string $id, ?\StripeSDK\Requests\V1\Billing\FeedbackOptions\ById\Post $payload = null): \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null
+    public function postById(string $id, \StripeSDK\Bodies\Form\V1\Billing\FeedbackOptions\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

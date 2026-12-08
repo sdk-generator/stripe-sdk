@@ -40,10 +40,6 @@ final class Transactions extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class Transactions extends \StripeSDK\Client
      *
      * <p>Returns a list of Issuing <code>Transaction</code> objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Issuing\Transactions $params = null): \StripeSDK\Responses\V1\Issuing\Transactions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Issuing\Transactions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Transactions\Get $query = null): \StripeSDK\Responses\V1\Issuing\Transactions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Issuing\Transactions\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -98,9 +94,6 @@ final class Transactions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -109,10 +102,10 @@ final class Transactions extends \StripeSDK\Client
      *
      * <p>Retrieves an Issuing <code>Transaction</code> object.</p>
      */
-    public function getByTransaction(string $transaction, ?\StripeSDK\GetParams\V1\Issuing\Transactions\ByTransaction $params = null): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
+    public function getByTransaction(string $transaction, \StripeSDK\Bodies\Form\V1\Issuing\Transactions\ByTransaction\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Transactions\ByTransaction\Get $query = null): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_TRANSACTION), path: ['transaction' => $transaction], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TRANSACTION), path: ['transaction' => $transaction], body: $body, query: $query);
         return $result;
     }
 
@@ -156,10 +149,6 @@ final class Transactions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -167,10 +156,10 @@ final class Transactions extends \StripeSDK\Client
      *
      * <p>Updates the specified Issuing <code>Transaction</code> object by setting the values of the parameters passed. Any parameters not provided will be left unchanged.</p>
      */
-    public function postByTransaction(string $transaction, ?\StripeSDK\Requests\V1\Issuing\Transactions\ByTransaction\Post $payload = null): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
+    public function postByTransaction(string $transaction, \StripeSDK\Bodies\Form\V1\Issuing\Transactions\ByTransaction\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_TRANSACTION), path: ['transaction' => $transaction], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_TRANSACTION), path: ['transaction' => $transaction], body: $body);
         return $result;
     }
 }

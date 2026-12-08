@@ -45,9 +45,6 @@ final class ComputedUpfrontLineItems extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,10 @@ final class ComputedUpfrontLineItems extends \StripeSDK\Client
      *
      * <p>When retrieving a quote, there is an includable <a href="https://stripe.com/docs/api/quotes/object#quote_object-computed-upfront-line_items"><strong>computed.upfront.line_items</strong></a> property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of upfront line items.</p>
      */
-    public function get(string $quote, ?\StripeSDK\GetParams\V1\Quotes\ByQuote\ComputedUpfrontLineItems $params = null): \StripeSDK\Responses\V1\Quotes\ByQuote\ComputedUpfrontLineItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $quote, \StripeSDK\Bodies\Form\V1\Quotes\ByQuote\ComputedUpfrontLineItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Quotes\ByQuote\ComputedUpfrontLineItems\Get $query = null): \StripeSDK\Responses\V1\Quotes\ByQuote\ComputedUpfrontLineItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Quotes\ByQuote\ComputedUpfrontLineItems\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['quote' => $quote], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['quote' => $quote], body: $body, query: $query);
         return $result;
     }
 }

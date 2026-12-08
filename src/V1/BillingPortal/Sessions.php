@@ -12,8 +12,8 @@ final class Sessions extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a session of the customer portal.</p>
      */
-    public static function post(?\StripeSDK\Requests\V1\BillingPortal\Sessions\Post $payload = null): \StripeSDK\DTOs\BillingPortal\Session|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\BillingPortal\Sessions\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\BillingPortal\Session|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\BillingPortal\Sessions::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\BillingPortal\Sessions::class)->post($body);
     }
 }

@@ -15,8 +15,8 @@ final class Decline extends \StripeSDK\StripeAPISDK
      *
      * @deprecated
      */
-    public static function post(string $authorization, ?\StripeSDK\Requests\V1\Issuing\Authorizations\ByAuthorization\Decline\Post $payload = null): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
+    public static function post(string $authorization, \StripeSDK\Bodies\Form\V1\Issuing\Authorizations\ByAuthorization\Decline\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Authorizations\ByAuthorization\Decline::class)->post($authorization, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Authorizations\ByAuthorization\Decline::class)->post($authorization, $body);
     }
 }

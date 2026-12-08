@@ -12,8 +12,8 @@ final class SucceedInputCollection extends \StripeSDK\StripeAPISDK
      *
      * <p>Use this endpoint to trigger a successful input collection on a simulated reader.</p>
      */
-    public static function post(string $reader, ?\StripeSDK\Requests\V1\TestHelpers\Terminal\Readers\ByReader\SucceedInputCollection\Post $payload = null): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
+    public static function post(string $reader, \StripeSDK\Bodies\Form\V1\TestHelpers\Terminal\Readers\ByReader\SucceedInputCollection\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Terminal\Readers\ByReader\SucceedInputCollection::class)->post($reader, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Terminal\Readers\ByReader\SucceedInputCollection::class)->post($reader, $body);
     }
 }

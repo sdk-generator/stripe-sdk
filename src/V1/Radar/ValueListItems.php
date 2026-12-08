@@ -12,9 +12,9 @@ final class ValueListItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of <code>ValueListItem</code> objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public static function get(\StripeSDK\GetParams\V1\Radar\ValueListItems $params): \StripeSDK\Responses\V1\Radar\ValueListItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Radar\ValueListItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Radar\ValueListItems\Get $query = null): \StripeSDK\Responses\V1\Radar\ValueListItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Radar\ValueListItems::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Radar\ValueListItems::class)->get($body, $query);
     }
 
     /** POST /v1/radar/value_list_items [operationId: PostRadarValueListItems] */
@@ -23,9 +23,9 @@ final class ValueListItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a new <code>ValueListItem</code> object, which is added to the specified parent value list.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Radar\ValueListItems\Post $payload): \StripeSDK\DTOs\Radar\ValueListItem|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Radar\ValueListItems\Post $body): \StripeSDK\DTOs\Radar\ValueListItem|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Radar\ValueListItems::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Radar\ValueListItems::class)->post($body);
     }
 
     /** DELETE /v1/radar/value_list_items/{item} [operationId: DeleteRadarValueListItemsItem] */
@@ -34,9 +34,9 @@ final class ValueListItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Deletes a <code>ValueListItem</code> object, removing it from its parent value list.</p>
      */
-    public static function deleteByItem(string $item, ?\StripeSDK\Requests\V1\Radar\ValueListItems\ByItem\Delete $payload = null): \StripeSDK\DTOs\DeletedRadar\ValueListItem|\StripeSDK\DTOs\Error|null
+    public static function deleteByItem(string $item, \StripeSDK\Bodies\Form\V1\Radar\ValueListItems\ByItem\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\DeletedRadar\ValueListItem|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Radar\ValueListItems::class)->deleteByItem($item, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Radar\ValueListItems::class)->deleteByItem($item, $body);
     }
 
     /** GET /v1/radar/value_list_items/{item} [operationId: GetRadarValueListItemsItem] */
@@ -45,8 +45,8 @@ final class ValueListItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a <code>ValueListItem</code> object.</p>
      */
-    public static function getByItem(string $item, ?\StripeSDK\GetParams\V1\Radar\ValueListItems\ByItem $params = null): \StripeSDK\DTOs\Radar\ValueListItem|\StripeSDK\DTOs\Error|null
+    public static function getByItem(string $item, \StripeSDK\Bodies\Form\V1\Radar\ValueListItems\ByItem\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Radar\ValueListItems\ByItem\Get $query = null): \StripeSDK\DTOs\Radar\ValueListItem|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Radar\ValueListItems::class)->getByItem($item, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Radar\ValueListItems::class)->getByItem($item, $body, $query);
     }
 }

@@ -46,14 +46,6 @@ final class IncrementAuthorization extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'amount_details' => 'nested',
-            'expand' => 'nested',
-            'hooks' => 'nested',
-            'metadata' => 'deepObject',
-            'payment_details' => 'nested',
-            'transfer_data' => 'nested',
-        ],
     ];
 
     /**
@@ -86,10 +78,10 @@ final class IncrementAuthorization extends \StripeSDK\Client
      * <a href="/docs/terminal/features/incremental-authorizations">in-person payments</a> and
      * <a href="/docs/payments/incremental-authorization?platform=web&ui=elements">online payments</a>.</p>
      */
-    public function post(string $intent, \StripeSDK\Requests\V1\PaymentIntents\ByIntent\IncrementAuthorization\Post $payload): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public function post(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\IncrementAuthorization\Post $body): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['intent' => $intent], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['intent' => $intent], body: $body);
         return $result;
     }
 }

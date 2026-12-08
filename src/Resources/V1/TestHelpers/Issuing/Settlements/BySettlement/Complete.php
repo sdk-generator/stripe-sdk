@@ -46,9 +46,6 @@ final class Complete extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class Complete extends \StripeSDK\Client
      *
      * <p>Allows the user to mark an Issuing settlement as complete.</p>
      */
-    public function post(string $settlement, ?\StripeSDK\Requests\V1\TestHelpers\Issuing\Settlements\BySettlement\Complete\Post $payload = null): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
+    public function post(string $settlement, \StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\Settlements\BySettlement\Complete\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['settlement' => $settlement], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['settlement' => $settlement], body: $body);
         return $result;
     }
 }

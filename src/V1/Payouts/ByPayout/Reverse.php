@@ -14,8 +14,8 @@ final class Reverse extends \StripeSDK\StripeAPISDK
      *
      * <p>By requesting a reversal through <code>/v1/payouts/:id/reverse</code>, you confirm that the authorized signatory of the selected bank account authorizes the debit on the bank account and that no other authorization is required.</p>
      */
-    public static function post(string $payout, ?\StripeSDK\Requests\V1\Payouts\ByPayout\Reverse\Post $payload = null): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
+    public static function post(string $payout, \StripeSDK\Bodies\Form\V1\Payouts\ByPayout\Reverse\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Payouts\ByPayout\Reverse::class)->post($payout, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Payouts\ByPayout\Reverse::class)->post($payout, $body);
     }
 }

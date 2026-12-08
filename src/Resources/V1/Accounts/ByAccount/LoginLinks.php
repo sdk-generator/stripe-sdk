@@ -46,9 +46,6 @@ final class LoginLinks extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -58,10 +55,10 @@ final class LoginLinks extends \StripeSDK\Client
      *
      * <p><strong>You can only create login links for accounts that use the <a href="/connect/express-dashboard">Express Dashboard</a> and are connected to your platform</strong>.</p>
      */
-    public function post(string $account, ?\StripeSDK\Requests\V1\Accounts\ByAccount\LoginLinks\Post $payload = null): \StripeSDK\DTOs\LoginLink|\StripeSDK\DTOs\Error|null
+    public function post(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\LoginLinks\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\LoginLink|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\LoginLink|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['account' => $account], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['account' => $account], body: $body);
         return $result;
     }
 }

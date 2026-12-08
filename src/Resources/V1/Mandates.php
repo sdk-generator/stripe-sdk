@@ -40,9 +40,6 @@ final class Mandates extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class Mandates extends \StripeSDK\Client
      *
      * <p>Retrieves a Mandate object.</p>
      */
-    public function getByMandate(string $mandate, ?\StripeSDK\GetParams\V1\Mandates\ByMandate $params = null): \StripeSDK\DTOs\Mandate|\StripeSDK\DTOs\Error|null
+    public function getByMandate(string $mandate, \StripeSDK\Bodies\Form\V1\Mandates\ByMandate\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Mandates\ByMandate\Get $query = null): \StripeSDK\DTOs\Mandate|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Mandate|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_MANDATE), path: ['mandate' => $mandate], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_MANDATE), path: ['mandate' => $mandate], body: $body, query: $query);
         return $result;
     }
 }

@@ -46,9 +46,6 @@ final class Cancel extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -60,10 +57,10 @@ final class Cancel extends \StripeSDK\Client
      *
      * <p>You can directly cancel the PaymentIntent for a Checkout Session only when the PaymentIntent has a status of <code>requires_capture</code>. Otherwise, you must <a href="/docs/api/checkout/sessions/expire">expire the Checkout Session</a>.</p>
      */
-    public function post(string $intent, ?\StripeSDK\Requests\V1\PaymentIntents\ByIntent\Cancel\Post $payload = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public function post(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['intent' => $intent], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['intent' => $intent], body: $body);
         return $result;
     }
 }

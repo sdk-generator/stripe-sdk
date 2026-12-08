@@ -40,9 +40,6 @@ final class Locations extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class Locations extends \StripeSDK\Client
      *
      * <p>Returns a list of <code>Location</code> objects.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Terminal\Locations $params = null): \StripeSDK\Responses\V1\Terminal\Locations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Terminal\Locations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Terminal\Locations\Get $query = null): \StripeSDK\Responses\V1\Terminal\Locations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Terminal\Locations\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,13 +90,6 @@ final class Locations extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'address' => 'nested',
-            'address_kana' => 'nested',
-            'address_kanji' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -108,10 +98,10 @@ final class Locations extends \StripeSDK\Client
      * <p>Creates a new <code>Location</code> object.
      * For further details, including which address fields are required in each country, see the <a href="/docs/terminal/fleet/locations">Manage locations</a> guide.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\Terminal\Locations\Post $payload = null): \StripeSDK\DTOs\Terminal\Location|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Terminal\Locations\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Terminal\Location|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Terminal\Location|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -162,10 +152,10 @@ final class Locations extends \StripeSDK\Client
      *
      * <p>Deletes a <code>Location</code> object.</p>
      */
-    public function deleteByLocation(string $location, ?\StripeSDK\Requests\V1\Terminal\Locations\ByLocation\Delete $payload = null): \StripeSDK\DTOs\DeletedTerminal\Location|\StripeSDK\DTOs\Error|null
+    public function deleteByLocation(string $location, \StripeSDK\Bodies\Form\V1\Terminal\Locations\ByLocation\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\DeletedTerminal\Location|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\DeletedTerminal\Location|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_LOCATION), path: ['location' => $location], body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_LOCATION), path: ['location' => $location], body: $body);
         return $result;
     }
 
@@ -208,9 +198,6 @@ final class Locations extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -219,10 +206,10 @@ final class Locations extends \StripeSDK\Client
      *
      * <p>Retrieves a <code>Location</code> object.</p>
      */
-    public function getByLocation(string $location, ?\StripeSDK\GetParams\V1\Terminal\Locations\ByLocation $params = null): \StripeSDK\Responses\V1\Terminal\Locations\ByLocation\GetStatus200\ByLocationGetStatus200Response|\StripeSDK\DTOs\Error|null
+    public function getByLocation(string $location, \StripeSDK\Bodies\Form\V1\Terminal\Locations\ByLocation\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Terminal\Locations\ByLocation\Get $query = null): \StripeSDK\Responses\V1\Terminal\Locations\ByLocation\GetStatus200\ByLocationGetStatus200Response|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Terminal\Locations\ByLocation\GetStatus200\ByLocationGetStatus200Response|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_LOCATION), path: ['location' => $location], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_LOCATION), path: ['location' => $location], body: $body, query: $query);
         return $result;
     }
 
@@ -266,18 +253,6 @@ final class Locations extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'address' => 'nested',
-            'address_kana' => 'nested',
-            'address_kanji' => 'nested',
-            'configuration_overrides' => 'nested',
-            'display_name' => 'nested',
-            'display_name_kana' => 'nested',
-            'display_name_kanji' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'nested',
-            'phone' => 'nested',
-        ],
     ];
 
     /**
@@ -285,10 +260,10 @@ final class Locations extends \StripeSDK\Client
      *
      * <p>Updates a <code>Location</code> object by setting the values of the parameters passed. Any parameters not provided will be left unchanged.</p>
      */
-    public function postByLocation(string $location, ?\StripeSDK\Requests\V1\Terminal\Locations\ByLocation\Post $payload = null): \StripeSDK\Responses\V1\Terminal\Locations\ByLocation\PostStatus200\ByLocationPostStatus200Response|\StripeSDK\DTOs\Error|null
+    public function postByLocation(string $location, \StripeSDK\Bodies\Form\V1\Terminal\Locations\ByLocation\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\Responses\V1\Terminal\Locations\ByLocation\PostStatus200\ByLocationPostStatus200Response|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Terminal\Locations\ByLocation\PostStatus200\ByLocationPostStatus200Response|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_LOCATION), path: ['location' => $location], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_LOCATION), path: ['location' => $location], body: $body);
         return $result;
     }
 }

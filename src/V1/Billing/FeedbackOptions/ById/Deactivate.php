@@ -12,8 +12,8 @@ final class Deactivate extends \StripeSDK\StripeAPISDK
      *
      * <p>Deactivates a feedback option. Deactivated feedback options cannot be used in portal configurations.</p>
      */
-    public static function post(string $id, ?\StripeSDK\Requests\V1\Billing\FeedbackOptions\ById\Deactivate\Post $payload = null): \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null
+    public static function post(string $id, \StripeSDK\Bodies\Form\V1\Billing\FeedbackOptions\ById\Deactivate\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Billing\FeedbackOptions\ById\Deactivate::class)->post($id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Billing\FeedbackOptions\ById\Deactivate::class)->post($id, $body);
     }
 }

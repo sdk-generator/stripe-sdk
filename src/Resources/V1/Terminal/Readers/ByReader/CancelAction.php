@@ -46,9 +46,6 @@ final class CancelAction extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class CancelAction extends \StripeSDK\Client
      *
      * <p>Cancels the current reader action. See <a href="/docs/terminal/payments/collect-card-payment?terminal-sdk-platform=server-driven#programmatic-cancellation">Programmatic Cancellation</a> for more details.</p>
      */
-    public function post(string $reader, ?\StripeSDK\Requests\V1\Terminal\Readers\ByReader\CancelAction\Post $payload = null): \StripeSDK\Responses\V1\Terminal\Readers\ByReader\CancelAction\PostStatus200\CancelActionPostStatus200Response|\StripeSDK\DTOs\Error|null
+    public function post(string $reader, \StripeSDK\Bodies\Form\V1\Terminal\Readers\ByReader\CancelAction\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\Responses\V1\Terminal\Readers\ByReader\CancelAction\PostStatus200\CancelActionPostStatus200Response|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Terminal\Readers\ByReader\CancelAction\PostStatus200\CancelActionPostStatus200Response|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['reader' => $reader], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['reader' => $reader], body: $body);
         return $result;
     }
 }

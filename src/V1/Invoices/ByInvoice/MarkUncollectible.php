@@ -12,8 +12,8 @@ final class MarkUncollectible extends \StripeSDK\StripeAPISDK
      *
      * <p>Marking an invoice as uncollectible is useful for keeping track of bad debts that can be written off for accounting purposes.</p>
      */
-    public static function post(string $invoice, ?\StripeSDK\Requests\V1\Invoices\ByInvoice\MarkUncollectible\Post $payload = null): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
+    public static function post(string $invoice, \StripeSDK\Bodies\Form\V1\Invoices\ByInvoice\MarkUncollectible\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoices\ByInvoice\MarkUncollectible::class)->post($invoice, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoices\ByInvoice\MarkUncollectible::class)->post($invoice, $body);
     }
 }

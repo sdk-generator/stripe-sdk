@@ -12,9 +12,9 @@ final class Sources extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a new source object.</p>
      */
-    public static function post(?\StripeSDK\Requests\V1\Sources\Post $payload = null): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Sources\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Sources::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Sources::class)->post($body);
     }
 
     /** GET /v1/sources/{source} [operationId: GetSourcesSource] */
@@ -23,9 +23,9 @@ final class Sources extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves an existing source object. Supply the unique source ID from a source creation request and Stripe will return the corresponding up-to-date source object information.</p>
      */
-    public static function getBySource(string $source, ?\StripeSDK\GetParams\V1\Sources\BySource $params = null): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
+    public static function getBySource(string $source, \StripeSDK\Bodies\Form\V1\Sources\BySource\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Sources\BySource\Get $query = null): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Sources::class)->getBySource($source, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Sources::class)->getBySource($source, $body, $query);
     }
 
     /** POST /v1/sources/{source} [operationId: PostSourcesSource] */
@@ -36,8 +36,8 @@ final class Sources extends \StripeSDK\StripeAPISDK
      *
      * <p>This request accepts the <code>metadata</code> and <code>owner</code> as arguments. It is also possible to update type specific information for selected payment methods. Please refer to our <a href="/docs/sources">payment method guides</a> for more detail.</p>
      */
-    public static function postBySource(string $source, ?\StripeSDK\Requests\V1\Sources\BySource\Post $payload = null): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
+    public static function postBySource(string $source, \StripeSDK\Bodies\Form\V1\Sources\BySource\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Sources::class)->postBySource($source, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Sources::class)->postBySource($source, $body);
     }
 }

@@ -12,8 +12,8 @@ final class ReportPaymentAttemptInformational extends \StripeSDK\StripeAPISDK
      *
      * <p>Report informational updates on the specified Payment Record.</p>
      */
-    public static function post(string $id, ?\StripeSDK\Requests\V1\PaymentRecords\ById\ReportPaymentAttemptInformational\Post $payload = null): \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null
+    public static function post(string $id, \StripeSDK\Bodies\Form\V1\PaymentRecords\ById\ReportPaymentAttemptInformational\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentRecords\ById\ReportPaymentAttemptInformational::class)->post($id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentRecords\ById\ReportPaymentAttemptInformational::class)->post($id, $body);
     }
 }

@@ -40,13 +40,6 @@ final class Subscriptions extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'automatic_tax' => 'nested',
-            'created' => 'nested',
-            'current_period_end' => 'nested',
-            'current_period_start' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -55,10 +48,10 @@ final class Subscriptions extends \StripeSDK\Client
      *
      * <p>By default, returns a list of subscriptions that have not been canceled. In order to list canceled subscriptions, specify <code>status=canceled</code>.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Subscriptions $params = null): \StripeSDK\Responses\V1\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Subscriptions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Subscriptions\Get $query = null): \StripeSDK\Responses\V1\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -97,28 +90,6 @@ final class Subscriptions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'add_invoice_items' => 'nested',
-            'application_fee_percent' => 'nested',
-            'automatic_tax' => 'nested',
-            'billing_cycle_anchor_config' => 'nested',
-            'billing_mode' => 'nested',
-            'billing_schedules' => 'nested',
-            'billing_thresholds' => 'nested',
-            'cancel_at' => 'nested',
-            'default_tax_rates' => 'nested',
-            'discounts' => 'nested',
-            'expand' => 'nested',
-            'invoice_settings' => 'nested',
-            'items' => 'nested',
-            'metadata' => 'nested',
-            'on_behalf_of' => 'nested',
-            'payment_settings' => 'nested',
-            'pending_invoice_item_interval' => 'nested',
-            'transfer_data' => 'nested',
-            'trial_end' => 'nested',
-            'trial_settings' => 'nested',
-        ],
     ];
 
     /**
@@ -132,10 +103,10 @@ final class Subscriptions extends \StripeSDK\Client
      * <p>To start subscriptions where the first invoice always begins in a <code>draft</code> status, use <a href="/docs/billing/subscriptions/subscription-schedules#managing">subscription schedules</a> instead.
      * Schedules provide the flexibility to model more complex billing configurations that change over time.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\Subscriptions\Post $payload = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Subscriptions\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -179,10 +150,6 @@ final class Subscriptions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'cancellation_details' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -194,10 +161,10 @@ final class Subscriptions extends \StripeSDK\Client
      *
      * <p>By default, upon subscription cancellation, Stripe stops automatic collection of all finalized invoices for the customer. This is intended to prevent unexpected payment attempts after the customer has canceled a subscription. However, you can resume automatic collection of the invoices manually after subscription cancellation to have us proceed. Or, you could check for unpaid invoices before allowing the customer to cancel the subscription at all.</p>
      */
-    public function deleteBySubscriptionExposedId(string $subscription_exposed_id, ?\StripeSDK\Requests\V1\Subscriptions\BySubscriptionExposedId\Delete $payload = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public function deleteBySubscriptionExposedId(string $subscription_exposed_id, \StripeSDK\Bodies\Form\V1\Subscriptions\BySubscriptionExposedId\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_SUBSCRIPTION_EXPOSED_ID), path: ['subscription_exposed_id' => $subscription_exposed_id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_SUBSCRIPTION_EXPOSED_ID), path: ['subscription_exposed_id' => $subscription_exposed_id], body: $body);
         return $result;
     }
 
@@ -240,9 +207,6 @@ final class Subscriptions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -251,10 +215,10 @@ final class Subscriptions extends \StripeSDK\Client
      *
      * <p>Retrieves the subscription with the given ID.</p>
      */
-    public function getBySubscriptionExposedId(string $subscription_exposed_id, ?\StripeSDK\GetParams\V1\Subscriptions\BySubscriptionExposedId $params = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public function getBySubscriptionExposedId(string $subscription_exposed_id, \StripeSDK\Bodies\Form\V1\Subscriptions\BySubscriptionExposedId\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Subscriptions\BySubscriptionExposedId\Get $query = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SUBSCRIPTION_EXPOSED_ID), path: ['subscription_exposed_id' => $subscription_exposed_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SUBSCRIPTION_EXPOSED_ID), path: ['subscription_exposed_id' => $subscription_exposed_id], body: $body, query: $query);
         return $result;
     }
 
@@ -298,31 +262,6 @@ final class Subscriptions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'add_invoice_items' => 'nested',
-            'application_fee_percent' => 'nested',
-            'automatic_tax' => 'nested',
-            'billing_cycle_anchor' => 'nested',
-            'billing_schedules' => 'nested',
-            'billing_thresholds' => 'nested',
-            'cancel_at' => 'nested',
-            'cancellation_details' => 'nested',
-            'default_source' => 'nested',
-            'default_tax_rates' => 'nested',
-            'description' => 'nested',
-            'discounts' => 'nested',
-            'expand' => 'nested',
-            'invoice_settings' => 'nested',
-            'items' => 'nested',
-            'metadata' => 'nested',
-            'on_behalf_of' => 'nested',
-            'pause_collection' => 'nested',
-            'payment_settings' => 'nested',
-            'pending_invoice_item_interval' => 'nested',
-            'transfer_data' => 'nested',
-            'trial_end' => 'nested',
-            'trial_settings' => 'nested',
-        ],
     ];
 
     /**
@@ -350,10 +289,10 @@ final class Subscriptions extends \StripeSDK\Client
      *
      * <p>Updating the quantity on a subscription many times in an hour may result in <a href="/docs/rate-limits">rate limiting</a>. If you need to bill for a frequently changing quantity, consider integrating <a href="/docs/billing/subscriptions/usage-based">usage-based billing</a> instead.</p>
      */
-    public function postBySubscriptionExposedId(string $subscription_exposed_id, ?\StripeSDK\Requests\V1\Subscriptions\BySubscriptionExposedId\Post $payload = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public function postBySubscriptionExposedId(string $subscription_exposed_id, \StripeSDK\Bodies\Form\V1\Subscriptions\BySubscriptionExposedId\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_SUBSCRIPTION_EXPOSED_ID), path: ['subscription_exposed_id' => $subscription_exposed_id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_SUBSCRIPTION_EXPOSED_ID), path: ['subscription_exposed_id' => $subscription_exposed_id], body: $body);
         return $result;
     }
 }

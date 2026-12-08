@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\SetupIntents\Post\PaymentMethodData;
+
+/**
+ * param
+ */
+final class DataAffirmDTO extends \SDKGenerator\Runtime\DTO
+{
+}

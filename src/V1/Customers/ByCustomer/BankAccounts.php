@@ -14,9 +14,9 @@ final class BankAccounts extends \StripeSDK\StripeAPISDK
      *
      * @deprecated
      */
-    public static function get(string $customer, ?\StripeSDK\GetParams\V1\Customers\ByCustomer\BankAccounts $params = null): \StripeSDK\Responses\V1\Customers\ByCustomer\BankAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\BankAccounts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BankAccounts\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\BankAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->get($customer, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->get($customer, $body, $query);
     }
 
     /** POST /v1/customers/{customer}/bank_accounts [operationId: PostCustomersCustomerBankAccounts] */
@@ -29,9 +29,9 @@ final class BankAccounts extends \StripeSDK\StripeAPISDK
      * However, if the owner already has a default, then it will not change.
      * To change the default, you should <a href="/api/customers/update">update the customer</a> to have a new <code>default_source</code>.</p>
      */
-    public static function post(string $customer, ?\StripeSDK\Requests\V1\Customers\ByCustomer\BankAccounts\Post $payload = null): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
+    public static function post(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\BankAccounts\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->post($customer, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->post($customer, $body);
     }
 
     /** DELETE /v1/customers/{customer}/bank_accounts/{id} [operationId: DeleteCustomersCustomerBankAccountsId] */
@@ -40,9 +40,9 @@ final class BankAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Delete a specified source for a given customer.</p>
      */
-    public static function deleteById(\StripeSDK\PathParams\V1\Customers\ByCustomer\BankAccounts\ById $identifier, ?\StripeSDK\Requests\V1\Customers\ByCustomer\BankAccounts\ById\Delete $payload = null): \StripeSDK\Responses\V1\Customers\ByCustomer\BankAccounts\ById\DeleteStatus200\ByIdDeleteStatus200Response|\StripeSDK\DTOs\Error|null
+    public static function deleteById(\StripeSDK\PathParams\V1\Customers\ByCustomer\BankAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\BankAccounts\ById\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\Responses\V1\Customers\ByCustomer\BankAccounts\ById\DeleteStatus200\ByIdDeleteStatus200Response|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->deleteById($identifier, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->deleteById($identifier, $body);
     }
 
     /** GET /v1/customers/{customer}/bank_accounts/{id} [operationId: GetCustomersCustomerBankAccountsId] */
@@ -53,9 +53,9 @@ final class BankAccounts extends \StripeSDK\StripeAPISDK
      *
      * @deprecated
      */
-    public static function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\BankAccounts\ById $identifier, ?\StripeSDK\GetParams\V1\Customers\ByCustomer\BankAccounts\ById $params = null): \StripeSDK\DTOs\BankAccount|\StripeSDK\DTOs\Error|null
+    public static function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\BankAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\BankAccounts\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BankAccounts\ById\Get $query = null): \StripeSDK\DTOs\BankAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->getById($identifier, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->getById($identifier, $body, $query);
     }
 
     /** POST /v1/customers/{customer}/bank_accounts/{id} [operationId: PostCustomersCustomerBankAccountsId] */
@@ -64,8 +64,8 @@ final class BankAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Update a specified source for a given customer.</p>
      */
-    public static function postById(\StripeSDK\PathParams\V1\Customers\ByCustomer\BankAccounts\ById $identifier, ?\StripeSDK\Requests\V1\Customers\ByCustomer\BankAccounts\ById\Post $payload = null): \StripeSDK\Responses\V1\Customers\ByCustomer\BankAccounts\ById\PostStatus200\ByIdPostStatus200Response|\StripeSDK\DTOs\Error|null
+    public static function postById(\StripeSDK\PathParams\V1\Customers\ByCustomer\BankAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\BankAccounts\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\Responses\V1\Customers\ByCustomer\BankAccounts\ById\PostStatus200\ByIdPostStatus200Response|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->postById($identifier, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->postById($identifier, $body);
     }
 }

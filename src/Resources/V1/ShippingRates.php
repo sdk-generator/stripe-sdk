@@ -40,10 +40,6 @@ final class ShippingRates extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class ShippingRates extends \StripeSDK\Client
      *
      * <p>Returns a list of your shipping rates.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\ShippingRates $params = null): \StripeSDK\Responses\V1\ShippingRates\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\ShippingRates\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ShippingRates\Get $query = null): \StripeSDK\Responses\V1\ShippingRates\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\ShippingRates\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,12 +90,6 @@ final class ShippingRates extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'delivery_estimate' => 'nested',
-            'expand' => 'nested',
-            'fixed_amount' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -107,10 +97,10 @@ final class ShippingRates extends \StripeSDK\Client
      *
      * <p>Creates a new shipping rate object.</p>
      */
-    public function post(\StripeSDK\Requests\V1\ShippingRates\Post $payload): \StripeSDK\DTOs\ShippingRate|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\ShippingRates\Post $body): \StripeSDK\DTOs\ShippingRate|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ShippingRate|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -153,9 +143,6 @@ final class ShippingRates extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -164,10 +151,10 @@ final class ShippingRates extends \StripeSDK\Client
      *
      * <p>Returns the shipping rate object with the given ID.</p>
      */
-    public function getByShippingRateToken(string $shipping_rate_token, ?\StripeSDK\GetParams\V1\ShippingRates\ByShippingRateToken $params = null): \StripeSDK\DTOs\ShippingRate|\StripeSDK\DTOs\Error|null
+    public function getByShippingRateToken(string $shipping_rate_token, \StripeSDK\Bodies\Form\V1\ShippingRates\ByShippingRateToken\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ShippingRates\ByShippingRateToken\Get $query = null): \StripeSDK\DTOs\ShippingRate|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ShippingRate|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SHIPPING_RATE_TOKEN), path: ['shipping_rate_token' => $shipping_rate_token], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SHIPPING_RATE_TOKEN), path: ['shipping_rate_token' => $shipping_rate_token], body: $body, query: $query);
         return $result;
     }
 
@@ -211,11 +198,6 @@ final class ShippingRates extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'fixed_amount' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -223,10 +205,10 @@ final class ShippingRates extends \StripeSDK\Client
      *
      * <p>Updates an existing shipping rate object.</p>
      */
-    public function postByShippingRateToken(string $shipping_rate_token, ?\StripeSDK\Requests\V1\ShippingRates\ByShippingRateToken\Post $payload = null): \StripeSDK\DTOs\ShippingRate|\StripeSDK\DTOs\Error|null
+    public function postByShippingRateToken(string $shipping_rate_token, \StripeSDK\Bodies\Form\V1\ShippingRates\ByShippingRateToken\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\ShippingRate|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ShippingRate|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_SHIPPING_RATE_TOKEN), path: ['shipping_rate_token' => $shipping_rate_token], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_SHIPPING_RATE_TOKEN), path: ['shipping_rate_token' => $shipping_rate_token], body: $body);
         return $result;
     }
 }

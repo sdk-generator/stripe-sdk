@@ -41,18 +41,6 @@ final class ReportPayment extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'amount_requested' => 'nested',
-            'canceled' => 'nested',
-            'customer_details' => 'nested',
-            'expand' => 'nested',
-            'failed' => 'nested',
-            'guaranteed' => 'nested',
-            'metadata' => 'nested',
-            'payment_method_details' => 'nested',
-            'processor_details' => 'nested',
-            'shipping_details' => 'nested',
-        ],
     ];
 
     /**
@@ -62,10 +50,10 @@ final class ReportPayment extends \StripeSDK\Client
      *  initialized and later report updates through the other report_* methods, or report Payment
      *  Records in a terminal state directly, through this method.</p>
      */
-    public function post(\StripeSDK\Requests\V1\PaymentRecords\ReportPayment\Post $payload): \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\PaymentRecords\ReportPayment\Post $body): \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

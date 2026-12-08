@@ -20,8 +20,8 @@ final class CreatePreview extends \StripeSDK\StripeAPISDK
      *
      * <p>Note: Currency conversion calculations use the latest exchange rates. Exchange rates may vary between the time of the preview and the time of the actual invoice creation. <a href="https://docs.stripe.com/currencies/conversions">Learn more</a></p>
      */
-    public static function post(?\StripeSDK\Requests\V1\Invoices\CreatePreview\Post $payload = null): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Invoices\CreatePreview\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoices\CreatePreview::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoices\CreatePreview::class)->post($body);
     }
 }

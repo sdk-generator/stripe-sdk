@@ -41,10 +41,6 @@ final class ReceivedCredits extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'initiating_payment_method_details' => 'nested',
-        ],
     ];
 
     /**
@@ -52,10 +48,10 @@ final class ReceivedCredits extends \StripeSDK\Client
      *
      * <p>Use this endpoint to simulate a test mode ReceivedCredit initiated by a third party. In live mode, you can’t directly create ReceivedCredits initiated by third parties.</p>
      */
-    public function post(\StripeSDK\Requests\V1\TestHelpers\Treasury\ReceivedCredits\Post $payload): \StripeSDK\DTOs\Treasury\ReceivedCredit|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\TestHelpers\Treasury\ReceivedCredits\Post $body): \StripeSDK\DTOs\Treasury\ReceivedCredit|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\ReceivedCredit|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

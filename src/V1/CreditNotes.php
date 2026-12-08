@@ -12,9 +12,9 @@ final class CreditNotes extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of credit notes.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\CreditNotes $params = null): \StripeSDK\Responses\V1\CreditNotes\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\CreditNotes\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\CreditNotes\Get $query = null): \StripeSDK\Responses\V1\CreditNotes\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes::class)->get($body, $query);
     }
 
     /** POST /v1/credit_notes [operationId: PostCreditNotes] */
@@ -37,9 +37,9 @@ final class CreditNotes extends \StripeSDK\StripeAPISDK
      *
      * <p>For invoices that also have refunds created through the <a href="/docs/api/refunds">Refund API</a>, the credit note API subtracts those refund amounts from the maximum creditable amount. This prevents the combined credit notes and refunds from exceeding the invoice amount. If you use both, ensure the combined total does not exceed the invoice’s paid amount.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\CreditNotes\Post $payload): \StripeSDK\DTOs\Credit\Note|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\CreditNotes\Post $body): \StripeSDK\DTOs\Credit\Note|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes::class)->post($body);
     }
 
     /** GET /v1/credit_notes/{id} [operationId: GetCreditNotesId] */
@@ -48,9 +48,9 @@ final class CreditNotes extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the credit note object with the given identifier.</p>
      */
-    public static function getById(string $id, ?\StripeSDK\GetParams\V1\CreditNotes\ById $params = null): \StripeSDK\DTOs\Credit\Note|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\CreditNotes\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\CreditNotes\ById\Get $query = null): \StripeSDK\DTOs\Credit\Note|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes::class)->getById($id, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes::class)->getById($id, $body, $query);
     }
 
     /** POST /v1/credit_notes/{id} [operationId: PostCreditNotesId] */
@@ -59,8 +59,8 @@ final class CreditNotes extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates an existing credit note.</p>
      */
-    public static function postById(string $id, ?\StripeSDK\Requests\V1\CreditNotes\ById\Post $payload = null): \StripeSDK\DTOs\Credit\Note|\StripeSDK\DTOs\Error|null
+    public static function postById(string $id, \StripeSDK\Bodies\Form\V1\CreditNotes\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Credit\Note|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes::class)->postById($id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes::class)->postById($id, $body);
     }
 }

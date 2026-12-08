@@ -46,11 +46,6 @@ final class FinalizeAmount extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'fleet' => 'nested',
-            'fuel' => 'nested',
-        ],
     ];
 
     /**
@@ -58,10 +53,10 @@ final class FinalizeAmount extends \StripeSDK\Client
      *
      * <p>Finalize the amount on an Authorization prior to capture, when the initial authorization was for an estimated amount.</p>
      */
-    public function post(string $authorization, \StripeSDK\Requests\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\FinalizeAmount\Post $payload): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
+    public function post(string $authorization, \StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\FinalizeAmount\Post $body): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['authorization' => $authorization], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['authorization' => $authorization], body: $body);
         return $result;
     }
 }

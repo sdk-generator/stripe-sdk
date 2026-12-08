@@ -40,10 +40,6 @@ final class Accounts extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class Accounts extends \StripeSDK\Client
      *
      * <p>Returns a list of accounts connected to your platform via <a href="/docs/connect">Connect</a>. If you’re not a platform, the list is empty.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Accounts $params = null): \StripeSDK\Responses\V1\Accounts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Accounts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\Get $query = null): \StripeSDK\Responses\V1\Accounts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Accounts\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,20 +90,6 @@ final class Accounts extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'bank_account' => 'nested',
-            'business_profile' => 'nested',
-            'capabilities' => 'nested',
-            'company' => 'nested',
-            'controller' => 'nested',
-            'documents' => 'nested',
-            'expand' => 'nested',
-            'groups' => 'nested',
-            'individual' => 'nested',
-            'metadata' => 'nested',
-            'settings' => 'nested',
-            'tos_acceptance' => 'nested',
-        ],
     ];
 
     /**
@@ -120,10 +102,10 @@ final class Accounts extends \StripeSDK\Client
      * creating the account. Connect Onboarding won’t ask for the prefilled information during account onboarding.
      * You can prefill any information on the account.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\Accounts\Post $payload = null): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Accounts\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -180,10 +162,10 @@ final class Accounts extends \StripeSDK\Client
      *
      * <p>If you want to delete your own account, use the <a href="https://dashboard.stripe.com/settings/account">account information tab in your account settings</a> instead.</p>
      */
-    public function deleteByAccount(string $account, ?\StripeSDK\Requests\V1\Accounts\ByAccount\Delete $payload = null): \StripeSDK\DTOs\Deleted\Account|\StripeSDK\DTOs\Error|null
+    public function deleteByAccount(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Account|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\Account|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ACCOUNT), path: ['account' => $account], body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ACCOUNT), path: ['account' => $account], body: $body);
         return $result;
     }
 
@@ -226,9 +208,6 @@ final class Accounts extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -237,10 +216,10 @@ final class Accounts extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an account.</p>
      */
-    public function getByAccount(string $account, ?\StripeSDK\GetParams\V1\Accounts\ByAccount $params = null): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
+    public function getByAccount(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\Get $query = null): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ACCOUNT), path: ['account' => $account], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ACCOUNT), path: ['account' => $account], body: $body, query: $query);
         return $result;
     }
 
@@ -284,18 +263,6 @@ final class Accounts extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'business_profile' => 'nested',
-            'capabilities' => 'nested',
-            'company' => 'nested',
-            'documents' => 'nested',
-            'expand' => 'nested',
-            'groups' => 'nested',
-            'individual' => 'nested',
-            'metadata' => 'nested',
-            'settings' => 'nested',
-            'tos_acceptance' => 'nested',
-        ],
     ];
 
     /**
@@ -315,10 +282,10 @@ final class Accounts extends \StripeSDK\Client
      * <p>To update your own account, use the <a href="https://dashboard.stripe.com/settings/account">Dashboard</a>. Refer to our
      * <a href="/docs/connect/updating-accounts">Connect</a> documentation to learn more about updating accounts.</p>
      */
-    public function postByAccount(string $account, ?\StripeSDK\Requests\V1\Accounts\ByAccount\Post $payload = null): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
+    public function postByAccount(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ACCOUNT), path: ['account' => $account], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ACCOUNT), path: ['account' => $account], body: $body);
         return $result;
     }
 }

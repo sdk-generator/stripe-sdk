@@ -40,10 +40,6 @@ final class Files extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class Files extends \StripeSDK\Client
      *
      * <p>Returns a list of the files that your account has access to. Stripe sorts and returns the files by their creation dates, placing the most recently created files at the top.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Files $params = null): \StripeSDK\Responses\V1\Files\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Files\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Files\Get $query = null): \StripeSDK\Responses\V1\Files\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Files\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -121,10 +117,10 @@ final class Files extends \StripeSDK\Client
      *
      * <p>All of Stripe’s officially supported Client libraries support sending <code>multipart/form-data</code>.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Files\Post $payload): \StripeSDK\DTOs\File|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\DTOs\V1\Files\Post $body): \StripeSDK\DTOs\File|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\File|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -167,9 +163,6 @@ final class Files extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -178,10 +171,10 @@ final class Files extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an existing file object. After you supply a unique file ID, Stripe returns the corresponding file object. Learn how to <a href="/docs/file-upload#download-file-contents">access file contents</a>.</p>
      */
-    public function getByFile(string $file, ?\StripeSDK\GetParams\V1\Files\ByFile $params = null): \StripeSDK\DTOs\File|\StripeSDK\DTOs\Error|null
+    public function getByFile(string $file, \StripeSDK\Bodies\Form\V1\Files\ByFile\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Files\ByFile\Get $query = null): \StripeSDK\DTOs\File|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\File|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_FILE), path: ['file' => $file], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_FILE), path: ['file' => $file], body: $body, query: $query);
         return $result;
     }
 }

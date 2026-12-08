@@ -12,9 +12,9 @@ final class BankAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Create an external account for a given account.</p>
      */
-    public static function post(string $account, ?\StripeSDK\Requests\V1\Accounts\ByAccount\BankAccounts\Post $payload = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public static function post(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\BankAccounts\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\BankAccounts::class)->post($account, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\BankAccounts::class)->post($account, $body);
     }
 
     /** DELETE /v1/accounts/{account}/bank_accounts/{id} [operationId: DeleteAccountsAccountBankAccountsId] */
@@ -23,9 +23,9 @@ final class BankAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Delete a specified external account for a given account.</p>
      */
-    public static function deleteById(\StripeSDK\PathParams\V1\Accounts\ByAccount\BankAccounts\ById $identifier, ?\StripeSDK\Requests\V1\Accounts\ByAccount\BankAccounts\ById\Delete $payload = null): \StripeSDK\DTOs\Deleted\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public static function deleteById(\StripeSDK\PathParams\V1\Accounts\ByAccount\BankAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\BankAccounts\ById\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\BankAccounts::class)->deleteById($identifier, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\BankAccounts::class)->deleteById($identifier, $body);
     }
 
     /** GET /v1/accounts/{account}/bank_accounts/{id} [operationId: GetAccountsAccountBankAccountsId] */
@@ -34,9 +34,9 @@ final class BankAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieve a specified external account for a given account.</p>
      */
-    public static function getById(\StripeSDK\PathParams\V1\Accounts\ByAccount\BankAccounts\ById $identifier, ?\StripeSDK\GetParams\V1\Accounts\ByAccount\BankAccounts\ById $params = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public static function getById(\StripeSDK\PathParams\V1\Accounts\ByAccount\BankAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\BankAccounts\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\BankAccounts\ById\Get $query = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\BankAccounts::class)->getById($identifier, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\BankAccounts::class)->getById($identifier, $body, $query);
     }
 
     /** POST /v1/accounts/{account}/bank_accounts/{id} [operationId: PostAccountsAccountBankAccountsId] */
@@ -52,8 +52,8 @@ final class BankAccounts extends \StripeSDK\StripeAPISDK
      * <p>You can re-enable a disabled bank account by performing an update call without providing any
      * arguments or changes.</p>
      */
-    public static function postById(\StripeSDK\PathParams\V1\Accounts\ByAccount\BankAccounts\ById $identifier, ?\StripeSDK\Requests\V1\Accounts\ByAccount\BankAccounts\ById\Post $payload = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public static function postById(\StripeSDK\PathParams\V1\Accounts\ByAccount\BankAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\BankAccounts\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\BankAccounts::class)->postById($identifier, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\BankAccounts::class)->postById($identifier, $body);
     }
 }

@@ -12,8 +12,8 @@ final class Accept extends \StripeSDK\StripeAPISDK
      *
      * <p>Accepts the specified quote.</p>
      */
-    public static function post(string $quote, ?\StripeSDK\Requests\V1\Quotes\ByQuote\Accept\Post $payload = null): \StripeSDK\DTOs\Quote|\StripeSDK\DTOs\Error|null
+    public static function post(string $quote, \StripeSDK\Bodies\Form\V1\Quotes\ByQuote\Accept\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Quote|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Quotes\ByQuote\Accept::class)->post($quote, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Quotes\ByQuote\Accept::class)->post($quote, $body);
     }
 }

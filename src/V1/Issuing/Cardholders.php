@@ -12,9 +12,9 @@ final class Cardholders extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of Issuing <code>Cardholder</code> objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Issuing\Cardholders $params = null): \StripeSDK\Responses\V1\Issuing\Cardholders\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Issuing\Cardholders\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Cardholders\Get $query = null): \StripeSDK\Responses\V1\Issuing\Cardholders\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Cardholders::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Cardholders::class)->get($body, $query);
     }
 
     /** POST /v1/issuing/cardholders [operationId: PostIssuingCardholders] */
@@ -23,9 +23,9 @@ final class Cardholders extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a new Issuing <code>Cardholder</code> object that can be issued cards.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Issuing\Cardholders\Post $payload): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Issuing\Cardholders\Post $body): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Cardholders::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Cardholders::class)->post($body);
     }
 
     /** GET /v1/issuing/cardholders/{cardholder} [operationId: GetIssuingCardholdersCardholder] */
@@ -34,9 +34,9 @@ final class Cardholders extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves an Issuing <code>Cardholder</code> object.</p>
      */
-    public static function getByCardholder(string $cardholder, ?\StripeSDK\GetParams\V1\Issuing\Cardholders\ByCardholder $params = null): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
+    public static function getByCardholder(string $cardholder, \StripeSDK\Bodies\Form\V1\Issuing\Cardholders\ByCardholder\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Cardholders\ByCardholder\Get $query = null): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Cardholders::class)->getByCardholder($cardholder, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Cardholders::class)->getByCardholder($cardholder, $body, $query);
     }
 
     /** POST /v1/issuing/cardholders/{cardholder} [operationId: PostIssuingCardholdersCardholder] */
@@ -45,8 +45,8 @@ final class Cardholders extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates the specified Issuing <code>Cardholder</code> object by setting the values of the parameters passed. Any parameters not provided will be left unchanged.</p>
      */
-    public static function postByCardholder(string $cardholder, ?\StripeSDK\Requests\V1\Issuing\Cardholders\ByCardholder\Post $payload = null): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
+    public static function postByCardholder(string $cardholder, \StripeSDK\Bodies\Form\V1\Issuing\Cardholders\ByCardholder\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Cardholders::class)->postByCardholder($cardholder, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Cardholders::class)->postByCardholder($cardholder, $body);
     }
 }

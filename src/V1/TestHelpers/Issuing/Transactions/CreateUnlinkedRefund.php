@@ -12,8 +12,8 @@ final class CreateUnlinkedRefund extends \StripeSDK\StripeAPISDK
      *
      * <p>Allows the user to refund an arbitrary amount, also known as a unlinked refund.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefund\Post $payload): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefund\Post $body): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefund::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefund::class)->post($body);
     }
 }

@@ -40,10 +40,6 @@ final class PromotionCodes extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class PromotionCodes extends \StripeSDK\Client
      *
      * <p>Returns a list of your promotion codes.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\PromotionCodes $params = null): \StripeSDK\Responses\V1\PromotionCodes\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\PromotionCodes\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PromotionCodes\Get $query = null): \StripeSDK\Responses\V1\PromotionCodes\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\PromotionCodes\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,12 +90,6 @@ final class PromotionCodes extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-            'promotion' => 'nested',
-            'restrictions' => 'nested',
-        ],
     ];
 
     /**
@@ -107,10 +97,10 @@ final class PromotionCodes extends \StripeSDK\Client
      *
      * <p>A promotion code points to an underlying promotion. You can optionally restrict the code to a specific customer, redemption limit, and expiration date.</p>
      */
-    public function post(\StripeSDK\Requests\V1\PromotionCodes\Post $payload): \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\PromotionCodes\Post $body): \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -153,9 +143,6 @@ final class PromotionCodes extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -164,10 +151,10 @@ final class PromotionCodes extends \StripeSDK\Client
      *
      * <p>Retrieves the promotion code with the given ID. In order to retrieve a promotion code by the customer-facing <code>code</code> use <a href="/docs/api/promotion_codes/list">list</a> with the desired <code>code</code>.</p>
      */
-    public function getByPromotionCode(string $promotion_code, ?\StripeSDK\GetParams\V1\PromotionCodes\ByPromotionCode $params = null): \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null
+    public function getByPromotionCode(string $promotion_code, \StripeSDK\Bodies\Form\V1\PromotionCodes\ByPromotionCode\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PromotionCodes\ByPromotionCode\Get $query = null): \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_PROMOTION_CODE), path: ['promotion_code' => $promotion_code], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PROMOTION_CODE), path: ['promotion_code' => $promotion_code], body: $body, query: $query);
         return $result;
     }
 
@@ -211,11 +198,6 @@ final class PromotionCodes extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-            'restrictions' => 'nested',
-        ],
     ];
 
     /**
@@ -223,10 +205,10 @@ final class PromotionCodes extends \StripeSDK\Client
      *
      * <p>Updates the specified promotion code by setting the values of the parameters passed. Most fields are, by design, not editable.</p>
      */
-    public function postByPromotionCode(string $promotion_code, ?\StripeSDK\Requests\V1\PromotionCodes\ByPromotionCode\Post $payload = null): \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null
+    public function postByPromotionCode(string $promotion_code, \StripeSDK\Bodies\Form\V1\PromotionCodes\ByPromotionCode\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_PROMOTION_CODE), path: ['promotion_code' => $promotion_code], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_PROMOTION_CODE), path: ['promotion_code' => $promotion_code], body: $body);
         return $result;
     }
 }

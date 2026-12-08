@@ -40,10 +40,6 @@ final class Cardholders extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class Cardholders extends \StripeSDK\Client
      *
      * <p>Returns a list of Issuing <code>Cardholder</code> objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Issuing\Cardholders $params = null): \StripeSDK\Responses\V1\Issuing\Cardholders\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Issuing\Cardholders\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Cardholders\Get $query = null): \StripeSDK\Responses\V1\Issuing\Cardholders\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Issuing\Cardholders\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,15 +90,6 @@ final class Cardholders extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'billing' => 'nested',
-            'company' => 'nested',
-            'expand' => 'nested',
-            'individual' => 'nested',
-            'metadata' => 'deepObject',
-            'preferred_locales' => 'nested',
-            'spending_controls' => 'nested',
-        ],
     ];
 
     /**
@@ -110,10 +97,10 @@ final class Cardholders extends \StripeSDK\Client
      *
      * <p>Creates a new Issuing <code>Cardholder</code> object that can be issued cards.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Issuing\Cardholders\Post $payload): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Issuing\Cardholders\Post $body): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -156,9 +143,6 @@ final class Cardholders extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -167,10 +151,10 @@ final class Cardholders extends \StripeSDK\Client
      *
      * <p>Retrieves an Issuing <code>Cardholder</code> object.</p>
      */
-    public function getByCardholder(string $cardholder, ?\StripeSDK\GetParams\V1\Issuing\Cardholders\ByCardholder $params = null): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
+    public function getByCardholder(string $cardholder, \StripeSDK\Bodies\Form\V1\Issuing\Cardholders\ByCardholder\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Cardholders\ByCardholder\Get $query = null): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CARDHOLDER), path: ['cardholder' => $cardholder], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CARDHOLDER), path: ['cardholder' => $cardholder], body: $body, query: $query);
         return $result;
     }
 
@@ -214,15 +198,6 @@ final class Cardholders extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'billing' => 'nested',
-            'company' => 'nested',
-            'expand' => 'nested',
-            'individual' => 'nested',
-            'metadata' => 'deepObject',
-            'preferred_locales' => 'nested',
-            'spending_controls' => 'nested',
-        ],
     ];
 
     /**
@@ -230,10 +205,10 @@ final class Cardholders extends \StripeSDK\Client
      *
      * <p>Updates the specified Issuing <code>Cardholder</code> object by setting the values of the parameters passed. Any parameters not provided will be left unchanged.</p>
      */
-    public function postByCardholder(string $cardholder, ?\StripeSDK\Requests\V1\Issuing\Cardholders\ByCardholder\Post $payload = null): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
+    public function postByCardholder(string $cardholder, \StripeSDK\Bodies\Form\V1\Issuing\Cardholders\ByCardholder\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_CARDHOLDER), path: ['cardholder' => $cardholder], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_CARDHOLDER), path: ['cardholder' => $cardholder], body: $body);
         return $result;
     }
 }

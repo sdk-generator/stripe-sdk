@@ -40,9 +40,6 @@ final class PaymentMethodDomains extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class PaymentMethodDomains extends \StripeSDK\Client
      *
      * <p>Lists the details of existing payment method domains.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\PaymentMethodDomains $params = null): \StripeSDK\Responses\V1\PaymentMethodDomains\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\PaymentMethodDomains\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentMethodDomains\Get $query = null): \StripeSDK\Responses\V1\PaymentMethodDomains\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\PaymentMethodDomains\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,9 +90,6 @@ final class PaymentMethodDomains extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -103,10 +97,10 @@ final class PaymentMethodDomains extends \StripeSDK\Client
      *
      * <p>Creates a payment method domain.</p>
      */
-    public function post(\StripeSDK\Requests\V1\PaymentMethodDomains\Post $payload): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\PaymentMethodDomains\Post $body): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -149,9 +143,6 @@ final class PaymentMethodDomains extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -160,10 +151,10 @@ final class PaymentMethodDomains extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an existing payment method domain.</p>
      */
-    public function getByPaymentMethodDomain(string $payment_method_domain, ?\StripeSDK\GetParams\V1\PaymentMethodDomains\ByPaymentMethodDomain $params = null): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
+    public function getByPaymentMethodDomain(string $payment_method_domain, \StripeSDK\Bodies\Form\V1\PaymentMethodDomains\ByPaymentMethodDomain\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentMethodDomains\ByPaymentMethodDomain\Get $query = null): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_PAYMENT_METHOD_DOMAIN), path: ['payment_method_domain' => $payment_method_domain], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PAYMENT_METHOD_DOMAIN), path: ['payment_method_domain' => $payment_method_domain], body: $body, query: $query);
         return $result;
     }
 
@@ -207,9 +198,6 @@ final class PaymentMethodDomains extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -217,10 +205,10 @@ final class PaymentMethodDomains extends \StripeSDK\Client
      *
      * <p>Updates an existing payment method domain.</p>
      */
-    public function postByPaymentMethodDomain(string $payment_method_domain, ?\StripeSDK\Requests\V1\PaymentMethodDomains\ByPaymentMethodDomain\Post $payload = null): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
+    public function postByPaymentMethodDomain(string $payment_method_domain, \StripeSDK\Bodies\Form\V1\PaymentMethodDomains\ByPaymentMethodDomain\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_PAYMENT_METHOD_DOMAIN), path: ['payment_method_domain' => $payment_method_domain], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_PAYMENT_METHOD_DOMAIN), path: ['payment_method_domain' => $payment_method_domain], body: $body);
         return $result;
     }
 }

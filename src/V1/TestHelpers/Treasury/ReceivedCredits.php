@@ -12,8 +12,8 @@ final class ReceivedCredits extends \StripeSDK\StripeAPISDK
      *
      * <p>Use this endpoint to simulate a test mode ReceivedCredit initiated by a third party. In live mode, you can’t directly create ReceivedCredits initiated by third parties.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\TestHelpers\Treasury\ReceivedCredits\Post $payload): \StripeSDK\DTOs\Treasury\ReceivedCredit|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\TestHelpers\Treasury\ReceivedCredits\Post $body): \StripeSDK\DTOs\Treasury\ReceivedCredit|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Treasury\ReceivedCredits::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Treasury\ReceivedCredits::class)->post($body);
     }
 }

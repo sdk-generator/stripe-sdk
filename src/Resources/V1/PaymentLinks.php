@@ -40,9 +40,6 @@ final class PaymentLinks extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class PaymentLinks extends \StripeSDK\Client
      *
      * <p>Returns a list of your payment links.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\PaymentLinks $params = null): \StripeSDK\Responses\V1\PaymentLinks\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\PaymentLinks\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentLinks\Get $query = null): \StripeSDK\Responses\V1\PaymentLinks\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\PaymentLinks\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,30 +90,6 @@ final class PaymentLinks extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'after_completion' => 'nested',
-            'automatic_tax' => 'nested',
-            'consent_collection' => 'nested',
-            'custom_fields' => 'nested',
-            'custom_text' => 'nested',
-            'expand' => 'nested',
-            'invoice_creation' => 'nested',
-            'line_items' => 'nested',
-            'managed_payments' => 'nested',
-            'metadata' => 'deepObject',
-            'name_collection' => 'nested',
-            'optional_items' => 'nested',
-            'payment_intent_data' => 'nested',
-            'payment_method_options' => 'nested',
-            'payment_method_types' => 'nested',
-            'phone_number_collection' => 'nested',
-            'restrictions' => 'nested',
-            'shipping_address_collection' => 'nested',
-            'shipping_options' => 'nested',
-            'subscription_data' => 'nested',
-            'tax_id_collection' => 'nested',
-            'transfer_data' => 'nested',
-        ],
     ];
 
     /**
@@ -124,10 +97,10 @@ final class PaymentLinks extends \StripeSDK\Client
      *
      * <p>Creates a payment link.</p>
      */
-    public function post(\StripeSDK\Requests\V1\PaymentLinks\Post $payload): \StripeSDK\DTOs\Payment\Link|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\PaymentLinks\Post $body): \StripeSDK\DTOs\Payment\Link|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Link|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -170,9 +143,6 @@ final class PaymentLinks extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -181,10 +151,10 @@ final class PaymentLinks extends \StripeSDK\Client
      *
      * <p>Retrieve a payment link.</p>
      */
-    public function getByPaymentLink(string $payment_link, ?\StripeSDK\GetParams\V1\PaymentLinks\ByPaymentLink $params = null): \StripeSDK\DTOs\Payment\Link|\StripeSDK\DTOs\Error|null
+    public function getByPaymentLink(string $payment_link, \StripeSDK\Bodies\Form\V1\PaymentLinks\ByPaymentLink\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentLinks\ByPaymentLink\Get $query = null): \StripeSDK\DTOs\Payment\Link|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Link|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_PAYMENT_LINK), path: ['payment_link' => $payment_link], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PAYMENT_LINK), path: ['payment_link' => $payment_link], body: $body, query: $query);
         return $result;
     }
 
@@ -228,33 +198,6 @@ final class PaymentLinks extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'after_completion' => 'nested',
-            'application_fee_amount' => 'nested',
-            'application_fee_percent' => 'nested',
-            'automatic_tax' => 'nested',
-            'consent_collection' => 'nested',
-            'custom_fields' => 'nested',
-            'custom_text' => 'nested',
-            'expand' => 'nested',
-            'inactive_message' => 'nested',
-            'invoice_creation' => 'nested',
-            'line_items' => 'nested',
-            'metadata' => 'deepObject',
-            'name_collection' => 'nested',
-            'on_behalf_of' => 'nested',
-            'optional_items' => 'nested',
-            'payment_intent_data' => 'nested',
-            'payment_method_options' => 'nested',
-            'payment_method_types' => 'nested',
-            'phone_number_collection' => 'nested',
-            'restrictions' => 'nested',
-            'shipping_address_collection' => 'nested',
-            'shipping_options' => 'nested',
-            'subscription_data' => 'nested',
-            'tax_id_collection' => 'nested',
-            'transfer_data' => 'nested',
-        ],
     ];
 
     /**
@@ -262,10 +205,10 @@ final class PaymentLinks extends \StripeSDK\Client
      *
      * <p>Updates a payment link.</p>
      */
-    public function postByPaymentLink(string $payment_link, ?\StripeSDK\Requests\V1\PaymentLinks\ByPaymentLink\Post $payload = null): \StripeSDK\DTOs\Payment\Link|\StripeSDK\DTOs\Error|null
+    public function postByPaymentLink(string $payment_link, \StripeSDK\Bodies\Form\V1\PaymentLinks\ByPaymentLink\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Link|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Link|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_PAYMENT_LINK), path: ['payment_link' => $payment_link], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_PAYMENT_LINK), path: ['payment_link' => $payment_link], body: $body);
         return $result;
     }
 }

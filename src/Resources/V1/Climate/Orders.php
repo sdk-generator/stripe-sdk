@@ -40,9 +40,6 @@ final class Orders extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +49,10 @@ final class Orders extends \StripeSDK\Client
      * <p>Lists all Climate order objects. The orders are returned sorted by creation date, with the
      * most recently created orders appearing first.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Climate\Orders $params = null): \StripeSDK\Responses\V1\Climate\Orders\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Climate\Orders\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Climate\Orders\Get $query = null): \StripeSDK\Responses\V1\Climate\Orders\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Climate\Orders\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,11 +91,6 @@ final class Orders extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'beneficiary' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -107,10 +99,10 @@ final class Orders extends \StripeSDK\Client
      * <p>Creates a Climate order object for a given Climate product. The order will be processed immediately
      * after creation and payment will be deducted your Stripe balance.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Climate\Orders\Post $payload): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Climate\Orders\Post $body): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -153,9 +145,6 @@ final class Orders extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -164,10 +153,10 @@ final class Orders extends \StripeSDK\Client
      *
      * <p>Retrieves the details of a Climate order object with the given ID.</p>
      */
-    public function getByOrder(string $order, ?\StripeSDK\GetParams\V1\Climate\Orders\ByOrder $params = null): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
+    public function getByOrder(string $order, \StripeSDK\Bodies\Form\V1\Climate\Orders\ByOrder\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Climate\Orders\ByOrder\Get $query = null): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ORDER), path: ['order' => $order], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ORDER), path: ['order' => $order], body: $body, query: $query);
         return $result;
     }
 
@@ -211,11 +200,6 @@ final class Orders extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'beneficiary' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -223,10 +207,10 @@ final class Orders extends \StripeSDK\Client
      *
      * <p>Updates the specified order by setting the values of the parameters passed.</p>
      */
-    public function postByOrder(string $order, ?\StripeSDK\Requests\V1\Climate\Orders\ByOrder\Post $payload = null): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
+    public function postByOrder(string $order, \StripeSDK\Bodies\Form\V1\Climate\Orders\ByOrder\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ORDER), path: ['order' => $order], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ORDER), path: ['order' => $order], body: $body);
         return $result;
     }
 }

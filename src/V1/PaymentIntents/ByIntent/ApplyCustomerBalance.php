@@ -12,8 +12,8 @@ final class ApplyCustomerBalance extends \StripeSDK\StripeAPISDK
      *
      * <p>Manually reconcile the remaining amount for a <code>customer_balance</code> PaymentIntent.</p>
      */
-    public static function post(string $intent, ?\StripeSDK\Requests\V1\PaymentIntents\ByIntent\ApplyCustomerBalance\Post $payload = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public static function post(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\ApplyCustomerBalance\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents\ByIntent\ApplyCustomerBalance::class)->post($intent, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents\ByIntent\ApplyCustomerBalance::class)->post($intent, $body);
     }
 }

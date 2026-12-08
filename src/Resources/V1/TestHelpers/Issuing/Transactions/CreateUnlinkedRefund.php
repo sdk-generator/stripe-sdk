@@ -41,11 +41,6 @@ final class CreateUnlinkedRefund extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'merchant_data' => 'nested',
-            'purchase_details' => 'nested',
-        ],
     ];
 
     /**
@@ -53,10 +48,10 @@ final class CreateUnlinkedRefund extends \StripeSDK\Client
      *
      * <p>Allows the user to refund an arbitrary amount, also known as a unlinked refund.</p>
      */
-    public function post(\StripeSDK\Requests\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefund\Post $payload): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefund\Post $body): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

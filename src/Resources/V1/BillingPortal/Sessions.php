@@ -41,10 +41,6 @@ final class Sessions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'flow_data' => 'nested',
-        ],
     ];
 
     /**
@@ -52,10 +48,10 @@ final class Sessions extends \StripeSDK\Client
      *
      * <p>Creates a session of the customer portal.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\BillingPortal\Sessions\Post $payload = null): \StripeSDK\DTOs\BillingPortal\Session|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\BillingPortal\Sessions\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\BillingPortal\Session|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\BillingPortal\Session|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

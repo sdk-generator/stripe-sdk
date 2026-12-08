@@ -12,9 +12,9 @@ final class Secrets extends \StripeSDK\StripeAPISDK
      *
      * <p>List all secrets stored on the given scope.</p>
      */
-    public static function get(\StripeSDK\GetParams\V1\Apps\Secrets $params): \StripeSDK\Responses\V1\Apps\Secrets\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Apps\Secrets\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Apps\Secrets\Get $query = null): \StripeSDK\Responses\V1\Apps\Secrets\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Secrets::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Secrets::class)->get($body, $query);
     }
 
     /** POST /v1/apps/secrets [operationId: PostAppsSecrets] */
@@ -23,8 +23,8 @@ final class Secrets extends \StripeSDK\StripeAPISDK
      *
      * <p>Create or replace a secret in the secret store.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Apps\Secrets\Post $payload): \StripeSDK\DTOs\Apps\Secret|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Apps\Secrets\Post $body): \StripeSDK\DTOs\Apps\Secret|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Secrets::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Secrets::class)->post($body);
     }
 }

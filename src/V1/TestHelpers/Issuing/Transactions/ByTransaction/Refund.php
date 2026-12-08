@@ -12,8 +12,8 @@ final class Refund extends \StripeSDK\StripeAPISDK
      *
      * <p>Refund a test-mode Transaction.</p>
      */
-    public static function post(string $transaction, ?\StripeSDK\Requests\V1\TestHelpers\Issuing\Transactions\ByTransaction\Refund\Post $payload = null): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
+    public static function post(string $transaction, \StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\Transactions\ByTransaction\Refund\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\Transactions\ByTransaction\Refund::class)->post($transaction, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\Transactions\ByTransaction\Refund::class)->post($transaction, $body);
     }
 }

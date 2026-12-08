@@ -45,9 +45,6 @@ final class AmountDetailsLineItems extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,10 @@ final class AmountDetailsLineItems extends \StripeSDK\Client
      *
      * <p>Lists all LineItems of a given PaymentIntent.</p>
      */
-    public function get(string $intent, ?\StripeSDK\GetParams\V1\PaymentIntents\ByIntent\AmountDetailsLineItems $params = null): \StripeSDK\Responses\V1\PaymentIntents\ByIntent\AmountDetailsLineItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\AmountDetailsLineItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentIntents\ByIntent\AmountDetailsLineItems\Get $query = null): \StripeSDK\Responses\V1\PaymentIntents\ByIntent\AmountDetailsLineItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\PaymentIntents\ByIntent\AmountDetailsLineItems\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['intent' => $intent], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['intent' => $intent], body: $body, query: $query);
         return $result;
     }
 }

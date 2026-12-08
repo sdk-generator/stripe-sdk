@@ -46,9 +46,6 @@ final class VoidResource extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -58,10 +55,10 @@ final class VoidResource extends \StripeSDK\Client
      *
      * <p>Consult with local regulations to determine whether and how an invoice might be amended, canceled, or voided in the jurisdiction you’re doing business in. You might need to <a href="/api/invoices/create">issue another invoice</a> or <a href="/api/credit_notes/create">credit note</a> instead. Stripe recommends that you consult with your legal counsel for advice specific to your business.</p>
      */
-    public function post(string $invoice, ?\StripeSDK\Requests\V1\Invoices\ByInvoice\VoidResource\Post $payload = null): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
+    public function post(string $invoice, \StripeSDK\Bodies\Form\V1\Invoices\ByInvoice\VoidResource\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['invoice' => $invoice], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['invoice' => $invoice], body: $body);
         return $result;
     }
 }

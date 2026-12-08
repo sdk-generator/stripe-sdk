@@ -12,9 +12,9 @@ final class Authentications extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of 3D Secure Authentications.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\ThreeDSecure\Authentications $params = null): \StripeSDK\Responses\V1\ThreeDSecure\Authentications\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\ThreeDSecure\Authentications\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ThreeDSecure\Authentications\Get $query = null): \StripeSDK\Responses\V1\ThreeDSecure\Authentications\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ThreeDSecure\Authentications::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\ThreeDSecure\Authentications::class)->get($body, $query);
     }
 
     /** POST /v1/three_d_secure/authentications [operationId: PostThreeDSecureAuthentications] */
@@ -25,9 +25,9 @@ final class Authentications extends \StripeSDK\StripeAPISDK
      *
      * <p>You can pass the submit parameter to automatically submit the 3DS Authentication object when you create it. Refer to the <a href="/payments/3d-secure/standalone-3d-secure#submit-at-creation">Submit at creation section of the Standalone 3DS guide</a> for more information.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\ThreeDSecure\Authentications\Post $payload): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\ThreeDSecure\Authentications\Post $body): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ThreeDSecure\Authentications::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\ThreeDSecure\Authentications::class)->post($body);
     }
 
     /** GET /v1/three_d_secure/authentications/{authentication} [operationId: GetThreeDSecureAuthenticationsAuthentication] */
@@ -36,8 +36,8 @@ final class Authentications extends \StripeSDK\StripeAPISDK
      *
      * <p>This endpoint retrieves a 3DS Authentication.</p>
      */
-    public static function getByAuthentication(string $authentication, ?\StripeSDK\GetParams\V1\ThreeDSecure\Authentications\ByAuthentication $params = null): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
+    public static function getByAuthentication(string $authentication, \StripeSDK\Bodies\Form\V1\ThreeDSecure\Authentications\ByAuthentication\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ThreeDSecure\Authentications\ByAuthentication\Get $query = null): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ThreeDSecure\Authentications::class)->getByAuthentication($authentication, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\ThreeDSecure\Authentications::class)->getByAuthentication($authentication, $body, $query);
     }
 }

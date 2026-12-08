@@ -53,10 +53,10 @@ final class Discount extends \StripeSDK\Client
      *
      * <p>Removes the currently applied discount on a subscription.</p>
      */
-    public function delete(string $subscription_exposed_id, ?\StripeSDK\Requests\V1\Subscriptions\BySubscriptionExposedId\Discount\Delete $payload = null): \StripeSDK\DTOs\Deleted\Discount|\StripeSDK\DTOs\Error|null
+    public function delete(string $subscription_exposed_id, \StripeSDK\Bodies\Form\V1\Subscriptions\BySubscriptionExposedId\Discount\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Discount|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\Discount|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: ['subscription_exposed_id' => $subscription_exposed_id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: ['subscription_exposed_id' => $subscription_exposed_id], body: $body);
         return $result;
     }
 }

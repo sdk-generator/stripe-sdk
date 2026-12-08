@@ -12,9 +12,9 @@ final class Readers extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of <code>Reader</code> objects.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Terminal\Readers $params = null): \StripeSDK\Responses\V1\Terminal\Readers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Terminal\Readers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Terminal\Readers\Get $query = null): \StripeSDK\Responses\V1\Terminal\Readers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers::class)->get($body, $query);
     }
 
     /** POST /v1/terminal/readers [operationId: PostTerminalReaders] */
@@ -23,9 +23,9 @@ final class Readers extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a new <code>Reader</code> object.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Terminal\Readers\Post $payload): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Terminal\Readers\Post $body): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers::class)->post($body);
     }
 
     /** DELETE /v1/terminal/readers/{reader} [operationId: DeleteTerminalReadersReader] */
@@ -34,9 +34,9 @@ final class Readers extends \StripeSDK\StripeAPISDK
      *
      * <p>Deletes a <code>Reader</code> object.</p>
      */
-    public static function deleteByReader(string $reader, ?\StripeSDK\Requests\V1\Terminal\Readers\ByReader\Delete $payload = null): \StripeSDK\DTOs\DeletedTerminal\Reader|\StripeSDK\DTOs\Error|null
+    public static function deleteByReader(string $reader, \StripeSDK\Bodies\Form\V1\Terminal\Readers\ByReader\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\DeletedTerminal\Reader|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers::class)->deleteByReader($reader, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers::class)->deleteByReader($reader, $body);
     }
 
     /** GET /v1/terminal/readers/{reader} [operationId: GetTerminalReadersReader] */
@@ -45,9 +45,9 @@ final class Readers extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a <code>Reader</code> object.</p>
      */
-    public static function getByReader(string $reader, ?\StripeSDK\GetParams\V1\Terminal\Readers\ByReader $params = null): \StripeSDK\Responses\V1\Terminal\Readers\ByReader\GetStatus200\ByReaderGetStatus200Response|\StripeSDK\DTOs\Error|null
+    public static function getByReader(string $reader, \StripeSDK\Bodies\Form\V1\Terminal\Readers\ByReader\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Terminal\Readers\ByReader\Get $query = null): \StripeSDK\Responses\V1\Terminal\Readers\ByReader\GetStatus200\ByReaderGetStatus200Response|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers::class)->getByReader($reader, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers::class)->getByReader($reader, $body, $query);
     }
 
     /** POST /v1/terminal/readers/{reader} [operationId: PostTerminalReadersReader] */
@@ -56,8 +56,8 @@ final class Readers extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates a <code>Reader</code> object by setting the values of the parameters passed. Any parameters not provided will be left unchanged.</p>
      */
-    public static function postByReader(string $reader, ?\StripeSDK\Requests\V1\Terminal\Readers\ByReader\Post $payload = null): \StripeSDK\Responses\V1\Terminal\Readers\ByReader\PostStatus200\ByReaderPostStatus200Response|\StripeSDK\DTOs\Error|null
+    public static function postByReader(string $reader, \StripeSDK\Bodies\Form\V1\Terminal\Readers\ByReader\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\Responses\V1\Terminal\Readers\ByReader\PostStatus200\ByReaderPostStatus200Response|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers::class)->postByReader($reader, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers::class)->postByReader($reader, $body);
     }
 }

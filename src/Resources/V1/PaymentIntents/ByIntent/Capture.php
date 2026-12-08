@@ -46,14 +46,6 @@ final class Capture extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'amount_details' => 'nested',
-            'expand' => 'nested',
-            'hooks' => 'nested',
-            'metadata' => 'nested',
-            'payment_details' => 'nested',
-            'transfer_data' => 'nested',
-        ],
     ];
 
     /**
@@ -65,10 +57,10 @@ final class Capture extends \StripeSDK\Client
      *
      * <p>Learn more about <a href="/docs/payments/capture-later">separate authorization and capture</a>.</p>
      */
-    public function post(string $intent, ?\StripeSDK\Requests\V1\PaymentIntents\ByIntent\Capture\Post $payload = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public function post(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\Capture\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['intent' => $intent], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['intent' => $intent], body: $body);
         return $result;
     }
 }

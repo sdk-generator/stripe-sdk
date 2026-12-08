@@ -40,9 +40,6 @@ final class Refunds extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class Refunds extends \StripeSDK\Client
      *
      * <p>You can see a list of the refunds belonging to a specific charge. Note that the 10 most recent refunds are always available by default on the charge object. If you need more than those 10, you can use this API method and the <code>limit</code> and <code>starting_after</code> parameters to page through additional refunds.</p>
      */
-    public function get(string $charge, ?\StripeSDK\GetParams\V1\Charges\ByCharge\Refunds $params = null): \StripeSDK\Responses\V1\Charges\ByCharge\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $charge, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Refunds\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Charges\ByCharge\Refunds\Get $query = null): \StripeSDK\Responses\V1\Charges\ByCharge\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Charges\ByCharge\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['charge' => $charge], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['charge' => $charge], body: $body, query: $query);
         return $result;
     }
 
@@ -98,10 +95,6 @@ final class Refunds extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -119,10 +112,10 @@ final class Refunds extends \StripeSDK\Client
      * This method will raise an error when called on an already-refunded charge,
      * or when trying to refund more money than is left on a charge.</p>
      */
-    public function post(string $charge, ?\StripeSDK\Requests\V1\Charges\ByCharge\Refunds\Post $payload = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public function post(string $charge, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Refunds\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['charge' => $charge], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['charge' => $charge], body: $body);
         return $result;
     }
 
@@ -160,19 +153,16 @@ final class Refunds extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
      * <p>Retrieves the details of an existing refund.</p>
      */
-    public function getByRefund(\StripeSDK\PathParams\V1\Charges\ByCharge\Refunds\ByRefund $identifier, ?\StripeSDK\GetParams\V1\Charges\ByCharge\Refunds\ByRefund $params = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public function getByRefund(\StripeSDK\PathParams\V1\Charges\ByCharge\Refunds\ByRefund $identifier, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Refunds\ByRefund\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Charges\ByCharge\Refunds\ByRefund\Get $query = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_REFUND), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_REFUND), path: $identifier, body: $body, query: $query);
         return $result;
     }
 
@@ -211,19 +201,15 @@ final class Refunds extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
      * <p>Update a specified refund.</p>
      */
-    public function postByRefund(\StripeSDK\PathParams\V1\Charges\ByCharge\Refunds\ByRefund $identifier, ?\StripeSDK\Requests\V1\Charges\ByCharge\Refunds\ByRefund\Post $payload = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public function postByRefund(\StripeSDK\PathParams\V1\Charges\ByCharge\Refunds\ByRefund $identifier, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Refunds\ByRefund\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_REFUND), path: $identifier, body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_REFUND), path: $identifier, body: $body);
         return $result;
     }
 }

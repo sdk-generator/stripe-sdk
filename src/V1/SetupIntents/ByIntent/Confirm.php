@@ -25,8 +25,8 @@ final class Confirm extends \StripeSDK\StripeAPISDK
      * <code>requires_payment_method</code> status or the <code>canceled</code> status if the
      * confirmation limit is reached.</p>
      */
-    public static function post(string $intent, ?\StripeSDK\Requests\V1\SetupIntents\ByIntent\Confirm\Post $payload = null): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
+    public static function post(string $intent, \StripeSDK\Bodies\Form\V1\SetupIntents\ByIntent\Confirm\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents\ByIntent\Confirm::class)->post($intent, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents\ByIntent\Confirm::class)->post($intent, $body);
     }
 }

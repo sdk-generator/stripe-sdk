@@ -12,8 +12,8 @@ final class SavedQueries extends \StripeSDK\StripeAPISDK
      *
      * <p>Update an existing Sigma query that previously exists</p>
      */
-    public static function postById(string $id, ?\StripeSDK\Requests\V1\Sigma\SavedQueries\ById\Post $payload = null): \StripeSDK\DTOs\Sigma\SigmaApiQuery|\StripeSDK\DTOs\Error|null
+    public static function postById(string $id, \StripeSDK\Bodies\Form\V1\Sigma\SavedQueries\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Sigma\SigmaApiQuery|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Sigma\SavedQueries::class)->postById($id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Sigma\SavedQueries::class)->postById($id, $body);
     }
 }

@@ -45,9 +45,6 @@ final class LineItems extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,10 @@ final class LineItems extends \StripeSDK\Client
      *
      * <p>Retrieves the line items of a tax calculation as a collection, if the calculation hasn’t expired.</p>
      */
-    public function get(string $calculation, ?\StripeSDK\GetParams\V1\Tax\Calculations\ByCalculation\LineItems $params = null): \StripeSDK\Responses\V1\Tax\Calculations\ByCalculation\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $calculation, \StripeSDK\Bodies\Form\V1\Tax\Calculations\ByCalculation\LineItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Calculations\ByCalculation\LineItems\Get $query = null): \StripeSDK\Responses\V1\Tax\Calculations\ByCalculation\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Tax\Calculations\ByCalculation\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['calculation' => $calculation], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['calculation' => $calculation], body: $body, query: $query);
         return $result;
     }
 }

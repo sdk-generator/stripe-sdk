@@ -41,10 +41,6 @@ final class AccountLinks extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'collection_options' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -52,10 +48,10 @@ final class AccountLinks extends \StripeSDK\Client
      *
      * <p>Creates an AccountLink object that includes a single-use Stripe URL that the platform can redirect their user to in order to take them through the Connect Onboarding flow.</p>
      */
-    public function post(\StripeSDK\Requests\V1\AccountLinks\Post $payload): \StripeSDK\DTOs\Account\Link|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\AccountLinks\Post $body): \StripeSDK\DTOs\Account\Link|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Account\Link|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

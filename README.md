@@ -35,7 +35,7 @@ composer require sdk-generator/stripe-sdk
 <?php
 use StripeSDK\Configuration;
 use StripeSDK\StripeAPISDK;
-use StripeSDK\Requests\V1\PaymentIntents\Post as PaymentIntentRequest;
+use StripeSDK\Bodies\Form\V1\PaymentIntents\Post as PaymentIntentRequest;
 use StripeSDK\V1\PaymentIntents;
 use SDKGenerator\Runtime\Security\SecurityCredentials;
 
@@ -43,11 +43,11 @@ $configuration = new Configuration();
 $configuration->securityCredentials = new SecurityCredentials(['basicAuth' => ['username' => getenv('STRIPE_SECRET_KEY') ?: '', 'password' => '']]);
 StripeAPISDK::configure($configuration);
 
-$intent = PaymentIntents::post(new PaymentIntentRequest((object) [
-    'amount' => 2000,
-    'currency' => 'eur',
-    'automatic_payment_methods' => (object) ['enabled' => true],
-]));
+$intent = PaymentIntents::post(new PaymentIntentRequest(
+    amount: 2000,
+    currency: 'eur',
+    automatic_payment_methods: (object) ['enabled' => true],
+));
 
 echo json_encode($intent), "\n";
 ```
@@ -97,7 +97,7 @@ try {
 
 - Stripe publishes an official PHP library, `stripe/stripe-php`, which most projects should use; this package is a generated, typed alternative.
 - Use a test key (`sk_test_…`) while you integrate.
-- Version `0.1.0` is a first release: the API of the SDK follows the contract, and a regenerated contract can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 - The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
 
 ## Documentation

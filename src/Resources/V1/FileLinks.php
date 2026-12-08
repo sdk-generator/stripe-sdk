@@ -40,10 +40,6 @@ final class FileLinks extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class FileLinks extends \StripeSDK\Client
      *
      * <p>Returns a list of file links.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\FileLinks $params = null): \StripeSDK\Responses\V1\FileLinks\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\FileLinks\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\FileLinks\Get $query = null): \StripeSDK\Responses\V1\FileLinks\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\FileLinks\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,10 +90,6 @@ final class FileLinks extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -105,10 +97,10 @@ final class FileLinks extends \StripeSDK\Client
      *
      * <p>Creates a new file link object.</p>
      */
-    public function post(\StripeSDK\Requests\V1\FileLinks\Post $payload): \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\FileLinks\Post $body): \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -146,9 +138,6 @@ final class FileLinks extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -157,10 +146,10 @@ final class FileLinks extends \StripeSDK\Client
      *
      * <p>Retrieves the file link with the given ID.</p>
      */
-    public function getByLink(string $link, ?\StripeSDK\GetParams\V1\FileLinks\ByLink $params = null): \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null
+    public function getByLink(string $link, \StripeSDK\Bodies\Form\V1\FileLinks\ByLink\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\FileLinks\ByLink\Get $query = null): \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_LINK), path: ['link' => $link], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_LINK), path: ['link' => $link], body: $body, query: $query);
         return $result;
     }
 
@@ -199,11 +188,6 @@ final class FileLinks extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'expires_at' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -211,10 +195,10 @@ final class FileLinks extends \StripeSDK\Client
      *
      * <p>Updates an existing file link object. Expired links can no longer be updated.</p>
      */
-    public function postByLink(string $link, ?\StripeSDK\Requests\V1\FileLinks\ByLink\Post $payload = null): \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null
+    public function postByLink(string $link, \StripeSDK\Bodies\Form\V1\FileLinks\ByLink\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_LINK), path: ['link' => $link], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_LINK), path: ['link' => $link], body: $body);
         return $result;
     }
 }

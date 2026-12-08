@@ -46,9 +46,6 @@ final class Deactivate extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class Deactivate extends \StripeSDK\Client
      *
      * <p>Deactivates a feedback option. Deactivated feedback options cannot be used in portal configurations.</p>
      */
-    public function post(string $id, ?\StripeSDK\Requests\V1\Billing\FeedbackOptions\ById\Deactivate\Post $payload = null): \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null
+    public function post(string $id, \StripeSDK\Bodies\Form\V1\Billing\FeedbackOptions\ById\Deactivate\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['id' => $id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['id' => $id], body: $body);
         return $result;
     }
 }

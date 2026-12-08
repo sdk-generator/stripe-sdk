@@ -14,8 +14,8 @@ final class Send extends \StripeSDK\StripeAPISDK
      *
      * <p>Requests made in test-mode result in no emails being sent, despite sending an <code>invoice.sent</code> event.</p>
      */
-    public static function post(string $invoice, ?\StripeSDK\Requests\V1\Invoices\ByInvoice\Send\Post $payload = null): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
+    public static function post(string $invoice, \StripeSDK\Bodies\Form\V1\Invoices\ByInvoice\Send\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoices\ByInvoice\Send::class)->post($invoice, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoices\ByInvoice\Send::class)->post($invoice, $body);
     }
 }

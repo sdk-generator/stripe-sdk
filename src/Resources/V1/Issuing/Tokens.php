@@ -40,10 +40,6 @@ final class Tokens extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,13 @@ final class Tokens extends \StripeSDK\Client
      *
      * <p>Lists all Issuing <code>Token</code> objects for a given card.</p>
      */
-    public function get(\StripeSDK\GetParams\V1\Issuing\Tokens $params): \StripeSDK\Responses\V1\Issuing\Tokens\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Issuing\Tokens\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Tokens\Get $query = null): \StripeSDK\Responses\V1\Issuing\Tokens\GetStatus200|\StripeSDK\DTOs\Error|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \StripeSDK\Responses\V1\Issuing\Tokens\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -98,9 +97,6 @@ final class Tokens extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -109,10 +105,10 @@ final class Tokens extends \StripeSDK\Client
      *
      * <p>Retrieves an Issuing <code>Token</code> object.</p>
      */
-    public function getByToken(string $token, ?\StripeSDK\GetParams\V1\Issuing\Tokens\ByToken $params = null): \StripeSDK\DTOs\Issuing\Token|\StripeSDK\DTOs\Error|null
+    public function getByToken(string $token, \StripeSDK\Bodies\Form\V1\Issuing\Tokens\ByToken\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Tokens\ByToken\Get $query = null): \StripeSDK\DTOs\Issuing\Token|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Token|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_TOKEN), path: ['token' => $token], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TOKEN), path: ['token' => $token], body: $body, query: $query);
         return $result;
     }
 
@@ -156,9 +152,6 @@ final class Tokens extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -166,10 +159,10 @@ final class Tokens extends \StripeSDK\Client
      *
      * <p>Attempts to update the specified Issuing <code>Token</code> object to the status specified.</p>
      */
-    public function postByToken(string $token, \StripeSDK\Requests\V1\Issuing\Tokens\ByToken\Post $payload): \StripeSDK\DTOs\Issuing\Token|\StripeSDK\DTOs\Error|null
+    public function postByToken(string $token, \StripeSDK\Bodies\Form\V1\Issuing\Tokens\ByToken\Post $body): \StripeSDK\DTOs\Issuing\Token|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Token|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_TOKEN), path: ['token' => $token], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_TOKEN), path: ['token' => $token], body: $body);
         return $result;
     }
 }

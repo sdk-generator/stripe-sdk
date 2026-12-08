@@ -46,9 +46,6 @@ final class Approve extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class Approve extends \StripeSDK\Client
      *
      * <p>Approves a <code>Review</code> object, closing it and removing it from the list of reviews.</p>
      */
-    public function post(string $review, ?\StripeSDK\Requests\V1\Reviews\ByReview\Approve\Post $payload = null): \StripeSDK\DTOs\Review|\StripeSDK\DTOs\Error|null
+    public function post(string $review, \StripeSDK\Bodies\Form\V1\Reviews\ByReview\Approve\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Review|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Review|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['review' => $review], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['review' => $review], body: $body);
         return $result;
     }
 }

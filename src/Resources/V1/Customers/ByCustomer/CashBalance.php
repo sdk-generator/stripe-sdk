@@ -45,9 +45,6 @@ final class CashBalance extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,10 @@ final class CashBalance extends \StripeSDK\Client
      *
      * <p>Retrieves a customer’s cash balance.</p>
      */
-    public function get(string $customer, ?\StripeSDK\GetParams\V1\Customers\ByCustomer\CashBalance $params = null): \StripeSDK\DTOs\CashBalance|\StripeSDK\DTOs\Error|null
+    public function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\CashBalance\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\CashBalance\Get $query = null): \StripeSDK\DTOs\CashBalance|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\CashBalance|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['customer' => $customer], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], body: $body, query: $query);
         return $result;
     }
 
@@ -103,10 +100,6 @@ final class CashBalance extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'settings' => 'nested',
-        ],
     ];
 
     /**
@@ -114,10 +107,10 @@ final class CashBalance extends \StripeSDK\Client
      *
      * <p>Changes the settings on a customer’s cash balance.</p>
      */
-    public function post(string $customer, ?\StripeSDK\Requests\V1\Customers\ByCustomer\CashBalance\Post $payload = null): \StripeSDK\DTOs\CashBalance|\StripeSDK\DTOs\Error|null
+    public function post(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\CashBalance\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\CashBalance|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\CashBalance|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['customer' => $customer], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['customer' => $customer], body: $body);
         return $result;
     }
 }

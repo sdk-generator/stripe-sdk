@@ -14,8 +14,8 @@ final class ReportPayment extends \StripeSDK\StripeAPISDK
      *  initialized and later report updates through the other report_* methods, or report Payment
      *  Records in a terminal state directly, through this method.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\PaymentRecords\ReportPayment\Post $payload): \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\PaymentRecords\ReportPayment\Post $body): \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentRecords\ReportPayment::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentRecords\ReportPayment::class)->post($body);
     }
 }

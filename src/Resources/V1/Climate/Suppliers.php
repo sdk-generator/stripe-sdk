@@ -40,9 +40,6 @@ final class Suppliers extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class Suppliers extends \StripeSDK\Client
      *
      * <p>Lists all available Climate supplier objects.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Climate\Suppliers $params = null): \StripeSDK\Responses\V1\Climate\Suppliers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Climate\Suppliers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Climate\Suppliers\Get $query = null): \StripeSDK\Responses\V1\Climate\Suppliers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Climate\Suppliers\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -97,9 +94,6 @@ final class Suppliers extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -108,10 +102,10 @@ final class Suppliers extends \StripeSDK\Client
      *
      * <p>Retrieves a Climate supplier object.</p>
      */
-    public function getBySupplier(string $supplier, ?\StripeSDK\GetParams\V1\Climate\Suppliers\BySupplier $params = null): \StripeSDK\DTOs\Climate\Supplier|\StripeSDK\DTOs\Error|null
+    public function getBySupplier(string $supplier, \StripeSDK\Bodies\Form\V1\Climate\Suppliers\BySupplier\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Climate\Suppliers\BySupplier\Get $query = null): \StripeSDK\DTOs\Climate\Supplier|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Climate\Supplier|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SUPPLIER), path: ['supplier' => $supplier], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SUPPLIER), path: ['supplier' => $supplier], body: $body, query: $query);
         return $result;
     }
 }

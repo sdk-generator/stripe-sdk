@@ -12,8 +12,8 @@ final class RefundPayment extends \StripeSDK\StripeAPISDK
      *
      * <p>Initiates an in-person refund on a Reader. See <a href="/docs/terminal/payments/regional?integration-country=CA#refund-an-interac-payment">Refund an Interac Payment</a> for more details.</p>
      */
-    public static function post(string $reader, ?\StripeSDK\Requests\V1\Terminal\Readers\ByReader\RefundPayment\Post $payload = null): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
+    public static function post(string $reader, \StripeSDK\Bodies\Form\V1\Terminal\Readers\ByReader\RefundPayment\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers\ByReader\RefundPayment::class)->post($reader, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers\ByReader\RefundPayment::class)->post($reader, $body);
     }
 }

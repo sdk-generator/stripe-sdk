@@ -12,8 +12,8 @@ final class ProcessSetupIntent extends \StripeSDK\StripeAPISDK
      *
      * <p>Initiates a SetupIntent flow on a Reader. See <a href="/docs/terminal/features/saving-payment-details/save-directly">Save directly without charging</a> for more details.</p>
      */
-    public static function post(string $reader, \StripeSDK\Requests\V1\Terminal\Readers\ByReader\ProcessSetupIntent\Post $payload): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
+    public static function post(string $reader, \StripeSDK\Bodies\Form\V1\Terminal\Readers\ByReader\ProcessSetupIntent\Post $body): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers\ByReader\ProcessSetupIntent::class)->post($reader, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers\ByReader\ProcessSetupIntent::class)->post($reader, $body);
     }
 }

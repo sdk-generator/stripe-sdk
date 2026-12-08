@@ -40,9 +40,6 @@ final class ExchangeRates extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -53,10 +50,10 @@ final class ExchangeRates extends \StripeSDK\Client
      *
      * <p>Returns a list of objects that contain the rates at which foreign currencies are converted to one another. Only shows the currencies for which Stripe supports.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\ExchangeRates $params = null): \StripeSDK\Responses\V1\ExchangeRates\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\ExchangeRates\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ExchangeRates\Get $query = null): \StripeSDK\Responses\V1\ExchangeRates\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\ExchangeRates\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -99,9 +96,6 @@ final class ExchangeRates extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -112,10 +106,10 @@ final class ExchangeRates extends \StripeSDK\Client
      *
      * <p>Retrieves the exchange rates from the given currency to every supported currency.</p>
      */
-    public function getByRateId(string $rate_id, ?\StripeSDK\GetParams\V1\ExchangeRates\ByRateId $params = null): \StripeSDK\DTOs\ExchangeRate|\StripeSDK\DTOs\Error|null
+    public function getByRateId(string $rate_id, \StripeSDK\Bodies\Form\V1\ExchangeRates\ByRateId\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ExchangeRates\ByRateId\Get $query = null): \StripeSDK\DTOs\ExchangeRate|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ExchangeRate|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_RATE_ID), path: ['rate_id' => $rate_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_RATE_ID), path: ['rate_id' => $rate_id], body: $body, query: $query);
         return $result;
     }
 }

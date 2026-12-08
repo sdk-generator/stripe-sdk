@@ -16,8 +16,8 @@ final class Capture extends \StripeSDK\StripeAPISDK
      *
      * <p>Learn more about <a href="/docs/payments/capture-later">separate authorization and capture</a>.</p>
      */
-    public static function post(string $intent, ?\StripeSDK\Requests\V1\PaymentIntents\ByIntent\Capture\Post $payload = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public static function post(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\Capture\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents\ByIntent\Capture::class)->post($intent, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents\ByIntent\Capture::class)->post($intent, $body);
     }
 }

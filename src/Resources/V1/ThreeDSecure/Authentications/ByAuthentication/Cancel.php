@@ -46,10 +46,6 @@ final class Cancel extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -58,10 +54,10 @@ final class Cancel extends \StripeSDK\Client
      * <p>This endpoint cancels a 3DS Authentication. You can cancel a 3DS Authentication object when it’s in a non-final status:
      * <code>requires_submission</code> or <code>requires_challenge</code>.</p>
      */
-    public function post(string $authentication, ?\StripeSDK\Requests\V1\ThreeDSecure\Authentications\ByAuthentication\Cancel\Post $payload = null): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
+    public function post(string $authentication, \StripeSDK\Bodies\Form\V1\ThreeDSecure\Authentications\ByAuthentication\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['authentication' => $authentication], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['authentication' => $authentication], body: $body);
         return $result;
     }
 }

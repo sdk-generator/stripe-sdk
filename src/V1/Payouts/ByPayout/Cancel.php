@@ -12,8 +12,8 @@ final class Cancel extends \StripeSDK\StripeAPISDK
      *
      * <p>You can cancel a previously created payout if its status is <code>pending</code>. Stripe refunds the funds to your available balance. You can’t cancel automatic Stripe payouts.</p>
      */
-    public static function post(string $payout, ?\StripeSDK\Requests\V1\Payouts\ByPayout\Cancel\Post $payload = null): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
+    public static function post(string $payout, \StripeSDK\Bodies\Form\V1\Payouts\ByPayout\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Payouts\ByPayout\Cancel::class)->post($payout, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Payouts\ByPayout\Cancel::class)->post($payout, $body);
     }
 }

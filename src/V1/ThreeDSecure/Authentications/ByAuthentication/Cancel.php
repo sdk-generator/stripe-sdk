@@ -13,8 +13,8 @@ final class Cancel extends \StripeSDK\StripeAPISDK
      * <p>This endpoint cancels a 3DS Authentication. You can cancel a 3DS Authentication object when it’s in a non-final status:
      * <code>requires_submission</code> or <code>requires_challenge</code>.</p>
      */
-    public static function post(string $authentication, ?\StripeSDK\Requests\V1\ThreeDSecure\Authentications\ByAuthentication\Cancel\Post $payload = null): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
+    public static function post(string $authentication, \StripeSDK\Bodies\Form\V1\ThreeDSecure\Authentications\ByAuthentication\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ThreeDSecure\Authentications\ByAuthentication\Cancel::class)->post($authentication, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\ThreeDSecure\Authentications\ByAuthentication\Cancel::class)->post($authentication, $body);
     }
 }

@@ -12,9 +12,9 @@ final class Customers extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your customers. The customers are returned sorted by creation date, with the most recent customers appearing first.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Customers $params = null): \StripeSDK\Responses\V1\Customers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Customers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\Get $query = null): \StripeSDK\Responses\V1\Customers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers::class)->get($body, $query);
     }
 
     /** POST /v1/customers [operationId: PostCustomers] */
@@ -23,9 +23,9 @@ final class Customers extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a new customer object.</p>
      */
-    public static function post(?\StripeSDK\Requests\V1\Customers\Post $payload = null): \StripeSDK\DTOs\Customer|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Customers\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Customer|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers::class)->post($body);
     }
 
     /** DELETE /v1/customers/{customer} [operationId: DeleteCustomersCustomer] */
@@ -34,9 +34,9 @@ final class Customers extends \StripeSDK\StripeAPISDK
      *
      * <p>Permanently deletes a customer. It cannot be undone. Also immediately cancels any active subscriptions on the customer.</p>
      */
-    public static function deleteByCustomer(string $customer, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Delete $payload = null): \StripeSDK\DTOs\Deleted\Customer|\StripeSDK\DTOs\Error|null
+    public static function deleteByCustomer(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Customer|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers::class)->deleteByCustomer($customer, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers::class)->deleteByCustomer($customer, $body);
     }
 
     /** GET /v1/customers/{customer} [operationId: GetCustomersCustomer] */
@@ -45,9 +45,9 @@ final class Customers extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a Customer object.</p>
      */
-    public static function getByCustomer(string $customer, ?\StripeSDK\GetParams\V1\Customers\ByCustomer $params = null): \StripeSDK\Responses\V1\Customers\ByCustomer\GetStatus200\ByCustomerGetStatus200Response|\StripeSDK\DTOs\Error|null
+    public static function getByCustomer(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\GetStatus200\ByCustomerGetStatus200Response|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers::class)->getByCustomer($customer, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers::class)->getByCustomer($customer, $body, $query);
     }
 
     /** POST /v1/customers/{customer} [operationId: PostCustomersCustomer] */
@@ -58,8 +58,8 @@ final class Customers extends \StripeSDK\StripeAPISDK
      *
      * <p>This request accepts mostly the same arguments as the customer creation call.</p>
      */
-    public static function postByCustomer(string $customer, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Post $payload = null): \StripeSDK\DTOs\Customer|\StripeSDK\DTOs\Error|null
+    public static function postByCustomer(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Customer|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers::class)->postByCustomer($customer, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers::class)->postByCustomer($customer, $body);
     }
 }

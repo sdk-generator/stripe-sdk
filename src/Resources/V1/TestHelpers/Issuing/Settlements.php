@@ -41,9 +41,6 @@ final class Settlements extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -51,10 +48,10 @@ final class Settlements extends \StripeSDK\Client
      *
      * <p>Allows the user to create an Issuing settlement.</p>
      */
-    public function post(\StripeSDK\Requests\V1\TestHelpers\Issuing\Settlements\Post $payload): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\Settlements\Post $body): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

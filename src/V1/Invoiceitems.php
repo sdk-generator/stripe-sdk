@@ -12,9 +12,9 @@ final class Invoiceitems extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your invoice items. Invoice items are returned sorted by creation date, with the most recently created invoice items appearing first.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Invoiceitems $params = null): \StripeSDK\Responses\V1\Invoiceitems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Invoiceitems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Invoiceitems\Get $query = null): \StripeSDK\Responses\V1\Invoiceitems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoiceitems::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoiceitems::class)->get($body, $query);
     }
 
     /** POST /v1/invoiceitems [operationId: PostInvoiceitems] */
@@ -23,9 +23,9 @@ final class Invoiceitems extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates an item to be added to a draft invoice (up to 250 items per invoice). If no invoice is specified, the item will be on the next invoice created for the customer specified.</p>
      */
-    public static function post(?\StripeSDK\Requests\V1\Invoiceitems\Post $payload = null): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Invoiceitems\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoiceitems::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoiceitems::class)->post($body);
     }
 
     /** DELETE /v1/invoiceitems/{invoiceitem} [operationId: DeleteInvoiceitemsInvoiceitem] */
@@ -34,9 +34,9 @@ final class Invoiceitems extends \StripeSDK\StripeAPISDK
      *
      * <p>Deletes an invoice item, removing it from an invoice. Deleting invoice items is only possible when they’re not attached to invoices, or if it’s attached to a draft invoice.</p>
      */
-    public static function deleteByInvoiceitem(string $invoiceitem, ?\StripeSDK\Requests\V1\Invoiceitems\ByInvoiceitem\Delete $payload = null): \StripeSDK\DTOs\Deleted\Invoiceitem|\StripeSDK\DTOs\Error|null
+    public static function deleteByInvoiceitem(string $invoiceitem, \StripeSDK\Bodies\Form\V1\Invoiceitems\ByInvoiceitem\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Invoiceitem|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoiceitems::class)->deleteByInvoiceitem($invoiceitem, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoiceitems::class)->deleteByInvoiceitem($invoiceitem, $body);
     }
 
     /** GET /v1/invoiceitems/{invoiceitem} [operationId: GetInvoiceitemsInvoiceitem] */
@@ -45,9 +45,9 @@ final class Invoiceitems extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the invoice item with the given ID.</p>
      */
-    public static function getByInvoiceitem(string $invoiceitem, ?\StripeSDK\GetParams\V1\Invoiceitems\ByInvoiceitem $params = null): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
+    public static function getByInvoiceitem(string $invoiceitem, \StripeSDK\Bodies\Form\V1\Invoiceitems\ByInvoiceitem\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Invoiceitems\ByInvoiceitem\Get $query = null): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoiceitems::class)->getByInvoiceitem($invoiceitem, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoiceitems::class)->getByInvoiceitem($invoiceitem, $body, $query);
     }
 
     /** POST /v1/invoiceitems/{invoiceitem} [operationId: PostInvoiceitemsInvoiceitem] */
@@ -56,8 +56,8 @@ final class Invoiceitems extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates the amount or description of an invoice item on an upcoming invoice. Updating an invoice item is only possible before the invoice it’s attached to is closed.</p>
      */
-    public static function postByInvoiceitem(string $invoiceitem, ?\StripeSDK\Requests\V1\Invoiceitems\ByInvoiceitem\Post $payload = null): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
+    public static function postByInvoiceitem(string $invoiceitem, \StripeSDK\Bodies\Form\V1\Invoiceitems\ByInvoiceitem\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoiceitems::class)->postByInvoiceitem($invoiceitem, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoiceitems::class)->postByInvoiceitem($invoiceitem, $body);
     }
 }

@@ -12,8 +12,8 @@ final class CreateFromCalculation extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a Tax Transaction from a calculation, if that calculation hasn’t expired. Calculations expire after 90 days.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Tax\Transactions\CreateFromCalculation\Post $payload): \StripeSDK\DTOs\Tax\Transaction|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Tax\Transactions\CreateFromCalculation\Post $body): \StripeSDK\DTOs\Tax\Transaction|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Transactions\CreateFromCalculation::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Transactions\CreateFromCalculation::class)->post($body);
     }
 }

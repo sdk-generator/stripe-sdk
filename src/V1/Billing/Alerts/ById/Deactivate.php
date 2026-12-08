@@ -12,8 +12,8 @@ final class Deactivate extends \StripeSDK\StripeAPISDK
      *
      * <p>Deactivates this alert, preventing it from triggering.</p>
      */
-    public static function post(string $id, ?\StripeSDK\Requests\V1\Billing\Alerts\ById\Deactivate\Post $payload = null): \StripeSDK\DTOs\Billing\Alert|\StripeSDK\DTOs\Error|null
+    public static function post(string $id, \StripeSDK\Bodies\Form\V1\Billing\Alerts\ById\Deactivate\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Billing\Alert|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Alerts\ById\Deactivate::class)->post($id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Alerts\ById\Deactivate::class)->post($id, $body);
     }
 }

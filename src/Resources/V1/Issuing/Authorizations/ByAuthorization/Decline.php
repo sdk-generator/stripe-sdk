@@ -46,10 +46,6 @@ final class Decline extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -60,10 +56,10 @@ final class Decline extends \StripeSDK\Client
      *
      * @deprecated
      */
-    public function post(string $authorization, ?\StripeSDK\Requests\V1\Issuing\Authorizations\ByAuthorization\Decline\Post $payload = null): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
+    public function post(string $authorization, \StripeSDK\Bodies\Form\V1\Issuing\Authorizations\ByAuthorization\Decline\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['authorization' => $authorization], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['authorization' => $authorization], body: $body);
         return $result;
     }
 }

@@ -41,9 +41,6 @@ final class Expire extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -51,10 +48,10 @@ final class Expire extends \StripeSDK\Client
      *
      * <p>Expire a refund with a status of <code>requires_action</code>.</p>
      */
-    public function post(string $refund, ?\StripeSDK\Requests\V1\TestHelpers\Refunds\ByRefund\Expire\Post $payload = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public function post(string $refund, \StripeSDK\Bodies\Form\V1\TestHelpers\Refunds\ByRefund\Expire\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['refund' => $refund], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['refund' => $refund], body: $body);
         return $result;
     }
 }

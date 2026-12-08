@@ -12,9 +12,9 @@ final class FinancialAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of FinancialAccounts.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Treasury\FinancialAccounts $params = null): \StripeSDK\Responses\V1\Treasury\FinancialAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\FinancialAccounts\Get $query = null): \StripeSDK\Responses\V1\Treasury\FinancialAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts::class)->get($body, $query);
     }
 
     /** POST /v1/treasury/financial_accounts [operationId: PostTreasuryFinancialAccounts] */
@@ -23,9 +23,9 @@ final class FinancialAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a new FinancialAccount. Each connected account can have up to three FinancialAccounts by default.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Treasury\FinancialAccounts\Post $payload): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\Post $body): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts::class)->post($body);
     }
 
     /** GET /v1/treasury/financial_accounts/{financial_account} [operationId: GetTreasuryFinancialAccountsFinancialAccount] */
@@ -34,9 +34,9 @@ final class FinancialAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of a FinancialAccount.</p>
      */
-    public static function getByFinancialAccount(string $financial_account, ?\StripeSDK\GetParams\V1\Treasury\FinancialAccounts\ByFinancialAccount $params = null): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
+    public static function getByFinancialAccount(string $financial_account, \StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\ByFinancialAccount\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\FinancialAccounts\ByFinancialAccount\Get $query = null): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts::class)->getByFinancialAccount($financial_account, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts::class)->getByFinancialAccount($financial_account, $body, $query);
     }
 
     /** POST /v1/treasury/financial_accounts/{financial_account} [operationId: PostTreasuryFinancialAccountsFinancialAccount] */
@@ -45,8 +45,8 @@ final class FinancialAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates the details of a FinancialAccount.</p>
      */
-    public static function postByFinancialAccount(string $financial_account, ?\StripeSDK\Requests\V1\Treasury\FinancialAccounts\ByFinancialAccount\Post $payload = null): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
+    public static function postByFinancialAccount(string $financial_account, \StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\ByFinancialAccount\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts::class)->postByFinancialAccount($financial_account, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts::class)->postByFinancialAccount($financial_account, $body);
     }
 }

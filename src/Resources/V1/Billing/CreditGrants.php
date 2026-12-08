@@ -40,9 +40,6 @@ final class CreditGrants extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class CreditGrants extends \StripeSDK\Client
      *
      * <p>Retrieve a list of credit grants.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Billing\CreditGrants $params = null): \StripeSDK\Responses\V1\Billing\CreditGrants\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Billing\CreditGrants\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\CreditGrants\Get $query = null): \StripeSDK\Responses\V1\Billing\CreditGrants\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Billing\CreditGrants\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,12 +90,6 @@ final class CreditGrants extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'amount' => 'nested',
-            'applicability_config' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -106,10 +97,10 @@ final class CreditGrants extends \StripeSDK\Client
      *
      * <p>Creates a credit grant.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Billing\CreditGrants\Post $payload): \StripeSDK\DTOs\Billing\CreditGrant|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Billing\CreditGrants\Post $body): \StripeSDK\DTOs\Billing\CreditGrant|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\CreditGrant|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -152,9 +143,6 @@ final class CreditGrants extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -163,10 +151,10 @@ final class CreditGrants extends \StripeSDK\Client
      *
      * <p>Retrieves a credit grant.</p>
      */
-    public function getById(string $id, ?\StripeSDK\GetParams\V1\Billing\CreditGrants\ById $params = null): \StripeSDK\DTOs\Billing\CreditGrant|\StripeSDK\DTOs\Error|null
+    public function getById(string $id, \StripeSDK\Bodies\Form\V1\Billing\CreditGrants\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\CreditGrants\ById\Get $query = null): \StripeSDK\DTOs\Billing\CreditGrant|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\CreditGrant|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], body: $body, query: $query);
         return $result;
     }
 
@@ -210,11 +198,6 @@ final class CreditGrants extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'expires_at' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -222,10 +205,10 @@ final class CreditGrants extends \StripeSDK\Client
      *
      * <p>Updates a credit grant.</p>
      */
-    public function postById(string $id, ?\StripeSDK\Requests\V1\Billing\CreditGrants\ById\Post $payload = null): \StripeSDK\DTOs\Billing\CreditGrant|\StripeSDK\DTOs\Error|null
+    public function postById(string $id, \StripeSDK\Bodies\Form\V1\Billing\CreditGrants\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Billing\CreditGrant|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\CreditGrant|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

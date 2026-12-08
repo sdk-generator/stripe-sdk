@@ -12,9 +12,9 @@ final class Registrations extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of Tax <code>Registration</code> objects.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Tax\Registrations $params = null): \StripeSDK\Responses\V1\Tax\Registrations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Tax\Registrations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Registrations\Get $query = null): \StripeSDK\Responses\V1\Tax\Registrations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Registrations::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Registrations::class)->get($body, $query);
     }
 
     /** POST /v1/tax/registrations [operationId: PostTaxRegistrations] */
@@ -23,9 +23,9 @@ final class Registrations extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a new Tax <code>Registration</code> object.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Tax\Registrations\Post $payload): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Tax\Registrations\Post $body): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Registrations::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Registrations::class)->post($body);
     }
 
     /** GET /v1/tax/registrations/{id} [operationId: GetTaxRegistrationsId] */
@@ -34,9 +34,9 @@ final class Registrations extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a Tax <code>Registration</code> object.</p>
      */
-    public static function getById(string $id, ?\StripeSDK\GetParams\V1\Tax\Registrations\ById $params = null): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\Tax\Registrations\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Registrations\ById\Get $query = null): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Registrations::class)->getById($id, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Registrations::class)->getById($id, $body, $query);
     }
 
     /** POST /v1/tax/registrations/{id} [operationId: PostTaxRegistrationsId] */
@@ -47,8 +47,8 @@ final class Registrations extends \StripeSDK\StripeAPISDK
      *
      * <p>A registration cannot be deleted after it has been created. If you wish to end a registration you may do so by setting <code>expires_at</code>.</p>
      */
-    public static function postById(string $id, ?\StripeSDK\Requests\V1\Tax\Registrations\ById\Post $payload = null): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
+    public static function postById(string $id, \StripeSDK\Bodies\Form\V1\Tax\Registrations\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Registrations::class)->postById($id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Registrations::class)->postById($id, $body);
     }
 }

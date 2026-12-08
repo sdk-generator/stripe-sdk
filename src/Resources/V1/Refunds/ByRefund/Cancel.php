@@ -41,9 +41,6 @@ final class Cancel extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -53,10 +50,10 @@ final class Cancel extends \StripeSDK\Client
      *
      * <p>You can’t cancel refunds in other states. Only refunds for payment methods that require customer action can enter the <code>requires_action</code> state.</p>
      */
-    public function post(string $refund, ?\StripeSDK\Requests\V1\Refunds\ByRefund\Cancel\Post $payload = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public function post(string $refund, \StripeSDK\Bodies\Form\V1\Refunds\ByRefund\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['refund' => $refund], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['refund' => $refund], body: $body);
         return $result;
     }
 }

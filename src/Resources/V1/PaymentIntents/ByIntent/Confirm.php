@@ -46,21 +46,6 @@ final class Confirm extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'allowed_payment_method_types' => 'nested',
-            'amount_details' => 'nested',
-            'excluded_payment_method_types' => 'nested',
-            'expand' => 'nested',
-            'hooks' => 'nested',
-            'mandate_data' => 'nested',
-            'off_session' => 'nested',
-            'payment_details' => 'nested',
-            'payment_method_data' => 'nested',
-            'payment_method_options' => 'nested',
-            'radar_options' => 'nested',
-            'receipt_email' => 'nested',
-            'shipping' => 'nested',
-        ],
     ];
 
     /**
@@ -97,10 +82,10 @@ final class Confirm extends \StripeSDK\Client
      * After this limit is reached, any further calls to this endpoint will
      * transition the PaymentIntent to the <code>canceled</code> state.</p>
      */
-    public function post(string $intent, ?\StripeSDK\Requests\V1\PaymentIntents\ByIntent\Confirm\Post $payload = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public function post(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\Confirm\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['intent' => $intent], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['intent' => $intent], body: $body);
         return $result;
     }
 }

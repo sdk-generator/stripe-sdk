@@ -45,9 +45,6 @@ final class ExternalAccounts extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,10 @@ final class ExternalAccounts extends \StripeSDK\Client
      *
      * <p>List external accounts for an account.</p>
      */
-    public function get(string $account, ?\StripeSDK\GetParams\V1\Accounts\ByAccount\ExternalAccounts $params = null): \StripeSDK\Responses\V1\Accounts\ByAccount\ExternalAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\ExternalAccounts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\ExternalAccounts\Get $query = null): \StripeSDK\Responses\V1\Accounts\ByAccount\ExternalAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Accounts\ByAccount\ExternalAccounts\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['account' => $account], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['account' => $account], body: $body, query: $query);
         return $result;
     }
 
@@ -103,11 +100,6 @@ final class ExternalAccounts extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'bank_account' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -115,10 +107,10 @@ final class ExternalAccounts extends \StripeSDK\Client
      *
      * <p>Create an external account for a given account.</p>
      */
-    public function post(string $account, ?\StripeSDK\Requests\V1\Accounts\ByAccount\ExternalAccounts\Post $payload = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public function post(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\ExternalAccounts\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['account' => $account], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['account' => $account], body: $body);
         return $result;
     }
 
@@ -169,10 +161,10 @@ final class ExternalAccounts extends \StripeSDK\Client
      *
      * <p>Delete a specified external account for a given account.</p>
      */
-    public function deleteById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier, ?\StripeSDK\Requests\V1\Accounts\ByAccount\ExternalAccounts\ById\Delete $payload = null): \StripeSDK\DTOs\Deleted\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public function deleteById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\ExternalAccounts\ById\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, body: $body);
         return $result;
     }
 
@@ -215,9 +207,6 @@ final class ExternalAccounts extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -226,10 +215,10 @@ final class ExternalAccounts extends \StripeSDK\Client
      *
      * <p>Retrieve a specified external account for a given account.</p>
      */
-    public function getById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier, ?\StripeSDK\GetParams\V1\Accounts\ByAccount\ExternalAccounts\ById $params = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public function getById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\ExternalAccounts\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\ExternalAccounts\ById\Get $query = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 
@@ -273,11 +262,6 @@ final class ExternalAccounts extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'documents' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -292,10 +276,10 @@ final class ExternalAccounts extends \StripeSDK\Client
      * <p>You can re-enable a disabled bank account by performing an update call without providing any
      * arguments or changes.</p>
      */
-    public function postById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier, ?\StripeSDK\Requests\V1\Accounts\ByAccount\ExternalAccounts\ById\Post $payload = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public function postById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\ExternalAccounts\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body);
         return $result;
     }
 }

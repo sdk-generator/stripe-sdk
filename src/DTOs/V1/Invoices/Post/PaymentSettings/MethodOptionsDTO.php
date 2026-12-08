@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings;
+
+/**
+ * payment_method_options
+ */
+final class MethodOptionsDTO extends \SDKGenerator\Runtime\DTO
+{
+    public \StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\AcssDebitDTO $acss_debit;
+    public \StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\OptionsBancontactDTO $bancontact;
+    public \StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\OptionsBillieDTO $billie;
+    public \StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\OptionsBlikDTO $blik;
+    public \StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\OptionsCardDTO $card;
+    public \StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\CustomerBalanceDTO $customer_balance;
+    public \StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\OptionsKonbiniDTO $konbini;
+    public \StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\OptionsPaytoDTO $payto;
+    public \StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\OptionsPixDTO $pix;
+    public \StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\SepaDebitDTO $sepa_debit;
+    public \StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\OptionsUpiDTO $upi;
+    public \StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\BankAccountDTO $us_bank_account;
+}

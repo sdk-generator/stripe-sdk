@@ -40,10 +40,6 @@ final class ValueLists extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class ValueLists extends \StripeSDK\Client
      *
      * <p>Returns a list of <code>ValueList</code> objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Radar\ValueLists $params = null): \StripeSDK\Responses\V1\Radar\ValueLists\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Radar\ValueLists\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Radar\ValueLists\Get $query = null): \StripeSDK\Responses\V1\Radar\ValueLists\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Radar\ValueLists\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,10 +90,6 @@ final class ValueLists extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -105,10 +97,10 @@ final class ValueLists extends \StripeSDK\Client
      *
      * <p>Creates a new <code>ValueList</code> object, which can then be referenced in rules.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Radar\ValueLists\Post $payload): \StripeSDK\DTOs\Radar\ValueList|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Radar\ValueLists\Post $body): \StripeSDK\DTOs\Radar\ValueList|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Radar\ValueList|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -159,10 +151,10 @@ final class ValueLists extends \StripeSDK\Client
      *
      * <p>Deletes a <code>ValueList</code> object, also deleting any items contained within the value list. To be deleted, a value list must not be referenced in any rules.</p>
      */
-    public function deleteByValueList(string $value_list, ?\StripeSDK\Requests\V1\Radar\ValueLists\ByValueList\Delete $payload = null): \StripeSDK\DTOs\DeletedRadar\ValueList|\StripeSDK\DTOs\Error|null
+    public function deleteByValueList(string $value_list, \StripeSDK\Bodies\Form\V1\Radar\ValueLists\ByValueList\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\DeletedRadar\ValueList|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\DeletedRadar\ValueList|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_VALUE_LIST), path: ['value_list' => $value_list], body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_VALUE_LIST), path: ['value_list' => $value_list], body: $body);
         return $result;
     }
 
@@ -205,9 +197,6 @@ final class ValueLists extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -216,10 +205,10 @@ final class ValueLists extends \StripeSDK\Client
      *
      * <p>Retrieves a <code>ValueList</code> object.</p>
      */
-    public function getByValueList(string $value_list, ?\StripeSDK\GetParams\V1\Radar\ValueLists\ByValueList $params = null): \StripeSDK\DTOs\Radar\ValueList|\StripeSDK\DTOs\Error|null
+    public function getByValueList(string $value_list, \StripeSDK\Bodies\Form\V1\Radar\ValueLists\ByValueList\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Radar\ValueLists\ByValueList\Get $query = null): \StripeSDK\DTOs\Radar\ValueList|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Radar\ValueList|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_VALUE_LIST), path: ['value_list' => $value_list], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_VALUE_LIST), path: ['value_list' => $value_list], body: $body, query: $query);
         return $result;
     }
 
@@ -263,10 +252,6 @@ final class ValueLists extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -274,10 +259,10 @@ final class ValueLists extends \StripeSDK\Client
      *
      * <p>Updates a <code>ValueList</code> object by setting the values of the parameters passed. Any parameters not provided will be left unchanged. Note that <code>item_type</code> is immutable.</p>
      */
-    public function postByValueList(string $value_list, ?\StripeSDK\Requests\V1\Radar\ValueLists\ByValueList\Post $payload = null): \StripeSDK\DTOs\Radar\ValueList|\StripeSDK\DTOs\Error|null
+    public function postByValueList(string $value_list, \StripeSDK\Bodies\Form\V1\Radar\ValueLists\ByValueList\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Radar\ValueList|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Radar\ValueList|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_VALUE_LIST), path: ['value_list' => $value_list], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_VALUE_LIST), path: ['value_list' => $value_list], body: $body);
         return $result;
     }
 }

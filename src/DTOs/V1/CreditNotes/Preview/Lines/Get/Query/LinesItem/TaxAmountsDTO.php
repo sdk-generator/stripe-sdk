@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\CreditNotes\Preview\Lines\Get\Query\LinesItem;
 
 final class TaxAmountsDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\Collections\DTO2Variant1Collection::class, \StripeSDK\Enums\TaxAmountsDTO2Variant2\DTO2Variant2Enum::class];
+    protected const array TYPES = [\StripeSDK\Collections\TaxAmountsDTO3Variant1Array\DTO3Variant1Collection::class, \StripeSDK\Enums\TaxAmountsDTO3Variant2\DTO3Variant2Enum::class];
     protected const array SELECTOR = [
         [
             'json' => [

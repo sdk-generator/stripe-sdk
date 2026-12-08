@@ -13,9 +13,9 @@ final class BalanceSettings extends \StripeSDK\StripeAPISDK
      * <p>Retrieves balance settings for a given connected account.
      *  Related guide: <a href="/connect/authentication">Making API calls for connected accounts</a></p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\BalanceSettings $params = null): \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\BalanceSettings\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\BalanceSettings\Get $query = null): \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\BalanceSettings::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\BalanceSettings::class)->get($body, $query);
     }
 
     /** POST /v1/balance_settings [operationId: PostBalanceSettings] */
@@ -25,8 +25,8 @@ final class BalanceSettings extends \StripeSDK\StripeAPISDK
      * <p>Updates balance settings for a given connected account.
      *  Related guide: <a href="/connect/authentication">Making API calls for connected accounts</a></p>
      */
-    public static function post(?\StripeSDK\Requests\V1\BalanceSettings\Post $payload = null): \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\BalanceSettings\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\BalanceSettings::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\BalanceSettings::class)->post($body);
     }
 }

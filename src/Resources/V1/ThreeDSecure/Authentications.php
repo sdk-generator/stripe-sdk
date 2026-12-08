@@ -40,10 +40,6 @@ final class Authentications extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class Authentications extends \StripeSDK\Client
      *
      * <p>Returns a list of 3D Secure Authentications.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\ThreeDSecure\Authentications $params = null): \StripeSDK\Responses\V1\ThreeDSecure\Authentications\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\ThreeDSecure\Authentications\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ThreeDSecure\Authentications\Get $query = null): \StripeSDK\Responses\V1\ThreeDSecure\Authentications\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\ThreeDSecure\Authentications\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,16 +90,6 @@ final class Authentications extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'acquirer_details' => 'nested',
-            'channel' => 'nested',
-            'expand' => 'nested',
-            'flow_preference' => 'nested',
-            'future_usage' => 'nested',
-            'metadata' => 'nested',
-            'payment_method_data' => 'nested',
-            'shipping_address' => 'nested',
-        ],
     ];
 
     /**
@@ -113,10 +99,10 @@ final class Authentications extends \StripeSDK\Client
      *
      * <p>You can pass the submit parameter to automatically submit the 3DS Authentication object when you create it. Refer to the <a href="/payments/3d-secure/standalone-3d-secure#submit-at-creation">Submit at creation section of the Standalone 3DS guide</a> for more information.</p>
      */
-    public function post(\StripeSDK\Requests\V1\ThreeDSecure\Authentications\Post $payload): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\ThreeDSecure\Authentications\Post $body): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -159,9 +145,6 @@ final class Authentications extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -170,10 +153,10 @@ final class Authentications extends \StripeSDK\Client
      *
      * <p>This endpoint retrieves a 3DS Authentication.</p>
      */
-    public function getByAuthentication(string $authentication, ?\StripeSDK\GetParams\V1\ThreeDSecure\Authentications\ByAuthentication $params = null): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
+    public function getByAuthentication(string $authentication, \StripeSDK\Bodies\Form\V1\ThreeDSecure\Authentications\ByAuthentication\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ThreeDSecure\Authentications\ByAuthentication\Get $query = null): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_AUTHENTICATION), path: ['authentication' => $authentication], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_AUTHENTICATION), path: ['authentication' => $authentication], body: $body, query: $query);
         return $result;
     }
 }

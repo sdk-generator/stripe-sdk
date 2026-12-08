@@ -40,10 +40,6 @@ final class ValueListItems extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,13 @@ final class ValueListItems extends \StripeSDK\Client
      *
      * <p>Returns a list of <code>ValueListItem</code> objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public function get(\StripeSDK\GetParams\V1\Radar\ValueListItems $params): \StripeSDK\Responses\V1\Radar\ValueListItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Radar\ValueListItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Radar\ValueListItems\Get $query = null): \StripeSDK\Responses\V1\Radar\ValueListItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \StripeSDK\Responses\V1\Radar\ValueListItems\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,9 +93,6 @@ final class ValueListItems extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -104,10 +100,10 @@ final class ValueListItems extends \StripeSDK\Client
      *
      * <p>Creates a new <code>ValueListItem</code> object, which is added to the specified parent value list.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Radar\ValueListItems\Post $payload): \StripeSDK\DTOs\Radar\ValueListItem|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Radar\ValueListItems\Post $body): \StripeSDK\DTOs\Radar\ValueListItem|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Radar\ValueListItem|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -158,10 +154,10 @@ final class ValueListItems extends \StripeSDK\Client
      *
      * <p>Deletes a <code>ValueListItem</code> object, removing it from its parent value list.</p>
      */
-    public function deleteByItem(string $item, ?\StripeSDK\Requests\V1\Radar\ValueListItems\ByItem\Delete $payload = null): \StripeSDK\DTOs\DeletedRadar\ValueListItem|\StripeSDK\DTOs\Error|null
+    public function deleteByItem(string $item, \StripeSDK\Bodies\Form\V1\Radar\ValueListItems\ByItem\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\DeletedRadar\ValueListItem|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\DeletedRadar\ValueListItem|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ITEM), path: ['item' => $item], body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ITEM), path: ['item' => $item], body: $body);
         return $result;
     }
 
@@ -204,9 +200,6 @@ final class ValueListItems extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -215,10 +208,10 @@ final class ValueListItems extends \StripeSDK\Client
      *
      * <p>Retrieves a <code>ValueListItem</code> object.</p>
      */
-    public function getByItem(string $item, ?\StripeSDK\GetParams\V1\Radar\ValueListItems\ByItem $params = null): \StripeSDK\DTOs\Radar\ValueListItem|\StripeSDK\DTOs\Error|null
+    public function getByItem(string $item, \StripeSDK\Bodies\Form\V1\Radar\ValueListItems\ByItem\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Radar\ValueListItems\ByItem\Get $query = null): \StripeSDK\DTOs\Radar\ValueListItem|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Radar\ValueListItem|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ITEM), path: ['item' => $item], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ITEM), path: ['item' => $item], body: $body, query: $query);
         return $result;
     }
 }

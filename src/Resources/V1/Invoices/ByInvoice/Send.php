@@ -46,9 +46,6 @@ final class Send extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -58,10 +55,10 @@ final class Send extends \StripeSDK\Client
      *
      * <p>Requests made in test-mode result in no emails being sent, despite sending an <code>invoice.sent</code> event.</p>
      */
-    public function post(string $invoice, ?\StripeSDK\Requests\V1\Invoices\ByInvoice\Send\Post $payload = null): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
+    public function post(string $invoice, \StripeSDK\Bodies\Form\V1\Invoices\ByInvoice\Send\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['invoice' => $invoice], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['invoice' => $invoice], body: $body);
         return $result;
     }
 }

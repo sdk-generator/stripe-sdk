@@ -40,10 +40,6 @@ final class PaymentIntents extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class PaymentIntents extends \StripeSDK\Client
      *
      * <p>Returns a list of PaymentIntents.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\PaymentIntents $params = null): \StripeSDK\Responses\V1\PaymentIntents\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\PaymentIntents\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentIntents\Get $query = null): \StripeSDK\Responses\V1\PaymentIntents\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\PaymentIntents\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,23 +90,6 @@ final class PaymentIntents extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'allowed_payment_method_types' => 'nested',
-            'amount_details' => 'nested',
-            'automatic_payment_methods' => 'nested',
-            'excluded_payment_method_types' => 'nested',
-            'expand' => 'nested',
-            'hooks' => 'nested',
-            'mandate_data' => 'nested',
-            'metadata' => 'deepObject',
-            'off_session' => 'nested',
-            'payment_details' => 'nested',
-            'payment_method_data' => 'nested',
-            'payment_method_options' => 'nested',
-            'radar_options' => 'nested',
-            'shipping' => 'nested',
-            'transfer_data' => 'nested',
-        ],
     ];
 
     /**
@@ -127,10 +106,10 @@ final class PaymentIntents extends \StripeSDK\Client
      * available in the <a href="/docs/api/payment_intents/confirm">confirm API</a> when you supply
      * <code>confirm=true</code>.</p>
      */
-    public function post(\StripeSDK\Requests\V1\PaymentIntents\Post $payload): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\PaymentIntents\Post $body): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -173,9 +152,6 @@ final class PaymentIntents extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -188,10 +164,10 @@ final class PaymentIntents extends \StripeSDK\Client
      *
      * <p>If you retrieve a PaymentIntent with a publishable key, it only returns a subset of properties. Refer to the <a href="/api/payment_intents/object">payment intent</a> object reference for more details.</p>
      */
-    public function getByIntent(string $intent, ?\StripeSDK\GetParams\V1\PaymentIntents\ByIntent $params = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public function getByIntent(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentIntents\ByIntent\Get $query = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_INTENT), path: ['intent' => $intent], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_INTENT), path: ['intent' => $intent], body: $body, query: $query);
         return $result;
     }
 
@@ -235,21 +211,6 @@ final class PaymentIntents extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'allowed_payment_method_types' => 'nested',
-            'amount_details' => 'nested',
-            'application_fee_amount' => 'nested',
-            'excluded_payment_method_types' => 'nested',
-            'expand' => 'nested',
-            'hooks' => 'nested',
-            'metadata' => 'nested',
-            'payment_details' => 'nested',
-            'payment_method_data' => 'nested',
-            'payment_method_options' => 'nested',
-            'receipt_email' => 'nested',
-            'shipping' => 'nested',
-            'transfer_data' => 'nested',
-        ],
     ];
 
     /**
@@ -263,10 +224,10 @@ final class PaymentIntents extends \StripeSDK\Client
      * update and confirm at the same time, we recommend updating properties through
      * the <a href="/docs/api/payment_intents/confirm">confirm API</a> instead.</p>
      */
-    public function postByIntent(string $intent, ?\StripeSDK\Requests\V1\PaymentIntents\ByIntent\Post $payload = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public function postByIntent(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_INTENT), path: ['intent' => $intent], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_INTENT), path: ['intent' => $intent], body: $body);
         return $result;
     }
 }

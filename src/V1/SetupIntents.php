@@ -12,9 +12,9 @@ final class SetupIntents extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of SetupIntents.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\SetupIntents $params = null): \StripeSDK\Responses\V1\SetupIntents\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\SetupIntents\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SetupIntents\Get $query = null): \StripeSDK\Responses\V1\SetupIntents\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents::class)->get($body, $query);
     }
 
     /** POST /v1/setup_intents [operationId: PostSetupIntents] */
@@ -26,9 +26,9 @@ final class SetupIntents extends \StripeSDK\StripeAPISDK
      * <p>After you create the SetupIntent, attach a payment method and <a href="/docs/api/setup_intents/confirm">confirm</a>
      * it to collect any required permissions to charge the payment method later.</p>
      */
-    public static function post(?\StripeSDK\Requests\V1\SetupIntents\Post $payload = null): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\SetupIntents\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents::class)->post($body);
     }
 
     /** GET /v1/setup_intents/{intent} [operationId: GetSetupIntentsIntent] */
@@ -41,9 +41,9 @@ final class SetupIntents extends \StripeSDK\StripeAPISDK
      *
      * <p>When retrieved with a publishable key, only a subset of properties will be returned. Please refer to the <a href="#setup_intent_object">SetupIntent</a> object reference for more details.</p>
      */
-    public static function getByIntent(string $intent, ?\StripeSDK\GetParams\V1\SetupIntents\ByIntent $params = null): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
+    public static function getByIntent(string $intent, \StripeSDK\Bodies\Form\V1\SetupIntents\ByIntent\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SetupIntents\ByIntent\Get $query = null): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents::class)->getByIntent($intent, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents::class)->getByIntent($intent, $body, $query);
     }
 
     /** POST /v1/setup_intents/{intent} [operationId: PostSetupIntentsIntent] */
@@ -52,8 +52,8 @@ final class SetupIntents extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates a SetupIntent object.</p>
      */
-    public static function postByIntent(string $intent, ?\StripeSDK\Requests\V1\SetupIntents\ByIntent\Post $payload = null): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
+    public static function postByIntent(string $intent, \StripeSDK\Bodies\Form\V1\SetupIntents\ByIntent\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents::class)->postByIntent($intent, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents::class)->postByIntent($intent, $body);
     }
 }

@@ -14,8 +14,8 @@ final class FundingInstructions extends \StripeSDK\StripeAPISDK
      * funding instructions will be created. If funding instructions have already been created for a given customer, the same
      * funding instructions will be retrieved. In other words, we will return the same funding instructions each time.</p>
      */
-    public static function post(string $customer, \StripeSDK\Requests\V1\Customers\ByCustomer\FundingInstructions\Post $payload): \StripeSDK\DTOs\FundingInstructions|\StripeSDK\DTOs\Error|null
+    public static function post(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\FundingInstructions\Post $body): \StripeSDK\DTOs\FundingInstructions|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\FundingInstructions::class)->post($customer, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\FundingInstructions::class)->post($customer, $body);
     }
 }

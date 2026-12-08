@@ -45,9 +45,6 @@ final class Reversals extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,10 @@ final class Reversals extends \StripeSDK\Client
      *
      * <p>You can see a list of the reversals belonging to a specific transfer. Note that the 10 most recent reversals are always available by default on the transfer object. If you need more than those 10, you can use this API method and the <code>limit</code> and <code>starting_after</code> parameters to page through additional reversals.</p>
      */
-    public function get(string $id, ?\StripeSDK\GetParams\V1\Transfers\ById\Reversals $params = null): \StripeSDK\Responses\V1\Transfers\ById\Reversals\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $id, \StripeSDK\Bodies\Form\V1\Transfers\ById\Reversals\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Transfers\ById\Reversals\Get $query = null): \StripeSDK\Responses\V1\Transfers\ById\Reversals\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Transfers\ById\Reversals\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['id' => $id], body: $body, query: $query);
         return $result;
     }
 
@@ -103,10 +100,6 @@ final class Reversals extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -118,10 +111,10 @@ final class Reversals extends \StripeSDK\Client
      *
      * <p>Once entirely reversed, a transfer can’t be reversed again. This method will return an error when called on an already-reversed transfer, or when trying to reverse more money than is left on a transfer.</p>
      */
-    public function post(string $id, ?\StripeSDK\Requests\V1\Transfers\ById\Reversals\Post $payload = null): \StripeSDK\DTOs\Transfer\Reversal|\StripeSDK\DTOs\Error|null
+    public function post(string $id, \StripeSDK\Bodies\Form\V1\Transfers\ById\Reversals\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Transfer\Reversal|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Transfer\Reversal|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['id' => $id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['id' => $id], body: $body);
         return $result;
     }
 }

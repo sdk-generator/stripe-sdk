@@ -12,9 +12,9 @@ final class Refunds extends \StripeSDK\StripeAPISDK
      *
      * <p>You can see a list of the refunds belonging to a specific charge. Note that the 10 most recent refunds are always available by default on the charge object. If you need more than those 10, you can use this API method and the <code>limit</code> and <code>starting_after</code> parameters to page through additional refunds.</p>
      */
-    public static function get(string $charge, ?\StripeSDK\GetParams\V1\Charges\ByCharge\Refunds $params = null): \StripeSDK\Responses\V1\Charges\ByCharge\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $charge, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Refunds\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Charges\ByCharge\Refunds\Get $query = null): \StripeSDK\Responses\V1\Charges\ByCharge\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Refunds::class)->get($charge, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Refunds::class)->get($charge, $body, $query);
     }
 
     /** POST /v1/charges/{charge}/refunds [operationId: PostChargesChargeRefunds] */
@@ -33,26 +33,26 @@ final class Refunds extends \StripeSDK\StripeAPISDK
      * This method will raise an error when called on an already-refunded charge,
      * or when trying to refund more money than is left on a charge.</p>
      */
-    public static function post(string $charge, ?\StripeSDK\Requests\V1\Charges\ByCharge\Refunds\Post $payload = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public static function post(string $charge, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Refunds\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Refunds::class)->post($charge, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Refunds::class)->post($charge, $body);
     }
 
     /** GET /v1/charges/{charge}/refunds/{refund} [operationId: GetChargesChargeRefundsRefund] */
     /**
      * <p>Retrieves the details of an existing refund.</p>
      */
-    public static function getByRefund(\StripeSDK\PathParams\V1\Charges\ByCharge\Refunds\ByRefund $identifier, ?\StripeSDK\GetParams\V1\Charges\ByCharge\Refunds\ByRefund $params = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public static function getByRefund(\StripeSDK\PathParams\V1\Charges\ByCharge\Refunds\ByRefund $identifier, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Refunds\ByRefund\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Charges\ByCharge\Refunds\ByRefund\Get $query = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Refunds::class)->getByRefund($identifier, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Refunds::class)->getByRefund($identifier, $body, $query);
     }
 
     /** POST /v1/charges/{charge}/refunds/{refund} [operationId: PostChargesChargeRefundsRefund] */
     /**
      * <p>Update a specified refund.</p>
      */
-    public static function postByRefund(\StripeSDK\PathParams\V1\Charges\ByCharge\Refunds\ByRefund $identifier, ?\StripeSDK\Requests\V1\Charges\ByCharge\Refunds\ByRefund\Post $payload = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public static function postByRefund(\StripeSDK\PathParams\V1\Charges\ByCharge\Refunds\ByRefund $identifier, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Refunds\ByRefund\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Refunds::class)->postByRefund($identifier, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Refunds::class)->postByRefund($identifier, $body);
     }
 }

@@ -40,9 +40,6 @@ final class Configurations extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Returns a list of configurations that describe the functionality of the customer portal.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\BillingPortal\Configurations $params = null): \StripeSDK\Responses\V1\BillingPortal\Configurations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\BillingPortal\Configurations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\BillingPortal\Configurations\Get $query = null): \StripeSDK\Responses\V1\BillingPortal\Configurations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\BillingPortal\Configurations\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,15 +90,6 @@ final class Configurations extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'business_profile' => 'nested',
-            'default_return_url' => 'nested',
-            'expand' => 'nested',
-            'features' => 'nested',
-            'login_page' => 'nested',
-            'metadata' => 'deepObject',
-            'name' => 'nested',
-        ],
     ];
 
     /**
@@ -109,10 +97,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Creates a configuration that describes the functionality and behavior of a PortalSession</p>
      */
-    public function post(\StripeSDK\Requests\V1\BillingPortal\Configurations\Post $payload): \StripeSDK\DTOs\BillingPortal\Configuration|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\BillingPortal\Configurations\Post $body): \StripeSDK\DTOs\BillingPortal\Configuration|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\BillingPortal\Configuration|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -155,9 +143,6 @@ final class Configurations extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -166,10 +151,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Retrieves a configuration that describes the functionality of the customer portal.</p>
      */
-    public function getByConfiguration(string $configuration, ?\StripeSDK\GetParams\V1\BillingPortal\Configurations\ByConfiguration $params = null): \StripeSDK\DTOs\BillingPortal\Configuration|\StripeSDK\DTOs\Error|null
+    public function getByConfiguration(string $configuration, \StripeSDK\Bodies\Form\V1\BillingPortal\Configurations\ByConfiguration\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\BillingPortal\Configurations\ByConfiguration\Get $query = null): \StripeSDK\DTOs\BillingPortal\Configuration|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\BillingPortal\Configuration|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CONFIGURATION), path: ['configuration' => $configuration], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CONFIGURATION), path: ['configuration' => $configuration], body: $body, query: $query);
         return $result;
     }
 
@@ -213,15 +198,6 @@ final class Configurations extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'business_profile' => 'nested',
-            'default_return_url' => 'nested',
-            'expand' => 'nested',
-            'features' => 'nested',
-            'login_page' => 'nested',
-            'metadata' => 'nested',
-            'name' => 'nested',
-        ],
     ];
 
     /**
@@ -229,10 +205,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Updates a configuration that describes the functionality of the customer portal.</p>
      */
-    public function postByConfiguration(string $configuration, ?\StripeSDK\Requests\V1\BillingPortal\Configurations\ByConfiguration\Post $payload = null): \StripeSDK\DTOs\BillingPortal\Configuration|\StripeSDK\DTOs\Error|null
+    public function postByConfiguration(string $configuration, \StripeSDK\Bodies\Form\V1\BillingPortal\Configurations\ByConfiguration\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\BillingPortal\Configuration|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\BillingPortal\Configuration|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_CONFIGURATION), path: ['configuration' => $configuration], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_CONFIGURATION), path: ['configuration' => $configuration], body: $body);
         return $result;
     }
 }

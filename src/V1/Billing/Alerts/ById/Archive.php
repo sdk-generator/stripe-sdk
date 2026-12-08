@@ -12,8 +12,8 @@ final class Archive extends \StripeSDK\StripeAPISDK
      *
      * <p>Archives this alert, removing it from the list view and APIs. This is non-reversible.</p>
      */
-    public static function post(string $id, ?\StripeSDK\Requests\V1\Billing\Alerts\ById\Archive\Post $payload = null): \StripeSDK\DTOs\Billing\Alert|\StripeSDK\DTOs\Error|null
+    public static function post(string $id, \StripeSDK\Bodies\Form\V1\Billing\Alerts\ById\Archive\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Billing\Alert|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Alerts\ById\Archive::class)->post($id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Alerts\ById\Archive::class)->post($id, $body);
     }
 }

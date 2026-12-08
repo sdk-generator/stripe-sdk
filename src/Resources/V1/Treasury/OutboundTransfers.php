@@ -40,9 +40,6 @@ final class OutboundTransfers extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,13 @@ final class OutboundTransfers extends \StripeSDK\Client
      *
      * <p>Returns a list of OutboundTransfers sent from the specified FinancialAccount.</p>
      */
-    public function get(\StripeSDK\GetParams\V1\Treasury\OutboundTransfers $params): \StripeSDK\Responses\V1\Treasury\OutboundTransfers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Treasury\OutboundTransfers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\OutboundTransfers\Get $query = null): \StripeSDK\Responses\V1\Treasury\OutboundTransfers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \StripeSDK\Responses\V1\Treasury\OutboundTransfers\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,12 +93,6 @@ final class OutboundTransfers extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'destination_payment_method_data' => 'nested',
-            'destination_payment_method_options' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -106,10 +100,10 @@ final class OutboundTransfers extends \StripeSDK\Client
      *
      * <p>Creates an OutboundTransfer.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Treasury\OutboundTransfers\Post $payload): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Treasury\OutboundTransfers\Post $body): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -152,9 +146,6 @@ final class OutboundTransfers extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -163,10 +154,10 @@ final class OutboundTransfers extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundTransfer creation request or OutboundTransfer list.</p>
      */
-    public function getByOutboundTransfer(string $outbound_transfer, ?\StripeSDK\GetParams\V1\Treasury\OutboundTransfers\ByOutboundTransfer $params = null): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
+    public function getByOutboundTransfer(string $outbound_transfer, \StripeSDK\Bodies\Form\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Get $query = null): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_OUTBOUND_TRANSFER), path: ['outbound_transfer' => $outbound_transfer], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_OUTBOUND_TRANSFER), path: ['outbound_transfer' => $outbound_transfer], body: $body, query: $query);
         return $result;
     }
 }
