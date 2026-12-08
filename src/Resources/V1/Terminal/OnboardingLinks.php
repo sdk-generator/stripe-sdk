@@ -41,10 +41,6 @@ final class OnboardingLinks extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'link_options' => 'nested',
-        ],
     ];
 
     /**
@@ -52,10 +48,10 @@ final class OnboardingLinks extends \StripeSDK\Client
      *
      * <p>Creates a new <code>OnboardingLink</code> object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Terminal\OnboardingLinks\Post $payload): \StripeSDK\DTOs\Terminal\OnboardingLink|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Terminal\OnboardingLinks\Post $body): \StripeSDK\DTOs\Terminal\OnboardingLink|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Terminal\OnboardingLink|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

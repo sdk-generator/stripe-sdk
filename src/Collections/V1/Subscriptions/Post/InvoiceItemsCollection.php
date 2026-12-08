@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections\V1\Subscriptions\Post;
 
-/** @extends \SDKGenerator\Runtime\TypedArray<\StripeSDK\Requests\V1\Subscriptions\Post\InvoiceItemsRequest> */
+/** @extends \SDKGenerator\Runtime\TypedArray<\StripeSDK\DTOs\V1\Subscriptions\Post\InvoiceItemsDTO> */
 final class InvoiceItemsCollection extends \SDKGenerator\Runtime\TypedArray
 {
-    protected string $expected_type = \StripeSDK\Requests\V1\Subscriptions\Post\InvoiceItemsRequest::class;
+    protected string $expected_type = \StripeSDK\DTOs\V1\Subscriptions\Post\InvoiceItemsDTO::class;
 }

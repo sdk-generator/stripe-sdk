@@ -12,8 +12,8 @@ final class Close extends \StripeSDK\StripeAPISDK
      *
      * <p>Closes a FinancialAccount. A FinancialAccount can only be closed if it has a zero balance, has no pending InboundTransfers, and has canceled all attached Issuing cards.</p>
      */
-    public static function post(string $financial_account, ?\StripeSDK\Requests\V1\Treasury\FinancialAccounts\ByFinancialAccount\Close\Post $payload = null): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
+    public static function post(string $financial_account, \StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\ByFinancialAccount\Close\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts\ByFinancialAccount\Close::class)->post($financial_account, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts\ByFinancialAccount\Close::class)->post($financial_account, $body);
     }
 }

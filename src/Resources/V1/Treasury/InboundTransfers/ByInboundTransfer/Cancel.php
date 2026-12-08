@@ -46,9 +46,6 @@ final class Cancel extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class Cancel extends \StripeSDK\Client
      *
      * <p>Cancels an InboundTransfer.</p>
      */
-    public function post(string $inbound_transfer, ?\StripeSDK\Requests\V1\Treasury\InboundTransfers\ByInboundTransfer\Cancel\Post $payload = null): \StripeSDK\DTOs\Treasury\InboundTransfer|\StripeSDK\DTOs\Error|null
+    public function post(string $inbound_transfer, \StripeSDK\Bodies\Form\V1\Treasury\InboundTransfers\ByInboundTransfer\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Treasury\InboundTransfer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\InboundTransfer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['inbound_transfer' => $inbound_transfer], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['inbound_transfer' => $inbound_transfer], body: $body);
         return $result;
     }
 }

@@ -15,8 +15,8 @@ final class Cancel extends \StripeSDK\StripeAPISDK
      * might cancel reservations if suppliers fail to deliver. If Frontier cancels the reservation, Stripe
      * provides 90 days advance notice and refunds the <code>amount_total</code>.</p>
      */
-    public static function post(string $order, ?\StripeSDK\Requests\V1\Climate\Orders\ByOrder\Cancel\Post $payload = null): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
+    public static function post(string $order, \StripeSDK\Bodies\Form\V1\Climate\Orders\ByOrder\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Climate\Orders\ByOrder\Cancel::class)->post($order, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Climate\Orders\ByOrder\Cancel::class)->post($order, $body);
     }
 }

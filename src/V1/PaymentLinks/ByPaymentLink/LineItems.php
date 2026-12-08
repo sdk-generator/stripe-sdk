@@ -12,8 +12,8 @@ final class LineItems extends \StripeSDK\StripeAPISDK
      *
      * <p>When retrieving a payment link, there is an includable <strong>line_items</strong> property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.</p>
      */
-    public static function get(string $payment_link, ?\StripeSDK\GetParams\V1\PaymentLinks\ByPaymentLink\LineItems $params = null): \StripeSDK\Responses\V1\PaymentLinks\ByPaymentLink\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $payment_link, \StripeSDK\Bodies\Form\V1\PaymentLinks\ByPaymentLink\LineItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentLinks\ByPaymentLink\LineItems\Get $query = null): \StripeSDK\Responses\V1\PaymentLinks\ByPaymentLink\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentLinks\ByPaymentLink\LineItems::class)->get($payment_link, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentLinks\ByPaymentLink\LineItems::class)->get($payment_link, $body, $query);
     }
 }

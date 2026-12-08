@@ -12,8 +12,8 @@ final class Approve extends \StripeSDK\StripeAPISDK
      *
      * <p>Approves a <code>Review</code> object, closing it and removing it from the list of reviews.</p>
      */
-    public static function post(string $review, ?\StripeSDK\Requests\V1\Reviews\ByReview\Approve\Post $payload = null): \StripeSDK\DTOs\Review|\StripeSDK\DTOs\Error|null
+    public static function post(string $review, \StripeSDK\Bodies\Form\V1\Reviews\ByReview\Approve\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Review|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Reviews\ByReview\Approve::class)->post($review, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Reviews\ByReview\Approve::class)->post($review, $body);
     }
 }

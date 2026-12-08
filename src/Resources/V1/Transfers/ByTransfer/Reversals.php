@@ -48,9 +48,6 @@ final class Reversals extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -59,10 +56,10 @@ final class Reversals extends \StripeSDK\Client
      *
      * <p>By default, you can see the 10 most recent reversals stored directly on the transfer object, but you can also retrieve details about a specific reversal stored on the transfer.</p>
      */
-    public function getById(\StripeSDK\PathParams\V1\Transfers\ByTransfer\Reversals\ById $identifier, ?\StripeSDK\GetParams\V1\Transfers\ByTransfer\Reversals\ById $params = null): \StripeSDK\DTOs\Transfer\Reversal|\StripeSDK\DTOs\Error|null
+    public function getById(\StripeSDK\PathParams\V1\Transfers\ByTransfer\Reversals\ById $identifier, \StripeSDK\Bodies\Form\V1\Transfers\ByTransfer\Reversals\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Transfers\ByTransfer\Reversals\ById\Get $query = null): \StripeSDK\DTOs\Transfer\Reversal|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Transfer\Reversal|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 
@@ -109,10 +106,6 @@ final class Reversals extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -122,10 +115,10 @@ final class Reversals extends \StripeSDK\Client
      *
      * <p>This request only accepts metadata and description as arguments.</p>
      */
-    public function postById(\StripeSDK\PathParams\V1\Transfers\ByTransfer\Reversals\ById $identifier, ?\StripeSDK\Requests\V1\Transfers\ByTransfer\Reversals\ById\Post $payload = null): \StripeSDK\DTOs\Transfer\Reversal|\StripeSDK\DTOs\Error|null
+    public function postById(\StripeSDK\PathParams\V1\Transfers\ByTransfer\Reversals\ById $identifier, \StripeSDK\Bodies\Form\V1\Transfers\ByTransfer\Reversals\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Transfer\Reversal|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Transfer\Reversal|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body);
         return $result;
     }
 }

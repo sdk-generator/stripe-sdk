@@ -461,4 +461,26 @@ final class SourceDTO extends \SDKGenerator\Runtime\AnyOf
             ],
         ],
     ];
+    protected const array MAP = [
+        'object' => [
+            'object' => [
+                'application_fee' => 'StripeSDK\\DTOs\\ApplicationFee',
+                'charge' => 'StripeSDK\\DTOs\\Charge',
+                'connect_collection_transfer' => 'StripeSDK\\DTOs\\ConnectCollectionTransfer',
+                'customer_cash_balance_transaction' => 'StripeSDK\\DTOs\\Customer\\CashBalanceTransaction',
+                'dispute' => 'StripeSDK\\DTOs\\Dispute',
+                'fee_refund' => 'StripeSDK\\DTOs\\FeeRefund',
+                'issuing.authorization' => 'StripeSDK\\DTOs\\Issuing\\Authorization',
+                'issuing.dispute' => 'StripeSDK\\DTOs\\Issuing\\Dispute',
+                'issuing.transaction' => 'StripeSDK\\DTOs\\Issuing\\Transaction',
+                'payout' => 'StripeSDK\\DTOs\\Payout',
+                'refund' => 'StripeSDK\\DTOs\\Refund',
+                'reserve_transaction' => 'StripeSDK\\DTOs\\ReserveTransaction',
+                'tax_deducted_at_source' => 'StripeSDK\\DTOs\\TaxDeductedAtSource',
+                'topup' => 'StripeSDK\\DTOs\\Topup',
+                'transfer' => 'StripeSDK\\DTOs\\Transfer',
+                'transfer_reversal' => 'StripeSDK\\DTOs\\Transfer\\Reversal',
+            ],
+        ],
+    ];
 }

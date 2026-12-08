@@ -12,9 +12,9 @@ final class Transfers extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of existing transfers sent to connected accounts. The transfers are returned in sorted order, with the most recently created transfers appearing first.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Transfers $params = null): \StripeSDK\Responses\V1\Transfers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Transfers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Transfers\Get $query = null): \StripeSDK\Responses\V1\Transfers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Transfers::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Transfers::class)->get($body, $query);
     }
 
     /** POST /v1/transfers [operationId: PostTransfers] */
@@ -23,9 +23,9 @@ final class Transfers extends \StripeSDK\StripeAPISDK
      *
      * <p>To send funds from your Stripe account to a connected account, you create a new transfer object. Your <a href="#balance">Stripe balance</a> must be able to cover the transfer amount, or you’ll receive an “Insufficient Funds” error.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Transfers\Post $payload): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Transfers\Post $body): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Transfers::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Transfers::class)->post($body);
     }
 
     /** GET /v1/transfers/{transfer} [operationId: GetTransfersTransfer] */
@@ -34,9 +34,9 @@ final class Transfers extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing transfer. Supply the unique transfer ID from either a transfer creation request or the transfer list, and Stripe will return the corresponding transfer information.</p>
      */
-    public static function getByTransfer(string $transfer, ?\StripeSDK\GetParams\V1\Transfers\ByTransfer $params = null): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
+    public static function getByTransfer(string $transfer, \StripeSDK\Bodies\Form\V1\Transfers\ByTransfer\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Transfers\ByTransfer\Get $query = null): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Transfers::class)->getByTransfer($transfer, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Transfers::class)->getByTransfer($transfer, $body, $query);
     }
 
     /** POST /v1/transfers/{transfer} [operationId: PostTransfersTransfer] */
@@ -47,8 +47,8 @@ final class Transfers extends \StripeSDK\StripeAPISDK
      *
      * <p>This request accepts only metadata as an argument.</p>
      */
-    public static function postByTransfer(string $transfer, ?\StripeSDK\Requests\V1\Transfers\ByTransfer\Post $payload = null): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
+    public static function postByTransfer(string $transfer, \StripeSDK\Bodies\Form\V1\Transfers\ByTransfer\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Transfers::class)->postByTransfer($transfer, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Transfers::class)->postByTransfer($transfer, $body);
     }
 }

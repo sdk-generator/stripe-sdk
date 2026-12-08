@@ -40,10 +40,6 @@ final class TaxRates extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class TaxRates extends \StripeSDK\Client
      *
      * <p>Returns a list of your tax rates. Tax rates are returned sorted by creation date, with the most recently created tax rates appearing first.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\TaxRates $params = null): \StripeSDK\Responses\V1\TaxRates\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\TaxRates\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TaxRates\Get $query = null): \StripeSDK\Responses\V1\TaxRates\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\TaxRates\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,10 +90,6 @@ final class TaxRates extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -105,10 +97,10 @@ final class TaxRates extends \StripeSDK\Client
      *
      * <p>Creates a new tax rate.</p>
      */
-    public function post(\StripeSDK\Requests\V1\TaxRates\Post $payload): \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\TaxRates\Post $body): \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -151,9 +143,6 @@ final class TaxRates extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -162,10 +151,10 @@ final class TaxRates extends \StripeSDK\Client
      *
      * <p>Retrieves a tax rate with the given ID</p>
      */
-    public function getByTaxRate(string $tax_rate, ?\StripeSDK\GetParams\V1\TaxRates\ByTaxRate $params = null): \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null
+    public function getByTaxRate(string $tax_rate, \StripeSDK\Bodies\Form\V1\TaxRates\ByTaxRate\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TaxRates\ByTaxRate\Get $query = null): \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_TAX_RATE), path: ['tax_rate' => $tax_rate], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TAX_RATE), path: ['tax_rate' => $tax_rate], body: $body, query: $query);
         return $result;
     }
 
@@ -209,10 +198,6 @@ final class TaxRates extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -220,10 +205,10 @@ final class TaxRates extends \StripeSDK\Client
      *
      * <p>Updates an existing tax rate.</p>
      */
-    public function postByTaxRate(string $tax_rate, ?\StripeSDK\Requests\V1\TaxRates\ByTaxRate\Post $payload = null): \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null
+    public function postByTaxRate(string $tax_rate, \StripeSDK\Bodies\Form\V1\TaxRates\ByTaxRate\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_TAX_RATE), path: ['tax_rate' => $tax_rate], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_TAX_RATE), path: ['tax_rate' => $tax_rate], body: $body);
         return $result;
     }
 }

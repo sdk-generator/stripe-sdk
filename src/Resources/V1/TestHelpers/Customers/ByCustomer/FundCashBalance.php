@@ -46,9 +46,6 @@ final class FundCashBalance extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class FundCashBalance extends \StripeSDK\Client
      *
      * <p>Create an incoming testmode bank transfer</p>
      */
-    public function post(string $customer, \StripeSDK\Requests\V1\TestHelpers\Customers\ByCustomer\FundCashBalance\Post $payload): \StripeSDK\DTOs\Customer\CashBalanceTransaction|\StripeSDK\DTOs\Error|null
+    public function post(string $customer, \StripeSDK\Bodies\Form\V1\TestHelpers\Customers\ByCustomer\FundCashBalance\Post $body): \StripeSDK\DTOs\Customer\CashBalanceTransaction|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Customer\CashBalanceTransaction|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['customer' => $customer], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['customer' => $customer], body: $body);
         return $result;
     }
 }

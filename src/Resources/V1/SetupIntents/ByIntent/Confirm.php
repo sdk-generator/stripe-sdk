@@ -46,13 +46,6 @@ final class Confirm extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'allowed_payment_method_types' => 'nested',
-            'expand' => 'nested',
-            'mandate_data' => 'nested',
-            'payment_method_data' => 'nested',
-            'payment_method_options' => 'nested',
-        ],
     ];
 
     /**
@@ -73,10 +66,10 @@ final class Confirm extends \StripeSDK\Client
      * <code>requires_payment_method</code> status or the <code>canceled</code> status if the
      * confirmation limit is reached.</p>
      */
-    public function post(string $intent, ?\StripeSDK\Requests\V1\SetupIntents\ByIntent\Confirm\Post $payload = null): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
+    public function post(string $intent, \StripeSDK\Bodies\Form\V1\SetupIntents\ByIntent\Confirm\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['intent' => $intent], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['intent' => $intent], body: $body);
         return $result;
     }
 }

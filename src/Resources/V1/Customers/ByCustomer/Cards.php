@@ -45,9 +45,6 @@ final class Cards extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -60,10 +57,10 @@ final class Cards extends \StripeSDK\Client
      *
      * @deprecated
      */
-    public function get(string $customer, ?\StripeSDK\GetParams\V1\Customers\ByCustomer\Cards $params = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Cards\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Cards\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['customer' => $customer], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], body: $body, query: $query);
         return $result;
     }
 
@@ -107,12 +104,6 @@ final class Cards extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'bank_account' => 'nested',
-            'card' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -124,10 +115,10 @@ final class Cards extends \StripeSDK\Client
      * However, if the owner already has a default, then it will not change.
      * To change the default, you should <a href="/api/customers/update">update the customer</a> to have a new <code>default_source</code>.</p>
      */
-    public function post(string $customer, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Cards\Post $payload = null): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
+    public function post(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Cards\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['customer' => $customer], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['customer' => $customer], body: $body);
         return $result;
     }
 
@@ -171,9 +162,6 @@ final class Cards extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -181,10 +169,10 @@ final class Cards extends \StripeSDK\Client
      *
      * <p>Delete a specified source for a given customer.</p>
      */
-    public function deleteById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Cards\ById $identifier, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Cards\ById\Delete $payload = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\ById\DeleteStatus200\ByIdDeleteStatus200Response|\StripeSDK\DTOs\Error|null
+    public function deleteById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Cards\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Cards\ById\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\ById\DeleteStatus200\ByIdDeleteStatus200Response|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\ById\DeleteStatus200\ByIdDeleteStatus200Response|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, body: $body);
         return $result;
     }
 
@@ -230,9 +218,6 @@ final class Cards extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -243,10 +228,10 @@ final class Cards extends \StripeSDK\Client
      *
      * @deprecated
      */
-    public function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Cards\ById $identifier, ?\StripeSDK\GetParams\V1\Customers\ByCustomer\Cards\ById $params = null): \StripeSDK\DTOs\Card|\StripeSDK\DTOs\Error|null
+    public function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Cards\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Cards\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Cards\ById\Get $query = null): \StripeSDK\DTOs\Card|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Card|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 
@@ -293,11 +278,6 @@ final class Cards extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-            'owner' => 'nested',
-        ],
     ];
 
     /**
@@ -305,10 +285,10 @@ final class Cards extends \StripeSDK\Client
      *
      * <p>Update a specified source for a given customer.</p>
      */
-    public function postById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Cards\ById $identifier, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Cards\ById\Post $payload = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\ById\PostStatus200\ByIdPostStatus200Response|\StripeSDK\DTOs\Error|null
+    public function postById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Cards\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Cards\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\ById\PostStatus200\ByIdPostStatus200Response|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\ById\PostStatus200\ByIdPostStatus200Response|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body);
         return $result;
     }
 }

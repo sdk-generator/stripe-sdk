@@ -40,10 +40,6 @@ final class VerificationSessions extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class VerificationSessions extends \StripeSDK\Client
      *
      * <p>Returns a list of VerificationSessions</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Identity\VerificationSessions $params = null): \StripeSDK\Responses\V1\Identity\VerificationSessions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Identity\VerificationSessions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Identity\VerificationSessions\Get $query = null): \StripeSDK\Responses\V1\Identity\VerificationSessions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Identity\VerificationSessions\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,13 +90,6 @@ final class VerificationSessions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-            'options' => 'nested',
-            'provided_details' => 'nested',
-            'related_person' => 'nested',
-        ],
     ];
 
     /**
@@ -114,10 +103,10 @@ final class VerificationSessions extends \StripeSDK\Client
      *
      * <p>Related guide: <a href="/docs/identity/verify-identity-documents">Verify your users’ identity documents</a></p>
      */
-    public function post(?\StripeSDK\Requests\V1\Identity\VerificationSessions\Post $payload = null): \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Identity\VerificationSessions\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -160,9 +149,6 @@ final class VerificationSessions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -174,10 +160,10 @@ final class VerificationSessions extends \StripeSDK\Client
      * <p>When the session status is <code>requires_input</code>, you can use this method to retrieve a valid
      * <code>client_secret</code> or <code>url</code> to allow re-submission.</p>
      */
-    public function getBySession(string $session, ?\StripeSDK\GetParams\V1\Identity\VerificationSessions\BySession $params = null): \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null
+    public function getBySession(string $session, \StripeSDK\Bodies\Form\V1\Identity\VerificationSessions\BySession\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Identity\VerificationSessions\BySession\Get $query = null): \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SESSION), path: ['session' => $session], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SESSION), path: ['session' => $session], body: $body, query: $query);
         return $result;
     }
 
@@ -221,12 +207,6 @@ final class VerificationSessions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-            'options' => 'nested',
-            'provided_details' => 'nested',
-        ],
     ];
 
     /**
@@ -237,10 +217,10 @@ final class VerificationSessions extends \StripeSDK\Client
      * <p>When the session status is <code>requires_input</code>, you can use this method to update the
      * verification check and options.</p>
      */
-    public function postBySession(string $session, ?\StripeSDK\Requests\V1\Identity\VerificationSessions\BySession\Post $payload = null): \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null
+    public function postBySession(string $session, \StripeSDK\Bodies\Form\V1\Identity\VerificationSessions\BySession\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_SESSION), path: ['session' => $session], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_SESSION), path: ['session' => $session], body: $body);
         return $result;
     }
 }

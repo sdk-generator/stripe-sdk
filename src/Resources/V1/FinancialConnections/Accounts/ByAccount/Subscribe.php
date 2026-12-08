@@ -46,10 +46,6 @@ final class Subscribe extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'features' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +53,10 @@ final class Subscribe extends \StripeSDK\Client
      *
      * <p>Subscribes to periodic refreshes of data associated with a Financial Connections <code>Account</code>. When the account status is active, data is typically refreshed once a day.</p>
      */
-    public function post(string $account, \StripeSDK\Requests\V1\FinancialConnections\Accounts\ByAccount\Subscribe\Post $payload): \StripeSDK\DTOs\FinancialConnections\Account|\StripeSDK\DTOs\Error|null
+    public function post(string $account, \StripeSDK\Bodies\Form\V1\FinancialConnections\Accounts\ByAccount\Subscribe\Post $body): \StripeSDK\DTOs\FinancialConnections\Account|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\FinancialConnections\Account|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['account' => $account], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['account' => $account], body: $body);
         return $result;
     }
 }

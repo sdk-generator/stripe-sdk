@@ -40,9 +40,6 @@ final class CreditBalanceTransactions extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class CreditBalanceTransactions extends \StripeSDK\Client
      *
      * <p>Retrieve a list of credit balance transactions.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Billing\CreditBalanceTransactions $params = null): \StripeSDK\Responses\V1\Billing\CreditBalanceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Billing\CreditBalanceTransactions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\CreditBalanceTransactions\Get $query = null): \StripeSDK\Responses\V1\Billing\CreditBalanceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Billing\CreditBalanceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -97,9 +94,6 @@ final class CreditBalanceTransactions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -108,10 +102,10 @@ final class CreditBalanceTransactions extends \StripeSDK\Client
      *
      * <p>Retrieves a credit balance transaction.</p>
      */
-    public function getById(string $id, ?\StripeSDK\GetParams\V1\Billing\CreditBalanceTransactions\ById $params = null): \StripeSDK\DTOs\Billing\CreditBalanceTransaction|\StripeSDK\DTOs\Error|null
+    public function getById(string $id, \StripeSDK\Bodies\Form\V1\Billing\CreditBalanceTransactions\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\CreditBalanceTransactions\ById\Get $query = null): \StripeSDK\DTOs\Billing\CreditBalanceTransaction|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\CreditBalanceTransaction|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], body: $body, query: $query);
         return $result;
     }
 }

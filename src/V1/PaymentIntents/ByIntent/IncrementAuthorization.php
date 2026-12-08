@@ -37,8 +37,8 @@ final class IncrementAuthorization extends \StripeSDK\StripeAPISDK
      * <a href="/docs/terminal/features/incremental-authorizations">in-person payments</a> and
      * <a href="/docs/payments/incremental-authorization?platform=web&ui=elements">online payments</a>.</p>
      */
-    public static function post(string $intent, \StripeSDK\Requests\V1\PaymentIntents\ByIntent\IncrementAuthorization\Post $payload): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public static function post(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\IncrementAuthorization\Post $body): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents\ByIntent\IncrementAuthorization::class)->post($intent, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents\ByIntent\IncrementAuthorization::class)->post($intent, $body);
     }
 }

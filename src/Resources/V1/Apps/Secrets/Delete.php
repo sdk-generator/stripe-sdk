@@ -41,10 +41,6 @@ final class Delete extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'scope' => 'nested',
-        ],
     ];
 
     /**
@@ -52,10 +48,10 @@ final class Delete extends \StripeSDK\Client
      *
      * <p>Deletes a secret from the secret store by name and scope.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Apps\Secrets\Delete\Post $payload): \StripeSDK\DTOs\Apps\Secret|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Apps\Secrets\Delete\Post $body): \StripeSDK\DTOs\Apps\Secret|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Apps\Secret|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

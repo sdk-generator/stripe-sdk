@@ -45,9 +45,6 @@ final class Capabilities extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,10 @@ final class Capabilities extends \StripeSDK\Client
      *
      * <p>Returns a list of capabilities associated with the account. The capabilities are returned sorted by creation date, with the most recent capability appearing first.</p>
      */
-    public function get(string $account, ?\StripeSDK\GetParams\V1\Accounts\ByAccount\Capabilities $params = null): \StripeSDK\Responses\V1\Accounts\ByAccount\Capabilities\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Capabilities\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\Capabilities\Get $query = null): \StripeSDK\Responses\V1\Accounts\ByAccount\Capabilities\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Accounts\ByAccount\Capabilities\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['account' => $account], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['account' => $account], body: $body, query: $query);
         return $result;
     }
 
@@ -102,9 +99,6 @@ final class Capabilities extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -113,10 +107,10 @@ final class Capabilities extends \StripeSDK\Client
      *
      * <p>Retrieves information about the specified Account Capability.</p>
      */
-    public function getByCapability(\StripeSDK\PathParams\V1\Accounts\ByAccount\Capabilities\ByCapability $identifier, ?\StripeSDK\GetParams\V1\Accounts\ByAccount\Capabilities\ByCapability $params = null): \StripeSDK\DTOs\Capability|\StripeSDK\DTOs\Error|null
+    public function getByCapability(\StripeSDK\PathParams\V1\Accounts\ByAccount\Capabilities\ByCapability $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Capabilities\ByCapability\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\Capabilities\ByCapability\Get $query = null): \StripeSDK\DTOs\Capability|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Capability|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CAPABILITY), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CAPABILITY), path: $identifier, body: $body, query: $query);
         return $result;
     }
 
@@ -160,9 +154,6 @@ final class Capabilities extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -170,10 +161,10 @@ final class Capabilities extends \StripeSDK\Client
      *
      * <p>Updates an existing Account Capability. Request or remove a capability by updating its <code>requested</code> parameter.</p>
      */
-    public function postByCapability(\StripeSDK\PathParams\V1\Accounts\ByAccount\Capabilities\ByCapability $identifier, ?\StripeSDK\Requests\V1\Accounts\ByAccount\Capabilities\ByCapability\Post $payload = null): \StripeSDK\DTOs\Capability|\StripeSDK\DTOs\Error|null
+    public function postByCapability(\StripeSDK\PathParams\V1\Accounts\ByAccount\Capabilities\ByCapability $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Capabilities\ByCapability\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Capability|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Capability|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_CAPABILITY), path: $identifier, body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_CAPABILITY), path: $identifier, body: $body);
         return $result;
     }
 }

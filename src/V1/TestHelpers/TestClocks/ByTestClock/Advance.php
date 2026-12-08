@@ -12,8 +12,8 @@ final class Advance extends \StripeSDK\StripeAPISDK
      *
      * <p>Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to <code>Ready</code>.</p>
      */
-    public static function post(string $test_clock, \StripeSDK\Requests\V1\TestHelpers\TestClocks\ByTestClock\Advance\Post $payload): \StripeSDK\DTOs\TestHelpers\TestClock|\StripeSDK\DTOs\Error|null
+    public static function post(string $test_clock, \StripeSDK\Bodies\Form\V1\TestHelpers\TestClocks\ByTestClock\Advance\Post $body): \StripeSDK\DTOs\TestHelpers\TestClock|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\TestClocks\ByTestClock\Advance::class)->post($test_clock, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\TestClocks\ByTestClock\Advance::class)->post($test_clock, $body);
     }
 }

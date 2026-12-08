@@ -41,13 +41,6 @@ final class Calculations extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'customer_details' => 'nested',
-            'expand' => 'nested',
-            'line_items' => 'nested',
-            'ship_from_details' => 'nested',
-            'shipping_cost' => 'nested',
-        ],
     ];
 
     /**
@@ -55,10 +48,10 @@ final class Calculations extends \StripeSDK\Client
      *
      * <p>Calculates tax based on the input and returns a Tax <code>Calculation</code> object.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Tax\Calculations\Post $payload): \StripeSDK\DTOs\Tax\Calculation|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Tax\Calculations\Post $body): \StripeSDK\DTOs\Tax\Calculation|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Tax\Calculation|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -101,9 +94,6 @@ final class Calculations extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -112,10 +102,10 @@ final class Calculations extends \StripeSDK\Client
      *
      * <p>Retrieves a Tax <code>Calculation</code> object, if the calculation hasn’t expired.</p>
      */
-    public function getByCalculation(string $calculation, ?\StripeSDK\GetParams\V1\Tax\Calculations\ByCalculation $params = null): \StripeSDK\DTOs\Tax\Calculation|\StripeSDK\DTOs\Error|null
+    public function getByCalculation(string $calculation, \StripeSDK\Bodies\Form\V1\Tax\Calculations\ByCalculation\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Calculations\ByCalculation\Get $query = null): \StripeSDK\DTOs\Tax\Calculation|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Tax\Calculation|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CALCULATION), path: ['calculation' => $calculation], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CALCULATION), path: ['calculation' => $calculation], body: $body, query: $query);
         return $result;
     }
 }

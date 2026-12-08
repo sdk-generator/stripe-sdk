@@ -12,8 +12,8 @@ final class Capture extends \StripeSDK\StripeAPISDK
      *
      * <p>Capture a test-mode authorization.</p>
      */
-    public static function post(string $authorization, ?\StripeSDK\Requests\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Capture\Post $payload = null): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
+    public static function post(string $authorization, \StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Capture\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Capture::class)->post($authorization, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Capture::class)->post($authorization, $body);
     }
 }

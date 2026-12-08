@@ -46,10 +46,6 @@ final class Migrate extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'billing_mode' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +53,10 @@ final class Migrate extends \StripeSDK\Client
      *
      * <p>Upgrade the billing_mode of an existing subscription.</p>
      */
-    public function post(string $subscription, \StripeSDK\Requests\V1\Subscriptions\BySubscription\Migrate\Post $payload): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public function post(string $subscription, \StripeSDK\Bodies\Form\V1\Subscriptions\BySubscription\Migrate\Post $body): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['subscription' => $subscription], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['subscription' => $subscription], body: $body);
         return $result;
     }
 }

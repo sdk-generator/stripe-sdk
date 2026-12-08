@@ -49,10 +49,6 @@ final class Verify extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'amounts' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -60,10 +56,10 @@ final class Verify extends \StripeSDK\Client
      *
      * <p>Verify a specified bank account for a given customer.</p>
      */
-    public function post(\StripeSDK\PathParams\V1\Customers\ByCustomer\BankAccounts\ById\Verify $identifier, ?\StripeSDK\Requests\V1\Customers\ByCustomer\BankAccounts\ById\Verify\Post $payload = null): \StripeSDK\DTOs\BankAccount|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\PathParams\V1\Customers\ByCustomer\BankAccounts\ById\Verify $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\BankAccounts\ById\Verify\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\BankAccount|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\BankAccount|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body);
         return $result;
     }
 }

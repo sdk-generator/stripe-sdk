@@ -12,8 +12,8 @@ final class Cancel extends \StripeSDK\StripeAPISDK
      *
      * <p>Cancels a top-up. Only pending top-ups can be canceled.</p>
      */
-    public static function post(string $topup, ?\StripeSDK\Requests\V1\Topups\ByTopup\Cancel\Post $payload = null): \StripeSDK\DTOs\Topup|\StripeSDK\DTOs\Error|null
+    public static function post(string $topup, \StripeSDK\Bodies\Form\V1\Topups\ByTopup\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Topup|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Topups\ByTopup\Cancel::class)->post($topup, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Topups\ByTopup\Cancel::class)->post($topup, $body);
     }
 }

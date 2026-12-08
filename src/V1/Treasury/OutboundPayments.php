@@ -12,9 +12,9 @@ final class OutboundPayments extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of OutboundPayments sent from the specified FinancialAccount.</p>
      */
-    public static function get(\StripeSDK\GetParams\V1\Treasury\OutboundPayments $params): \StripeSDK\Responses\V1\Treasury\OutboundPayments\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Treasury\OutboundPayments\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\OutboundPayments\Get $query = null): \StripeSDK\Responses\V1\Treasury\OutboundPayments\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\OutboundPayments::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\OutboundPayments::class)->get($body, $query);
     }
 
     /** POST /v1/treasury/outbound_payments [operationId: PostTreasuryOutboundPayments] */
@@ -23,9 +23,9 @@ final class OutboundPayments extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates an OutboundPayment.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Treasury\OutboundPayments\Post $payload): \StripeSDK\DTOs\Treasury\OutboundPayment|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Treasury\OutboundPayments\Post $body): \StripeSDK\DTOs\Treasury\OutboundPayment|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\OutboundPayments::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\OutboundPayments::class)->post($body);
     }
 
     /** GET /v1/treasury/outbound_payments/{id} [operationId: GetTreasuryOutboundPaymentsId] */
@@ -34,8 +34,8 @@ final class OutboundPayments extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing OutboundPayment by passing the unique OutboundPayment ID from either the OutboundPayment creation request or OutboundPayment list.</p>
      */
-    public static function getById(string $id, ?\StripeSDK\GetParams\V1\Treasury\OutboundPayments\ById $params = null): \StripeSDK\DTOs\Treasury\OutboundPayment|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\Treasury\OutboundPayments\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\OutboundPayments\ById\Get $query = null): \StripeSDK\DTOs\Treasury\OutboundPayment|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\OutboundPayments::class)->getById($id, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\OutboundPayments::class)->getById($id, $body, $query);
     }
 }

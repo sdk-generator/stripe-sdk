@@ -46,9 +46,6 @@ final class Advance extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class Advance extends \StripeSDK\Client
      *
      * <p>Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to <code>Ready</code>.</p>
      */
-    public function post(string $test_clock, \StripeSDK\Requests\V1\TestHelpers\TestClocks\ByTestClock\Advance\Post $payload): \StripeSDK\DTOs\TestHelpers\TestClock|\StripeSDK\DTOs\Error|null
+    public function post(string $test_clock, \StripeSDK\Bodies\Form\V1\TestHelpers\TestClocks\ByTestClock\Advance\Post $body): \StripeSDK\DTOs\TestHelpers\TestClock|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\TestHelpers\TestClock|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['test_clock' => $test_clock], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['test_clock' => $test_clock], body: $body);
         return $result;
     }
 }

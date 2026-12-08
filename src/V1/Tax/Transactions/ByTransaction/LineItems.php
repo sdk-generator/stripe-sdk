@@ -12,8 +12,8 @@ final class LineItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the line items of a committed standalone transaction as a collection.</p>
      */
-    public static function get(string $transaction, ?\StripeSDK\GetParams\V1\Tax\Transactions\ByTransaction\LineItems $params = null): \StripeSDK\Responses\V1\Tax\Transactions\ByTransaction\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $transaction, \StripeSDK\Bodies\Form\V1\Tax\Transactions\ByTransaction\LineItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Transactions\ByTransaction\LineItems\Get $query = null): \StripeSDK\Responses\V1\Tax\Transactions\ByTransaction\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Transactions\ByTransaction\LineItems::class)->get($transaction, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Transactions\ByTransaction\LineItems::class)->get($transaction, $body, $query);
     }
 }

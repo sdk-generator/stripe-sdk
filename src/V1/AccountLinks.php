@@ -12,8 +12,8 @@ final class AccountLinks extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates an AccountLink object that includes a single-use Stripe URL that the platform can redirect their user to in order to take them through the Connect Onboarding flow.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\AccountLinks\Post $payload): \StripeSDK\DTOs\Account\Link|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\AccountLinks\Post $body): \StripeSDK\DTOs\Account\Link|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\AccountLinks::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\AccountLinks::class)->post($body);
     }
 }

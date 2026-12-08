@@ -13,8 +13,8 @@ final class ReportPaymentAttemptCanceled extends \StripeSDK\StripeAPISDK
      * <p>Report that the most recent payment attempt on the specified Payment Record
      *  was canceled.</p>
      */
-    public static function post(string $id, \StripeSDK\Requests\V1\PaymentRecords\ById\ReportPaymentAttemptCanceled\Post $payload): \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null
+    public static function post(string $id, \StripeSDK\Bodies\Form\V1\PaymentRecords\ById\ReportPaymentAttemptCanceled\Post $body): \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentRecords\ById\ReportPaymentAttemptCanceled::class)->post($id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentRecords\ById\ReportPaymentAttemptCanceled::class)->post($id, $body);
     }
 }

@@ -46,9 +46,6 @@ final class SavedQueries extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class SavedQueries extends \StripeSDK\Client
      *
      * <p>Update an existing Sigma query that previously exists</p>
      */
-    public function postById(string $id, ?\StripeSDK\Requests\V1\Sigma\SavedQueries\ById\Post $payload = null): \StripeSDK\DTOs\Sigma\SigmaApiQuery|\StripeSDK\DTOs\Error|null
+    public function postById(string $id, \StripeSDK\Bodies\Form\V1\Sigma\SavedQueries\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Sigma\SigmaApiQuery|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Sigma\SigmaApiQuery|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

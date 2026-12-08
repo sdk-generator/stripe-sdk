@@ -46,9 +46,6 @@ final class Refund extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class Refund extends \StripeSDK\Client
      *
      * <p>Refund a test-mode Transaction.</p>
      */
-    public function post(string $transaction, ?\StripeSDK\Requests\V1\TestHelpers\Issuing\Transactions\ByTransaction\Refund\Post $payload = null): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
+    public function post(string $transaction, \StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\Transactions\ByTransaction\Refund\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['transaction' => $transaction], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['transaction' => $transaction], body: $body);
         return $result;
     }
 }

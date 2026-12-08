@@ -41,13 +41,6 @@ final class PaymentEvaluations extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'client_device_metadata_details' => 'nested',
-            'customer_details' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-            'payment_details' => 'nested',
-        ],
     ];
 
     /**
@@ -55,10 +48,10 @@ final class PaymentEvaluations extends \StripeSDK\Client
      *
      * <p>Request a Radar API fraud risk score from Stripe for a payment before sending it for external processor authorization.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Radar\PaymentEvaluations\Post $payload): \StripeSDK\DTOs\Radar\PaymentEvaluation|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Radar\PaymentEvaluations\Post $body): \StripeSDK\DTOs\Radar\PaymentEvaluation|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Radar\PaymentEvaluation|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

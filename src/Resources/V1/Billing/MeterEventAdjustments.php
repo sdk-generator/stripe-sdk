@@ -41,10 +41,6 @@ final class MeterEventAdjustments extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'cancel' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -52,10 +48,10 @@ final class MeterEventAdjustments extends \StripeSDK\Client
      *
      * <p>Creates a billing meter event adjustment.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Billing\MeterEventAdjustments\Post $payload): \StripeSDK\DTOs\Billing\MeterEventAdjustment|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Billing\MeterEventAdjustments\Post $body): \StripeSDK\DTOs\Billing\MeterEventAdjustment|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\MeterEventAdjustment|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

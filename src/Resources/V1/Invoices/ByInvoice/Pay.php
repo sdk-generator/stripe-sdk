@@ -46,10 +46,6 @@ final class Pay extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'mandate' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +53,10 @@ final class Pay extends \StripeSDK\Client
      *
      * <p>Stripe automatically creates and then attempts to collect payment on invoices for customers on subscriptions according to your <a href="https://dashboard.stripe.com/account/billing/automatic">subscriptions settings</a>. However, if you’d like to attempt payment on an invoice out of the normal collection schedule or for some other reason, you can do so.</p>
      */
-    public function post(string $invoice, ?\StripeSDK\Requests\V1\Invoices\ByInvoice\Pay\Post $payload = null): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
+    public function post(string $invoice, \StripeSDK\Bodies\Form\V1\Invoices\ByInvoice\Pay\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['invoice' => $invoice], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['invoice' => $invoice], body: $body);
         return $result;
     }
 }

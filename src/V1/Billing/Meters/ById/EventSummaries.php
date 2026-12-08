@@ -12,8 +12,8 @@ final class EventSummaries extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieve a list of billing meter event summaries.</p>
      */
-    public static function get(string $id, \StripeSDK\GetParams\V1\Billing\Meters\ById\EventSummaries $params): \StripeSDK\Responses\V1\Billing\Meters\ById\EventSummaries\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $id, \StripeSDK\Bodies\Form\V1\Billing\Meters\ById\EventSummaries\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\Meters\ById\EventSummaries\Get $query = null): \StripeSDK\Responses\V1\Billing\Meters\ById\EventSummaries\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Meters\ById\EventSummaries::class)->get($id, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Meters\ById\EventSummaries::class)->get($id, $body, $query);
     }
 }

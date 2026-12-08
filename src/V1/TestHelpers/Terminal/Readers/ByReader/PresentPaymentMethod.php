@@ -12,8 +12,8 @@ final class PresentPaymentMethod extends \StripeSDK\StripeAPISDK
      *
      * <p>Presents a payment method on a simulated reader. Can be used to simulate accepting a payment, saving a card or refunding a transaction.</p>
      */
-    public static function post(string $reader, ?\StripeSDK\Requests\V1\TestHelpers\Terminal\Readers\ByReader\PresentPaymentMethod\Post $payload = null): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
+    public static function post(string $reader, \StripeSDK\Bodies\Form\V1\TestHelpers\Terminal\Readers\ByReader\PresentPaymentMethod\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Terminal\Readers\ByReader\PresentPaymentMethod::class)->post($reader, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Terminal\Readers\ByReader\PresentPaymentMethod::class)->post($reader, $body);
     }
 }

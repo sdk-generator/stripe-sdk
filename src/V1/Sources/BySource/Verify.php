@@ -10,8 +10,8 @@ final class Verify extends \StripeSDK\StripeAPISDK
     /**
      * <p>Verify a given source.</p>
      */
-    public static function post(string $source, \StripeSDK\Requests\V1\Sources\BySource\Verify\Post $payload): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
+    public static function post(string $source, \StripeSDK\Bodies\Form\V1\Sources\BySource\Verify\Post $body): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Sources\BySource\Verify::class)->post($source, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Sources\BySource\Verify::class)->post($source, $body);
     }
 }

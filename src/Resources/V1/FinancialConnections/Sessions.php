@@ -41,15 +41,6 @@ final class Sessions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'account_holder' => 'nested',
-            'expand' => 'nested',
-            'filters' => 'nested',
-            'limits' => 'nested',
-            'manual_entry' => 'nested',
-            'permissions' => 'nested',
-            'prefetch' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +48,10 @@ final class Sessions extends \StripeSDK\Client
      *
      * <p>To launch the Financial Connections authorization flow, create a <code>Session</code>. The session’s <code>client_secret</code> can be used to launch the flow using Stripe.js.</p>
      */
-    public function post(\StripeSDK\Requests\V1\FinancialConnections\Sessions\Post $payload): \StripeSDK\DTOs\FinancialConnections\Session|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\FinancialConnections\Sessions\Post $body): \StripeSDK\DTOs\FinancialConnections\Session|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\FinancialConnections\Session|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -103,9 +94,6 @@ final class Sessions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -114,10 +102,10 @@ final class Sessions extends \StripeSDK\Client
      *
      * <p>Retrieves the details of a Financial Connections <code>Session</code></p>
      */
-    public function getBySession(string $session, ?\StripeSDK\GetParams\V1\FinancialConnections\Sessions\BySession $params = null): \StripeSDK\DTOs\FinancialConnections\Session|\StripeSDK\DTOs\Error|null
+    public function getBySession(string $session, \StripeSDK\Bodies\Form\V1\FinancialConnections\Sessions\BySession\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\FinancialConnections\Sessions\BySession\Get $query = null): \StripeSDK\DTOs\FinancialConnections\Session|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\FinancialConnections\Session|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SESSION), path: ['session' => $session], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SESSION), path: ['session' => $session], body: $body, query: $query);
         return $result;
     }
 }

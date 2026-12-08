@@ -12,9 +12,9 @@ final class Meters extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieve a list of billing meters.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Billing\Meters $params = null): \StripeSDK\Responses\V1\Billing\Meters\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Billing\Meters\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\Meters\Get $query = null): \StripeSDK\Responses\V1\Billing\Meters\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Meters::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Meters::class)->get($body, $query);
     }
 
     /** POST /v1/billing/meters [operationId: PostBillingMeters] */
@@ -23,9 +23,9 @@ final class Meters extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a billing meter.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Billing\Meters\Post $payload): \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Billing\Meters\Post $body): \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Meters::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Meters::class)->post($body);
     }
 
     /** GET /v1/billing/meters/{id} [operationId: GetBillingMetersId] */
@@ -34,9 +34,9 @@ final class Meters extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a billing meter given an ID.</p>
      */
-    public static function getById(string $id, ?\StripeSDK\GetParams\V1\Billing\Meters\ById $params = null): \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\Billing\Meters\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\Meters\ById\Get $query = null): \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Meters::class)->getById($id, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Meters::class)->getById($id, $body, $query);
     }
 
     /** POST /v1/billing/meters/{id} [operationId: PostBillingMetersId] */
@@ -45,8 +45,8 @@ final class Meters extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates a billing meter.</p>
      */
-    public static function postById(string $id, ?\StripeSDK\Requests\V1\Billing\Meters\ById\Post $payload = null): \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null
+    public static function postById(string $id, \StripeSDK\Bodies\Form\V1\Billing\Meters\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Billing\Meter|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Meters::class)->postById($id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Billing\Meters::class)->postById($id, $body);
     }
 }

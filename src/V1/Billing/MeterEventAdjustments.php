@@ -12,8 +12,8 @@ final class MeterEventAdjustments extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a billing meter event adjustment.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Billing\MeterEventAdjustments\Post $payload): \StripeSDK\DTOs\Billing\MeterEventAdjustment|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Billing\MeterEventAdjustments\Post $body): \StripeSDK\DTOs\Billing\MeterEventAdjustment|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Billing\MeterEventAdjustments::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Billing\MeterEventAdjustments::class)->post($body);
     }
 }

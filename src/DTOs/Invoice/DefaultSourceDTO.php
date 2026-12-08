@@ -99,4 +99,13 @@ final class DefaultSourceDTO extends \SDKGenerator\Runtime\AnyOf
             ],
         ],
     ];
+    protected const array MAP = [
+        'object' => [
+            'object' => [
+                'bank_account' => 'StripeSDK\\DTOs\\BankAccount',
+                'card' => 'StripeSDK\\DTOs\\Card',
+                'source' => 'StripeSDK\\DTOs\\Source',
+            ],
+        ],
+    ];
 }

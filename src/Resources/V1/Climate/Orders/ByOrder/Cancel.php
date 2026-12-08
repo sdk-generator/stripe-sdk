@@ -46,9 +46,6 @@ final class Cancel extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -59,10 +56,10 @@ final class Cancel extends \StripeSDK\Client
      * might cancel reservations if suppliers fail to deliver. If Frontier cancels the reservation, Stripe
      * provides 90 days advance notice and refunds the <code>amount_total</code>.</p>
      */
-    public function post(string $order, ?\StripeSDK\Requests\V1\Climate\Orders\ByOrder\Cancel\Post $payload = null): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
+    public function post(string $order, \StripeSDK\Bodies\Form\V1\Climate\Orders\ByOrder\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['order' => $order], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['order' => $order], body: $body);
         return $result;
     }
 }

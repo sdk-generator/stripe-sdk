@@ -46,10 +46,6 @@ final class ProcessSetupIntent extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'process_config' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +53,10 @@ final class ProcessSetupIntent extends \StripeSDK\Client
      *
      * <p>Initiates a SetupIntent flow on a Reader. See <a href="/docs/terminal/features/saving-payment-details/save-directly">Save directly without charging</a> for more details.</p>
      */
-    public function post(string $reader, \StripeSDK\Requests\V1\Terminal\Readers\ByReader\ProcessSetupIntent\Post $payload): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
+    public function post(string $reader, \StripeSDK\Bodies\Form\V1\Terminal\Readers\ByReader\ProcessSetupIntent\Post $body): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['reader' => $reader], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['reader' => $reader], body: $body);
         return $result;
     }
 }

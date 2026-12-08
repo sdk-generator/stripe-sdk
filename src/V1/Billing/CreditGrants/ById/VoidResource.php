@@ -12,8 +12,8 @@ final class VoidResource extends \StripeSDK\StripeAPISDK
      *
      * <p>Voids a credit grant.</p>
      */
-    public static function post(string $id, ?\StripeSDK\Requests\V1\Billing\CreditGrants\ById\VoidResource\Post $payload = null): \StripeSDK\DTOs\Billing\CreditGrant|\StripeSDK\DTOs\Error|null
+    public static function post(string $id, \StripeSDK\Bodies\Form\V1\Billing\CreditGrants\ById\VoidResource\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Billing\CreditGrant|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Billing\CreditGrants\ById\VoidResource::class)->post($id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Billing\CreditGrants\ById\VoidResource::class)->post($id, $body);
     }
 }

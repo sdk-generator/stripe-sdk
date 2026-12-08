@@ -41,9 +41,6 @@ final class Refunds extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -53,10 +50,10 @@ final class Refunds extends \StripeSDK\Client
      *
      * <p>You can optionally refund only part of a charge.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\Terminal\Refunds\Post $payload = null): \StripeSDK\DTOs\Terminal\Refund|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Terminal\Refunds\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Terminal\Refund|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Terminal\Refund|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

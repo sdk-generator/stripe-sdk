@@ -12,9 +12,9 @@ final class Requests extends \StripeSDK\StripeAPISDK
      *
      * <p>Lists all ForwardingRequest objects.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Forwarding\Requests $params = null): \StripeSDK\Responses\V1\Forwarding\Requests\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Forwarding\Requests\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Forwarding\Requests\Get $query = null): \StripeSDK\Responses\V1\Forwarding\Requests\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Forwarding\Requests::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Forwarding\Requests::class)->get($body, $query);
     }
 
     /** POST /v1/forwarding/requests [operationId: PostForwardingRequests] */
@@ -23,9 +23,9 @@ final class Requests extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a ForwardingRequest object.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Forwarding\Requests\Post $payload): \StripeSDK\DTOs\Forwarding\Request|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Forwarding\Requests\Post $body): \StripeSDK\DTOs\Forwarding\Request|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Forwarding\Requests::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Forwarding\Requests::class)->post($body);
     }
 
     /** GET /v1/forwarding/requests/{id} [operationId: GetForwardingRequestsId] */
@@ -34,8 +34,8 @@ final class Requests extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a ForwardingRequest object.</p>
      */
-    public static function getById(string $id, ?\StripeSDK\GetParams\V1\Forwarding\Requests\ById $params = null): \StripeSDK\DTOs\Forwarding\Request|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\Forwarding\Requests\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Forwarding\Requests\ById\Get $query = null): \StripeSDK\DTOs\Forwarding\Request|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Forwarding\Requests::class)->getById($id, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Forwarding\Requests::class)->getById($id, $body, $query);
     }
 }

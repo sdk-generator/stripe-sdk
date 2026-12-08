@@ -12,8 +12,8 @@ final class Mandates extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a Mandate object.</p>
      */
-    public static function getByMandate(string $mandate, ?\StripeSDK\GetParams\V1\Mandates\ByMandate $params = null): \StripeSDK\DTOs\Mandate|\StripeSDK\DTOs\Error|null
+    public static function getByMandate(string $mandate, \StripeSDK\Bodies\Form\V1\Mandates\ByMandate\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Mandates\ByMandate\Get $query = null): \StripeSDK\DTOs\Mandate|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Mandates::class)->getByMandate($mandate, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Mandates::class)->getByMandate($mandate, $body, $query);
     }
 }

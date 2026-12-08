@@ -46,10 +46,6 @@ final class SetReaderDisplay extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'cart' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +53,10 @@ final class SetReaderDisplay extends \StripeSDK\Client
      *
      * <p>Sets the reader display to show <a href="/docs/terminal/features/display">cart details</a>.</p>
      */
-    public function post(string $reader, \StripeSDK\Requests\V1\Terminal\Readers\ByReader\SetReaderDisplay\Post $payload): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
+    public function post(string $reader, \StripeSDK\Bodies\Form\V1\Terminal\Readers\ByReader\SetReaderDisplay\Post $body): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['reader' => $reader], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['reader' => $reader], body: $body);
         return $result;
     }
 }

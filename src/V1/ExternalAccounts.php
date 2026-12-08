@@ -19,8 +19,8 @@ final class ExternalAccounts extends \StripeSDK\StripeAPISDK
      * <p>You can re-enable a disabled bank account by performing an update call without providing any
      * arguments or changes.</p>
      */
-    public static function postById(string $id, ?\StripeSDK\Requests\V1\ExternalAccounts\ById\Post $payload = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public static function postById(string $id, \StripeSDK\Bodies\Form\V1\ExternalAccounts\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ExternalAccounts::class)->postById($id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\ExternalAccounts::class)->postById($id, $body);
     }
 }

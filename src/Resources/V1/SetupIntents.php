@@ -40,10 +40,6 @@ final class SetupIntents extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class SetupIntents extends \StripeSDK\Client
      *
      * <p>Returns a list of SetupIntents.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\SetupIntents $params = null): \StripeSDK\Responses\V1\SetupIntents\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\SetupIntents\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SetupIntents\Get $query = null): \StripeSDK\Responses\V1\SetupIntents\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\SetupIntents\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,18 +90,6 @@ final class SetupIntents extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'allowed_payment_method_types' => 'nested',
-            'automatic_payment_methods' => 'nested',
-            'excluded_payment_method_types' => 'nested',
-            'expand' => 'nested',
-            'flow_directions' => 'nested',
-            'mandate_data' => 'nested',
-            'metadata' => 'deepObject',
-            'payment_method_data' => 'nested',
-            'payment_method_options' => 'nested',
-            'single_use' => 'nested',
-        ],
     ];
 
     /**
@@ -116,10 +100,10 @@ final class SetupIntents extends \StripeSDK\Client
      * <p>After you create the SetupIntent, attach a payment method and <a href="/docs/api/setup_intents/confirm">confirm</a>
      * it to collect any required permissions to charge the payment method later.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\SetupIntents\Post $payload = null): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\SetupIntents\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -162,9 +146,6 @@ final class SetupIntents extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -177,10 +158,10 @@ final class SetupIntents extends \StripeSDK\Client
      *
      * <p>When retrieved with a publishable key, only a subset of properties will be returned. Please refer to the <a href="#setup_intent_object">SetupIntent</a> object reference for more details.</p>
      */
-    public function getByIntent(string $intent, ?\StripeSDK\GetParams\V1\SetupIntents\ByIntent $params = null): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
+    public function getByIntent(string $intent, \StripeSDK\Bodies\Form\V1\SetupIntents\ByIntent\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SetupIntents\ByIntent\Get $query = null): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_INTENT), path: ['intent' => $intent], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_INTENT), path: ['intent' => $intent], body: $body, query: $query);
         return $result;
     }
 
@@ -224,15 +205,6 @@ final class SetupIntents extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'allowed_payment_method_types' => 'nested',
-            'excluded_payment_method_types' => 'nested',
-            'expand' => 'nested',
-            'flow_directions' => 'nested',
-            'metadata' => 'nested',
-            'payment_method_data' => 'nested',
-            'payment_method_options' => 'nested',
-        ],
     ];
 
     /**
@@ -240,10 +212,10 @@ final class SetupIntents extends \StripeSDK\Client
      *
      * <p>Updates a SetupIntent object.</p>
      */
-    public function postByIntent(string $intent, ?\StripeSDK\Requests\V1\SetupIntents\ByIntent\Post $payload = null): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
+    public function postByIntent(string $intent, \StripeSDK\Bodies\Form\V1\SetupIntents\ByIntent\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_INTENT), path: ['intent' => $intent], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_INTENT), path: ['intent' => $intent], body: $body);
         return $result;
     }
 }

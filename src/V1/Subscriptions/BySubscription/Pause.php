@@ -12,8 +12,8 @@ final class Pause extends \StripeSDK\StripeAPISDK
      *
      * <p>Pauses a subscription by transitioning it to the paused status. A paused subscription does not generate invoices and will not advance to new billing periods. The subscription can be resumed later using the resume endpoint. Cannot pause subscriptions with attached schedules.</p>
      */
-    public static function post(string $subscription, ?\StripeSDK\Requests\V1\Subscriptions\BySubscription\Pause\Post $payload = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public static function post(string $subscription, \StripeSDK\Bodies\Form\V1\Subscriptions\BySubscription\Pause\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions\BySubscription\Pause::class)->post($subscription, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions\BySubscription\Pause::class)->post($subscription, $body);
     }
 }

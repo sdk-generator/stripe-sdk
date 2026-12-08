@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\Accounts\Post\Settings;
+
+/**
+ * bacs_debit_payments_specs
+ */
+final class DebitPaymentsDTO extends \SDKGenerator\Runtime\DTO
+{
+    public string $display_name;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'display_name' => is_string($value) ? $this->display_name = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
+}

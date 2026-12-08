@@ -12,9 +12,9 @@ final class InvoicePayments extends \StripeSDK\StripeAPISDK
      *
      * <p>When retrieving an invoice, there is an includable payments property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of payments.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\InvoicePayments $params = null): \StripeSDK\Responses\V1\InvoicePayments\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\InvoicePayments\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\InvoicePayments\Get $query = null): \StripeSDK\Responses\V1\InvoicePayments\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\InvoicePayments::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\InvoicePayments::class)->get($body, $query);
     }
 
     /** GET /v1/invoice_payments/{invoice_payment} [operationId: GetInvoicePaymentsInvoicePayment] */
@@ -23,8 +23,8 @@ final class InvoicePayments extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the invoice payment with the given ID.</p>
      */
-    public static function getByInvoicePayment(string $invoice_payment, ?\StripeSDK\GetParams\V1\InvoicePayments\ByInvoicePayment $params = null): \StripeSDK\DTOs\Invoice\Payment|\StripeSDK\DTOs\Error|null
+    public static function getByInvoicePayment(string $invoice_payment, \StripeSDK\Bodies\Form\V1\InvoicePayments\ByInvoicePayment\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\InvoicePayments\ByInvoicePayment\Get $query = null): \StripeSDK\DTOs\Invoice\Payment|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\InvoicePayments::class)->getByInvoicePayment($invoice_payment, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\InvoicePayments::class)->getByInvoicePayment($invoice_payment, $body, $query);
     }
 }

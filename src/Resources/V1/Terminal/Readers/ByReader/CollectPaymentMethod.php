@@ -46,10 +46,6 @@ final class CollectPaymentMethod extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'collect_config' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +53,10 @@ final class CollectPaymentMethod extends \StripeSDK\Client
      *
      * <p>Initiates a payment flow on a Reader and updates the PaymentIntent with card details before manual confirmation. See <a href="/docs/terminal/payments/collect-card-payment?terminal-sdk-platform=server-driven&process=inspect#collect-a-paymentmethod">Collecting a Payment method</a> for more details.</p>
      */
-    public function post(string $reader, \StripeSDK\Requests\V1\Terminal\Readers\ByReader\CollectPaymentMethod\Post $payload): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
+    public function post(string $reader, \StripeSDK\Bodies\Form\V1\Terminal\Readers\ByReader\CollectPaymentMethod\Post $body): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['reader' => $reader], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['reader' => $reader], body: $body);
         return $result;
     }
 }

@@ -41,15 +41,6 @@ final class Sources extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'mandate' => 'nested',
-            'metadata' => 'deepObject',
-            'owner' => 'nested',
-            'receiver' => 'nested',
-            'redirect' => 'nested',
-            'source_order' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +48,10 @@ final class Sources extends \StripeSDK\Client
      *
      * <p>Creates a new source object.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\Sources\Post $payload = null): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Sources\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -103,9 +94,6 @@ final class Sources extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -114,10 +102,10 @@ final class Sources extends \StripeSDK\Client
      *
      * <p>Retrieves an existing source object. Supply the unique source ID from a source creation request and Stripe will return the corresponding up-to-date source object information.</p>
      */
-    public function getBySource(string $source, ?\StripeSDK\GetParams\V1\Sources\BySource $params = null): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
+    public function getBySource(string $source, \StripeSDK\Bodies\Form\V1\Sources\BySource\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Sources\BySource\Get $query = null): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SOURCE), path: ['source' => $source], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SOURCE), path: ['source' => $source], body: $body, query: $query);
         return $result;
     }
 
@@ -161,13 +149,6 @@ final class Sources extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'mandate' => 'nested',
-            'metadata' => 'nested',
-            'owner' => 'nested',
-            'source_order' => 'nested',
-        ],
     ];
 
     /**
@@ -177,10 +158,10 @@ final class Sources extends \StripeSDK\Client
      *
      * <p>This request accepts the <code>metadata</code> and <code>owner</code> as arguments. It is also possible to update type specific information for selected payment methods. Please refer to our <a href="/docs/sources">payment method guides</a> for more detail.</p>
      */
-    public function postBySource(string $source, ?\StripeSDK\Requests\V1\Sources\BySource\Post $payload = null): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
+    public function postBySource(string $source, \StripeSDK\Bodies\Form\V1\Sources\BySource\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_SOURCE), path: ['source' => $source], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_SOURCE), path: ['source' => $source], body: $body);
         return $result;
     }
 }

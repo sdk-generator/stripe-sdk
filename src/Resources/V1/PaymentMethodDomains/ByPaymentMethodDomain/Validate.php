@@ -46,9 +46,6 @@ final class Validate extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -61,10 +58,10 @@ final class Validate extends \StripeSDK\Client
      *
      * <p>Related guides: <a href="/docs/payments/payment-methods/pmd-registration">Payment method domains</a>.</p>
      */
-    public function post(string $payment_method_domain, ?\StripeSDK\Requests\V1\PaymentMethodDomains\ByPaymentMethodDomain\Validate\Post $payload = null): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
+    public function post(string $payment_method_domain, \StripeSDK\Bodies\Form\V1\PaymentMethodDomains\ByPaymentMethodDomain\Validate\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['payment_method_domain' => $payment_method_domain], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['payment_method_domain' => $payment_method_domain], body: $body);
         return $result;
     }
 }

@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\Issuing\Cardholders\ByCardholder\Post;
+
+/** @extends \SDKGenerator\Runtime\Map<string> */
+final class ByCardholderMetadataMap extends \SDKGenerator\Runtime\Map
+{
+    protected const string VALUE_TYPE = 'string';
+    protected const bool VALUE_NULLABLE = false;
+}

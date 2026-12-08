@@ -46,9 +46,6 @@ final class Disconnect extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class Disconnect extends \StripeSDK\Client
      *
      * <p>Disables your access to a Financial Connections <code>Account</code>. You will no longer be able to access data associated with the account (e.g. balances, transactions).</p>
      */
-    public function post(string $account, ?\StripeSDK\Requests\V1\LinkedAccounts\ByAccount\Disconnect\Post $payload = null): \StripeSDK\DTOs\FinancialConnections\Account|\StripeSDK\DTOs\Error|null
+    public function post(string $account, \StripeSDK\Bodies\Form\V1\LinkedAccounts\ByAccount\Disconnect\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\FinancialConnections\Account|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\FinancialConnections\Account|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['account' => $account], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['account' => $account], body: $body);
         return $result;
     }
 }

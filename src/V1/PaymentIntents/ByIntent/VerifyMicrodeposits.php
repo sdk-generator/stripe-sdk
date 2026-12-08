@@ -12,8 +12,8 @@ final class VerifyMicrodeposits extends \StripeSDK\StripeAPISDK
      *
      * <p>Verifies microdeposits on a PaymentIntent object.</p>
      */
-    public static function post(string $intent, ?\StripeSDK\Requests\V1\PaymentIntents\ByIntent\VerifyMicrodeposits\Post $payload = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public static function post(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\VerifyMicrodeposits\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents\ByIntent\VerifyMicrodeposits::class)->post($intent, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents\ByIntent\VerifyMicrodeposits::class)->post($intent, $body);
     }
 }

@@ -46,10 +46,6 @@ final class ConfirmPaymentIntent extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'confirm_config' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +53,10 @@ final class ConfirmPaymentIntent extends \StripeSDK\Client
      *
      * <p>Finalizes a payment on a Reader. See <a href="/docs/terminal/payments/collect-card-payment?terminal-sdk-platform=server-driven&process=inspect#confirm-the-paymentintent">Confirming a Payment</a> for more details.</p>
      */
-    public function post(string $reader, \StripeSDK\Requests\V1\Terminal\Readers\ByReader\ConfirmPaymentIntent\Post $payload): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
+    public function post(string $reader, \StripeSDK\Bodies\Form\V1\Terminal\Readers\ByReader\ConfirmPaymentIntent\Post $body): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['reader' => $reader], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['reader' => $reader], body: $body);
         return $result;
     }
 }

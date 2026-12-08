@@ -40,9 +40,6 @@ final class BalanceSettings extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +49,10 @@ final class BalanceSettings extends \StripeSDK\Client
      * <p>Retrieves balance settings for a given connected account.
      *  Related guide: <a href="/connect/authentication">Making API calls for connected accounts</a></p>
      */
-    public function get(?\StripeSDK\GetParams\V1\BalanceSettings $params = null): \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\BalanceSettings\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\BalanceSettings\Get $query = null): \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,10 +91,6 @@ final class BalanceSettings extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'payments' => 'nested',
-        ],
     ];
 
     /**
@@ -106,10 +99,10 @@ final class BalanceSettings extends \StripeSDK\Client
      * <p>Updates balance settings for a given connected account.
      *  Related guide: <a href="/connect/authentication">Making API calls for connected accounts</a></p>
      */
-    public function post(?\StripeSDK\Requests\V1\BalanceSettings\Post $payload = null): \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\BalanceSettings\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

@@ -12,8 +12,8 @@ final class Increment extends \StripeSDK\StripeAPISDK
      *
      * <p>Increment a test-mode Authorization.</p>
      */
-    public static function post(string $authorization, \StripeSDK\Requests\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Increment\Post $payload): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
+    public static function post(string $authorization, \StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Increment\Post $body): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Increment::class)->post($authorization, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Increment::class)->post($authorization, $body);
     }
 }

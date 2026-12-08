@@ -12,8 +12,8 @@ final class FundCashBalance extends \StripeSDK\StripeAPISDK
      *
      * <p>Create an incoming testmode bank transfer</p>
      */
-    public static function post(string $customer, \StripeSDK\Requests\V1\TestHelpers\Customers\ByCustomer\FundCashBalance\Post $payload): \StripeSDK\DTOs\Customer\CashBalanceTransaction|\StripeSDK\DTOs\Error|null
+    public static function post(string $customer, \StripeSDK\Bodies\Form\V1\TestHelpers\Customers\ByCustomer\FundCashBalance\Post $body): \StripeSDK\DTOs\Customer\CashBalanceTransaction|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Customers\ByCustomer\FundCashBalance::class)->post($customer, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Customers\ByCustomer\FundCashBalance::class)->post($customer, $body);
     }
 }

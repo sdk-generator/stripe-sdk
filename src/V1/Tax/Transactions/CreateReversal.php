@@ -12,8 +12,8 @@ final class CreateReversal extends \StripeSDK\StripeAPISDK
      *
      * <p>Partially or fully reverses a previously created <code>Transaction</code>.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Tax\Transactions\CreateReversal\Post $payload): \StripeSDK\DTOs\Tax\Transaction|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Tax\Transactions\CreateReversal\Post $body): \StripeSDK\DTOs\Tax\Transaction|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Transactions\CreateReversal::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Transactions\CreateReversal::class)->post($body);
     }
 }

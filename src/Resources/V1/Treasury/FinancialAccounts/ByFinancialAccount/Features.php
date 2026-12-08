@@ -45,9 +45,6 @@ final class Features extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,10 @@ final class Features extends \StripeSDK\Client
      *
      * <p>Retrieves Features information associated with the FinancialAccount.</p>
      */
-    public function get(string $financial_account, ?\StripeSDK\GetParams\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features $params = null): \StripeSDK\DTOs\Treasury\FinancialAccountFeatures|\StripeSDK\DTOs\Error|null
+    public function get(string $financial_account, \StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features\Get $query = null): \StripeSDK\DTOs\Treasury\FinancialAccountFeatures|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\FinancialAccountFeatures|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['financial_account' => $financial_account], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['financial_account' => $financial_account], body: $body, query: $query);
         return $result;
     }
 
@@ -103,16 +100,6 @@ final class Features extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'card_issuing' => 'nested',
-            'deposit_insurance' => 'nested',
-            'expand' => 'nested',
-            'financial_addresses' => 'nested',
-            'inbound_transfers' => 'nested',
-            'intra_stripe_flows' => 'nested',
-            'outbound_payments' => 'nested',
-            'outbound_transfers' => 'nested',
-        ],
     ];
 
     /**
@@ -120,10 +107,10 @@ final class Features extends \StripeSDK\Client
      *
      * <p>Updates the Features associated with a FinancialAccount.</p>
      */
-    public function post(string $financial_account, ?\StripeSDK\Requests\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features\Post $payload = null): \StripeSDK\DTOs\Treasury\FinancialAccountFeatures|\StripeSDK\DTOs\Error|null
+    public function post(string $financial_account, \StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Treasury\FinancialAccountFeatures|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\FinancialAccountFeatures|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['financial_account' => $financial_account], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['financial_account' => $financial_account], body: $body);
         return $result;
     }
 }

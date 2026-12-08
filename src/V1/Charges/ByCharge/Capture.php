@@ -12,8 +12,8 @@ final class Capture extends \StripeSDK\StripeAPISDK
      *
      * <p>This method is deprecated and will be removed soon. If your integration uses it, you need to update it to use a different payment flow, such as <a href="/docs/payments/payment-intents">the Payment Intents API</a>.</p>
      */
-    public static function post(string $charge, ?\StripeSDK\Requests\V1\Charges\ByCharge\Capture\Post $payload = null): \StripeSDK\DTOs\Charge|\StripeSDK\DTOs\Error|null
+    public static function post(string $charge, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Capture\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Charge|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Capture::class)->post($charge, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Capture::class)->post($charge, $body);
     }
 }

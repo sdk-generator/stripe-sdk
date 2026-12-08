@@ -40,10 +40,6 @@ final class Transfers extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class Transfers extends \StripeSDK\Client
      *
      * <p>Returns a list of existing transfers sent to connected accounts. The transfers are returned in sorted order, with the most recently created transfers appearing first.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Transfers $params = null): \StripeSDK\Responses\V1\Transfers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Transfers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Transfers\Get $query = null): \StripeSDK\Responses\V1\Transfers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Transfers\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,10 +90,6 @@ final class Transfers extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -105,10 +97,10 @@ final class Transfers extends \StripeSDK\Client
      *
      * <p>To send funds from your Stripe account to a connected account, you create a new transfer object. Your <a href="#balance">Stripe balance</a> must be able to cover the transfer amount, or you’ll receive an “Insufficient Funds” error.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Transfers\Post $payload): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Transfers\Post $body): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -151,9 +143,6 @@ final class Transfers extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -162,10 +151,10 @@ final class Transfers extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an existing transfer. Supply the unique transfer ID from either a transfer creation request or the transfer list, and Stripe will return the corresponding transfer information.</p>
      */
-    public function getByTransfer(string $transfer, ?\StripeSDK\GetParams\V1\Transfers\ByTransfer $params = null): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
+    public function getByTransfer(string $transfer, \StripeSDK\Bodies\Form\V1\Transfers\ByTransfer\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Transfers\ByTransfer\Get $query = null): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_TRANSFER), path: ['transfer' => $transfer], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TRANSFER), path: ['transfer' => $transfer], body: $body, query: $query);
         return $result;
     }
 
@@ -209,10 +198,6 @@ final class Transfers extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -222,10 +207,10 @@ final class Transfers extends \StripeSDK\Client
      *
      * <p>This request accepts only metadata as an argument.</p>
      */
-    public function postByTransfer(string $transfer, ?\StripeSDK\Requests\V1\Transfers\ByTransfer\Post $payload = null): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
+    public function postByTransfer(string $transfer, \StripeSDK\Bodies\Form\V1\Transfers\ByTransfer\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_TRANSFER), path: ['transfer' => $transfer], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_TRANSFER), path: ['transfer' => $transfer], body: $body);
         return $result;
     }
 }

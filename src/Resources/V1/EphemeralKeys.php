@@ -41,9 +41,6 @@ final class EphemeralKeys extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -51,10 +48,10 @@ final class EphemeralKeys extends \StripeSDK\Client
      *
      * <p>Creates a short-lived API key for a given resource.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\EphemeralKeys\Post $payload = null): \StripeSDK\DTOs\EphemeralKey|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\EphemeralKeys\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\EphemeralKey|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\EphemeralKey|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -98,9 +95,6 @@ final class EphemeralKeys extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -108,10 +102,10 @@ final class EphemeralKeys extends \StripeSDK\Client
      *
      * <p>Invalidates a short-lived API key for a given resource.</p>
      */
-    public function deleteByKey(string $key, ?\StripeSDK\Requests\V1\EphemeralKeys\ByKey\Delete $payload = null): \StripeSDK\DTOs\EphemeralKey|\StripeSDK\DTOs\Error|null
+    public function deleteByKey(string $key, \StripeSDK\Bodies\Form\V1\EphemeralKeys\ByKey\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\EphemeralKey|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\EphemeralKey|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_KEY), path: ['key' => $key], body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_KEY), path: ['key' => $key], body: $body);
         return $result;
     }
 }

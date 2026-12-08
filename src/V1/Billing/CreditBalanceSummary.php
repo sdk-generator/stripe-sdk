@@ -12,8 +12,8 @@ final class CreditBalanceSummary extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the credit balance summary for a customer.</p>
      */
-    public static function get(\StripeSDK\GetParams\V1\Billing\CreditBalanceSummary $params): \StripeSDK\DTOs\Billing\CreditBalanceSummary|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Billing\CreditBalanceSummary\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\CreditBalanceSummary\Get $query = null): \StripeSDK\DTOs\Billing\CreditBalanceSummary|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Billing\CreditBalanceSummary::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Billing\CreditBalanceSummary::class)->get($body, $query);
     }
 }

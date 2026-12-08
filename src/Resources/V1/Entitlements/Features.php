@@ -40,9 +40,6 @@ final class Features extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class Features extends \StripeSDK\Client
      *
      * <p>Retrieve a list of features</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Entitlements\Features $params = null): \StripeSDK\Responses\V1\Entitlements\Features\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Entitlements\Features\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Entitlements\Features\Get $query = null): \StripeSDK\Responses\V1\Entitlements\Features\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Entitlements\Features\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,10 +90,6 @@ final class Features extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -104,10 +97,10 @@ final class Features extends \StripeSDK\Client
      *
      * <p>Creates a feature</p>
      */
-    public function post(\StripeSDK\Requests\V1\Entitlements\Features\Post $payload): \StripeSDK\DTOs\Entitlements\Feature|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Entitlements\Features\Post $body): \StripeSDK\DTOs\Entitlements\Feature|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Entitlements\Feature|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -150,9 +143,6 @@ final class Features extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -161,10 +151,10 @@ final class Features extends \StripeSDK\Client
      *
      * <p>Retrieves a feature</p>
      */
-    public function getById(string $id, ?\StripeSDK\GetParams\V1\Entitlements\Features\ById $params = null): \StripeSDK\DTOs\Entitlements\Feature|\StripeSDK\DTOs\Error|null
+    public function getById(string $id, \StripeSDK\Bodies\Form\V1\Entitlements\Features\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Entitlements\Features\ById\Get $query = null): \StripeSDK\DTOs\Entitlements\Feature|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Entitlements\Feature|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], body: $body, query: $query);
         return $result;
     }
 
@@ -208,10 +198,6 @@ final class Features extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -219,10 +205,10 @@ final class Features extends \StripeSDK\Client
      *
      * <p>Update a feature’s metadata or permanently deactivate it.</p>
      */
-    public function postById(string $id, ?\StripeSDK\Requests\V1\Entitlements\Features\ById\Post $payload = null): \StripeSDK\DTOs\Entitlements\Feature|\StripeSDK\DTOs\Error|null
+    public function postById(string $id, \StripeSDK\Bodies\Form\V1\Entitlements\Features\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Entitlements\Feature|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Entitlements\Feature|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

@@ -12,8 +12,8 @@ final class Reject extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates the <code>status</code> of the specified testmode personalization design object to <code>rejected</code>.</p>
      */
-    public static function post(string $personalization_design, \StripeSDK\Requests\V1\TestHelpers\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Reject\Post $payload): \StripeSDK\DTOs\Issuing\PersonalizationDesign|\StripeSDK\DTOs\Error|null
+    public static function post(string $personalization_design, \StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Reject\Post $body): \StripeSDK\DTOs\Issuing\PersonalizationDesign|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Reject::class)->post($personalization_design, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Reject::class)->post($personalization_design, $body);
     }
 }

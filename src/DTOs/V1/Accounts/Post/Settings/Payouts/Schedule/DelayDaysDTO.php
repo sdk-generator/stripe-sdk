@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\Accounts\Post\Settings\Payouts\Schedule;
+
+final class DelayDaysDTO extends \SDKGenerator\Runtime\AnyOf
+{
+    protected const array TYPES = [\StripeSDK\Enums\DaysDTOVariant1Enum::class, 'int'];
+    protected const array SELECTOR = [
+        [
+            'json' => [
+                'string',
+            ],
+            'rules' => [
+                'maxLength' => 5000,
+                'enum' => [
+                    'minimum',
+                ],
+            ],
+        ],
+        [
+            'json' => [
+                'integer',
+            ],
+        ],
+    ];
+}

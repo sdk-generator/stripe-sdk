@@ -12,9 +12,9 @@ final class Refunds extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of all refunds you created. We return the refunds in sorted order, with the most recent refunds appearing first. The 10 most recent refunds are always available by default on the Charge object.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Refunds $params = null): \StripeSDK\Responses\V1\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Refunds\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Refunds\Get $query = null): \StripeSDK\Responses\V1\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Refunds::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Refunds::class)->get($body, $query);
     }
 
     /** POST /v1/refunds [operationId: PostRefunds] */
@@ -33,9 +33,9 @@ final class Refunds extends \StripeSDK\StripeAPISDK
      * This method will raise an error when called on an already-refunded charge,
      * or when trying to refund more money than is left on a charge.</p>
      */
-    public static function post(?\StripeSDK\Requests\V1\Refunds\Post $payload = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Refunds\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Refunds::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Refunds::class)->post($body);
     }
 
     /** GET /v1/refunds/{refund} [operationId: GetRefundsRefund] */
@@ -44,9 +44,9 @@ final class Refunds extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing refund.</p>
      */
-    public static function getByRefund(string $refund, ?\StripeSDK\GetParams\V1\Refunds\ByRefund $params = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public static function getByRefund(string $refund, \StripeSDK\Bodies\Form\V1\Refunds\ByRefund\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Refunds\ByRefund\Get $query = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Refunds::class)->getByRefund($refund, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Refunds::class)->getByRefund($refund, $body, $query);
     }
 
     /** POST /v1/refunds/{refund} [operationId: PostRefundsRefund] */
@@ -57,8 +57,8 @@ final class Refunds extends \StripeSDK\StripeAPISDK
      *
      * <p>This request only accepts <code>metadata</code> as an argument.</p>
      */
-    public static function postByRefund(string $refund, ?\StripeSDK\Requests\V1\Refunds\ByRefund\Post $payload = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public static function postByRefund(string $refund, \StripeSDK\Bodies\Form\V1\Refunds\ByRefund\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Refunds::class)->postByRefund($refund, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Refunds::class)->postByRefund($refund, $body);
     }
 }

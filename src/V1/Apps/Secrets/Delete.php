@@ -12,8 +12,8 @@ final class Delete extends \StripeSDK\StripeAPISDK
      *
      * <p>Deletes a secret from the secret store by name and scope.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Apps\Secrets\Delete\Post $payload): \StripeSDK\DTOs\Apps\Secret|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Apps\Secrets\Delete\Post $body): \StripeSDK\DTOs\Apps\Secret|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Secrets\Delete::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Secrets\Delete::class)->post($body);
     }
 }

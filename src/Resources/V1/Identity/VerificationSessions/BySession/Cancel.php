@@ -46,9 +46,6 @@ final class Cancel extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -58,10 +55,10 @@ final class Cancel extends \StripeSDK\Client
      *
      * <p>Once canceled, future submission attempts are disabled. This cannot be undone. <a href="/docs/identity/verification-sessions#cancel">Learn more</a>.</p>
      */
-    public function post(string $session, ?\StripeSDK\Requests\V1\Identity\VerificationSessions\BySession\Cancel\Post $payload = null): \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null
+    public function post(string $session, \StripeSDK\Bodies\Form\V1\Identity\VerificationSessions\BySession\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['session' => $session], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['session' => $session], body: $body);
         return $result;
     }
 }

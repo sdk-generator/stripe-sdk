@@ -40,11 +40,6 @@ final class InvoicePayments extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-            'payment' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -53,10 +48,10 @@ final class InvoicePayments extends \StripeSDK\Client
      *
      * <p>When retrieving an invoice, there is an includable payments property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of payments.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\InvoicePayments $params = null): \StripeSDK\Responses\V1\InvoicePayments\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\InvoicePayments\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\InvoicePayments\Get $query = null): \StripeSDK\Responses\V1\InvoicePayments\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\InvoicePayments\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -99,9 +94,6 @@ final class InvoicePayments extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -110,10 +102,10 @@ final class InvoicePayments extends \StripeSDK\Client
      *
      * <p>Retrieves the invoice payment with the given ID.</p>
      */
-    public function getByInvoicePayment(string $invoice_payment, ?\StripeSDK\GetParams\V1\InvoicePayments\ByInvoicePayment $params = null): \StripeSDK\DTOs\Invoice\Payment|\StripeSDK\DTOs\Error|null
+    public function getByInvoicePayment(string $invoice_payment, \StripeSDK\Bodies\Form\V1\InvoicePayments\ByInvoicePayment\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\InvoicePayments\ByInvoicePayment\Get $query = null): \StripeSDK\DTOs\Invoice\Payment|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Invoice\Payment|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_INVOICE_PAYMENT), path: ['invoice_payment' => $invoice_payment], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_INVOICE_PAYMENT), path: ['invoice_payment' => $invoice_payment], body: $body, query: $query);
         return $result;
     }
 }

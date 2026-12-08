@@ -12,9 +12,9 @@ final class ReportRuns extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of Report Runs, with the most recent appearing first.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Reporting\ReportRuns $params = null): \StripeSDK\Responses\V1\Reporting\ReportRuns\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Reporting\ReportRuns\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Reporting\ReportRuns\Get $query = null): \StripeSDK\Responses\V1\Reporting\ReportRuns\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Reporting\ReportRuns::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Reporting\ReportRuns::class)->get($body, $query);
     }
 
     /** POST /v1/reporting/report_runs [operationId: PostReportingReportRuns] */
@@ -23,9 +23,9 @@ final class ReportRuns extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a new object and begin running the report. (Certain report types require a <a href="https://stripe.com/docs/keys#test-live-modes">live-mode API key</a>.)</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Reporting\ReportRuns\Post $payload): \StripeSDK\DTOs\Reporting\ReportRun|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Reporting\ReportRuns\Post $body): \StripeSDK\DTOs\Reporting\ReportRun|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Reporting\ReportRuns::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Reporting\ReportRuns::class)->post($body);
     }
 
     /** GET /v1/reporting/report_runs/{report_run} [operationId: GetReportingReportRunsReportRun] */
@@ -34,8 +34,8 @@ final class ReportRuns extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing Report Run.</p>
      */
-    public static function getByReportRun(string $report_run, ?\StripeSDK\GetParams\V1\Reporting\ReportRuns\ByReportRun $params = null): \StripeSDK\DTOs\Reporting\ReportRun|\StripeSDK\DTOs\Error|null
+    public static function getByReportRun(string $report_run, \StripeSDK\Bodies\Form\V1\Reporting\ReportRuns\ByReportRun\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Reporting\ReportRuns\ByReportRun\Get $query = null): \StripeSDK\DTOs\Reporting\ReportRun|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Reporting\ReportRuns::class)->getByReportRun($report_run, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Reporting\ReportRuns::class)->getByReportRun($report_run, $body, $query);
     }
 }

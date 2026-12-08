@@ -12,8 +12,8 @@ final class ReceivedDebits extends \StripeSDK\StripeAPISDK
      *
      * <p>Use this endpoint to simulate a test mode ReceivedDebit initiated by a third party. In live mode, you can’t directly create ReceivedDebits initiated by third parties.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\TestHelpers\Treasury\ReceivedDebits\Post $payload): \StripeSDK\DTOs\Treasury\ReceivedDebit|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\TestHelpers\Treasury\ReceivedDebits\Post $body): \StripeSDK\DTOs\Treasury\ReceivedDebit|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Treasury\ReceivedDebits::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Treasury\ReceivedDebits::class)->post($body);
     }
 }

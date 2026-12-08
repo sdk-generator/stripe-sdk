@@ -12,8 +12,8 @@ final class CustomerSessions extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a Customer Session object that includes a single-use client secret that you can use on your front-end to grant client-side API access for certain customer resources.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\CustomerSessions\Post $payload): \StripeSDK\DTOs\Customer\Session|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\CustomerSessions\Post $body): \StripeSDK\DTOs\Customer\Session|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\CustomerSessions::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\CustomerSessions::class)->post($body);
     }
 }

@@ -46,9 +46,6 @@ final class MarkUncollectible extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class MarkUncollectible extends \StripeSDK\Client
      *
      * <p>Marking an invoice as uncollectible is useful for keeping track of bad debts that can be written off for accounting purposes.</p>
      */
-    public function post(string $invoice, ?\StripeSDK\Requests\V1\Invoices\ByInvoice\MarkUncollectible\Post $payload = null): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
+    public function post(string $invoice, \StripeSDK\Bodies\Form\V1\Invoices\ByInvoice\MarkUncollectible\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['invoice' => $invoice], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['invoice' => $invoice], body: $body);
         return $result;
     }
 }

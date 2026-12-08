@@ -46,15 +46,12 @@ final class Close extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
-    public function post(string $charge, ?\StripeSDK\Requests\V1\Charges\ByCharge\Dispute\Close\Post $payload = null): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
+    public function post(string $charge, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Dispute\Close\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['charge' => $charge], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['charge' => $charge], body: $body);
         return $result;
     }
 }

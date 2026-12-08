@@ -46,9 +46,6 @@ final class Redact extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -74,10 +71,10 @@ final class Redact extends \StripeSDK\Client
      *
      * <p><a href="/docs/identity/verification-sessions#redact">Learn more</a>.</p>
      */
-    public function post(string $session, ?\StripeSDK\Requests\V1\Identity\VerificationSessions\BySession\Redact\Post $payload = null): \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null
+    public function post(string $session, \StripeSDK\Bodies\Form\V1\Identity\VerificationSessions\BySession\Redact\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['session' => $session], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['session' => $session], body: $body);
         return $result;
     }
 }

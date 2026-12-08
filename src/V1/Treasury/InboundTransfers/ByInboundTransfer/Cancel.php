@@ -12,8 +12,8 @@ final class Cancel extends \StripeSDK\StripeAPISDK
      *
      * <p>Cancels an InboundTransfer.</p>
      */
-    public static function post(string $inbound_transfer, ?\StripeSDK\Requests\V1\Treasury\InboundTransfers\ByInboundTransfer\Cancel\Post $payload = null): \StripeSDK\DTOs\Treasury\InboundTransfer|\StripeSDK\DTOs\Error|null
+    public static function post(string $inbound_transfer, \StripeSDK\Bodies\Form\V1\Treasury\InboundTransfers\ByInboundTransfer\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Treasury\InboundTransfer|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\InboundTransfers\ByInboundTransfer\Cancel::class)->post($inbound_transfer, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\InboundTransfers\ByInboundTransfer\Cancel::class)->post($inbound_transfer, $body);
     }
 }

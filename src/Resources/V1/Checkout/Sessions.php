@@ -40,11 +40,6 @@ final class Sessions extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'customer_details' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -53,10 +48,10 @@ final class Sessions extends \StripeSDK\Client
      *
      * <p>Returns a list of Checkout Sessions.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Checkout\Sessions $params = null): \StripeSDK\Responses\V1\Checkout\Sessions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Checkout\Sessions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Checkout\Sessions\Get $query = null): \StripeSDK\Responses\V1\Checkout\Sessions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Checkout\Sessions\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -95,38 +90,6 @@ final class Sessions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'adaptive_pricing' => 'nested',
-            'after_expiration' => 'nested',
-            'allowed_payment_method_types' => 'nested',
-            'automatic_tax' => 'nested',
-            'branding_settings' => 'nested',
-            'consent_collection' => 'nested',
-            'custom_fields' => 'nested',
-            'custom_text' => 'nested',
-            'customer_update' => 'nested',
-            'discounts' => 'nested',
-            'excluded_payment_method_types' => 'nested',
-            'expand' => 'nested',
-            'invoice_creation' => 'nested',
-            'line_items' => 'nested',
-            'managed_payments' => 'nested',
-            'metadata' => 'deepObject',
-            'name_collection' => 'nested',
-            'optional_items' => 'nested',
-            'payment_intent_data' => 'nested',
-            'payment_method_data' => 'nested',
-            'payment_method_options' => 'nested',
-            'permissions' => 'nested',
-            'phone_number_collection' => 'nested',
-            'saved_payment_method_options' => 'nested',
-            'setup_intent_data' => 'nested',
-            'shipping_address_collection' => 'nested',
-            'shipping_options' => 'nested',
-            'subscription_data' => 'nested',
-            'tax_id_collection' => 'nested',
-            'wallet_options' => 'nested',
-        ],
     ];
 
     /**
@@ -134,10 +97,10 @@ final class Sessions extends \StripeSDK\Client
      *
      * <p>Creates a Checkout Session object.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\Checkout\Sessions\Post $payload = null): \StripeSDK\DTOs\Checkout\Session|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Checkout\Sessions\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Checkout\Session|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Checkout\Session|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -180,9 +143,6 @@ final class Sessions extends \StripeSDK\Client
                 'maxLength' => 66,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -191,10 +151,10 @@ final class Sessions extends \StripeSDK\Client
      *
      * <p>Retrieves a Checkout Session object.</p>
      */
-    public function getBySession(string $session, ?\StripeSDK\GetParams\V1\Checkout\Sessions\BySession $params = null): \StripeSDK\DTOs\Checkout\Session|\StripeSDK\DTOs\Error|null
+    public function getBySession(string $session, \StripeSDK\Bodies\Form\V1\Checkout\Sessions\BySession\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Checkout\Sessions\BySession\Get $query = null): \StripeSDK\DTOs\Checkout\Session|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Checkout\Session|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SESSION), path: ['session' => $session], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SESSION), path: ['session' => $session], body: $body, query: $query);
         return $result;
     }
 
@@ -238,13 +198,6 @@ final class Sessions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'collected_information' => 'nested',
-            'expand' => 'nested',
-            'line_items' => 'nested',
-            'metadata' => 'nested',
-            'shipping_options' => 'nested',
-        ],
     ];
 
     /**
@@ -254,10 +207,10 @@ final class Sessions extends \StripeSDK\Client
      *
      * <p>Related guide: <a href="/payments/advanced/dynamic-updates">Dynamically update a Checkout Session</a></p>
      */
-    public function postBySession(string $session, ?\StripeSDK\Requests\V1\Checkout\Sessions\BySession\Post $payload = null): \StripeSDK\DTOs\Checkout\Session|\StripeSDK\DTOs\Error|null
+    public function postBySession(string $session, \StripeSDK\Bodies\Form\V1\Checkout\Sessions\BySession\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Checkout\Session|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Checkout\Session|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_SESSION), path: ['session' => $session], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_SESSION), path: ['session' => $session], body: $body);
         return $result;
     }
 }

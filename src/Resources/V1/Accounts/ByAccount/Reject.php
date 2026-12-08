@@ -46,9 +46,6 @@ final class Reject extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -58,10 +55,10 @@ final class Reject extends \StripeSDK\Client
      *
      * <p>Only accounts where your platform is liable for negative account balances, which includes Custom and Express accounts, can be rejected.</p>
      */
-    public function post(string $account, \StripeSDK\Requests\V1\Accounts\ByAccount\Reject\Post $payload): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
+    public function post(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Reject\Post $body): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['account' => $account], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['account' => $account], body: $body);
         return $result;
     }
 }

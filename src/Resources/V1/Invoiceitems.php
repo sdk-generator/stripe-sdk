@@ -40,10 +40,6 @@ final class Invoiceitems extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class Invoiceitems extends \StripeSDK\Client
      *
      * <p>Returns a list of your invoice items. Invoice items are returned sorted by creation date, with the most recently created invoice items appearing first.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Invoiceitems $params = null): \StripeSDK\Responses\V1\Invoiceitems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Invoiceitems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Invoiceitems\Get $query = null): \StripeSDK\Responses\V1\Invoiceitems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Invoiceitems\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,16 +90,6 @@ final class Invoiceitems extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'discounts' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'nested',
-            'period' => 'nested',
-            'price_data' => 'nested',
-            'pricing' => 'nested',
-            'tax_code' => 'nested',
-            'tax_rates' => 'nested',
-        ],
     ];
 
     /**
@@ -111,10 +97,10 @@ final class Invoiceitems extends \StripeSDK\Client
      *
      * <p>Creates an item to be added to a draft invoice (up to 250 items per invoice). If no invoice is specified, the item will be on the next invoice created for the customer specified.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\Invoiceitems\Post $payload = null): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Invoiceitems\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -165,10 +151,10 @@ final class Invoiceitems extends \StripeSDK\Client
      *
      * <p>Deletes an invoice item, removing it from an invoice. Deleting invoice items is only possible when they’re not attached to invoices, or if it’s attached to a draft invoice.</p>
      */
-    public function deleteByInvoiceitem(string $invoiceitem, ?\StripeSDK\Requests\V1\Invoiceitems\ByInvoiceitem\Delete $payload = null): \StripeSDK\DTOs\Deleted\Invoiceitem|\StripeSDK\DTOs\Error|null
+    public function deleteByInvoiceitem(string $invoiceitem, \StripeSDK\Bodies\Form\V1\Invoiceitems\ByInvoiceitem\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Invoiceitem|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\Invoiceitem|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_INVOICEITEM), path: ['invoiceitem' => $invoiceitem], body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_INVOICEITEM), path: ['invoiceitem' => $invoiceitem], body: $body);
         return $result;
     }
 
@@ -211,9 +197,6 @@ final class Invoiceitems extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -222,10 +205,10 @@ final class Invoiceitems extends \StripeSDK\Client
      *
      * <p>Retrieves the invoice item with the given ID.</p>
      */
-    public function getByInvoiceitem(string $invoiceitem, ?\StripeSDK\GetParams\V1\Invoiceitems\ByInvoiceitem $params = null): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
+    public function getByInvoiceitem(string $invoiceitem, \StripeSDK\Bodies\Form\V1\Invoiceitems\ByInvoiceitem\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Invoiceitems\ByInvoiceitem\Get $query = null): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_INVOICEITEM), path: ['invoiceitem' => $invoiceitem], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_INVOICEITEM), path: ['invoiceitem' => $invoiceitem], body: $body, query: $query);
         return $result;
     }
 
@@ -269,16 +252,6 @@ final class Invoiceitems extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'discounts' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'nested',
-            'period' => 'nested',
-            'price_data' => 'nested',
-            'pricing' => 'nested',
-            'tax_code' => 'nested',
-            'tax_rates' => 'nested',
-        ],
     ];
 
     /**
@@ -286,10 +259,10 @@ final class Invoiceitems extends \StripeSDK\Client
      *
      * <p>Updates the amount or description of an invoice item on an upcoming invoice. Updating an invoice item is only possible before the invoice it’s attached to is closed.</p>
      */
-    public function postByInvoiceitem(string $invoiceitem, ?\StripeSDK\Requests\V1\Invoiceitems\ByInvoiceitem\Post $payload = null): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
+    public function postByInvoiceitem(string $invoiceitem, \StripeSDK\Bodies\Form\V1\Invoiceitems\ByInvoiceitem\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_INVOICEITEM), path: ['invoiceitem' => $invoiceitem], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_INVOICEITEM), path: ['invoiceitem' => $invoiceitem], body: $body);
         return $result;
     }
 }

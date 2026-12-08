@@ -45,9 +45,6 @@ final class Owners extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,13 @@ final class Owners extends \StripeSDK\Client
      *
      * <p>Lists all owners for a given <code>Account</code></p>
      */
-    public function get(string $account, \StripeSDK\GetParams\V1\LinkedAccounts\ByAccount\Owners $params): \StripeSDK\Responses\V1\LinkedAccounts\ByAccount\Owners\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $account, \StripeSDK\Bodies\Form\V1\LinkedAccounts\ByAccount\Owners\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\LinkedAccounts\ByAccount\Owners\Get $query = null): \StripeSDK\Responses\V1\LinkedAccounts\ByAccount\Owners\GetStatus200|\StripeSDK\DTOs\Error|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \StripeSDK\Responses\V1\LinkedAccounts\ByAccount\Owners\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['account' => $account], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['account' => $account], body: $body, query: $query);
         return $result;
     }
 }

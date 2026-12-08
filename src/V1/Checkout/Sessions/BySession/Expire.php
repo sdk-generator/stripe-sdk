@@ -14,8 +14,8 @@ final class Expire extends \StripeSDK\StripeAPISDK
      *
      * <p>After it expires, a customer can’t complete a Checkout Session and customers loading the Checkout Session see a message saying the Checkout Session is expired.</p>
      */
-    public static function post(string $session, ?\StripeSDK\Requests\V1\Checkout\Sessions\BySession\Expire\Post $payload = null): \StripeSDK\DTOs\Checkout\Session|\StripeSDK\DTOs\Error|null
+    public static function post(string $session, \StripeSDK\Bodies\Form\V1\Checkout\Sessions\BySession\Expire\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Checkout\Session|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Checkout\Sessions\BySession\Expire::class)->post($session, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Checkout\Sessions\BySession\Expire::class)->post($session, $body);
     }
 }

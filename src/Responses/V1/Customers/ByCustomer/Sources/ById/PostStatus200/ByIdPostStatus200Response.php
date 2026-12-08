@@ -86,4 +86,13 @@ final class ByIdPostStatus200Response extends \SDKGenerator\Runtime\AnyOf
             ],
         ],
     ];
+    protected const array MAP = [
+        'object' => [
+            'object' => [
+                'card' => 'StripeSDK\\DTOs\\Card',
+                'bank_account' => 'StripeSDK\\DTOs\\BankAccount',
+                'source' => 'StripeSDK\\DTOs\\Source',
+            ],
+        ],
+    ];
 }

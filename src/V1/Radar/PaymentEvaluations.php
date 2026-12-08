@@ -12,8 +12,8 @@ final class PaymentEvaluations extends \StripeSDK\StripeAPISDK
      *
      * <p>Request a Radar API fraud risk score from Stripe for a payment before sending it for external processor authorization.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Radar\PaymentEvaluations\Post $payload): \StripeSDK\DTOs\Radar\PaymentEvaluation|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Radar\PaymentEvaluations\Post $body): \StripeSDK\DTOs\Radar\PaymentEvaluation|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Radar\PaymentEvaluations::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Radar\PaymentEvaluations::class)->post($body);
     }
 }

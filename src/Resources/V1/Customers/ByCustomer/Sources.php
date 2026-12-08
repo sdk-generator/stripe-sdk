@@ -45,19 +45,16 @@ final class Sources extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
      * <p>List sources for a specified customer.</p>
      */
-    public function get(string $customer, ?\StripeSDK\GetParams\V1\Customers\ByCustomer\Sources $params = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Sources\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Sources\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['customer' => $customer], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], body: $body, query: $query);
         return $result;
     }
 
@@ -101,12 +98,6 @@ final class Sources extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'bank_account' => 'nested',
-            'card' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -118,10 +109,10 @@ final class Sources extends \StripeSDK\Client
      * However, if the owner already has a default, then it will not change.
      * To change the default, you should <a href="/api/customers/update">update the customer</a> to have a new <code>default_source</code>.</p>
      */
-    public function post(string $customer, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Sources\Post $payload = null): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
+    public function post(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Sources\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['customer' => $customer], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['customer' => $customer], body: $body);
         return $result;
     }
 
@@ -165,9 +156,6 @@ final class Sources extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -175,10 +163,10 @@ final class Sources extends \StripeSDK\Client
      *
      * <p>Delete a specified source for a given customer.</p>
      */
-    public function deleteById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Sources\ById\Delete $payload = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\ById\DeleteStatus200\ByIdDeleteStatus200Response|\StripeSDK\DTOs\Error|null
+    public function deleteById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Sources\ById\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\ById\DeleteStatus200\ByIdDeleteStatus200Response|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\ById\DeleteStatus200\ByIdDeleteStatus200Response|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: $identifier, body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, body: $body);
         return $result;
     }
 
@@ -224,19 +212,16 @@ final class Sources extends \StripeSDK\Client
                 'maxLength' => 500,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
      * <p>Retrieve a specified source for a given customer.</p>
      */
-    public function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, ?\StripeSDK\GetParams\V1\Customers\ByCustomer\Sources\ById $params = null): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
+    public function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Sources\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Sources\ById\Get $query = null): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, body: $body, query: $query);
         return $result;
     }
 
@@ -283,11 +268,6 @@ final class Sources extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-            'owner' => 'nested',
-        ],
     ];
 
     /**
@@ -295,10 +275,10 @@ final class Sources extends \StripeSDK\Client
      *
      * <p>Update a specified source for a given customer.</p>
      */
-    public function postById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Sources\ById\Post $payload = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\ById\PostStatus200\ByIdPostStatus200Response|\StripeSDK\DTOs\Error|null
+    public function postById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Sources\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\ById\PostStatus200\ByIdPostStatus200Response|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\ById\PostStatus200\ByIdPostStatus200Response|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_ID), path: $identifier, body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: $identifier, body: $body);
         return $result;
     }
 }

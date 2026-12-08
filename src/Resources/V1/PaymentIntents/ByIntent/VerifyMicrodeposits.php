@@ -46,10 +46,6 @@ final class VerifyMicrodeposits extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'amounts' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +53,10 @@ final class VerifyMicrodeposits extends \StripeSDK\Client
      *
      * <p>Verifies microdeposits on a PaymentIntent object.</p>
      */
-    public function post(string $intent, ?\StripeSDK\Requests\V1\PaymentIntents\ByIntent\VerifyMicrodeposits\Post $payload = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public function post(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\VerifyMicrodeposits\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['intent' => $intent], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['intent' => $intent], body: $body);
         return $result;
     }
 }

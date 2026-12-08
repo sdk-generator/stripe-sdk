@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\BalanceTransactions\Get\Query;
 
 final class QueryCreatedDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\DTOs\DTO5Variant1DTO::class, 'int'];
+    protected const array TYPES = [\StripeSDK\DTOs\QueryCreatedDTO5Variant1\DTO5Variant1DTO::class, 'int'];
     protected const array SELECTOR = [
         [
             'json' => [

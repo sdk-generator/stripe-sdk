@@ -21,8 +21,8 @@ final class AttachPayment extends \StripeSDK\StripeAPISDK
      *
      * <p>See: <a href="/docs/invoicing/partial-payments">Partial payments</a> to learn more.</p>
      */
-    public static function post(string $invoice, ?\StripeSDK\Requests\V1\Invoices\ByInvoice\AttachPayment\Post $payload = null): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
+    public static function post(string $invoice, \StripeSDK\Bodies\Form\V1\Invoices\ByInvoice\AttachPayment\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoices\ByInvoice\AttachPayment::class)->post($invoice, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoices\ByInvoice\AttachPayment::class)->post($invoice, $body);
     }
 }

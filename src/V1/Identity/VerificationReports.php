@@ -12,9 +12,9 @@ final class VerificationReports extends \StripeSDK\StripeAPISDK
      *
      * <p>List all verification reports.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Identity\VerificationReports $params = null): \StripeSDK\Responses\V1\Identity\VerificationReports\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Identity\VerificationReports\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Identity\VerificationReports\Get $query = null): \StripeSDK\Responses\V1\Identity\VerificationReports\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Identity\VerificationReports::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Identity\VerificationReports::class)->get($body, $query);
     }
 
     /** GET /v1/identity/verification_reports/{report} [operationId: GetIdentityVerificationReportsReport] */
@@ -23,8 +23,8 @@ final class VerificationReports extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves an existing VerificationReport</p>
      */
-    public static function getByReport(string $report, ?\StripeSDK\GetParams\V1\Identity\VerificationReports\ByReport $params = null): \StripeSDK\DTOs\Identity\VerificationReport|\StripeSDK\DTOs\Error|null
+    public static function getByReport(string $report, \StripeSDK\Bodies\Form\V1\Identity\VerificationReports\ByReport\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Identity\VerificationReports\ByReport\Get $query = null): \StripeSDK\DTOs\Identity\VerificationReport|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Identity\VerificationReports::class)->getByReport($report, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Identity\VerificationReports::class)->getByReport($report, $body, $query);
     }
 }

@@ -40,9 +40,6 @@ final class TestClocks extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class TestClocks extends \StripeSDK\Client
      *
      * <p>Returns a list of your test clocks.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\TestHelpers\TestClocks $params = null): \StripeSDK\Responses\V1\TestHelpers\TestClocks\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\TestHelpers\TestClocks\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TestHelpers\TestClocks\Get $query = null): \StripeSDK\Responses\V1\TestHelpers\TestClocks\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\TestHelpers\TestClocks\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,9 +90,6 @@ final class TestClocks extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -103,10 +97,10 @@ final class TestClocks extends \StripeSDK\Client
      *
      * <p>Creates a new test clock that can be attached to new customers and quotes.</p>
      */
-    public function post(\StripeSDK\Requests\V1\TestHelpers\TestClocks\Post $payload): \StripeSDK\DTOs\TestHelpers\TestClock|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\TestHelpers\TestClocks\Post $body): \StripeSDK\DTOs\TestHelpers\TestClock|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\TestHelpers\TestClock|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -157,10 +151,10 @@ final class TestClocks extends \StripeSDK\Client
      *
      * <p>Deletes a test clock.</p>
      */
-    public function deleteByTestClock(string $test_clock, ?\StripeSDK\Requests\V1\TestHelpers\TestClocks\ByTestClock\Delete $payload = null): \StripeSDK\DTOs\DeletedTestHelpers\TestClock|\StripeSDK\DTOs\Error|null
+    public function deleteByTestClock(string $test_clock, \StripeSDK\Bodies\Form\V1\TestHelpers\TestClocks\ByTestClock\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\DeletedTestHelpers\TestClock|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\DeletedTestHelpers\TestClock|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_TEST_CLOCK), path: ['test_clock' => $test_clock], body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_TEST_CLOCK), path: ['test_clock' => $test_clock], body: $body);
         return $result;
     }
 
@@ -203,9 +197,6 @@ final class TestClocks extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -214,10 +205,10 @@ final class TestClocks extends \StripeSDK\Client
      *
      * <p>Retrieves a test clock.</p>
      */
-    public function getByTestClock(string $test_clock, ?\StripeSDK\GetParams\V1\TestHelpers\TestClocks\ByTestClock $params = null): \StripeSDK\DTOs\TestHelpers\TestClock|\StripeSDK\DTOs\Error|null
+    public function getByTestClock(string $test_clock, \StripeSDK\Bodies\Form\V1\TestHelpers\TestClocks\ByTestClock\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TestHelpers\TestClocks\ByTestClock\Get $query = null): \StripeSDK\DTOs\TestHelpers\TestClock|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\TestHelpers\TestClock|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_TEST_CLOCK), path: ['test_clock' => $test_clock], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TEST_CLOCK), path: ['test_clock' => $test_clock], body: $body, query: $query);
         return $result;
     }
 }

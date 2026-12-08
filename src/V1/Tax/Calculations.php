@@ -12,9 +12,9 @@ final class Calculations extends \StripeSDK\StripeAPISDK
      *
      * <p>Calculates tax based on the input and returns a Tax <code>Calculation</code> object.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Tax\Calculations\Post $payload): \StripeSDK\DTOs\Tax\Calculation|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Tax\Calculations\Post $body): \StripeSDK\DTOs\Tax\Calculation|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Calculations::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Calculations::class)->post($body);
     }
 
     /** GET /v1/tax/calculations/{calculation} [operationId: GetTaxCalculationsCalculation] */
@@ -23,8 +23,8 @@ final class Calculations extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a Tax <code>Calculation</code> object, if the calculation hasn’t expired.</p>
      */
-    public static function getByCalculation(string $calculation, ?\StripeSDK\GetParams\V1\Tax\Calculations\ByCalculation $params = null): \StripeSDK\DTOs\Tax\Calculation|\StripeSDK\DTOs\Error|null
+    public static function getByCalculation(string $calculation, \StripeSDK\Bodies\Form\V1\Tax\Calculations\ByCalculation\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Calculations\ByCalculation\Get $query = null): \StripeSDK\DTOs\Tax\Calculation|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Calculations::class)->getByCalculation($calculation, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Calculations::class)->getByCalculation($calculation, $body, $query);
     }
 }

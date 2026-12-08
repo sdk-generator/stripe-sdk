@@ -40,10 +40,6 @@ final class Plans extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class Plans extends \StripeSDK\Client
      *
      * <p>Returns a list of your plans.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Plans $params = null): \StripeSDK\Responses\V1\Plans\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Plans\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Plans\Get $query = null): \StripeSDK\Responses\V1\Plans\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Plans\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,13 +90,6 @@ final class Plans extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-            'product' => 'nested',
-            'tiers' => 'nested',
-            'transform_usage' => 'nested',
-        ],
     ];
 
     /**
@@ -108,10 +97,10 @@ final class Plans extends \StripeSDK\Client
      *
      * <p>You can now model subscriptions more flexibly using the <a href="#prices">Prices API</a>. It replaces the Plans API and is backwards compatible to simplify your migration.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Plans\Post $payload): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Plans\Post $body): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -162,10 +151,10 @@ final class Plans extends \StripeSDK\Client
      *
      * <p>Deleting plans means new subscribers can’t be added. Existing subscribers aren’t affected.</p>
      */
-    public function deleteByPlan(string $plan, ?\StripeSDK\Requests\V1\Plans\ByPlan\Delete $payload = null): \StripeSDK\DTOs\Deleted\Plan|\StripeSDK\DTOs\Error|null
+    public function deleteByPlan(string $plan, \StripeSDK\Bodies\Form\V1\Plans\ByPlan\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Plan|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\Plan|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_PLAN), path: ['plan' => $plan], body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_PLAN), path: ['plan' => $plan], body: $body);
         return $result;
     }
 
@@ -208,9 +197,6 @@ final class Plans extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -219,10 +205,10 @@ final class Plans extends \StripeSDK\Client
      *
      * <p>Retrieves the plan with the given ID.</p>
      */
-    public function getByPlan(string $plan, ?\StripeSDK\GetParams\V1\Plans\ByPlan $params = null): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
+    public function getByPlan(string $plan, \StripeSDK\Bodies\Form\V1\Plans\ByPlan\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Plans\ByPlan\Get $query = null): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_PLAN), path: ['plan' => $plan], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PLAN), path: ['plan' => $plan], body: $body, query: $query);
         return $result;
     }
 
@@ -266,10 +252,6 @@ final class Plans extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -277,10 +259,10 @@ final class Plans extends \StripeSDK\Client
      *
      * <p>Updates the specified plan by setting the values of the parameters passed. Any parameters not provided are left unchanged. By design, you cannot change a plan’s ID, amount, currency, or billing cycle.</p>
      */
-    public function postByPlan(string $plan, ?\StripeSDK\Requests\V1\Plans\ByPlan\Post $payload = null): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
+    public function postByPlan(string $plan, \StripeSDK\Bodies\Form\V1\Plans\ByPlan\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_PLAN), path: ['plan' => $plan], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_PLAN), path: ['plan' => $plan], body: $body);
         return $result;
     }
 }

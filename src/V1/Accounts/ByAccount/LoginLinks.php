@@ -14,8 +14,8 @@ final class LoginLinks extends \StripeSDK\StripeAPISDK
      *
      * <p><strong>You can only create login links for accounts that use the <a href="/connect/express-dashboard">Express Dashboard</a> and are connected to your platform</strong>.</p>
      */
-    public static function post(string $account, ?\StripeSDK\Requests\V1\Accounts\ByAccount\LoginLinks\Post $payload = null): \StripeSDK\DTOs\LoginLink|\StripeSDK\DTOs\Error|null
+    public static function post(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\LoginLinks\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\LoginLink|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\LoginLinks::class)->post($account, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\LoginLinks::class)->post($account, $body);
     }
 }

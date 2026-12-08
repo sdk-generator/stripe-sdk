@@ -41,17 +41,6 @@ final class CreatePreview extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'automatic_tax' => 'nested',
-            'customer_details' => 'nested',
-            'discounts' => 'nested',
-            'expand' => 'nested',
-            'invoice_items' => 'nested',
-            'issuer' => 'nested',
-            'on_behalf_of' => 'nested',
-            'schedule_details' => 'nested',
-            'subscription_details' => 'nested',
-        ],
     ];
 
     /**
@@ -67,10 +56,10 @@ final class CreatePreview extends \StripeSDK\Client
      *
      * <p>Note: Currency conversion calculations use the latest exchange rates. Exchange rates may vary between the time of the preview and the time of the actual invoice creation. <a href="https://docs.stripe.com/currencies/conversions">Learn more</a></p>
      */
-    public function post(?\StripeSDK\Requests\V1\Invoices\CreatePreview\Post $payload = null): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Invoices\CreatePreview\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

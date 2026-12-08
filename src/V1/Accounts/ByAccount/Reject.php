@@ -14,8 +14,8 @@ final class Reject extends \StripeSDK\StripeAPISDK
      *
      * <p>Only accounts where your platform is liable for negative account balances, which includes Custom and Express accounts, can be rejected.</p>
      */
-    public static function post(string $account, \StripeSDK\Requests\V1\Accounts\ByAccount\Reject\Post $payload): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
+    public static function post(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Reject\Post $body): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\Reject::class)->post($account, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\Reject::class)->post($account, $body);
     }
 }

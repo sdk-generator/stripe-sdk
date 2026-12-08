@@ -40,9 +40,6 @@ final class Alerts extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class Alerts extends \StripeSDK\Client
      *
      * <p>Lists billing active and inactive alerts</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Billing\Alerts $params = null): \StripeSDK\Responses\V1\Billing\Alerts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Billing\Alerts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\Alerts\Get $query = null): \StripeSDK\Responses\V1\Billing\Alerts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Billing\Alerts\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,10 +90,6 @@ final class Alerts extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'usage_threshold' => 'nested',
-        ],
     ];
 
     /**
@@ -104,10 +97,10 @@ final class Alerts extends \StripeSDK\Client
      *
      * <p>Creates a billing alert</p>
      */
-    public function post(\StripeSDK\Requests\V1\Billing\Alerts\Post $payload): \StripeSDK\DTOs\Billing\Alert|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Billing\Alerts\Post $body): \StripeSDK\DTOs\Billing\Alert|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\Alert|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -150,9 +143,6 @@ final class Alerts extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -161,10 +151,10 @@ final class Alerts extends \StripeSDK\Client
      *
      * <p>Retrieves a billing alert given an ID</p>
      */
-    public function getById(string $id, ?\StripeSDK\GetParams\V1\Billing\Alerts\ById $params = null): \StripeSDK\DTOs\Billing\Alert|\StripeSDK\DTOs\Error|null
+    public function getById(string $id, \StripeSDK\Bodies\Form\V1\Billing\Alerts\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\Alerts\ById\Get $query = null): \StripeSDK\DTOs\Billing\Alert|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Billing\Alert|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], body: $body, query: $query);
         return $result;
     }
 }

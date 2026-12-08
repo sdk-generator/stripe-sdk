@@ -12,8 +12,8 @@ final class SetReaderDisplay extends \StripeSDK\StripeAPISDK
      *
      * <p>Sets the reader display to show <a href="/docs/terminal/features/display">cart details</a>.</p>
      */
-    public static function post(string $reader, \StripeSDK\Requests\V1\Terminal\Readers\ByReader\SetReaderDisplay\Post $payload): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
+    public static function post(string $reader, \StripeSDK\Bodies\Form\V1\Terminal\Readers\ByReader\SetReaderDisplay\Post $body): \StripeSDK\DTOs\Terminal\Reader|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers\ByReader\SetReaderDisplay::class)->post($reader, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers\ByReader\SetReaderDisplay::class)->post($reader, $body);
     }
 }

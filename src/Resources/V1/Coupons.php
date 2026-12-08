@@ -40,10 +40,6 @@ final class Coupons extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class Coupons extends \StripeSDK\Client
      *
      * <p>Returns a list of your coupons.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Coupons $params = null): \StripeSDK\Responses\V1\Coupons\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Coupons\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Coupons\Get $query = null): \StripeSDK\Responses\V1\Coupons\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Coupons\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,12 +90,6 @@ final class Coupons extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'applies_to' => 'nested',
-            'currency_options' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -109,10 +99,10 @@ final class Coupons extends \StripeSDK\Client
      *
      * <p>A coupon has either a <code>percent_off</code> or an <code>amount_off</code> and <code>currency</code>. If you set an <code>amount_off</code>, that amount will be subtracted from any invoice’s subtotal. For example, an invoice with a subtotal of <currency>100</currency> will have a final total of <currency>0</currency> if a coupon with an <code>amount_off</code> of <amount>200</amount> is applied to it and an invoice with a subtotal of <currency>300</currency> will have a final total of <currency>100</currency> if a coupon with an <code>amount_off</code> of <amount>200</amount> is applied to it.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\Coupons\Post $payload = null): \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Coupons\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -163,10 +153,10 @@ final class Coupons extends \StripeSDK\Client
      *
      * <p>You can delete coupons via the <a href="https://dashboard.stripe.com/coupons">coupon management</a> page of the Stripe dashboard. However, deleting a coupon does not affect any customers who have already applied the coupon; it means that new customers can’t redeem the coupon. You can also delete coupons via the API.</p>
      */
-    public function deleteByCoupon(string $coupon, ?\StripeSDK\Requests\V1\Coupons\ByCoupon\Delete $payload = null): \StripeSDK\DTOs\Deleted\Coupon|\StripeSDK\DTOs\Error|null
+    public function deleteByCoupon(string $coupon, \StripeSDK\Bodies\Form\V1\Coupons\ByCoupon\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Coupon|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\Coupon|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_COUPON), path: ['coupon' => $coupon], body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_COUPON), path: ['coupon' => $coupon], body: $body);
         return $result;
     }
 
@@ -209,9 +199,6 @@ final class Coupons extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -220,10 +207,10 @@ final class Coupons extends \StripeSDK\Client
      *
      * <p>Retrieves the coupon with the given ID.</p>
      */
-    public function getByCoupon(string $coupon, ?\StripeSDK\GetParams\V1\Coupons\ByCoupon $params = null): \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null
+    public function getByCoupon(string $coupon, \StripeSDK\Bodies\Form\V1\Coupons\ByCoupon\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Coupons\ByCoupon\Get $query = null): \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_COUPON), path: ['coupon' => $coupon], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_COUPON), path: ['coupon' => $coupon], body: $body, query: $query);
         return $result;
     }
 
@@ -267,11 +254,6 @@ final class Coupons extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'currency_options' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -279,10 +261,10 @@ final class Coupons extends \StripeSDK\Client
      *
      * <p>Updates the metadata of a coupon. Other coupon details (currency, duration, amount_off) are, by design, not editable.</p>
      */
-    public function postByCoupon(string $coupon, ?\StripeSDK\Requests\V1\Coupons\ByCoupon\Post $payload = null): \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null
+    public function postByCoupon(string $coupon, \StripeSDK\Bodies\Form\V1\Coupons\ByCoupon\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_COUPON), path: ['coupon' => $coupon], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_COUPON), path: ['coupon' => $coupon], body: $body);
         return $result;
     }
 }

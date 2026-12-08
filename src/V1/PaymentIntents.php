@@ -12,9 +12,9 @@ final class PaymentIntents extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of PaymentIntents.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\PaymentIntents $params = null): \StripeSDK\Responses\V1\PaymentIntents\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\PaymentIntents\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentIntents\Get $query = null): \StripeSDK\Responses\V1\PaymentIntents\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents::class)->get($body, $query);
     }
 
     /** POST /v1/payment_intents [operationId: PostPaymentIntents] */
@@ -32,9 +32,9 @@ final class PaymentIntents extends \StripeSDK\StripeAPISDK
      * available in the <a href="/docs/api/payment_intents/confirm">confirm API</a> when you supply
      * <code>confirm=true</code>.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\PaymentIntents\Post $payload): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\PaymentIntents\Post $body): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents::class)->post($body);
     }
 
     /** GET /v1/payment_intents/{intent} [operationId: GetPaymentIntentsIntent] */
@@ -47,9 +47,9 @@ final class PaymentIntents extends \StripeSDK\StripeAPISDK
      *
      * <p>If you retrieve a PaymentIntent with a publishable key, it only returns a subset of properties. Refer to the <a href="/api/payment_intents/object">payment intent</a> object reference for more details.</p>
      */
-    public static function getByIntent(string $intent, ?\StripeSDK\GetParams\V1\PaymentIntents\ByIntent $params = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public static function getByIntent(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentIntents\ByIntent\Get $query = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents::class)->getByIntent($intent, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents::class)->getByIntent($intent, $body, $query);
     }
 
     /** POST /v1/payment_intents/{intent} [operationId: PostPaymentIntentsIntent] */
@@ -64,8 +64,8 @@ final class PaymentIntents extends \StripeSDK\StripeAPISDK
      * update and confirm at the same time, we recommend updating properties through
      * the <a href="/docs/api/payment_intents/confirm">confirm API</a> instead.</p>
      */
-    public static function postByIntent(string $intent, ?\StripeSDK\Requests\V1\PaymentIntents\ByIntent\Post $payload = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public static function postByIntent(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents::class)->postByIntent($intent, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents::class)->postByIntent($intent, $body);
     }
 }

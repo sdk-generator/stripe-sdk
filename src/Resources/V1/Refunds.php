@@ -40,10 +40,6 @@ final class Refunds extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'created' => 'nested',
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +48,10 @@ final class Refunds extends \StripeSDK\Client
      *
      * <p>Returns a list of all refunds you created. We return the refunds in sorted order, with the most recent refunds appearing first. The 10 most recent refunds are always available by default on the Charge object.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Refunds $params = null): \StripeSDK\Responses\V1\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Refunds\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Refunds\Get $query = null): \StripeSDK\Responses\V1\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -94,10 +90,6 @@ final class Refunds extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -115,10 +107,10 @@ final class Refunds extends \StripeSDK\Client
      * This method will raise an error when called on an already-refunded charge,
      * or when trying to refund more money than is left on a charge.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\Refunds\Post $payload = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Refunds\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -156,9 +148,6 @@ final class Refunds extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -167,10 +156,10 @@ final class Refunds extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an existing refund.</p>
      */
-    public function getByRefund(string $refund, ?\StripeSDK\GetParams\V1\Refunds\ByRefund $params = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public function getByRefund(string $refund, \StripeSDK\Bodies\Form\V1\Refunds\ByRefund\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Refunds\ByRefund\Get $query = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_REFUND), path: ['refund' => $refund], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_REFUND), path: ['refund' => $refund], body: $body, query: $query);
         return $result;
     }
 
@@ -209,10 +198,6 @@ final class Refunds extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -222,10 +207,10 @@ final class Refunds extends \StripeSDK\Client
      *
      * <p>This request only accepts <code>metadata</code> as an argument.</p>
      */
-    public function postByRefund(string $refund, ?\StripeSDK\Requests\V1\Refunds\ByRefund\Post $payload = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public function postByRefund(string $refund, \StripeSDK\Bodies\Form\V1\Refunds\ByRefund\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_REFUND), path: ['refund' => $refund], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_REFUND), path: ['refund' => $refund], body: $body);
         return $result;
     }
 }

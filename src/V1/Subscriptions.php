@@ -12,9 +12,9 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      *
      * <p>By default, returns a list of subscriptions that have not been canceled. In order to list canceled subscriptions, specify <code>status=canceled</code>.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Subscriptions $params = null): \StripeSDK\Responses\V1\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Subscriptions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Subscriptions\Get $query = null): \StripeSDK\Responses\V1\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->get($body, $query);
     }
 
     /** POST /v1/subscriptions [operationId: PostSubscriptions] */
@@ -29,9 +29,9 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      * <p>To start subscriptions where the first invoice always begins in a <code>draft</code> status, use <a href="/docs/billing/subscriptions/subscription-schedules#managing">subscription schedules</a> instead.
      * Schedules provide the flexibility to model more complex billing configurations that change over time.</p>
      */
-    public static function post(?\StripeSDK\Requests\V1\Subscriptions\Post $payload = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Subscriptions\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->post($body);
     }
 
     /** DELETE /v1/subscriptions/{subscription_exposed_id} [operationId: DeleteSubscriptionsSubscriptionExposedId] */
@@ -44,9 +44,9 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      *
      * <p>By default, upon subscription cancellation, Stripe stops automatic collection of all finalized invoices for the customer. This is intended to prevent unexpected payment attempts after the customer has canceled a subscription. However, you can resume automatic collection of the invoices manually after subscription cancellation to have us proceed. Or, you could check for unpaid invoices before allowing the customer to cancel the subscription at all.</p>
      */
-    public static function deleteBySubscriptionExposedId(string $subscription_exposed_id, ?\StripeSDK\Requests\V1\Subscriptions\BySubscriptionExposedId\Delete $payload = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public static function deleteBySubscriptionExposedId(string $subscription_exposed_id, \StripeSDK\Bodies\Form\V1\Subscriptions\BySubscriptionExposedId\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->deleteBySubscriptionExposedId($subscription_exposed_id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->deleteBySubscriptionExposedId($subscription_exposed_id, $body);
     }
 
     /** GET /v1/subscriptions/{subscription_exposed_id} [operationId: GetSubscriptionsSubscriptionExposedId] */
@@ -55,9 +55,9 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the subscription with the given ID.</p>
      */
-    public static function getBySubscriptionExposedId(string $subscription_exposed_id, ?\StripeSDK\GetParams\V1\Subscriptions\BySubscriptionExposedId $params = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public static function getBySubscriptionExposedId(string $subscription_exposed_id, \StripeSDK\Bodies\Form\V1\Subscriptions\BySubscriptionExposedId\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Subscriptions\BySubscriptionExposedId\Get $query = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->getBySubscriptionExposedId($subscription_exposed_id, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->getBySubscriptionExposedId($subscription_exposed_id, $body, $query);
     }
 
     /** POST /v1/subscriptions/{subscription_exposed_id} [operationId: PostSubscriptionsSubscriptionExposedId] */
@@ -86,8 +86,8 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      *
      * <p>Updating the quantity on a subscription many times in an hour may result in <a href="/docs/rate-limits">rate limiting</a>. If you need to bill for a frequently changing quantity, consider integrating <a href="/docs/billing/subscriptions/usage-based">usage-based billing</a> instead.</p>
      */
-    public static function postBySubscriptionExposedId(string $subscription_exposed_id, ?\StripeSDK\Requests\V1\Subscriptions\BySubscriptionExposedId\Post $payload = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public static function postBySubscriptionExposedId(string $subscription_exposed_id, \StripeSDK\Bodies\Form\V1\Subscriptions\BySubscriptionExposedId\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->postBySubscriptionExposedId($subscription_exposed_id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->postBySubscriptionExposedId($subscription_exposed_id, $body);
     }
 }

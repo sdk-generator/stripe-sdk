@@ -40,9 +40,6 @@ final class CreditReversals extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,13 @@ final class CreditReversals extends \StripeSDK\Client
      *
      * <p>Returns a list of CreditReversals.</p>
      */
-    public function get(\StripeSDK\GetParams\V1\Treasury\CreditReversals $params): \StripeSDK\Responses\V1\Treasury\CreditReversals\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Treasury\CreditReversals\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\CreditReversals\Get $query = null): \StripeSDK\Responses\V1\Treasury\CreditReversals\GetStatus200|\StripeSDK\DTOs\Error|null
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \StripeSDK\Responses\V1\Treasury\CreditReversals\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,10 +93,6 @@ final class CreditReversals extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -104,10 +100,10 @@ final class CreditReversals extends \StripeSDK\Client
      *
      * <p>Reverses a ReceivedCredit and creates a CreditReversal object.</p>
      */
-    public function post(\StripeSDK\Requests\V1\Treasury\CreditReversals\Post $payload): \StripeSDK\DTOs\Treasury\CreditReversal|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Treasury\CreditReversals\Post $body): \StripeSDK\DTOs\Treasury\CreditReversal|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\CreditReversal|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -150,9 +146,6 @@ final class CreditReversals extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -161,10 +154,10 @@ final class CreditReversals extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an existing CreditReversal by passing the unique CreditReversal ID from either the CreditReversal creation request or CreditReversal list</p>
      */
-    public function getByCreditReversal(string $credit_reversal, ?\StripeSDK\GetParams\V1\Treasury\CreditReversals\ByCreditReversal $params = null): \StripeSDK\DTOs\Treasury\CreditReversal|\StripeSDK\DTOs\Error|null
+    public function getByCreditReversal(string $credit_reversal, \StripeSDK\Bodies\Form\V1\Treasury\CreditReversals\ByCreditReversal\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\CreditReversals\ByCreditReversal\Get $query = null): \StripeSDK\DTOs\Treasury\CreditReversal|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\CreditReversal|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CREDIT_REVERSAL), path: ['credit_reversal' => $credit_reversal], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CREDIT_REVERSAL), path: ['credit_reversal' => $credit_reversal], body: $body, query: $query);
         return $result;
     }
 }

@@ -46,10 +46,6 @@ final class Reverse extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -59,10 +55,10 @@ final class Reverse extends \StripeSDK\Client
      *
      * <p>By requesting a reversal through <code>/v1/payouts/:id/reverse</code>, you confirm that the authorized signatory of the selected bank account authorizes the debit on the bank account and that no other authorization is required.</p>
      */
-    public function post(string $payout, ?\StripeSDK\Requests\V1\Payouts\ByPayout\Reverse\Post $payload = null): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
+    public function post(string $payout, \StripeSDK\Bodies\Form\V1\Payouts\ByPayout\Reverse\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['payout' => $payout], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['payout' => $payout], body: $body);
         return $result;
     }
 }

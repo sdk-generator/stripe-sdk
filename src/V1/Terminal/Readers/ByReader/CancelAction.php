@@ -12,8 +12,8 @@ final class CancelAction extends \StripeSDK\StripeAPISDK
      *
      * <p>Cancels the current reader action. See <a href="/docs/terminal/payments/collect-card-payment?terminal-sdk-platform=server-driven#programmatic-cancellation">Programmatic Cancellation</a> for more details.</p>
      */
-    public static function post(string $reader, ?\StripeSDK\Requests\V1\Terminal\Readers\ByReader\CancelAction\Post $payload = null): \StripeSDK\Responses\V1\Terminal\Readers\ByReader\CancelAction\PostStatus200\CancelActionPostStatus200Response|\StripeSDK\DTOs\Error|null
+    public static function post(string $reader, \StripeSDK\Bodies\Form\V1\Terminal\Readers\ByReader\CancelAction\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\Responses\V1\Terminal\Readers\ByReader\CancelAction\PostStatus200\CancelActionPostStatus200Response|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers\ByReader\CancelAction::class)->post($reader, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Readers\ByReader\CancelAction::class)->post($reader, $body);
     }
 }

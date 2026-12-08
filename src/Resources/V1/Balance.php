@@ -40,9 +40,6 @@ final class Balance extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -52,10 +49,10 @@ final class Balance extends \StripeSDK\Client
      * <p>Retrieves the current account balance, based on the authentication that was used to make the request.
      *  For a sample request, see <a href="/docs/connect/account-balances#accounting-for-negative-balances">Accounting for negative balances</a>.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Balance $params = null): \StripeSDK\DTOs\Balance|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Balance\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Balance\Get $query = null): \StripeSDK\DTOs\Balance|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Balance|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 }

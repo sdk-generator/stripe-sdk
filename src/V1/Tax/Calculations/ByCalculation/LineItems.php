@@ -12,8 +12,8 @@ final class LineItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the line items of a tax calculation as a collection, if the calculation hasn’t expired.</p>
      */
-    public static function get(string $calculation, ?\StripeSDK\GetParams\V1\Tax\Calculations\ByCalculation\LineItems $params = null): \StripeSDK\Responses\V1\Tax\Calculations\ByCalculation\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $calculation, \StripeSDK\Bodies\Form\V1\Tax\Calculations\ByCalculation\LineItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Calculations\ByCalculation\LineItems\Get $query = null): \StripeSDK\Responses\V1\Tax\Calculations\ByCalculation\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Calculations\ByCalculation\LineItems::class)->get($calculation, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Calculations\ByCalculation\LineItems::class)->get($calculation, $body, $query);
     }
 }

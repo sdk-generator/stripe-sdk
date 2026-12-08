@@ -17,8 +17,8 @@ final class Validate extends \StripeSDK\StripeAPISDK
      *
      * <p>Related guides: <a href="/docs/payments/payment-methods/pmd-registration">Payment method domains</a>.</p>
      */
-    public static function post(string $payment_method_domain, ?\StripeSDK\Requests\V1\PaymentMethodDomains\ByPaymentMethodDomain\Validate\Post $payload = null): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
+    public static function post(string $payment_method_domain, \StripeSDK\Bodies\Form\V1\PaymentMethodDomains\ByPaymentMethodDomain\Validate\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains\ByPaymentMethodDomain\Validate::class)->post($payment_method_domain, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains\ByPaymentMethodDomain\Validate::class)->post($payment_method_domain, $body);
     }
 }

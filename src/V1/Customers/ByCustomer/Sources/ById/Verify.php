@@ -12,8 +12,8 @@ final class Verify extends \StripeSDK\StripeAPISDK
      *
      * <p>Verify a specified bank account for a given customer.</p>
      */
-    public static function post(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById\Verify $identifier, ?\StripeSDK\Requests\V1\Customers\ByCustomer\Sources\ById\Verify\Post $payload = null): \StripeSDK\DTOs\BankAccount|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById\Verify $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Sources\ById\Verify\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\BankAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources\ById\Verify::class)->post($identifier, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources\ById\Verify::class)->post($identifier, $body);
     }
 }

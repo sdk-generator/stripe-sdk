@@ -12,8 +12,8 @@ final class Uninstall extends \StripeSDK\StripeAPISDK
      *
      * <p>Uninstalls an app from the account that installed it.</p>
      */
-    public static function post(string $id, ?\StripeSDK\Requests\V1\Apps\Installs\ById\Uninstall\Post $payload = null): \StripeSDK\DTOs\Apps\Install|\StripeSDK\DTOs\Error|null
+    public static function post(string $id, \StripeSDK\Bodies\Form\V1\Apps\Installs\ById\Uninstall\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Apps\Install|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Installs\ById\Uninstall::class)->post($id, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Installs\ById\Uninstall::class)->post($id, $body);
     }
 }

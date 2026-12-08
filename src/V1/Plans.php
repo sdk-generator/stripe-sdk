@@ -12,9 +12,9 @@ final class Plans extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your plans.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Plans $params = null): \StripeSDK\Responses\V1\Plans\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Plans\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Plans\Get $query = null): \StripeSDK\Responses\V1\Plans\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->get($body, $query);
     }
 
     /** POST /v1/plans [operationId: PostPlans] */
@@ -23,9 +23,9 @@ final class Plans extends \StripeSDK\StripeAPISDK
      *
      * <p>You can now model subscriptions more flexibly using the <a href="#prices">Prices API</a>. It replaces the Plans API and is backwards compatible to simplify your migration.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Plans\Post $payload): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Plans\Post $body): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->post($body);
     }
 
     /** DELETE /v1/plans/{plan} [operationId: DeletePlansPlan] */
@@ -34,9 +34,9 @@ final class Plans extends \StripeSDK\StripeAPISDK
      *
      * <p>Deleting plans means new subscribers can’t be added. Existing subscribers aren’t affected.</p>
      */
-    public static function deleteByPlan(string $plan, ?\StripeSDK\Requests\V1\Plans\ByPlan\Delete $payload = null): \StripeSDK\DTOs\Deleted\Plan|\StripeSDK\DTOs\Error|null
+    public static function deleteByPlan(string $plan, \StripeSDK\Bodies\Form\V1\Plans\ByPlan\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Plan|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->deleteByPlan($plan, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->deleteByPlan($plan, $body);
     }
 
     /** GET /v1/plans/{plan} [operationId: GetPlansPlan] */
@@ -45,9 +45,9 @@ final class Plans extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the plan with the given ID.</p>
      */
-    public static function getByPlan(string $plan, ?\StripeSDK\GetParams\V1\Plans\ByPlan $params = null): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
+    public static function getByPlan(string $plan, \StripeSDK\Bodies\Form\V1\Plans\ByPlan\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Plans\ByPlan\Get $query = null): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->getByPlan($plan, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->getByPlan($plan, $body, $query);
     }
 
     /** POST /v1/plans/{plan} [operationId: PostPlansPlan] */
@@ -56,8 +56,8 @@ final class Plans extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates the specified plan by setting the values of the parameters passed. Any parameters not provided are left unchanged. By design, you cannot change a plan’s ID, amount, currency, or billing cycle.</p>
      */
-    public static function postByPlan(string $plan, ?\StripeSDK\Requests\V1\Plans\ByPlan\Post $payload = null): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
+    public static function postByPlan(string $plan, \StripeSDK\Bodies\Form\V1\Plans\ByPlan\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->postByPlan($plan, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->postByPlan($plan, $body);
     }
 }

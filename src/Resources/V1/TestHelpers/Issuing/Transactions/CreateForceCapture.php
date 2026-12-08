@@ -41,11 +41,6 @@ final class CreateForceCapture extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'merchant_data' => 'nested',
-            'purchase_details' => 'nested',
-        ],
     ];
 
     /**
@@ -53,10 +48,10 @@ final class CreateForceCapture extends \StripeSDK\Client
      *
      * <p>Allows the user to capture an arbitrary amount, also known as a forced capture.</p>
      */
-    public function post(\StripeSDK\Requests\V1\TestHelpers\Issuing\Transactions\CreateForceCapture\Post $payload): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\Transactions\CreateForceCapture\Post $body): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

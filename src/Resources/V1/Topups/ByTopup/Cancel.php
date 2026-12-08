@@ -46,9 +46,6 @@ final class Cancel extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class Cancel extends \StripeSDK\Client
      *
      * <p>Cancels a top-up. Only pending top-ups can be canceled.</p>
      */
-    public function post(string $topup, ?\StripeSDK\Requests\V1\Topups\ByTopup\Cancel\Post $payload = null): \StripeSDK\DTOs\Topup|\StripeSDK\DTOs\Error|null
+    public function post(string $topup, \StripeSDK\Bodies\Form\V1\Topups\ByTopup\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Topup|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Topup|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['topup' => $topup], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['topup' => $topup], body: $body);
         return $result;
     }
 }

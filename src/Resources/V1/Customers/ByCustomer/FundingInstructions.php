@@ -46,10 +46,6 @@ final class FundingInstructions extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'bank_transfer' => 'nested',
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -59,10 +55,10 @@ final class FundingInstructions extends \StripeSDK\Client
      * funding instructions will be created. If funding instructions have already been created for a given customer, the same
      * funding instructions will be retrieved. In other words, we will return the same funding instructions each time.</p>
      */
-    public function post(string $customer, \StripeSDK\Requests\V1\Customers\ByCustomer\FundingInstructions\Post $payload): \StripeSDK\DTOs\FundingInstructions|\StripeSDK\DTOs\Error|null
+    public function post(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\FundingInstructions\Post $body): \StripeSDK\DTOs\FundingInstructions|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\FundingInstructions|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['customer' => $customer], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['customer' => $customer], body: $body);
         return $result;
     }
 }

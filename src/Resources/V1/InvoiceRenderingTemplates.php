@@ -40,9 +40,6 @@ final class InvoiceRenderingTemplates extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class InvoiceRenderingTemplates extends \StripeSDK\Client
      *
      * <p>List all templates, ordered by creation date, with the most recently created template appearing first.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\InvoiceRenderingTemplates $params = null): \StripeSDK\Responses\V1\InvoiceRenderingTemplates\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\InvoiceRenderingTemplates\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\InvoiceRenderingTemplates\Get $query = null): \StripeSDK\Responses\V1\InvoiceRenderingTemplates\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\InvoiceRenderingTemplates\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -97,9 +94,6 @@ final class InvoiceRenderingTemplates extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -108,10 +102,10 @@ final class InvoiceRenderingTemplates extends \StripeSDK\Client
      *
      * <p>Retrieves an invoice rendering template with the given ID. It by default returns the latest version of the template. Optionally, specify a version to see previous versions.</p>
      */
-    public function getByTemplate(string $template, ?\StripeSDK\GetParams\V1\InvoiceRenderingTemplates\ByTemplate $params = null): \StripeSDK\DTOs\Invoice\RenderingTemplate|\StripeSDK\DTOs\Error|null
+    public function getByTemplate(string $template, \StripeSDK\Bodies\Form\V1\InvoiceRenderingTemplates\ByTemplate\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\InvoiceRenderingTemplates\ByTemplate\Get $query = null): \StripeSDK\DTOs\Invoice\RenderingTemplate|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Invoice\RenderingTemplate|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_TEMPLATE), path: ['template' => $template], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TEMPLATE), path: ['template' => $template], body: $body, query: $query);
         return $result;
     }
 }

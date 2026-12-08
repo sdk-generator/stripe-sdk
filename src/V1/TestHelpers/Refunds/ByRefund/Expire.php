@@ -12,8 +12,8 @@ final class Expire extends \StripeSDK\StripeAPISDK
      *
      * <p>Expire a refund with a status of <code>requires_action</code>.</p>
      */
-    public static function post(string $refund, ?\StripeSDK\Requests\V1\TestHelpers\Refunds\ByRefund\Expire\Post $payload = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public static function post(string $refund, \StripeSDK\Bodies\Form\V1\TestHelpers\Refunds\ByRefund\Expire\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Refunds\ByRefund\Expire::class)->post($refund, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\Refunds\ByRefund\Expire::class)->post($refund, $body);
     }
 }

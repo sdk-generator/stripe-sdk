@@ -12,8 +12,8 @@ final class Refresh extends \StripeSDK\StripeAPISDK
      *
      * <p>Refreshes the data associated with a Financial Connections <code>Account</code>.</p>
      */
-    public static function post(string $account, \StripeSDK\Requests\V1\LinkedAccounts\ByAccount\Refresh\Post $payload): \StripeSDK\DTOs\FinancialConnections\Account|\StripeSDK\DTOs\Error|null
+    public static function post(string $account, \StripeSDK\Bodies\Form\V1\LinkedAccounts\ByAccount\Refresh\Post $body): \StripeSDK\DTOs\FinancialConnections\Account|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\LinkedAccounts\ByAccount\Refresh::class)->post($account, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\LinkedAccounts\ByAccount\Refresh::class)->post($account, $body);
     }
 }

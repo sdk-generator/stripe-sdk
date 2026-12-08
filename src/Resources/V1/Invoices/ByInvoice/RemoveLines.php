@@ -46,11 +46,6 @@ final class RemoveLines extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'invoice_metadata' => 'nested',
-            'lines' => 'nested',
-        ],
     ];
 
     /**
@@ -58,10 +53,10 @@ final class RemoveLines extends \StripeSDK\Client
      *
      * <p>Removes multiple line items from an invoice. This is only possible when an invoice is still a draft.</p>
      */
-    public function post(string $invoice, \StripeSDK\Requests\V1\Invoices\ByInvoice\RemoveLines\Post $payload): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
+    public function post(string $invoice, \StripeSDK\Bodies\Form\V1\Invoices\ByInvoice\RemoveLines\Post $body): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['invoice' => $invoice], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['invoice' => $invoice], body: $body);
         return $result;
     }
 }

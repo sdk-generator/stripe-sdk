@@ -40,9 +40,6 @@ final class Configurations extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Returns a list of <code>Configuration</code> objects.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\Terminal\Configurations $params = null): \StripeSDK\Responses\V1\Terminal\Configurations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\Terminal\Configurations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Terminal\Configurations\Get $query = null): \StripeSDK\Responses\V1\Terminal\Configurations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Terminal\Configurations\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -93,23 +90,6 @@ final class Configurations extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'bbpos_wisepad3' => 'nested',
-            'bbpos_wisepos_e' => 'nested',
-            'cellular' => 'nested',
-            'expand' => 'nested',
-            'offline' => 'nested',
-            'reboot_window' => 'nested',
-            'stripe_s700' => 'nested',
-            'stripe_s710' => 'nested',
-            'tipping' => 'nested',
-            'verifone_m425' => 'nested',
-            'verifone_p400' => 'nested',
-            'verifone_p630' => 'nested',
-            'verifone_ux700' => 'nested',
-            'verifone_v660p' => 'nested',
-            'wifi' => 'nested',
-        ],
     ];
 
     /**
@@ -117,10 +97,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Creates a new <code>Configuration</code> object.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\Terminal\Configurations\Post $payload = null): \StripeSDK\DTOs\Terminal\Configuration|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Terminal\Configurations\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Terminal\Configuration|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Terminal\Configuration|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -171,10 +151,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Deletes a <code>Configuration</code> object.</p>
      */
-    public function deleteByConfiguration(string $configuration, ?\StripeSDK\Requests\V1\Terminal\Configurations\ByConfiguration\Delete $payload = null): \StripeSDK\DTOs\DeletedTerminal\Configuration|\StripeSDK\DTOs\Error|null
+    public function deleteByConfiguration(string $configuration, \StripeSDK\Bodies\Form\V1\Terminal\Configurations\ByConfiguration\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\DeletedTerminal\Configuration|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\DeletedTerminal\Configuration|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_CONFIGURATION), path: ['configuration' => $configuration], body: $payload);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_CONFIGURATION), path: ['configuration' => $configuration], body: $body);
         return $result;
     }
 
@@ -217,9 +197,6 @@ final class Configurations extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -228,10 +205,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Retrieves a <code>Configuration</code> object.</p>
      */
-    public function getByConfiguration(string $configuration, ?\StripeSDK\GetParams\V1\Terminal\Configurations\ByConfiguration $params = null): \StripeSDK\Responses\V1\Terminal\Configurations\ByConfiguration\GetStatus200\ByConfigurationGetStatus200Response|\StripeSDK\DTOs\Error|null
+    public function getByConfiguration(string $configuration, \StripeSDK\Bodies\Form\V1\Terminal\Configurations\ByConfiguration\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Terminal\Configurations\ByConfiguration\Get $query = null): \StripeSDK\Responses\V1\Terminal\Configurations\ByConfiguration\GetStatus200\ByConfigurationGetStatus200Response|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Terminal\Configurations\ByConfiguration\GetStatus200\ByConfigurationGetStatus200Response|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CONFIGURATION), path: ['configuration' => $configuration], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CONFIGURATION), path: ['configuration' => $configuration], body: $body, query: $query);
         return $result;
     }
 
@@ -275,23 +252,6 @@ final class Configurations extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'bbpos_wisepad3' => 'nested',
-            'bbpos_wisepos_e' => 'nested',
-            'cellular' => 'nested',
-            'expand' => 'nested',
-            'offline' => 'nested',
-            'reboot_window' => 'nested',
-            'stripe_s700' => 'nested',
-            'stripe_s710' => 'nested',
-            'tipping' => 'nested',
-            'verifone_m425' => 'nested',
-            'verifone_p400' => 'nested',
-            'verifone_p630' => 'nested',
-            'verifone_ux700' => 'nested',
-            'verifone_v660p' => 'nested',
-            'wifi' => 'nested',
-        ],
     ];
 
     /**
@@ -299,10 +259,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Updates a new <code>Configuration</code> object.</p>
      */
-    public function postByConfiguration(string $configuration, ?\StripeSDK\Requests\V1\Terminal\Configurations\ByConfiguration\Post $payload = null): \StripeSDK\Responses\V1\Terminal\Configurations\ByConfiguration\PostStatus200\ByConfigurationPostStatus200Response|\StripeSDK\DTOs\Error|null
+    public function postByConfiguration(string $configuration, \StripeSDK\Bodies\Form\V1\Terminal\Configurations\ByConfiguration\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\Responses\V1\Terminal\Configurations\ByConfiguration\PostStatus200\ByConfigurationPostStatus200Response|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Terminal\Configurations\ByConfiguration\PostStatus200\ByConfigurationPostStatus200Response|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_CONFIGURATION), path: ['configuration' => $configuration], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_CONFIGURATION), path: ['configuration' => $configuration], body: $body);
         return $result;
     }
 }

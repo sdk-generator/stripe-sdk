@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections\V1\Accounts\ByAccount\People\ByPerson\Post\Documents\Visa;
 
-/** @extends \SDKGenerator\Runtime\TypedArray<\StripeSDK\Requests\V1\Accounts\ByAccount\People\ByPerson\Post\Documents\Visa\VisaFilesRequest> */
+/** @extends \SDKGenerator\Runtime\TypedArray<\StripeSDK\DTOs\V1\Accounts\ByAccount\People\ByPerson\Post\Documents\Visa\VisaFilesDTO> */
 final class VisaFilesCollection extends \SDKGenerator\Runtime\TypedArray
 {
-    protected string $expected_type = \StripeSDK\Requests\V1\Accounts\ByAccount\People\ByPerson\Post\Documents\Visa\VisaFilesRequest::class;
+    protected string $expected_type = \StripeSDK\DTOs\V1\Accounts\ByAccount\People\ByPerson\Post\Documents\Visa\VisaFilesDTO::class;
 }

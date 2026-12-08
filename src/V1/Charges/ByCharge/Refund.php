@@ -22,8 +22,8 @@ final class Refund extends \StripeSDK\StripeAPISDK
      * This method raises an error when it’s called on an already-refunded charge,
      * or when you attempt to refund more money than is left on a charge.</p>
      */
-    public static function post(string $charge, ?\StripeSDK\Requests\V1\Charges\ByCharge\Refund\Post $payload = null): \StripeSDK\DTOs\Charge|\StripeSDK\DTOs\Error|null
+    public static function post(string $charge, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Refund\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Charge|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Refund::class)->post($charge, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Refund::class)->post($charge, $body);
     }
 }

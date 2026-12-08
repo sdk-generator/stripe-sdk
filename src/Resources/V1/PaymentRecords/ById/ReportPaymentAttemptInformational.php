@@ -46,13 +46,6 @@ final class ReportPaymentAttemptInformational extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'customer_details' => 'nested',
-            'description' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'nested',
-            'shipping_details' => 'nested',
-        ],
     ];
 
     /**
@@ -60,10 +53,10 @@ final class ReportPaymentAttemptInformational extends \StripeSDK\Client
      *
      * <p>Report informational updates on the specified Payment Record.</p>
      */
-    public function post(string $id, ?\StripeSDK\Requests\V1\PaymentRecords\ById\ReportPaymentAttemptInformational\Post $payload = null): \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null
+    public function post(string $id, \StripeSDK\Bodies\Form\V1\PaymentRecords\ById\ReportPaymentAttemptInformational\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['id' => $id], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['id' => $id], body: $body);
         return $result;
     }
 }

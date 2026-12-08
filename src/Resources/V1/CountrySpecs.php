@@ -40,9 +40,6 @@ final class CountrySpecs extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -51,10 +48,10 @@ final class CountrySpecs extends \StripeSDK\Client
      *
      * <p>Lists all Country Spec objects available in the API.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\CountrySpecs $params = null): \StripeSDK\Responses\V1\CountrySpecs\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\CountrySpecs\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\CountrySpecs\Get $query = null): \StripeSDK\Responses\V1\CountrySpecs\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\CountrySpecs\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -97,9 +94,6 @@ final class CountrySpecs extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -108,10 +102,10 @@ final class CountrySpecs extends \StripeSDK\Client
      *
      * <p>Returns a Country Spec for a given Country code.</p>
      */
-    public function getByCountry(string $country, ?\StripeSDK\GetParams\V1\CountrySpecs\ByCountry $params = null): \StripeSDK\DTOs\CountrySpec|\StripeSDK\DTOs\Error|null
+    public function getByCountry(string $country, \StripeSDK\Bodies\Form\V1\CountrySpecs\ByCountry\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\CountrySpecs\ByCountry\Get $query = null): \StripeSDK\DTOs\CountrySpec|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\CountrySpec|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_COUNTRY), path: ['country' => $country], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_COUNTRY), path: ['country' => $country], body: $body, query: $query);
         return $result;
     }
 }

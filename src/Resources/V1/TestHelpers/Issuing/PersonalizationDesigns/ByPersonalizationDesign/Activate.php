@@ -46,9 +46,6 @@ final class Activate extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class Activate extends \StripeSDK\Client
      *
      * <p>Updates the <code>status</code> of the specified testmode personalization design object to <code>active</code>.</p>
      */
-    public function post(string $personalization_design, ?\StripeSDK\Requests\V1\TestHelpers\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Activate\Post $payload = null): \StripeSDK\DTOs\Issuing\PersonalizationDesign|\StripeSDK\DTOs\Error|null
+    public function post(string $personalization_design, \StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Activate\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Issuing\PersonalizationDesign|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\PersonalizationDesign|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['personalization_design' => $personalization_design], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['personalization_design' => $personalization_design], body: $body);
         return $result;
     }
 }

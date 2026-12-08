@@ -45,4 +45,12 @@ final class AnyOfPaymentSource extends \SDKGenerator\Runtime\AnyOf
             ],
         ],
     ];
+    protected const array MAP = [
+        'object' => [
+            'object' => [
+                'bank_account' => 'StripeSDK\\DTOs\\Deleted\\BankAccount',
+                'card' => 'StripeSDK\\DTOs\\Deleted\\Card',
+            ],
+        ],
+    ];
 }

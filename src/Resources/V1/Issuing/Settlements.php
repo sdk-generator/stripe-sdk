@@ -45,9 +45,6 @@ final class Settlements extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,10 @@ final class Settlements extends \StripeSDK\Client
      *
      * <p>Retrieves an Issuing <code>Settlement</code> object.</p>
      */
-    public function getBySettlement(string $settlement, ?\StripeSDK\GetParams\V1\Issuing\Settlements\BySettlement $params = null): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
+    public function getBySettlement(string $settlement, \StripeSDK\Bodies\Form\V1\Issuing\Settlements\BySettlement\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Settlements\BySettlement\Get $query = null): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SETTLEMENT), path: ['settlement' => $settlement], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SETTLEMENT), path: ['settlement' => $settlement], body: $body, query: $query);
         return $result;
     }
 
@@ -103,10 +100,6 @@ final class Settlements extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'deepObject',
-        ],
     ];
 
     /**
@@ -114,10 +107,10 @@ final class Settlements extends \StripeSDK\Client
      *
      * <p>Updates the specified Issuing <code>Settlement</code> object by setting the values of the parameters passed. Any parameters not provided will be left unchanged.</p>
      */
-    public function postBySettlement(string $settlement, ?\StripeSDK\Requests\V1\Issuing\Settlements\BySettlement\Post $payload = null): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
+    public function postBySettlement(string $settlement, \StripeSDK\Bodies\Form\V1\Issuing\Settlements\BySettlement\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_SETTLEMENT), path: ['settlement' => $settlement], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_SETTLEMENT), path: ['settlement' => $settlement], body: $body);
         return $result;
     }
 }

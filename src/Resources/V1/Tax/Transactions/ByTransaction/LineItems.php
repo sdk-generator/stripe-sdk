@@ -45,9 +45,6 @@ final class LineItems extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -56,10 +53,10 @@ final class LineItems extends \StripeSDK\Client
      *
      * <p>Retrieves the line items of a committed standalone transaction as a collection.</p>
      */
-    public function get(string $transaction, ?\StripeSDK\GetParams\V1\Tax\Transactions\ByTransaction\LineItems $params = null): \StripeSDK\Responses\V1\Tax\Transactions\ByTransaction\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $transaction, \StripeSDK\Bodies\Form\V1\Tax\Transactions\ByTransaction\LineItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Transactions\ByTransaction\LineItems\Get $query = null): \StripeSDK\Responses\V1\Tax\Transactions\ByTransaction\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Tax\Transactions\ByTransaction\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['transaction' => $transaction], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['transaction' => $transaction], body: $body, query: $query);
         return $result;
     }
 }

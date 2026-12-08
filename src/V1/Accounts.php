@@ -12,9 +12,9 @@ final class Accounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of accounts connected to your platform via <a href="/docs/connect">Connect</a>. If you’re not a platform, the list is empty.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Accounts $params = null): \StripeSDK\Responses\V1\Accounts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Accounts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\Get $query = null): \StripeSDK\Responses\V1\Accounts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts::class)->get($body, $query);
     }
 
     /** POST /v1/accounts [operationId: PostAccounts] */
@@ -28,9 +28,9 @@ final class Accounts extends \StripeSDK\StripeAPISDK
      * creating the account. Connect Onboarding won’t ask for the prefilled information during account onboarding.
      * You can prefill any information on the account.</p>
      */
-    public static function post(?\StripeSDK\Requests\V1\Accounts\Post $payload = null): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Accounts\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts::class)->post($body);
     }
 
     /** DELETE /v1/accounts/{account} [operationId: DeleteAccountsAccount] */
@@ -45,9 +45,9 @@ final class Accounts extends \StripeSDK\StripeAPISDK
      *
      * <p>If you want to delete your own account, use the <a href="https://dashboard.stripe.com/settings/account">account information tab in your account settings</a> instead.</p>
      */
-    public static function deleteByAccount(string $account, ?\StripeSDK\Requests\V1\Accounts\ByAccount\Delete $payload = null): \StripeSDK\DTOs\Deleted\Account|\StripeSDK\DTOs\Error|null
+    public static function deleteByAccount(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Account|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts::class)->deleteByAccount($account, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts::class)->deleteByAccount($account, $body);
     }
 
     /** GET /v1/accounts/{account} [operationId: GetAccountsAccount] */
@@ -56,9 +56,9 @@ final class Accounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an account.</p>
      */
-    public static function getByAccount(string $account, ?\StripeSDK\GetParams\V1\Accounts\ByAccount $params = null): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
+    public static function getByAccount(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\Get $query = null): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts::class)->getByAccount($account, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts::class)->getByAccount($account, $body, $query);
     }
 
     /** POST /v1/accounts/{account} [operationId: PostAccountsAccount] */
@@ -79,8 +79,8 @@ final class Accounts extends \StripeSDK\StripeAPISDK
      * <p>To update your own account, use the <a href="https://dashboard.stripe.com/settings/account">Dashboard</a>. Refer to our
      * <a href="/docs/connect/updating-accounts">Connect</a> documentation to learn more about updating accounts.</p>
      */
-    public static function postByAccount(string $account, ?\StripeSDK\Requests\V1\Accounts\ByAccount\Post $payload = null): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
+    public static function postByAccount(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts::class)->postByAccount($account, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts::class)->postByAccount($account, $body);
     }
 }

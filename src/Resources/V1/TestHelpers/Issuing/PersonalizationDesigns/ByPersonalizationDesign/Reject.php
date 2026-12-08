@@ -46,10 +46,6 @@ final class Reject extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'rejection_reasons' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +53,10 @@ final class Reject extends \StripeSDK\Client
      *
      * <p>Updates the <code>status</code> of the specified testmode personalization design object to <code>rejected</code>.</p>
      */
-    public function post(string $personalization_design, \StripeSDK\Requests\V1\TestHelpers\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Reject\Post $payload): \StripeSDK\DTOs\Issuing\PersonalizationDesign|\StripeSDK\DTOs\Error|null
+    public function post(string $personalization_design, \StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Reject\Post $body): \StripeSDK\DTOs\Issuing\PersonalizationDesign|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\PersonalizationDesign|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['personalization_design' => $personalization_design], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['personalization_design' => $personalization_design], body: $body);
         return $result;
     }
 }

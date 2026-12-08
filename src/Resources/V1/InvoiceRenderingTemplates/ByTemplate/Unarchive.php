@@ -46,9 +46,6 @@ final class Unarchive extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-        ],
     ];
 
     /**
@@ -56,10 +53,10 @@ final class Unarchive extends \StripeSDK\Client
      *
      * <p>Unarchive an invoice rendering template so it can be used on new Stripe objects again.</p>
      */
-    public function post(string $template, ?\StripeSDK\Requests\V1\InvoiceRenderingTemplates\ByTemplate\Unarchive\Post $payload = null): \StripeSDK\DTOs\Invoice\RenderingTemplate|\StripeSDK\DTOs\Error|null
+    public function post(string $template, \StripeSDK\Bodies\Form\V1\InvoiceRenderingTemplates\ByTemplate\Unarchive\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Invoice\RenderingTemplate|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Invoice\RenderingTemplate|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['template' => $template], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['template' => $template], body: $body);
         return $result;
     }
 }

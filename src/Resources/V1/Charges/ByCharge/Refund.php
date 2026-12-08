@@ -46,10 +46,6 @@ final class Refund extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'metadata' => 'nested',
-        ],
     ];
 
     /**
@@ -67,10 +63,10 @@ final class Refund extends \StripeSDK\Client
      * This method raises an error when it’s called on an already-refunded charge,
      * or when you attempt to refund more money than is left on a charge.</p>
      */
-    public function post(string $charge, ?\StripeSDK\Requests\V1\Charges\ByCharge\Refund\Post $payload = null): \StripeSDK\DTOs\Charge|\StripeSDK\DTOs\Error|null
+    public function post(string $charge, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Refund\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Charge|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Charge|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['charge' => $charge], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['charge' => $charge], body: $body);
         return $result;
     }
 }

@@ -12,9 +12,9 @@ final class LinkedAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of Financial Connections <code>Account</code> objects.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\LinkedAccounts $params = null): \StripeSDK\Responses\V1\LinkedAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\LinkedAccounts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\LinkedAccounts\Get $query = null): \StripeSDK\Responses\V1\LinkedAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\LinkedAccounts::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\LinkedAccounts::class)->get($body, $query);
     }
 
     /** GET /v1/linked_accounts/{account} [operationId: GetLinkedAccountsAccount] */
@@ -23,8 +23,8 @@ final class LinkedAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of a Financial Connections <code>Account</code>.</p>
      */
-    public static function getByAccount(string $account, ?\StripeSDK\GetParams\V1\LinkedAccounts\ByAccount $params = null): \StripeSDK\DTOs\FinancialConnections\Account|\StripeSDK\DTOs\Error|null
+    public static function getByAccount(string $account, \StripeSDK\Bodies\Form\V1\LinkedAccounts\ByAccount\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\LinkedAccounts\ByAccount\Get $query = null): \StripeSDK\DTOs\FinancialConnections\Account|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\LinkedAccounts::class)->getByAccount($account, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\LinkedAccounts::class)->getByAccount($account, $body, $query);
     }
 }

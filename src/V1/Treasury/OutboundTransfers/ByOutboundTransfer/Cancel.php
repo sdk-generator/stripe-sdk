@@ -12,8 +12,8 @@ final class Cancel extends \StripeSDK\StripeAPISDK
      *
      * <p>An OutboundTransfer can be canceled if the funds have not yet been paid out.</p>
      */
-    public static function post(string $outbound_transfer, ?\StripeSDK\Requests\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Cancel\Post $payload = null): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
+    public static function post(string $outbound_transfer, \StripeSDK\Bodies\Form\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Cancel\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Cancel::class)->post($outbound_transfer, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Cancel::class)->post($outbound_transfer, $body);
     }
 }

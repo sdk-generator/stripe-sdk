@@ -12,9 +12,9 @@ final class PaymentMethodDomains extends \StripeSDK\StripeAPISDK
      *
      * <p>Lists the details of existing payment method domains.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\PaymentMethodDomains $params = null): \StripeSDK\Responses\V1\PaymentMethodDomains\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\PaymentMethodDomains\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentMethodDomains\Get $query = null): \StripeSDK\Responses\V1\PaymentMethodDomains\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains::class)->get($body, $query);
     }
 
     /** POST /v1/payment_method_domains [operationId: PostPaymentMethodDomains] */
@@ -23,9 +23,9 @@ final class PaymentMethodDomains extends \StripeSDK\StripeAPISDK
      *
      * <p>Creates a payment method domain.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\PaymentMethodDomains\Post $payload): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\PaymentMethodDomains\Post $body): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains::class)->post($body);
     }
 
     /** GET /v1/payment_method_domains/{payment_method_domain} [operationId: GetPaymentMethodDomainsPaymentMethodDomain] */
@@ -34,9 +34,9 @@ final class PaymentMethodDomains extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing payment method domain.</p>
      */
-    public static function getByPaymentMethodDomain(string $payment_method_domain, ?\StripeSDK\GetParams\V1\PaymentMethodDomains\ByPaymentMethodDomain $params = null): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
+    public static function getByPaymentMethodDomain(string $payment_method_domain, \StripeSDK\Bodies\Form\V1\PaymentMethodDomains\ByPaymentMethodDomain\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentMethodDomains\ByPaymentMethodDomain\Get $query = null): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains::class)->getByPaymentMethodDomain($payment_method_domain, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains::class)->getByPaymentMethodDomain($payment_method_domain, $body, $query);
     }
 
     /** POST /v1/payment_method_domains/{payment_method_domain} [operationId: PostPaymentMethodDomainsPaymentMethodDomain] */
@@ -45,8 +45,8 @@ final class PaymentMethodDomains extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates an existing payment method domain.</p>
      */
-    public static function postByPaymentMethodDomain(string $payment_method_domain, ?\StripeSDK\Requests\V1\PaymentMethodDomains\ByPaymentMethodDomain\Post $payload = null): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
+    public static function postByPaymentMethodDomain(string $payment_method_domain, \StripeSDK\Bodies\Form\V1\PaymentMethodDomains\ByPaymentMethodDomain\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains::class)->postByPaymentMethodDomain($payment_method_domain, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains::class)->postByPaymentMethodDomain($payment_method_domain, $body);
     }
 }

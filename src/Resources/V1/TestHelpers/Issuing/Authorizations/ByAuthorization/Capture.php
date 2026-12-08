@@ -46,10 +46,6 @@ final class Capture extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'expand' => 'nested',
-            'purchase_details' => 'nested',
-        ],
     ];
 
     /**
@@ -57,10 +53,10 @@ final class Capture extends \StripeSDK\Client
      *
      * <p>Capture a test-mode authorization.</p>
      */
-    public function post(string $authorization, ?\StripeSDK\Requests\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Capture\Post $payload = null): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
+    public function post(string $authorization, \StripeSDK\Bodies\Form\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Capture\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['authorization' => $authorization], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['authorization' => $authorization], body: $body);
         return $result;
     }
 }

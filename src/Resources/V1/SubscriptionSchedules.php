@@ -40,13 +40,6 @@ final class SubscriptionSchedules extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'canceled_at' => 'nested',
-            'completed_at' => 'nested',
-            'created' => 'nested',
-            'expand' => 'nested',
-            'released_at' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -55,10 +48,10 @@ final class SubscriptionSchedules extends \StripeSDK\Client
      *
      * <p>Retrieves the list of your subscription schedules.</p>
      */
-    public function get(?\StripeSDK\GetParams\V1\SubscriptionSchedules $params = null): \StripeSDK\Responses\V1\SubscriptionSchedules\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(\StripeSDK\Bodies\Form\V1\SubscriptionSchedules\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SubscriptionSchedules\Get $query = null): \StripeSDK\Responses\V1\SubscriptionSchedules\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\SubscriptionSchedules\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
         return $result;
     }
 
@@ -97,15 +90,6 @@ final class SubscriptionSchedules extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'billing_mode' => 'nested',
-            'default_settings' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'nested',
-            'pause_schedules' => 'nested',
-            'phases' => 'nested',
-            'start_date' => 'nested',
-        ],
     ];
 
     /**
@@ -113,10 +97,10 @@ final class SubscriptionSchedules extends \StripeSDK\Client
      *
      * <p>Creates a new subscription schedule object. Each customer can have up to 500 active or scheduled subscriptions.</p>
      */
-    public function post(?\StripeSDK\Requests\V1\SubscriptionSchedules\Post $payload = null): \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\SubscriptionSchedules\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST), body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -159,9 +143,6 @@ final class SubscriptionSchedules extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'querySerialization' => [
-            'expand' => 'nested',
-        ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
@@ -170,10 +151,10 @@ final class SubscriptionSchedules extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an existing subscription schedule. You only need to supply the unique subscription schedule identifier that was returned upon subscription schedule creation.</p>
      */
-    public function getBySchedule(string $schedule, ?\StripeSDK\GetParams\V1\SubscriptionSchedules\BySchedule $params = null): \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null
+    public function getBySchedule(string $schedule, \StripeSDK\Bodies\Form\V1\SubscriptionSchedules\BySchedule\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SubscriptionSchedules\BySchedule\Get $query = null): \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SCHEDULE), path: ['schedule' => $schedule], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SCHEDULE), path: ['schedule' => $schedule], body: $body, query: $query);
         return $result;
     }
 
@@ -217,13 +198,6 @@ final class SubscriptionSchedules extends \StripeSDK\Client
             ],
         ],
         'requestMediaType' => 'application/x-www-form-urlencoded',
-        'bodySerialization' => [
-            'default_settings' => 'nested',
-            'expand' => 'nested',
-            'metadata' => 'nested',
-            'pause_schedules' => 'nested',
-            'phases' => 'nested',
-        ],
     ];
 
     /**
@@ -231,10 +205,10 @@ final class SubscriptionSchedules extends \StripeSDK\Client
      *
      * <p>Updates an existing subscription schedule.</p>
      */
-    public function postBySchedule(string $schedule, ?\StripeSDK\Requests\V1\SubscriptionSchedules\BySchedule\Post $payload = null): \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null
+    public function postBySchedule(string $schedule, \StripeSDK\Bodies\Form\V1\SubscriptionSchedules\BySchedule\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_SCHEDULE), path: ['schedule' => $schedule], body: $payload);
+        $result = $this->executeInputs(self::operation(self::POST_BY_SCHEDULE), path: ['schedule' => $schedule], body: $body);
         return $result;
     }
 }

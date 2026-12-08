@@ -14,8 +14,8 @@ final class Close extends \StripeSDK\StripeAPISDK
      *
      * <p>The status of the dispute will change from <code>needs_response</code> to <code>lost</code>. <em>Closing a dispute is irreversible</em>.</p>
      */
-    public static function post(string $dispute, ?\StripeSDK\Requests\V1\Disputes\ByDispute\Close\Post $payload = null): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
+    public static function post(string $dispute, \StripeSDK\Bodies\Form\V1\Disputes\ByDispute\Close\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Disputes\ByDispute\Close::class)->post($dispute, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Disputes\ByDispute\Close::class)->post($dispute, $body);
     }
 }

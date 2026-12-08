@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\Tax\Registrations\Post;
+
+final class ActiveFromDTO extends \SDKGenerator\Runtime\AnyOf
+{
+    protected const array TYPES = [\StripeSDK\Enums\FromDTOVariant1Enum::class, 'int'];
+    protected const array SELECTOR = [
+        [
+            'json' => [
+                'string',
+            ],
+            'rules' => [
+                'maxLength' => 5000,
+                'enum' => [
+                    'now',
+                ],
+            ],
+        ],
+        [
+            'json' => [
+                'integer',
+            ],
+        ],
+    ];
+}

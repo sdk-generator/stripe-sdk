@@ -12,9 +12,9 @@ final class Payouts extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of existing payouts sent to third-party bank accounts or payouts that Stripe sent to you. The payouts return in sorted order, with the most recently created payouts appearing first.</p>
      */
-    public static function get(?\StripeSDK\GetParams\V1\Payouts $params = null): \StripeSDK\Responses\V1\Payouts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(\StripeSDK\Bodies\Form\V1\Payouts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Payouts\Get $query = null): \StripeSDK\Responses\V1\Payouts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Payouts::class)->get($params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Payouts::class)->get($body, $query);
     }
 
     /** POST /v1/payouts [operationId: PostPayouts] */
@@ -27,9 +27,9 @@ final class Payouts extends \StripeSDK\StripeAPISDK
      *
      * <p>If you create a manual payout on a Stripe account that uses multiple payment source types, you need to specify the source type balance that the payout draws from. The <a href="/api/balances/object">balance object</a> details available and pending amounts by source type.</p>
      */
-    public static function post(\StripeSDK\Requests\V1\Payouts\Post $payload): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Payouts\Post $body): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Payouts::class)->post($payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Payouts::class)->post($body);
     }
 
     /** GET /v1/payouts/{payout} [operationId: GetPayoutsPayout] */
@@ -38,9 +38,9 @@ final class Payouts extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing payout. Supply the unique payout ID from either a payout creation request or the payout list. Stripe returns the corresponding payout information.</p>
      */
-    public static function getByPayout(string $payout, ?\StripeSDK\GetParams\V1\Payouts\ByPayout $params = null): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
+    public static function getByPayout(string $payout, \StripeSDK\Bodies\Form\V1\Payouts\ByPayout\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Payouts\ByPayout\Get $query = null): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Payouts::class)->getByPayout($payout, $params);
+        return self::client()->resource(\StripeSDK\Resources\V1\Payouts::class)->getByPayout($payout, $body, $query);
     }
 
     /** POST /v1/payouts/{payout} [operationId: PostPayoutsPayout] */
@@ -49,8 +49,8 @@ final class Payouts extends \StripeSDK\StripeAPISDK
      *
      * <p>Updates the specified payout by setting the values of the parameters you pass. We don’t change parameters that you don’t provide. This request only accepts the metadata as arguments.</p>
      */
-    public static function postByPayout(string $payout, ?\StripeSDK\Requests\V1\Payouts\ByPayout\Post $payload = null): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
+    public static function postByPayout(string $payout, \StripeSDK\Bodies\Form\V1\Payouts\ByPayout\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Payouts::class)->postByPayout($payout, $payload);
+        return self::client()->resource(\StripeSDK\Resources\V1\Payouts::class)->postByPayout($payout, $body);
     }
 }
