@@ -9,19 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'financial_account',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'created' => 'created',
-            'effective_at' => 'effective_at',
-            'ending_before' => 'ending_before',
-            'expand' => 'expand',
-            'financial_account' => 'financial_account',
-            'limit' => 'limit',
-            'order_by' => 'order_by',
-            'starting_after' => 'starting_after',
-            'transaction' => 'transaction',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'created' => 'nested',
@@ -49,10 +38,10 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->ending_before = $value;
         }
     }
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public string $financial_account;
     public ?int $limit;
-    public ?\StripeSDK\Enums\V1\Treasury\TransactionEntries\Get\Query\OrderByEnum $order_by;
+    public ?\StripeSDK\Enums\OrderBy\TransactionEntriesEnum $order_by;
     public ?string $starting_after {
         set {
             $this->assigning('starting_after', $value);
@@ -66,7 +55,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         }
     }
 
-    public function __construct(string $financial_account, \StripeSDK\DTOs\V1\Treasury\TransactionEntries\Get\Query\QueryCreatedDTO|null|\SDKGenerator\Runtime\Omitted $created = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Treasury\TransactionEntries\Get\Query\EffectiveAtDTO|null|\SDKGenerator\Runtime\Omitted $effective_at = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\V1\Treasury\TransactionEntries\Get\Query\OrderByEnum|null|\SDKGenerator\Runtime\Omitted $order_by = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $transaction = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string $financial_account, \StripeSDK\DTOs\V1\Treasury\TransactionEntries\Get\Query\QueryCreatedDTO|null|\SDKGenerator\Runtime\Omitted $created = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Treasury\TransactionEntries\Get\Query\EffectiveAtDTO|null|\SDKGenerator\Runtime\Omitted $effective_at = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\OrderBy\TransactionEntriesEnum|null|\SDKGenerator\Runtime\Omitted $order_by = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $transaction = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($created !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->created = $created;

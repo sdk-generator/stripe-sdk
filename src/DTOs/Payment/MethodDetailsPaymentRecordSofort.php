@@ -86,7 +86,7 @@ final class MethodDetailsPaymentRecordSofort extends \SDKGenerator\Runtime\DTO
     /**
      * Preferred language of the SOFORT authorization page that the customer is redirected to. Can be one of `de`, `en`, `es`, `fr`, `it`, `nl`, or `pl`
      */
-    public ?\StripeSDK\Enums\Payment\MethodDetailsPaymentRecordSofort\PreferredLanguageEnum $preferred_language;
+    public ?\StripeSDK\Enums\PreferredLanguage\RecordSofortEnum $preferred_language;
     /**
      * Owner's verified full name. Values are verified or provided by SOFORT directly (if supported) at the time of authorization or settlement. They cannot be set or mutated.
      */
@@ -105,7 +105,7 @@ final class MethodDetailsPaymentRecordSofort extends \SDKGenerator\Runtime\DTO
             'bic' => $value === null || is_string($value) ? $this->bic = $value : parent::assignMember($name, $value),
             'country' => $value === null || is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
             'iban_last4' => $value === null || is_string($value) ? $this->iban_last4 = $value : parent::assignMember($name, $value),
-            'preferred_language' => $value === null || is_string($value) ? $this->preferred_language = $value === null ? null : \StripeSDK\Enums\Payment\MethodDetailsPaymentRecordSofort\PreferredLanguageEnum::from($value) : parent::assignMember($name, $value),
+            'preferred_language' => $value === null || is_string($value) ? $this->preferred_language = $value === null ? null : \StripeSDK\Enums\PreferredLanguage\RecordSofortEnum::from($value) : parent::assignMember($name, $value),
             'verified_name' => $value === null || is_string($value) ? $this->verified_name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

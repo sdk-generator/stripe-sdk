@@ -15,18 +15,11 @@ final class Mandate extends \SDKGenerator\Runtime\DTO
         'customer_acceptance',
         'id',
         'livemode',
-        'object_',
+        'object',
         'payment_method',
         'payment_method_details',
         'status',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -56,7 +49,7 @@ final class Mandate extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Mandate\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\MandateEnum $object;
     /**
      * The account (if any) that the mandate is intended for.
      */
@@ -75,11 +68,11 @@ final class Mandate extends \SDKGenerator\Runtime\DTO
     /**
      * The mandate status indicates whether or not you can use it to initiate a payment.
      */
-    public \StripeSDK\Enums\Mandate\StatusEnum $status;
+    public \StripeSDK\Enums\AcssDebitPaymentsEnum $status;
     /**
      * The type of the mandate.
      */
-    public \StripeSDK\Enums\Mandate\TypeEnum $type;
+    public \StripeSDK\Enums\Type\MandateEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -88,12 +81,12 @@ final class Mandate extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'multi_use' => $value instanceof \stdClass ? $this->multi_use = new \StripeSDK\DTOs\Mandate\MultiUse($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Mandate\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\MandateEnum::from($value) : parent::assignMember($name, $value),
             'on_behalf_of' => is_string($value) ? $this->on_behalf_of = $value : parent::assignMember($name, $value),
             'payment_method_details' => $value instanceof \stdClass ? $this->payment_method_details = new \StripeSDK\DTOs\Mandate\PaymentMethodDetails($value) : parent::assignMember($name, $value),
             'single_use' => $value instanceof \stdClass ? $this->single_use = new \StripeSDK\DTOs\Mandate\SingleUse($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Mandate\StatusEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Mandate\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\AcssDebitPaymentsEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\MandateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

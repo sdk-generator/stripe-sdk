@@ -21,9 +21,6 @@ final class SubscriptionItems extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class SubscriptionItems extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,13 +44,13 @@ final class SubscriptionItems extends \StripeSDK\Client
      *
      * <p>Returns a list of your subscription items for a given subscription.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\SubscriptionItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SubscriptionItems\Get $query = null): \StripeSDK\Responses\V1\SubscriptionItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\SubscriptionItems\Get $query = null): \StripeSDK\Responses\V1\SubscriptionItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
         /** @var \StripeSDK\Responses\V1\SubscriptionItems\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -72,9 +68,6 @@ final class SubscriptionItems extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -121,9 +114,6 @@ final class SubscriptionItems extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -176,9 +166,6 @@ final class SubscriptionItems extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -200,7 +187,6 @@ final class SubscriptionItems extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -208,10 +194,10 @@ final class SubscriptionItems extends \StripeSDK\Client
      *
      * <p>Retrieves the subscription item with the given ID.</p>
      */
-    public function getByItem(string $item, \StripeSDK\Bodies\Form\V1\SubscriptionItems\ByItem\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SubscriptionItems\ByItem\Get $query = null): \StripeSDK\DTOs\Subscription\Item|\StripeSDK\DTOs\Error|null
+    public function getByItem(string $item, ?\StripeSDK\Params\Query\V1\SubscriptionItems\ByItem\Get $query = null): \StripeSDK\DTOs\Subscription\Item|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Subscription\Item|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_ITEM), path: ['item' => $item], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ITEM), path: ['item' => $item], query: $query);
         return $result;
     }
 
@@ -229,9 +215,6 @@ final class SubscriptionItems extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

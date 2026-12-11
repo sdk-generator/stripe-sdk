@@ -11,8 +11,29 @@ namespace StripeSDK\DTOs\V1\Quotes\ByQuote\Post;
  */
 final class SubscriptionDataDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\DTOs\V1\Quotes\ByQuote\Post\SubscriptionData\DataDescriptionDTO $description;
-    public \StripeSDK\DTOs\V1\Quotes\ByQuote\Post\SubscriptionData\EffectiveDateDTO $effective_date;
+    protected const array VALIDATION = [
+        'description' => [
+            'maxLength' => 500,
+        ],
+    ];
+
+    public string|\SDKGenerator\Runtime\Clear $description {
+        set {
+            $this->assigning('description', $value);
+            $this->description = $value;
+        }
+    }
+    public \StripeSDK\DTOs\V1\Quotes\ByQuote\Post\SubscriptionData\EffectiveDateDTO|\SDKGenerator\Runtime\Clear $effective_date;
     public \StripeSDK\DTOs\V1\Quotes\ByQuote\Post\SubscriptionData\DataMetadataMap $metadata;
-    public \StripeSDK\DTOs\V1\Quotes\ByQuote\Post\SubscriptionData\PeriodDaysDTO $trial_period_days;
+    public int|\SDKGenerator\Runtime\Clear $trial_period_days;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'description' => $value === '' ? $this->description = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->description = $value : parent::assignMember($name, $value)),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\Quotes\ByQuote\Post\SubscriptionData\DataMetadataMap($value) : parent::assignMember($name, $value),
+            'trial_period_days' => $value === '' ? $this->trial_period_days = \SDKGenerator\Runtime\Clear::Value : (is_int($value) ? $this->trial_period_days = $value : parent::assignMember($name, $value)),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

@@ -32,11 +32,11 @@ final class AuthorizationFuelData extends \SDKGenerator\Runtime\DTO
     /**
      * The type of fuel that was purchased.
      */
-    public ?\StripeSDK\Enums\Issuing\AuthorizationFuelData\TypeEnum $type;
+    public ?\StripeSDK\Enums\Type\FuelDataEnum $type;
     /**
      * The units for `quantity_decimal`.
      */
-    public ?\StripeSDK\Enums\Issuing\AuthorizationFuelData\UnitEnum $unit;
+    public ?\StripeSDK\Enums\Unit\FuelDataEnum $unit;
     /**
      * The cost in cents per each unit of fuel, represented as a decimal string with at most 12 decimal places.
      * Format: decimal
@@ -48,8 +48,8 @@ final class AuthorizationFuelData extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'industry_product_code' => $value === null || is_string($value) ? $this->industry_product_code = $value : parent::assignMember($name, $value),
             'quantity_decimal' => $value === null || is_string($value) ? $this->quantity_decimal = $value : parent::assignMember($name, $value),
-            'type' => $value === null || is_string($value) ? $this->type = $value === null ? null : \StripeSDK\Enums\Issuing\AuthorizationFuelData\TypeEnum::from($value) : parent::assignMember($name, $value),
-            'unit' => $value === null || is_string($value) ? $this->unit = $value === null ? null : \StripeSDK\Enums\Issuing\AuthorizationFuelData\UnitEnum::from($value) : parent::assignMember($name, $value),
+            'type' => $value === null || is_string($value) ? $this->type = $value === null ? null : \StripeSDK\Enums\Type\FuelDataEnum::from($value) : parent::assignMember($name, $value),
+            'unit' => $value === null || is_string($value) ? $this->unit = $value === null ? null : \StripeSDK\Enums\Unit\FuelDataEnum::from($value) : parent::assignMember($name, $value),
             'unit_cost_decimal' => $value === null || is_string($value) ? $this->unit_cost_decimal = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

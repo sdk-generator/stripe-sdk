@@ -20,7 +20,7 @@ final class RemoveLinesLinesDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Enums\V1\Invoices\ByInvoice\RemoveLines\Post\LinesItem\LinesItemBehaviorEnum $behavior;
+    public \StripeSDK\Enums\Behavior\LinesLinesEnum $behavior;
     public string $id {
         set {
             $this->assigning('id', $value);
@@ -31,7 +31,7 @@ final class RemoveLinesLinesDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'behavior' => is_string($value) ? $this->behavior = \StripeSDK\Enums\V1\Invoices\ByInvoice\RemoveLines\Post\LinesItem\LinesItemBehaviorEnum::from($value) : parent::assignMember($name, $value),
+            'behavior' => is_string($value) ? $this->behavior = \StripeSDK\Enums\Behavior\LinesLinesEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

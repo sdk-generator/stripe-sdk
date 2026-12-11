@@ -13,14 +13,7 @@ namespace StripeSDK\DTOs\Treasury;
 final class FinancialAccountFeatures extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
-        'object_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
+        'object',
     ];
 
     public \StripeSDK\DTOs\Treasury\FinancialAccountsResourceToggleSettings $card_issuing;
@@ -31,7 +24,7 @@ final class FinancialAccountFeatures extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Treasury\FinancialAccountFeatures\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\AccountFeaturesEnum $object;
     public \StripeSDK\DTOs\Treasury\FinancialAccountsResourceOutboundPayments $outbound_payments;
     public \StripeSDK\DTOs\Treasury\FinancialAccountsResourceOutboundTransfers $outbound_transfers;
 
@@ -43,7 +36,7 @@ final class FinancialAccountFeatures extends \SDKGenerator\Runtime\DTO
             'financial_addresses' => $value instanceof \stdClass ? $this->financial_addresses = new \StripeSDK\DTOs\Treasury\FinancialAccountsResourceFinancialAddressesFeatures($value) : parent::assignMember($name, $value),
             'inbound_transfers' => $value instanceof \stdClass ? $this->inbound_transfers = new \StripeSDK\DTOs\Treasury\FinancialAccountsResourceInboundTransfers($value) : parent::assignMember($name, $value),
             'intra_stripe_flows' => $value instanceof \stdClass ? $this->intra_stripe_flows = new \StripeSDK\DTOs\Treasury\FinancialAccountsResourceToggleSettings($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Treasury\FinancialAccountFeatures\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\AccountFeaturesEnum::from($value) : parent::assignMember($name, $value),
             'outbound_payments' => $value instanceof \stdClass ? $this->outbound_payments = new \StripeSDK\DTOs\Treasury\FinancialAccountsResourceOutboundPayments($value) : parent::assignMember($name, $value),
             'outbound_transfers' => $value instanceof \stdClass ? $this->outbound_transfers = new \StripeSDK\DTOs\Treasury\FinancialAccountsResourceOutboundTransfers($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

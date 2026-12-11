@@ -25,7 +25,7 @@ final class FieldsItemDropdownDTO extends \SDKGenerator\Runtime\DTO
             $this->default_value = $value;
         }
     }
-    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\CustomFieldsItem\Dropdown\DropdownOptionsCollection $options;
+    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\CustomFieldsItem\Dropdown\DropdownOptionsArray $options;
 
     protected function assignMember(string $name, mixed $value): void
     {

@@ -4,19 +4,11 @@ declare(strict_types=1);
 
 namespace StripeSDK\PathParams\V1\Transfers\ByTransfer\Reversals;
 
-final class ById extends \SDKGenerator\Runtime\DTO
+final class ById extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'id',
         'transfer',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'id' => 'id',
-            'transfer' => 'transfer',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -39,5 +31,12 @@ final class ById extends \SDKGenerator\Runtime\DTO
             $this->assigning('transfer', $value);
             $this->transfer = $value;
         }
+    }
+
+    public function __construct(string $id, string $transfer)
+    {
+        $this->id = $id;
+        $this->transfer = $transfer;
+        $this->validateLevel('request');
     }
 }

@@ -18,15 +18,8 @@ final class ShippingRate extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -81,11 +74,11 @@ final class ShippingRate extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\ShippingRate\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ShippingRateEnum $object;
     /**
      * Specifies whether the rate is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`.
      */
-    public ?\StripeSDK\Enums\ShippingRate\TaxBehaviorEnum $tax_behavior;
+    public ?\StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum $tax_behavior;
     /**
      * A [tax code](https://docs.stripe.com/tax/tax-categories) ID. The Shipping tax code is `txcd_92010001`.
      */
@@ -93,7 +86,7 @@ final class ShippingRate extends \SDKGenerator\Runtime\DTO
     /**
      * The type of calculation to use on the shipping rate.
      */
-    public \StripeSDK\Enums\ShippingRate\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ShippingRateEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -105,9 +98,10 @@ final class ShippingRate extends \SDKGenerator\Runtime\DTO
             'fixed_amount' => $value instanceof \stdClass ? $this->fixed_amount = new \StripeSDK\DTOs\ShippingRate\FixedAmount($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\ShippingRate\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'tax_behavior' => $value === null || is_string($value) ? $this->tax_behavior = $value === null ? null : \StripeSDK\Enums\ShippingRate\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\ShippingRate\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\ShippingRate\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ShippingRateEnum::from($value) : parent::assignMember($name, $value),
+            'tax_behavior' => $value === null || is_string($value) ? $this->tax_behavior = $value === null ? null : \StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ShippingRateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

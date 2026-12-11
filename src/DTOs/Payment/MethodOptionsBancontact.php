@@ -16,7 +16,7 @@ final class MethodOptionsBancontact extends \SDKGenerator\Runtime\DTO
     /**
      * Preferred language of the Bancontact authorization page that the customer is redirected to.
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsBancontact\PreferredLanguageEnum $preferred_language;
+    public \StripeSDK\Enums\PreferredLanguage\OptionsBancontactEnum $preferred_language;
     /**
      * Indicates that you intend to make future payments with this PaymentIntent's payment method.
      *
@@ -26,13 +26,13 @@ final class MethodOptionsBancontact extends \SDKGenerator\Runtime\DTO
      *
      * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsBancontact\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\PayPaymentMethodOptionsEnum $setup_future_usage;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'preferred_language' => is_string($value) ? $this->preferred_language = \StripeSDK\Enums\Payment\MethodOptionsBancontact\PreferredLanguageEnum::from($value) : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\Payment\MethodOptionsBancontact\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'preferred_language' => is_string($value) ? $this->preferred_language = \StripeSDK\Enums\PreferredLanguage\OptionsBancontactEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\PayPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -20,17 +20,10 @@ final class CreditReversal extends \SDKGenerator\Runtime\DTO
         'livemode',
         'metadata',
         'network',
-        'object_',
+        'object',
         'received_credit',
         'status',
         'status_transitions',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -100,11 +93,11 @@ final class CreditReversal extends \SDKGenerator\Runtime\DTO
     /**
      * The rails used to reverse the funds.
      */
-    public \StripeSDK\Enums\Treasury\CreditReversal\NetworkEnum $network;
+    public \StripeSDK\Enums\Network\CreditReversalEnum $network;
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Treasury\CreditReversal\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\CreditReversalEnum $object;
     /**
      * The ReceivedCredit being reversed.
      */
@@ -117,7 +110,7 @@ final class CreditReversal extends \SDKGenerator\Runtime\DTO
     /**
      * Status of the CreditReversal
      */
-    public \StripeSDK\Enums\Treasury\CreditReversal\StatusEnum $status;
+    public \StripeSDK\Enums\Status\CreditReversalEnum $status;
     public \StripeSDK\DTOs\Treasury\ReceivedCreditsResourceStatusTransitions $status_transitions;
     /**
      * The Transaction associated with this object.
@@ -134,10 +127,11 @@ final class CreditReversal extends \SDKGenerator\Runtime\DTO
             'hosted_regulatory_receipt_url' => $value === null || is_string($value) ? $this->hosted_regulatory_receipt_url = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Treasury\CreditReversal\NetworkEnum::from($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Treasury\CreditReversal\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Treasury\CreditReversal\MetadataMap($value) : parent::assignMember($name, $value),
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\CreditReversalEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\CreditReversalEnum::from($value) : parent::assignMember($name, $value),
             'received_credit' => is_string($value) ? $this->received_credit = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Treasury\CreditReversal\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\CreditReversalEnum::from($value) : parent::assignMember($name, $value),
             'status_transitions' => $value instanceof \stdClass ? $this->status_transitions = new \StripeSDK\DTOs\Treasury\ReceivedCreditsResourceStatusTransitions($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

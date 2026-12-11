@@ -4,29 +4,18 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions;
 
-final class MbWayDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * payment_method_options_param
+ */
+final class MbWayDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\MbWayDTO4Variant1\DTO4Variant1DTO::class, \StripeSDK\Enums\MbWayDTO4Variant2\DTO4Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'enum' => [
-                'setup_future_usage' => [
-                    'none',
-                ],
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum $setup_future_usage;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

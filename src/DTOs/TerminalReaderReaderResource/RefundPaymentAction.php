@@ -30,7 +30,7 @@ final class RefundPaymentAction extends \SDKGenerator\Runtime\DTO
     /**
      * The reason for the refund.
      */
-    public \StripeSDK\Enums\TerminalReaderReaderResource\RefundPaymentAction\ReasonEnum $reason;
+    public \StripeSDK\Enums\Reason\PaymentActionEnum $reason;
     /**
      * Unique identifier for the refund object.
      */
@@ -49,7 +49,8 @@ final class RefundPaymentAction extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'reason' => is_string($value) ? $this->reason = \StripeSDK\Enums\TerminalReaderReaderResource\RefundPaymentAction\ReasonEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\TerminalReaderReaderResource\RefundPaymentAction\MetadataMap($value) : parent::assignMember($name, $value),
+            'reason' => is_string($value) ? $this->reason = \StripeSDK\Enums\Reason\PaymentActionEnum::from($value) : parent::assignMember($name, $value),
             'refund_application_fee' => is_bool($value) ? $this->refund_application_fee = $value : parent::assignMember($name, $value),
             'refund_payment_config' => $value instanceof \stdClass ? $this->refund_payment_config = new \StripeSDK\DTOs\TerminalReaderReaderResource\RefundPaymentConfig($value) : parent::assignMember($name, $value),
             'reverse_transfer' => is_bool($value) ? $this->reverse_transfer = $value : parent::assignMember($name, $value),

@@ -6,15 +6,7 @@ namespace StripeSDK\Params\Query\V1\Billing\FeedbackOptions;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'ending_before' => 'ending_before',
-            'expand' => 'expand',
-            'limit' => 'limit',
-            'starting_after' => 'starting_after',
-            'status' => 'status',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'nested',
@@ -35,7 +27,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->ending_before = $value;
         }
     }
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public ?int $limit;
     public ?string $starting_after {
         set {
@@ -43,9 +35,9 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->starting_after = $value;
         }
     }
-    public ?\StripeSDK\Enums\V1\Billing\FeedbackOptions\Get\Query\QueryStatusEnum $status;
+    public ?\StripeSDK\Enums\Status\FeedbackOptionEnum $status;
 
-    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\V1\Billing\FeedbackOptions\Get\Query\QueryStatusEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\Status\FeedbackOptionEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($ending_before !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->ending_before = $ending_before;

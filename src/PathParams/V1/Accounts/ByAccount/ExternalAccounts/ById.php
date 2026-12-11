@@ -4,19 +4,11 @@ declare(strict_types=1);
 
 namespace StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts;
 
-final class ById extends \SDKGenerator\Runtime\DTO
+final class ById extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'account',
         'id',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'account' => 'account',
-            'id' => 'id',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -32,4 +24,11 @@ final class ById extends \SDKGenerator\Runtime\DTO
         }
     }
     public string $id;
+
+    public function __construct(string $account, string $id)
+    {
+        $this->account = $account;
+        $this->id = $id;
+        $this->validateLevel('request');
+    }
 }

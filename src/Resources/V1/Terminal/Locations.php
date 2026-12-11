@@ -21,9 +21,6 @@ final class Locations extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Locations extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class Locations extends \StripeSDK\Client
      *
      * <p>Returns a list of <code>Location</code> objects.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Terminal\Locations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Terminal\Locations\Get $query = null): \StripeSDK\Responses\V1\Terminal\Locations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Terminal\Locations\Get $query = null): \StripeSDK\Responses\V1\Terminal\Locations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Terminal\Locations\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class Locations extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -120,9 +113,6 @@ final class Locations extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -144,7 +134,6 @@ final class Locations extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -152,10 +141,10 @@ final class Locations extends \StripeSDK\Client
      *
      * <p>Deletes a <code>Location</code> object.</p>
      */
-    public function deleteByLocation(string $location, \StripeSDK\Bodies\Form\V1\Terminal\Locations\ByLocation\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\DeletedTerminal\Location|\StripeSDK\DTOs\Error|null
+    public function deleteByLocation(string $location): \StripeSDK\DTOs\DeletedTerminal\Location|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\DeletedTerminal\Location|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE_BY_LOCATION), path: ['location' => $location], body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_LOCATION), path: ['location' => $location]);
         return $result;
     }
 
@@ -173,9 +162,6 @@ final class Locations extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -198,7 +184,6 @@ final class Locations extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -206,10 +191,10 @@ final class Locations extends \StripeSDK\Client
      *
      * <p>Retrieves a <code>Location</code> object.</p>
      */
-    public function getByLocation(string $location, \StripeSDK\Bodies\Form\V1\Terminal\Locations\ByLocation\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Terminal\Locations\ByLocation\Get $query = null): \StripeSDK\Responses\V1\Terminal\Locations\ByLocation\GetStatus200\ByLocationGetStatus200Response|\StripeSDK\DTOs\Error|null
+    public function getByLocation(string $location, ?\StripeSDK\Params\Query\V1\Terminal\Locations\ByLocation\Get $query = null): \StripeSDK\Responses\V1\Terminal\Locations\ByLocation\GetStatus200\ByLocationGetStatus200Response|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Terminal\Locations\ByLocation\GetStatus200\ByLocationGetStatus200Response|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_LOCATION), path: ['location' => $location], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_LOCATION), path: ['location' => $location], query: $query);
         return $result;
     }
 
@@ -227,9 +212,6 @@ final class Locations extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

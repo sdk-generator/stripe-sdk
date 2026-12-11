@@ -13,12 +13,12 @@ final class TimeFromDTO extends \SDKGenerator\Runtime\DTO
         'type',
     ];
 
-    public \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\SubscriptionDetails\Pause\BillFor\UnusedTimeFrom\FromTypeEnum $type;
+    public \StripeSDK\Enums\Type\ForUnusedTimeFromEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\SubscriptionDetails\Pause\BillFor\UnusedTimeFrom\FromTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ForUnusedTimeFromEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

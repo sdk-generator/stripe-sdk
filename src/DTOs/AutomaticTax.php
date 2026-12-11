@@ -22,7 +22,7 @@ final class AutomaticTax extends \SDKGenerator\Runtime\DTO
     /**
      * If Stripe disabled automatic tax, this enum describes why.
      */
-    public ?\StripeSDK\Enums\AutomaticTax\DisabledReasonEnum $disabled_reason;
+    public ?\StripeSDK\Enums\DisabledReason\AutomaticTaxEnum $disabled_reason;
     /**
      * Whether Stripe automatically computes tax on this invoice. Note that incompatible invoice items (invoice items with manually specified [tax rates](https://docs.stripe.com/api/tax_rates), negative amounts, or `tax_behavior=unspecified`) cannot be added to automatic tax invoices.
      */
@@ -43,16 +43,16 @@ final class AutomaticTax extends \SDKGenerator\Runtime\DTO
     /**
      * The status of the most recent automated tax calculation for this invoice.
      */
-    public ?\StripeSDK\Enums\AutomaticTax\StatusEnum $status;
+    public ?\StripeSDK\Enums\Status\AutomaticTaxEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'disabled_reason' => $value === null || is_string($value) ? $this->disabled_reason = $value === null ? null : \StripeSDK\Enums\AutomaticTax\DisabledReasonEnum::from($value) : parent::assignMember($name, $value),
+            'disabled_reason' => $value === null || is_string($value) ? $this->disabled_reason = $value === null ? null : \StripeSDK\Enums\DisabledReason\AutomaticTaxEnum::from($value) : parent::assignMember($name, $value),
             'enabled' => is_bool($value) ? $this->enabled = $value : parent::assignMember($name, $value),
             'liability' => $value === null || $value instanceof \stdClass ? $this->liability = $value === null ? null : new \StripeSDK\DTOs\ConnectAccountReference($value) : parent::assignMember($name, $value),
             'provider' => $value === null || is_string($value) ? $this->provider = $value : parent::assignMember($name, $value),
-            'status' => $value === null || is_string($value) ? $this->status = $value === null ? null : \StripeSDK\Enums\AutomaticTax\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => $value === null || is_string($value) ? $this->status = $value === null ? null : \StripeSDK\Enums\Status\AutomaticTaxEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

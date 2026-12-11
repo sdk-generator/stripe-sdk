@@ -13,12 +13,12 @@ final class BankAccountDTO extends \SDKGenerator\Runtime\DTO
         'network',
     ];
 
-    public \StripeSDK\Enums\V1\Topups\Post\PaymentMethodOptions\UsBankAccount\AccountNetworkEnum $network;
+    public \StripeSDK\Enums\Network\TransfersPaymentMethodDetailsUsBankAccountEnum $network;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\V1\Topups\Post\PaymentMethodOptions\UsBankAccount\AccountNetworkEnum::from($value) : parent::assignMember($name, $value),
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\TransfersPaymentMethodDetailsUsBankAccountEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

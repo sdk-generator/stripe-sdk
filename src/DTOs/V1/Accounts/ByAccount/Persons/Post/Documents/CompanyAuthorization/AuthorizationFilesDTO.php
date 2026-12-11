@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\Persons\Post\Documents\CompanyAut
 
 final class AuthorizationFilesDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = ['string', \StripeSDK\Enums\AuthorizationFilesDTO3Variant2\DTO3Variant2Enum::class];
+    protected const array TYPES = ['string', \StripeSDK\Enums\AuthorizationFilesDTOVariant2Enum::class];
     protected const array SELECTOR = [
         [
             'json' => [

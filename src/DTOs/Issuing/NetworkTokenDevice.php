@@ -75,7 +75,7 @@ final class NetworkTokenDevice extends \SDKGenerator\Runtime\DTO
     /**
      * The type of device used for tokenization.
      */
-    public \StripeSDK\Enums\Issuing\NetworkTokenDevice\TypeEnum $type;
+    public \StripeSDK\Enums\Type\TokenDeviceEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -85,7 +85,7 @@ final class NetworkTokenDevice extends \SDKGenerator\Runtime\DTO
             'location' => is_string($value) ? $this->location = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'phone_number' => is_string($value) ? $this->phone_number = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Issuing\NetworkTokenDevice\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\TokenDeviceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

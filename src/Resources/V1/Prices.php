@@ -21,9 +21,6 @@ final class Prices extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Prices extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class Prices extends \StripeSDK\Client
      *
      * <p>Returns a list of your active prices, excluding <a href="/docs/products-prices/pricing-models#inline-pricing">inline prices</a>. For the list of inactive prices, set <code>active</code> to false.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Prices\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Prices\Get $query = null): \StripeSDK\Responses\V1\Prices\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Prices\Get $query = null): \StripeSDK\Responses\V1\Prices\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Prices\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class Prices extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class Prices extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -143,7 +133,6 @@ final class Prices extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -151,10 +140,10 @@ final class Prices extends \StripeSDK\Client
      *
      * <p>Retrieves the price with the given ID.</p>
      */
-    public function getByPrice(string $price, \StripeSDK\Bodies\Form\V1\Prices\ByPrice\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Prices\ByPrice\Get $query = null): \StripeSDK\DTOs\Price|\StripeSDK\DTOs\Error|null
+    public function getByPrice(string $price, ?\StripeSDK\Params\Query\V1\Prices\ByPrice\Get $query = null): \StripeSDK\DTOs\Price|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Price|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_PRICE), path: ['price' => $price], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PRICE), path: ['price' => $price], query: $query);
         return $result;
     }
 
@@ -172,9 +161,6 @@ final class Prices extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

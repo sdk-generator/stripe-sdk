@@ -4,30 +4,23 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions;
 
-final class CardPresentDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * payment_method_options_param
+ */
+final class CardPresentDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\CardPresentDTO3Variant1\DTO3Variant1DTO::class, \StripeSDK\Enums\CardPresentDTO3Variant2\DTO3Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'enum' => [
-                'capture_method' => [
-                    'manual',
-                    'manual_preferred',
-                ],
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\Enums\CaptureMethod\CardPresentEnum $capture_method;
+    public bool $request_extended_authorization;
+    public bool $request_incremental_authorization_support;
+    public \StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions\CardPresent\PresentRoutingDTO $routing;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\CaptureMethod\CardPresentEnum::from($value) : parent::assignMember($name, $value),
+            'request_extended_authorization' => is_bool($value) ? $this->request_extended_authorization = $value : parent::assignMember($name, $value),
+            'request_incremental_authorization_support' => is_bool($value) ? $this->request_incremental_authorization_support = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

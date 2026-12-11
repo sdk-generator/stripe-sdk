@@ -21,13 +21,13 @@ final class TransformQuantity extends \SDKGenerator\Runtime\DTO
     /**
      * After division, either round the result `up` or `down`.
      */
-    public \StripeSDK\Enums\TransformQuantity\RoundEnum $round;
+    public \StripeSDK\Enums\RoundEnum $round;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'divide_by' => is_int($value) ? $this->divide_by = $value : parent::assignMember($name, $value),
-            'round' => is_string($value) ? $this->round = \StripeSDK\Enums\TransformQuantity\RoundEnum::from($value) : parent::assignMember($name, $value),
+            'round' => is_string($value) ? $this->round = \StripeSDK\Enums\RoundEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

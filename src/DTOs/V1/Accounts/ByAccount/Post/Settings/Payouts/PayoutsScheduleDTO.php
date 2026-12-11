@@ -19,29 +19,29 @@ final class PayoutsScheduleDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Settings\Payouts\Schedule\DelayDaysDTO $delay_days;
-    public \StripeSDK\Enums\V1\Accounts\ByAccount\Post\Settings\Payouts\Schedule\ScheduleIntervalEnum $interval {
+    public \StripeSDK\Enums\Interval\PayoutScheduleEnum $interval {
         set {
             $this->assigning('interval', $value);
             $this->interval = $value;
         }
     }
     public int $monthly_anchor;
-    public \StripeSDK\Collections\IntegerCollection $monthly_payout_days;
-    public \StripeSDK\Enums\V1\Accounts\ByAccount\Post\Settings\Payouts\Schedule\WeeklyAnchorEnum $weekly_anchor {
+    public \TypedArray\IntegerArray $monthly_payout_days;
+    public \StripeSDK\Enums\WeeklyAnchorEnum $weekly_anchor {
         set {
             $this->assigning('weekly_anchor', $value);
             $this->weekly_anchor = $value;
         }
     }
-    public \StripeSDK\Collections\V1\Accounts\ByAccount\Post\Settings\Payouts\Schedule\PayoutDaysCollection $weekly_payout_days;
+    public \StripeSDK\Collections\WeeklyPayoutDaysEnumArray $weekly_payout_days;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\V1\Accounts\ByAccount\Post\Settings\Payouts\Schedule\ScheduleIntervalEnum::from($value) : parent::assignMember($name, $value),
+            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\Interval\PayoutScheduleEnum::from($value) : parent::assignMember($name, $value),
             'monthly_anchor' => is_int($value) ? $this->monthly_anchor = $value : parent::assignMember($name, $value),
-            'monthly_payout_days' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->monthly_payout_days = new \StripeSDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
-            'weekly_anchor' => is_string($value) ? $this->weekly_anchor = \StripeSDK\Enums\V1\Accounts\ByAccount\Post\Settings\Payouts\Schedule\WeeklyAnchorEnum::from($value) : parent::assignMember($name, $value),
+            'monthly_payout_days' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\IntegerArray::class, 'int')) !== null ? $this->monthly_payout_days = $list : parent::assignMember($name, $value),
+            'weekly_anchor' => is_string($value) ? $this->weekly_anchor = \StripeSDK\Enums\WeeklyAnchorEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

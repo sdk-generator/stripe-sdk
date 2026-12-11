@@ -12,9 +12,9 @@ final class VerificationSessions extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of VerificationSessions</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Identity\VerificationSessions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Identity\VerificationSessions\Get $query = null): \StripeSDK\Responses\V1\Identity\VerificationSessions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Identity\VerificationSessions\Get $query = null): \StripeSDK\Responses\V1\Identity\VerificationSessions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Identity\VerificationSessions::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Identity\VerificationSessions::class)->get($query);
     }
 
     /** POST /v1/identity/verification_sessions [operationId: PostIdentityVerificationSessions] */
@@ -43,9 +43,9 @@ final class VerificationSessions extends \StripeSDK\StripeAPISDK
      * <p>When the session status is <code>requires_input</code>, you can use this method to retrieve a valid
      * <code>client_secret</code> or <code>url</code> to allow re-submission.</p>
      */
-    public static function getBySession(string $session, \StripeSDK\Bodies\Form\V1\Identity\VerificationSessions\BySession\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Identity\VerificationSessions\BySession\Get $query = null): \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null
+    public static function getBySession(string $session, ?\StripeSDK\Params\Query\V1\Identity\VerificationSessions\BySession\Get $query = null): \StripeSDK\DTOs\Identity\VerificationSession|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Identity\VerificationSessions::class)->getBySession($session, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Identity\VerificationSessions::class)->getBySession($session, $query);
     }
 
     /** POST /v1/identity/verification_sessions/{session} [operationId: PostIdentityVerificationSessionsSession] */

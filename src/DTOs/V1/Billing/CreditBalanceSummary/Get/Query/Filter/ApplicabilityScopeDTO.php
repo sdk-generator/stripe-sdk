@@ -9,13 +9,13 @@ namespace StripeSDK\DTOs\V1\Billing\CreditBalanceSummary\Get\Query\Filter;
  */
 final class ApplicabilityScopeDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Billing\CreditBalanceSummary\Get\Query\Filter\ApplicabilityScope\PriceTypeEnum $price_type;
-    public \StripeSDK\Collections\V1\Billing\CreditBalanceSummary\Get\Query\Filter\ApplicabilityScope\ScopePricesCollection $prices;
+    public \StripeSDK\Enums\PriceTypeEnum $price_type;
+    public \StripeSDK\Collections\V1\Billing\CreditBalanceSummary\Get\Query\Filter\ApplicabilityScope\ScopePricesArray $prices;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'price_type' => is_string($value) ? $this->price_type = \StripeSDK\Enums\V1\Billing\CreditBalanceSummary\Get\Query\Filter\ApplicabilityScope\PriceTypeEnum::from($value) : parent::assignMember($name, $value),
+            'price_type' => is_string($value) ? $this->price_type = \StripeSDK\Enums\PriceTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

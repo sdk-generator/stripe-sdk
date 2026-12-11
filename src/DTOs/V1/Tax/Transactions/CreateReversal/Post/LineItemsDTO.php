@@ -47,6 +47,7 @@ final class LineItemsDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'amount_tax' => is_int($value) ? $this->amount_tax = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\Tax\Transactions\CreateReversal\Post\LineItemsItem\ItemsItemMetadataMap($value) : parent::assignMember($name, $value),
             'original_line_item' => is_string($value) ? $this->original_line_item = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),

@@ -21,9 +21,6 @@ final class DebitReversals extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class DebitReversals extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,13 +44,13 @@ final class DebitReversals extends \StripeSDK\Client
      *
      * <p>Returns a list of DebitReversals.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Treasury\DebitReversals\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\DebitReversals\Get $query = null): \StripeSDK\Responses\V1\Treasury\DebitReversals\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Treasury\DebitReversals\Get $query = null): \StripeSDK\Responses\V1\Treasury\DebitReversals\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
         /** @var \StripeSDK\Responses\V1\Treasury\DebitReversals\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -72,9 +68,6 @@ final class DebitReversals extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -122,9 +115,6 @@ final class DebitReversals extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -146,7 +136,6 @@ final class DebitReversals extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -154,10 +143,10 @@ final class DebitReversals extends \StripeSDK\Client
      *
      * <p>Retrieves a DebitReversal object.</p>
      */
-    public function getByDebitReversal(string $debit_reversal, \StripeSDK\Bodies\Form\V1\Treasury\DebitReversals\ByDebitReversal\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\DebitReversals\ByDebitReversal\Get $query = null): \StripeSDK\DTOs\Treasury\DebitReversal|\StripeSDK\DTOs\Error|null
+    public function getByDebitReversal(string $debit_reversal, ?\StripeSDK\Params\Query\V1\Treasury\DebitReversals\ByDebitReversal\Get $query = null): \StripeSDK\DTOs\Treasury\DebitReversal|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\DebitReversal|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_DEBIT_REVERSAL), path: ['debit_reversal' => $debit_reversal], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_DEBIT_REVERSAL), path: ['debit_reversal' => $debit_reversal], query: $query);
         return $result;
     }
 }

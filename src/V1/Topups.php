@@ -12,9 +12,9 @@ final class Topups extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of top-ups.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Topups\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Topups\Get $query = null): \StripeSDK\Responses\V1\Topups\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Topups\Get $query = null): \StripeSDK\Responses\V1\Topups\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Topups::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Topups::class)->get($query);
     }
 
     /** POST /v1/topups [operationId: PostTopups] */
@@ -34,9 +34,9 @@ final class Topups extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of a top-up that has previously been created. Supply the unique top-up ID that was returned from your previous request, and Stripe will return the corresponding top-up information.</p>
      */
-    public static function getByTopup(string $topup, \StripeSDK\Bodies\Form\V1\Topups\ByTopup\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Topups\ByTopup\Get $query = null): \StripeSDK\DTOs\Topup|\StripeSDK\DTOs\Error|null
+    public static function getByTopup(string $topup, ?\StripeSDK\Params\Query\V1\Topups\ByTopup\Get $query = null): \StripeSDK\DTOs\Topup|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Topups::class)->getByTopup($topup, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Topups::class)->getByTopup($topup, $query);
     }
 
     /** POST /v1/topups/{topup} [operationId: PostTopupsTopup] */

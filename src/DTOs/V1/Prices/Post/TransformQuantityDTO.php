@@ -17,13 +17,13 @@ final class TransformQuantityDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public int $divide_by;
-    public \StripeSDK\Enums\V1\Prices\Post\TransformQuantity\QuantityRoundEnum $round;
+    public \StripeSDK\Enums\RoundEnum $round;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'divide_by' => is_int($value) ? $this->divide_by = $value : parent::assignMember($name, $value),
-            'round' => is_string($value) ? $this->round = \StripeSDK\Enums\V1\Prices\Post\TransformQuantity\QuantityRoundEnum::from($value) : parent::assignMember($name, $value),
+            'round' => is_string($value) ? $this->round = \StripeSDK\Enums\RoundEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -21,9 +21,6 @@ final class TaxRates extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class TaxRates extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class TaxRates extends \StripeSDK\Client
      *
      * <p>Returns a list of your tax rates. Tax rates are returned sorted by creation date, with the most recently created tax rates appearing first.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\TaxRates\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TaxRates\Get $query = null): \StripeSDK\Responses\V1\TaxRates\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\TaxRates\Get $query = null): \StripeSDK\Responses\V1\TaxRates\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\TaxRates\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class TaxRates extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class TaxRates extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -143,7 +133,6 @@ final class TaxRates extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -151,10 +140,10 @@ final class TaxRates extends \StripeSDK\Client
      *
      * <p>Retrieves a tax rate with the given ID</p>
      */
-    public function getByTaxRate(string $tax_rate, \StripeSDK\Bodies\Form\V1\TaxRates\ByTaxRate\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TaxRates\ByTaxRate\Get $query = null): \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null
+    public function getByTaxRate(string $tax_rate, ?\StripeSDK\Params\Query\V1\TaxRates\ByTaxRate\Get $query = null): \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_TAX_RATE), path: ['tax_rate' => $tax_rate], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TAX_RATE), path: ['tax_rate' => $tax_rate], query: $query);
         return $result;
     }
 
@@ -172,9 +161,6 @@ final class TaxRates extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

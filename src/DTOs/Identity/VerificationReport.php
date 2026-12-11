@@ -25,15 +25,8 @@ final class VerificationReport extends \SDKGenerator\Runtime\DTO
         'created',
         'id',
         'livemode',
-        'object_',
+        'object',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -84,14 +77,14 @@ final class VerificationReport extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Identity\VerificationReport\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\VerificationReportEnum $object;
     public \StripeSDK\DTOs\Gelato\VerificationReportOptions $options;
     public \StripeSDK\DTOs\Gelato\PhoneReport $phone;
     public \StripeSDK\DTOs\Gelato\SelfieReport $selfie;
     /**
      * Type of report.
      */
-    public \StripeSDK\Enums\Identity\VerificationReport\TypeEnum $type;
+    public \StripeSDK\Enums\Type\VerificationReportEnum $type;
     /**
      * The configuration token of a verification flow from the dashboard.
      */
@@ -121,11 +114,11 @@ final class VerificationReport extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'id_number' => $value instanceof \stdClass ? $this->id_number = new \StripeSDK\DTOs\Gelato\IdNumberReport($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Identity\VerificationReport\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\VerificationReportEnum::from($value) : parent::assignMember($name, $value),
             'options' => $value instanceof \stdClass ? $this->options = new \StripeSDK\DTOs\Gelato\VerificationReportOptions($value) : parent::assignMember($name, $value),
             'phone' => $value instanceof \stdClass ? $this->phone = new \StripeSDK\DTOs\Gelato\PhoneReport($value) : parent::assignMember($name, $value),
             'selfie' => $value instanceof \stdClass ? $this->selfie = new \StripeSDK\DTOs\Gelato\SelfieReport($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Identity\VerificationReport\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\VerificationReportEnum::from($value) : parent::assignMember($name, $value),
             'verification_flow' => is_string($value) ? $this->verification_flow = $value : parent::assignMember($name, $value),
             'verification_session' => $value === null || is_string($value) ? $this->verification_session = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

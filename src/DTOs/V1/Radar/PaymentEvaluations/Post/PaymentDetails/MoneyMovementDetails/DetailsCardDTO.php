@@ -9,14 +9,14 @@ namespace StripeSDK\DTOs\V1\Radar\PaymentEvaluations\Post\PaymentDetails\MoneyMo
  */
 final class DetailsCardDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Radar\PaymentEvaluations\Post\PaymentDetails\MoneyMovementDetails\Card\CustomerPresenceEnum $customer_presence;
-    public \StripeSDK\Enums\V1\Radar\PaymentEvaluations\Post\PaymentDetails\MoneyMovementDetails\Card\PaymentTypeEnum $payment_type;
+    public \StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum $customer_presence;
+    public \StripeSDK\Enums\PaymentTypeEnum $payment_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'customer_presence' => is_string($value) ? $this->customer_presence = \StripeSDK\Enums\V1\Radar\PaymentEvaluations\Post\PaymentDetails\MoneyMovementDetails\Card\CustomerPresenceEnum::from($value) : parent::assignMember($name, $value),
-            'payment_type' => is_string($value) ? $this->payment_type = \StripeSDK\Enums\V1\Radar\PaymentEvaluations\Post\PaymentDetails\MoneyMovementDetails\Card\PaymentTypeEnum::from($value) : parent::assignMember($name, $value),
+            'customer_presence' => is_string($value) ? $this->customer_presence = \StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum::from($value) : parent::assignMember($name, $value),
+            'payment_type' => is_string($value) ? $this->payment_type = \StripeSDK\Enums\PaymentTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

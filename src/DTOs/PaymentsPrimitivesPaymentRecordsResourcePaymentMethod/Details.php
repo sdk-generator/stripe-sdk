@@ -48,7 +48,7 @@ final class Details extends \SDKGenerator\Runtime\DTO
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordCashapp $cashapp;
     public \StripeSDK\DTOs\Payment\MethodDetailsCrypto $crypto;
     public \StripeSDK\DTOs\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CustomDetails $custom;
-    public \StripeSDK\DTOs\Payment\MethodDetailsCustomerBalance $customer_balance;
+    public \stdClass $customer_balance;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordEps $eps;
     public \StripeSDK\DTOs\Payment\MethodDetailsFpx $fpx;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordGiropay $giropay;
@@ -60,7 +60,7 @@ final class Details extends \SDKGenerator\Runtime\DTO
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordKonbini $konbini;
     public \StripeSDK\DTOs\Payment\MethodDetailsKrCard $kr_card;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordLink $link;
-    public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordMbWay $mb_way;
+    public \stdClass $mb_way;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordMobilepay $mobilepay;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordMomo $momo;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordMultibanco $multibanco;
@@ -68,7 +68,7 @@ final class Details extends \SDKGenerator\Runtime\DTO
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordNzBankAccount $nz_bank_account;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordOxxo $oxxo;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordP24 $p24;
-    public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordPayByBank $pay_by_bank;
+    public \stdClass $pay_by_bank;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordPayco $payco;
     /**
      * ID of the Stripe PaymentMethod used to make this payment.
@@ -81,7 +81,7 @@ final class Details extends \SDKGenerator\Runtime\DTO
     }
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordPaynow $paynow;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaypal $paypal;
-    public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordPaypay $paypay;
+    public \stdClass $paypay;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordPayto $payto;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordPix $pix;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordPromptpay $promptpay;
@@ -92,7 +92,7 @@ final class Details extends \SDKGenerator\Runtime\DTO
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordSepaDebit $sepa_debit;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordSequra $sequra;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordSofort $sofort;
-    public \StripeSDK\DTOs\Payment\MethodDetailsStripeAccount $stripe_account;
+    public \stdClass $stripe_account;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordSunbit $sunbit;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordSwish $swish;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordTwint $twint;
@@ -109,9 +109,9 @@ final class Details extends \SDKGenerator\Runtime\DTO
     }
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordUpi $upi;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordUsBankAccount $us_bank_account;
-    public \StripeSDK\DTOs\Payment\MethodDetailsWechat $wechat;
+    public \stdClass $wechat;
     public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordWechatPay $wechat_pay;
-    public \StripeSDK\DTOs\Payment\MethodDetailsPaymentRecordZip $zip;
+    public \stdClass $zip;
 
     protected function assignMember(string $name, mixed $value): void
     {

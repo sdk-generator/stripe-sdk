@@ -21,17 +21,10 @@ final class Code extends \SDKGenerator\Runtime\DTO
         'created',
         'id',
         'livemode',
-        'object_',
+        'object',
         'promotion',
         'restrictions',
         'times_redeemed',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -106,7 +99,7 @@ final class Code extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Promotion\Code\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\PromotionCodeEnum $object;
     public \StripeSDK\DTOs\Promotion\CodesResourcePromotion $promotion;
     public \StripeSDK\DTOs\Promotion\CodesResourceRestrictions $restrictions;
     /**
@@ -125,7 +118,8 @@ final class Code extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'max_redemptions' => $value === null || is_int($value) ? $this->max_redemptions = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Promotion\Code\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Promotion\Code\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\PromotionCodeEnum::from($value) : parent::assignMember($name, $value),
             'promotion' => $value instanceof \stdClass ? $this->promotion = new \StripeSDK\DTOs\Promotion\CodesResourcePromotion($value) : parent::assignMember($name, $value),
             'restrictions' => $value instanceof \stdClass ? $this->restrictions = new \StripeSDK\DTOs\Promotion\CodesResourceRestrictions($value) : parent::assignMember($name, $value),
             'times_redeemed' => is_int($value) ? $this->times_redeemed = $value : parent::assignMember($name, $value),

@@ -9,12 +9,12 @@ namespace StripeSDK\DTOs\V1\SubscriptionSchedules\Post\PauseSchedulesItem\Pause\
  */
 final class TimeFromDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\SubscriptionSchedules\Post\PauseSchedulesItem\Pause\Settings\BillFor\UnusedTimeFrom\FromTypeEnum $type;
+    public \StripeSDK\Enums\Type\ScheduleUnusedTimeFromEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\SubscriptionSchedules\Post\PauseSchedulesItem\Pause\Settings\BillFor\UnusedTimeFrom\FromTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ScheduleUnusedTimeFromEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -21,9 +21,6 @@ final class Customers extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Customers extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class Customers extends \StripeSDK\Client
      *
      * <p>Returns a list of your customers. The customers are returned sorted by creation date, with the most recent customers appearing first.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Customers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\Get $query = null): \StripeSDK\Responses\V1\Customers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Customers\Get $query = null): \StripeSDK\Responses\V1\Customers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class Customers extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class Customers extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -143,7 +133,6 @@ final class Customers extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -151,10 +140,10 @@ final class Customers extends \StripeSDK\Client
      *
      * <p>Permanently deletes a customer. It cannot be undone. Also immediately cancels any active subscriptions on the customer.</p>
      */
-    public function deleteByCustomer(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Customer|\StripeSDK\DTOs\Error|null
+    public function deleteByCustomer(string $customer): \StripeSDK\DTOs\Deleted\Customer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\Customer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE_BY_CUSTOMER), path: ['customer' => $customer], body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_CUSTOMER), path: ['customer' => $customer]);
         return $result;
     }
 
@@ -172,9 +161,6 @@ final class Customers extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -197,7 +183,6 @@ final class Customers extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -205,10 +190,10 @@ final class Customers extends \StripeSDK\Client
      *
      * <p>Retrieves a Customer object.</p>
      */
-    public function getByCustomer(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\GetStatus200\ByCustomerGetStatus200Response|\StripeSDK\DTOs\Error|null
+    public function getByCustomer(string $customer, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\GetStatus200\ByCustomerGetStatus200Response|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\ByCustomer\GetStatus200\ByCustomerGetStatus200Response|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_CUSTOMER), path: ['customer' => $customer], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CUSTOMER), path: ['customer' => $customer], query: $query);
         return $result;
     }
 
@@ -226,9 +211,6 @@ final class Customers extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

@@ -4,27 +4,16 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post;
 
-final class ByPaymentLinkRestrictionsDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * restrictions_params
+ *
+ * Settings that restrict the usage of a payment link.
+ */
+final class ByPaymentLinkRestrictionsDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\ByPaymentLinkRestrictionsDTOVariant1\RestrictionsDTOVariant1DTO::class, \StripeSDK\Enums\ByPaymentLinkRestrictionsDTOVariant2\RestrictionsDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'required' => [
-                'completed_sessions',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
+    public const array REQUIRED_FIELDS = [
+        'completed_sessions',
     ];
+
+    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\Restrictions\CompletedSessionsDTO $completed_sessions;
 }

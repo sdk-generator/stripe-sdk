@@ -13,15 +13,8 @@ final class Reader extends \SDKGenerator\Runtime\DTO
         'deleted',
         'device_type',
         'id',
-        'object_',
+        'object',
         'serial_number',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -48,7 +41,7 @@ final class Reader extends \SDKGenerator\Runtime\DTO
     /**
      * Device type of the reader.
      */
-    public \StripeSDK\Enums\DeletedTerminal\Reader\DeviceTypeEnum $device_type;
+    public \StripeSDK\Enums\DeviceTypeEnum $device_type;
     /**
      * Unique identifier for the object.
      */
@@ -61,7 +54,7 @@ final class Reader extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\DeletedTerminal\Reader\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\TerminalReaderEnum $object;
     /**
      * Serial number of the reader.
      */
@@ -76,9 +69,9 @@ final class Reader extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'deleted' => is_bool($value) ? $this->deleted = $value : parent::assignMember($name, $value),
-            'device_type' => is_string($value) ? $this->device_type = \StripeSDK\Enums\DeletedTerminal\Reader\DeviceTypeEnum::from($value) : parent::assignMember($name, $value),
+            'device_type' => is_string($value) ? $this->device_type = \StripeSDK\Enums\DeviceTypeEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\DeletedTerminal\Reader\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\TerminalReaderEnum::from($value) : parent::assignMember($name, $value),
             'serial_number' => is_string($value) ? $this->serial_number = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

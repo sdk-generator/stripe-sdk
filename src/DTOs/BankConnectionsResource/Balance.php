@@ -33,7 +33,7 @@ final class Balance extends \SDKGenerator\Runtime\DTO
     /**
      * The `type` of the balance. An additional hash is included on the balance with a name matching this value.
      */
-    public \StripeSDK\Enums\BankConnectionsResource\Balance\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ResourceBalanceEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -41,7 +41,8 @@ final class Balance extends \SDKGenerator\Runtime\DTO
             'as_of' => is_int($value) ? $this->as_of = $value : parent::assignMember($name, $value),
             'cash' => $value instanceof \stdClass ? $this->cash = new \StripeSDK\DTOs\BankConnectionsResource\BalanceApiResourceCashBalance($value) : parent::assignMember($name, $value),
             'credit' => $value instanceof \stdClass ? $this->credit = new \StripeSDK\DTOs\BankConnectionsResource\BalanceApiResourceCreditBalance($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\BankConnectionsResource\Balance\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'current' => $value instanceof \stdClass ? $this->current = new \StripeSDK\DTOs\BankConnectionsResource\Balance\CurrentMap($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ResourceBalanceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

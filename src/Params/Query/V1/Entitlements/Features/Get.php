@@ -6,16 +6,7 @@ namespace StripeSDK\Params\Query\V1\Entitlements\Features;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'archived' => 'archived',
-            'ending_before' => 'ending_before',
-            'expand' => 'expand',
-            'limit' => 'limit',
-            'lookup_key' => 'lookup_key',
-            'starting_after' => 'starting_after',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'nested',
@@ -40,7 +31,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->ending_before = $value;
         }
     }
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public ?int $limit;
     public ?string $lookup_key {
         set {
@@ -55,7 +46,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         }
     }
 
-    public function __construct(bool|null|\SDKGenerator\Runtime\Omitted $archived = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $lookup_key = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(bool|null|\SDKGenerator\Runtime\Omitted $archived = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $lookup_key = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($archived !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->archived = $archived;

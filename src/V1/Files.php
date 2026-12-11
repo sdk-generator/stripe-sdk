@@ -12,9 +12,9 @@ final class Files extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of the files that your account has access to. Stripe sorts and returns the files by their creation dates, placing the most recently created files at the top.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Files\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Files\Get $query = null): \StripeSDK\Responses\V1\Files\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Files\Get $query = null): \StripeSDK\Responses\V1\Files\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Files::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Files::class)->get($query);
     }
 
     /** POST /v1/files [operationId: PostFiles] */
@@ -36,8 +36,8 @@ final class Files extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing file object. After you supply a unique file ID, Stripe returns the corresponding file object. Learn how to <a href="/docs/file-upload#download-file-contents">access file contents</a>.</p>
      */
-    public static function getByFile(string $file, \StripeSDK\Bodies\Form\V1\Files\ByFile\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Files\ByFile\Get $query = null): \StripeSDK\DTOs\File|\StripeSDK\DTOs\Error|null
+    public static function getByFile(string $file, ?\StripeSDK\Params\Query\V1\Files\ByFile\Get $query = null): \StripeSDK\DTOs\File|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Files::class)->getByFile($file, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Files::class)->getByFile($file, $query);
     }
 }

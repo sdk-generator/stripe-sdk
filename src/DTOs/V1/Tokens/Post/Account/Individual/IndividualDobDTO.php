@@ -4,29 +4,28 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Tokens\Post\Account\Individual;
 
-final class IndividualDobDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * date_of_birth_specs
+ */
+final class IndividualDobDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\IndividualDobDTO3Variant1\DTO3Variant1DTO::class, \StripeSDK\Enums\IndividualDobDTO3Variant2\DTO3Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'required' => [
-                'day',
-                'month',
-                'year',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
+    public const array REQUIRED_FIELDS = [
+        'day',
+        'month',
+        'year',
     ];
+
+    public int $day;
+    public int $month;
+    public int $year;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'day' => is_int($value) ? $this->day = $value : parent::assignMember($name, $value),
+            'month' => is_int($value) ? $this->month = $value : parent::assignMember($name, $value),
+            'year' => is_int($value) ? $this->year = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

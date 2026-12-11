@@ -4,19 +4,11 @@ declare(strict_types=1);
 
 namespace StripeSDK\PathParams\V1\Invoices\ByInvoice\Lines;
 
-final class ByLineItemId extends \SDKGenerator\Runtime\DTO
+final class ByLineItemId extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'invoice',
         'line_item_id',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'invoice' => 'invoice',
-            'line_item_id' => 'line_item_id',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -39,5 +31,12 @@ final class ByLineItemId extends \SDKGenerator\Runtime\DTO
             $this->assigning('line_item_id', $value);
             $this->line_item_id = $value;
         }
+    }
+
+    public function __construct(string $invoice, string $line_item_id)
+    {
+        $this->invoice = $invoice;
+        $this->line_item_id = $line_item_id;
+        $this->validateLevel('request');
     }
 }

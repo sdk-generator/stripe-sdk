@@ -11,12 +11,12 @@ namespace StripeSDK\DTOs\V1\FinancialConnections\Sessions\Post;
  */
 final class ManualEntryDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\FinancialConnections\Sessions\Post\ManualEntry\EntryModeEnum $mode;
+    public \StripeSDK\Enums\Mode\ManualEntryEnum $mode;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'mode' => is_string($value) ? $this->mode = \StripeSDK\Enums\V1\FinancialConnections\Sessions\Post\ManualEntry\EntryModeEnum::from($value) : parent::assignMember($name, $value),
+            'mode' => is_string($value) ? $this->mode = \StripeSDK\Enums\Mode\ManualEntryEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

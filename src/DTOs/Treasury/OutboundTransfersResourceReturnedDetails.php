@@ -17,7 +17,7 @@ final class OutboundTransfersResourceReturnedDetails extends \SDKGenerator\Runti
     /**
      * Reason for the return.
      */
-    public \StripeSDK\Enums\Treasury\OutboundTransfersResourceReturnedDetails\CodeEnum $code;
+    public \StripeSDK\Enums\Code\ReturnedStatusEnum $code;
     /**
      * The Transaction associated with this object.
      */
@@ -26,7 +26,7 @@ final class OutboundTransfersResourceReturnedDetails extends \SDKGenerator\Runti
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'code' => is_string($value) ? $this->code = \StripeSDK\Enums\Treasury\OutboundTransfersResourceReturnedDetails\CodeEnum::from($value) : parent::assignMember($name, $value),
+            'code' => is_string($value) ? $this->code = \StripeSDK\Enums\Code\ReturnedStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

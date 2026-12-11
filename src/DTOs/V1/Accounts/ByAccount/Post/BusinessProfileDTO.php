@@ -34,7 +34,7 @@ final class BusinessProfileDTO extends \SDKGenerator\Runtime\DTO
             $this->mcc = $value;
         }
     }
-    public \StripeSDK\Collections\V1\Accounts\ByAccount\Post\BusinessProfile\BusinessDesignationCollection $minority_owned_business_designation;
+    public \StripeSDK\Collections\MinorityOwnedBusinessDesignationEnumArray $minority_owned_business_designation;
     public \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\BusinessProfile\EstimatedRevenueDTO $monthly_estimated_revenue;
     public string $name {
         set {
@@ -48,7 +48,7 @@ final class BusinessProfileDTO extends \SDKGenerator\Runtime\DTO
             $this->product_description = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\BusinessProfile\ActUrlDTO $specified_commercial_transactions_act_url;
+    public string|\SDKGenerator\Runtime\Clear $specified_commercial_transactions_act_url;
     public \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\BusinessProfile\SupportAddressDTO $support_address;
     public string $support_email;
     public string $support_phone {
@@ -57,7 +57,7 @@ final class BusinessProfileDTO extends \SDKGenerator\Runtime\DTO
             $this->support_phone = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\BusinessProfile\SupportUrlDTO $support_url;
+    public string|\SDKGenerator\Runtime\Clear $support_url;
     public string $url;
 
     protected function assignMember(string $name, mixed $value): void
@@ -67,8 +67,10 @@ final class BusinessProfileDTO extends \SDKGenerator\Runtime\DTO
             'mcc' => is_string($value) ? $this->mcc = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'product_description' => is_string($value) ? $this->product_description = $value : parent::assignMember($name, $value),
+            'specified_commercial_transactions_act_url' => $value === '' ? $this->specified_commercial_transactions_act_url = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->specified_commercial_transactions_act_url = $value : parent::assignMember($name, $value)),
             'support_email' => is_string($value) ? $this->support_email = $value : parent::assignMember($name, $value),
             'support_phone' => is_string($value) ? $this->support_phone = $value : parent::assignMember($name, $value),
+            'support_url' => $value === '' ? $this->support_url = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->support_url = $value : parent::assignMember($name, $value)),
             'url' => is_string($value) ? $this->url = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -50,7 +50,7 @@ final class ResourceTaxRateDetails extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates the type of tax rate applied to the taxable amount. This value can be `null` when no tax applies to the location. This field is only present for TaxRates created by Stripe Tax.
      */
-    public ?\StripeSDK\Enums\TaxProduct\ResourceTaxRateDetails\RateTypeEnum $rate_type;
+    public ?\StripeSDK\Enums\RateTypeEnum $rate_type;
     /**
      * State, county, province, or region ([ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2)).
      */
@@ -63,7 +63,7 @@ final class ResourceTaxRateDetails extends \SDKGenerator\Runtime\DTO
     /**
      * The tax type, such as `vat` or `sales_tax`.
      */
-    public ?\StripeSDK\Enums\TaxProduct\ResourceTaxRateDetails\TaxTypeEnum $tax_type;
+    public ?\StripeSDK\Enums\TaxType\RateDetailsEnum $tax_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -71,9 +71,9 @@ final class ResourceTaxRateDetails extends \SDKGenerator\Runtime\DTO
             'country' => $value === null || is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
             'flat_amount' => $value === null || $value instanceof \stdClass ? $this->flat_amount = $value === null ? null : new \StripeSDK\DTOs\TaxRateFlatAmount($value) : parent::assignMember($name, $value),
             'percentage_decimal' => is_string($value) ? $this->percentage_decimal = $value : parent::assignMember($name, $value),
-            'rate_type' => $value === null || is_string($value) ? $this->rate_type = $value === null ? null : \StripeSDK\Enums\TaxProduct\ResourceTaxRateDetails\RateTypeEnum::from($value) : parent::assignMember($name, $value),
+            'rate_type' => $value === null || is_string($value) ? $this->rate_type = $value === null ? null : \StripeSDK\Enums\RateTypeEnum::from($value) : parent::assignMember($name, $value),
             'state' => $value === null || is_string($value) ? $this->state = $value : parent::assignMember($name, $value),
-            'tax_type' => $value === null || is_string($value) ? $this->tax_type = $value === null ? null : \StripeSDK\Enums\TaxProduct\ResourceTaxRateDetails\TaxTypeEnum::from($value) : parent::assignMember($name, $value),
+            'tax_type' => $value === null || is_string($value) ? $this->tax_type = $value === null ? null : \StripeSDK\Enums\TaxType\RateDetailsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

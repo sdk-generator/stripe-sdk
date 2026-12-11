@@ -14,9 +14,9 @@ final class BalanceTransactions extends \StripeSDK\StripeAPISDK
      *
      * <p>The previous name of this endpoint was “Balance history,” and it used the path <code>/v1/balance/history</code>.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\BalanceTransactions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\BalanceTransactions\Get $query = null): \StripeSDK\Responses\V1\BalanceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\BalanceTransactions\Get $query = null): \StripeSDK\Responses\V1\BalanceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\BalanceTransactions::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\BalanceTransactions::class)->get($query);
     }
 
     /** GET /v1/balance_transactions/{id} [operationId: GetBalanceTransactionsId] */
@@ -27,8 +27,8 @@ final class BalanceTransactions extends \StripeSDK\StripeAPISDK
      *
      * <p>Note that this endpoint previously used the path <code>/v1/balance/history/:id</code>.</p>
      */
-    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\BalanceTransactions\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\BalanceTransactions\ById\Get $query = null): \StripeSDK\DTOs\Balance\Transaction|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, ?\StripeSDK\Params\Query\V1\BalanceTransactions\ById\Get $query = null): \StripeSDK\DTOs\Balance\Transaction|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\BalanceTransactions::class)->getById($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\BalanceTransactions::class)->getById($id, $query);
     }
 }

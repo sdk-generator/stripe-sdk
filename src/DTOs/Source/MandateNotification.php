@@ -17,18 +17,11 @@ final class MandateNotification extends \SDKGenerator\Runtime\DTO
         'created',
         'id',
         'livemode',
-        'object_',
+        'object',
         'reason',
         'source',
         'status',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -73,7 +66,7 @@ final class MandateNotification extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Source\MandateNotification\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\MandateNotificationEnum $object;
     /**
      * The reason of the mandate notification. Valid reasons are `mandate_confirmed` or `debit_initiated`.
      */
@@ -113,7 +106,7 @@ final class MandateNotification extends \SDKGenerator\Runtime\DTO
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Source\MandateNotification\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\MandateNotificationEnum::from($value) : parent::assignMember($name, $value),
             'reason' => is_string($value) ? $this->reason = $value : parent::assignMember($name, $value),
             'sepa_debit' => $value instanceof \stdClass ? $this->sepa_debit = new \StripeSDK\DTOs\Source\MandateNotificationSepaDebitData($value) : parent::assignMember($name, $value),
             'source' => $value instanceof \stdClass ? $this->source = new \StripeSDK\DTOs\Source($value) : parent::assignMember($name, $value),

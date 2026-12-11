@@ -24,7 +24,7 @@ final class InvoicesPaymentMethodOptions extends \SDKGenerator\Runtime\DTO
     /**
      * If paying by `blik`, this sub-hash contains details about the Blik payment method options to pass to the invoice’s PaymentIntent.
      */
-    public ?\StripeSDK\DTOs\Invoice\PaymentMethodOptionsBlik $blik;
+    public ?\stdClass $blik;
     /**
      * If paying by `card`, this sub-hash contains details about the Card payment method options to pass to the invoice’s PaymentIntent.
      */
@@ -36,7 +36,7 @@ final class InvoicesPaymentMethodOptions extends \SDKGenerator\Runtime\DTO
     /**
      * If paying by `konbini`, this sub-hash contains details about the Konbini payment method options to pass to the invoice’s PaymentIntent.
      */
-    public ?\StripeSDK\DTOs\Invoice\PaymentMethodOptionsKonbini $konbini;
+    public ?\stdClass $konbini;
     /**
      * If paying by `payto`, this sub-hash contains details about the PayTo payment method options to pass to the invoice’s PaymentIntent.
      */
@@ -48,7 +48,7 @@ final class InvoicesPaymentMethodOptions extends \SDKGenerator\Runtime\DTO
     /**
      * If paying by `sepa_debit`, this sub-hash contains details about the SEPA Direct Debit payment method options to pass to the invoice’s PaymentIntent.
      */
-    public ?\StripeSDK\DTOs\Invoice\PaymentMethodOptionsSepaDebit $sepa_debit;
+    public ?\stdClass $sepa_debit;
     /**
      * If paying by `upi`, this sub-hash contains details about the UPI payment method options to pass to the invoice’s PaymentIntent.
      */

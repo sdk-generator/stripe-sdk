@@ -16,13 +16,13 @@ final class IdCollectionDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public bool $enabled;
-    public \StripeSDK\Enums\V1\PaymentLinks\Post\TaxIdCollection\CollectionRequiredEnum $required;
+    public \StripeSDK\Enums\RequiredEnum $required;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'enabled' => is_bool($value) ? $this->enabled = $value : parent::assignMember($name, $value),
-            'required' => is_string($value) ? $this->required = \StripeSDK\Enums\V1\PaymentLinks\Post\TaxIdCollection\CollectionRequiredEnum::from($value) : parent::assignMember($name, $value),
+            'required' => is_string($value) ? $this->required = \StripeSDK\Enums\RequiredEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

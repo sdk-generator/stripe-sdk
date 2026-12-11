@@ -23,16 +23,9 @@ final class WebhookEndpoint extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'status',
         'url',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -86,7 +79,7 @@ final class WebhookEndpoint extends \SDKGenerator\Runtime\DTO
     /**
      * The list of events to enable for this endpoint. `['*']` indicates that all events are enabled, except those that require explicit selection.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $enabled_events;
+    public \StripeSDK\Collections\StringMaxLength5000Array $enabled_events;
     /**
      * Unique identifier for the object.
      */
@@ -107,7 +100,7 @@ final class WebhookEndpoint extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\WebhookEndpoint\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\WebhookEndpointEnum $object;
     /**
      * The endpoint's secret, used to generate [webhook signatures](https://docs.stripe.com/webhooks/signatures). Only returned at creation.
      */
@@ -143,10 +136,11 @@ final class WebhookEndpoint extends \SDKGenerator\Runtime\DTO
             'application' => $value === null || is_string($value) ? $this->application = $value : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'enabled_events' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->enabled_events = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'enabled_events' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->enabled_events = $list : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\WebhookEndpoint\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\WebhookEndpoint\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\WebhookEndpointEnum::from($value) : parent::assignMember($name, $value),
             'secret' => is_string($value) ? $this->secret = $value : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = $value : parent::assignMember($name, $value),
             'url' => is_string($value) ? $this->url = $value : parent::assignMember($name, $value),

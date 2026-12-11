@@ -23,9 +23,9 @@ final class BankAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Delete a specified external account for a given account.</p>
      */
-    public static function deleteById(\StripeSDK\PathParams\V1\Accounts\ByAccount\BankAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\BankAccounts\ById\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public static function deleteById(\StripeSDK\PathParams\V1\Accounts\ByAccount\BankAccounts\ById $identifier): \StripeSDK\DTOs\Deleted\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\BankAccounts::class)->deleteById($identifier, $body);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\BankAccounts::class)->deleteById($identifier);
     }
 
     /** GET /v1/accounts/{account}/bank_accounts/{id} [operationId: GetAccountsAccountBankAccountsId] */
@@ -34,9 +34,9 @@ final class BankAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieve a specified external account for a given account.</p>
      */
-    public static function getById(\StripeSDK\PathParams\V1\Accounts\ByAccount\BankAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\BankAccounts\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\BankAccounts\ById\Get $query = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public static function getById(\StripeSDK\PathParams\V1\Accounts\ByAccount\BankAccounts\ById $identifier, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\BankAccounts\ById\Get $query = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\BankAccounts::class)->getById($identifier, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\BankAccounts::class)->getById($identifier, $query);
     }
 
     /** POST /v1/accounts/{account}/bank_accounts/{id} [operationId: PostAccountsAccountBankAccountsId] */

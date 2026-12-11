@@ -12,9 +12,9 @@ final class BalanceTransactions extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of transactions that updated the customer’s <a href="/docs/billing/customer/balance">balances</a>.</p>
      */
-    public static function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\BalanceTransactions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BalanceTransactions\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\BalanceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $customer, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BalanceTransactions\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\BalanceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BalanceTransactions::class)->get($customer, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BalanceTransactions::class)->get($customer, $query);
     }
 
     /** POST /v1/customers/{customer}/balance_transactions [operationId: PostCustomersCustomerBalanceTransactions] */
@@ -34,9 +34,9 @@ final class BalanceTransactions extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a specific customer balance transaction that updated the customer’s <a href="/docs/billing/customer/balance">balances</a>.</p>
      */
-    public static function getByTransaction(\StripeSDK\PathParams\V1\Customers\ByCustomer\BalanceTransactions\ByTransaction $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\BalanceTransactions\ByTransaction\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BalanceTransactions\ByTransaction\Get $query = null): \StripeSDK\DTOs\Customer\BalanceTransaction|\StripeSDK\DTOs\Error|null
+    public static function getByTransaction(\StripeSDK\PathParams\V1\Customers\ByCustomer\BalanceTransactions\ByTransaction $identifier, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BalanceTransactions\ByTransaction\Get $query = null): \StripeSDK\DTOs\Customer\BalanceTransaction|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BalanceTransactions::class)->getByTransaction($identifier, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BalanceTransactions::class)->getByTransaction($identifier, $query);
     }
 
     /** POST /v1/customers/{customer}/balance_transactions/{transaction} [operationId: PostCustomersCustomerBalanceTransactionsTransaction] */

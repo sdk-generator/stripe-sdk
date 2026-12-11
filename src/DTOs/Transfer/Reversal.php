@@ -28,15 +28,8 @@ final class Reversal extends \SDKGenerator\Runtime\DTO
         'created',
         'currency',
         'id',
-        'object_',
+        'object',
         'transfer',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -83,7 +76,7 @@ final class Reversal extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Transfer\Reversal\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\TransferReversalEnum $object;
     /**
      * ID of the refund responsible for the transfer reversal.
      */
@@ -100,7 +93,8 @@ final class Reversal extends \SDKGenerator\Runtime\DTO
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Transfer\Reversal\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Transfer\Reversal\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\TransferReversalEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

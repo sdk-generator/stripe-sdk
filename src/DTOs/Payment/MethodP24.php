@@ -12,12 +12,12 @@ final class MethodP24 extends \SDKGenerator\Runtime\DTO
     /**
      * The customer's bank, if provided.
      */
-    public ?\StripeSDK\Enums\Payment\MethodP24\BankEnum $bank;
+    public ?\StripeSDK\Enums\Bank\DetailsP24Enum $bank;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'bank' => $value === null || is_string($value) ? $this->bank = $value === null ? null : \StripeSDK\Enums\Payment\MethodP24\BankEnum::from($value) : parent::assignMember($name, $value),
+            'bank' => $value === null || is_string($value) ? $this->bank = $value === null ? null : \StripeSDK\Enums\Bank\DetailsP24Enum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

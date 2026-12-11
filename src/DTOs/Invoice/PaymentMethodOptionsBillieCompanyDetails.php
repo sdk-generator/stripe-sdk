@@ -43,7 +43,7 @@ final class PaymentMethodOptionsBillieCompanyDetails extends \SDKGenerator\Runti
     /**
      * Type of registration the company or entity holds in their registered country.
      */
-    public \StripeSDK\Enums\Invoice\PaymentMethodOptionsBillieCompanyDetails\RegistrationTypeEnum $registration_type;
+    public \StripeSDK\Enums\RegistrationType\InvoicePaymentMethodOptionsBillieCompanyDetailsEnum $registration_type;
     /**
      * VAT ID number.
      */
@@ -60,7 +60,7 @@ final class PaymentMethodOptionsBillieCompanyDetails extends \SDKGenerator\Runti
             'registered_address' => $value instanceof \stdClass ? $this->registered_address = new \StripeSDK\DTOs\Invoice\PaymentMethodOptionsBillieCompanyDetailsRegisteredAddress($value) : parent::assignMember($name, $value),
             'registered_name' => $value === null || is_string($value) ? $this->registered_name = $value : parent::assignMember($name, $value),
             'registration_number' => $value === null || is_string($value) ? $this->registration_number = $value : parent::assignMember($name, $value),
-            'registration_type' => is_string($value) ? $this->registration_type = \StripeSDK\Enums\Invoice\PaymentMethodOptionsBillieCompanyDetails\RegistrationTypeEnum::from($value) : parent::assignMember($name, $value),
+            'registration_type' => is_string($value) ? $this->registration_type = \StripeSDK\Enums\RegistrationType\InvoicePaymentMethodOptionsBillieCompanyDetailsEnum::from($value) : parent::assignMember($name, $value),
             'vat' => $value === null || is_string($value) ? $this->vat = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

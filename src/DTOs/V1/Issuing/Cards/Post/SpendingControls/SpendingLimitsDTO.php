@@ -15,14 +15,14 @@ final class SpendingLimitsDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public int $amount;
-    public \StripeSDK\Collections\V1\Issuing\Cards\Post\SpendingControls\SpendingLimitsItem\LimitsItemCategoriesCollection $categories;
-    public \StripeSDK\Enums\V1\Issuing\Cards\Post\SpendingControls\SpendingLimitsItem\LimitsItemIntervalEnum $interval;
+    public \StripeSDK\Collections\AllowedCategoriesEnumArray $categories;
+    public \StripeSDK\Enums\Interval\SpendingLimitEnum $interval;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\V1\Issuing\Cards\Post\SpendingControls\SpendingLimitsItem\LimitsItemIntervalEnum::from($value) : parent::assignMember($name, $value),
+            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\Interval\SpendingLimitEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

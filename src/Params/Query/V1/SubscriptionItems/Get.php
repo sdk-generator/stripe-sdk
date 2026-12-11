@@ -9,15 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'subscription',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'ending_before' => 'ending_before',
-            'expand' => 'expand',
-            'limit' => 'limit',
-            'starting_after' => 'starting_after',
-            'subscription' => 'subscription',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'nested',
@@ -30,7 +23,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     ];
 
     public ?string $ending_before;
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public ?int $limit;
     public ?string $starting_after;
     public string $subscription {
@@ -40,7 +33,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         }
     }
 
-    public function __construct(string $subscription, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string $subscription, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($ending_before !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->ending_before = $ending_before;

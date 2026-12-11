@@ -21,9 +21,6 @@ final class WebhookEndpoints extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class WebhookEndpoints extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class WebhookEndpoints extends \StripeSDK\Client
      *
      * <p>Returns a list of your webhook endpoints.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\WebhookEndpoints\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\WebhookEndpoints\Get $query = null): \StripeSDK\Responses\V1\WebhookEndpoints\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\WebhookEndpoints\Get $query = null): \StripeSDK\Responses\V1\WebhookEndpoints\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\WebhookEndpoints\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class WebhookEndpoints extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class WebhookEndpoints extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -143,7 +133,6 @@ final class WebhookEndpoints extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -151,10 +140,10 @@ final class WebhookEndpoints extends \StripeSDK\Client
      *
      * <p>You can also delete webhook endpoints via the <a href="https://dashboard.stripe.com/account/webhooks">webhook endpoint management</a> page of the Stripe dashboard.</p>
      */
-    public function deleteByWebhookEndpoint(string $webhook_endpoint, \StripeSDK\Bodies\Form\V1\WebhookEndpoints\ByWebhookEndpoint\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\WebhookEndpoint|\StripeSDK\DTOs\Error|null
+    public function deleteByWebhookEndpoint(string $webhook_endpoint): \StripeSDK\DTOs\Deleted\WebhookEndpoint|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\WebhookEndpoint|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE_BY_WEBHOOK_ENDPOINT), path: ['webhook_endpoint' => $webhook_endpoint], body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_WEBHOOK_ENDPOINT), path: ['webhook_endpoint' => $webhook_endpoint]);
         return $result;
     }
 
@@ -172,9 +161,6 @@ final class WebhookEndpoints extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -197,7 +183,6 @@ final class WebhookEndpoints extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -205,10 +190,10 @@ final class WebhookEndpoints extends \StripeSDK\Client
      *
      * <p>Retrieves the webhook endpoint with the given ID.</p>
      */
-    public function getByWebhookEndpoint(string $webhook_endpoint, \StripeSDK\Bodies\Form\V1\WebhookEndpoints\ByWebhookEndpoint\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\WebhookEndpoints\ByWebhookEndpoint\Get $query = null): \StripeSDK\DTOs\WebhookEndpoint|\StripeSDK\DTOs\Error|null
+    public function getByWebhookEndpoint(string $webhook_endpoint, ?\StripeSDK\Params\Query\V1\WebhookEndpoints\ByWebhookEndpoint\Get $query = null): \StripeSDK\DTOs\WebhookEndpoint|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\WebhookEndpoint|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_WEBHOOK_ENDPOINT), path: ['webhook_endpoint' => $webhook_endpoint], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_WEBHOOK_ENDPOINT), path: ['webhook_endpoint' => $webhook_endpoint], query: $query);
         return $result;
     }
 
@@ -226,9 +211,6 @@ final class WebhookEndpoints extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

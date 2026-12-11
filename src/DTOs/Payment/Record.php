@@ -26,16 +26,9 @@ final class Record extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'processor_details',
         'reported_by',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -81,7 +74,7 @@ final class Record extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates whether the customer was present in your checkout flow during this payment.
      */
-    public ?\StripeSDK\Enums\Payment\Record\CustomerPresenceEnum $customer_presence;
+    public ?\StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum $customer_presence;
     /**
      * An arbitrary string attached to the object. Often useful for displaying to users.
      */
@@ -120,7 +113,7 @@ final class Record extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Payment\Record\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\PaymentRecordEnum $object;
     /**
      * Information about the Payment Method debited for this payment.
      */
@@ -129,7 +122,7 @@ final class Record extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates who reported the payment.
      */
-    public \StripeSDK\Enums\Payment\Record\ReportedByEnum $reported_by;
+    public \StripeSDK\Enums\ReportedByEnum $reported_by;
     /**
      * Shipping information for this payment.
      */
@@ -148,15 +141,16 @@ final class Record extends \SDKGenerator\Runtime\DTO
             'application' => $value === null || is_string($value) ? $this->application = $value : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'customer_details' => $value === null || $value instanceof \stdClass ? $this->customer_details = $value === null ? null : new \StripeSDK\DTOs\PaymentsPrimitivesPaymentRecordsResourceCustomerDetails($value) : parent::assignMember($name, $value),
-            'customer_presence' => $value === null || is_string($value) ? $this->customer_presence = $value === null ? null : \StripeSDK\Enums\Payment\Record\CustomerPresenceEnum::from($value) : parent::assignMember($name, $value),
+            'customer_presence' => $value === null || is_string($value) ? $this->customer_presence = $value === null ? null : \StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum::from($value) : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'latest_payment_attempt_record' => $value === null || is_string($value) ? $this->latest_payment_attempt_record = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Payment\Record\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Payment\Record\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\PaymentRecordEnum::from($value) : parent::assignMember($name, $value),
             'payment_method_details' => $value === null || $value instanceof \stdClass ? $this->payment_method_details = $value === null ? null : new \StripeSDK\DTOs\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\Details($value) : parent::assignMember($name, $value),
             'processor_details' => $value instanceof \stdClass ? $this->processor_details = new \StripeSDK\DTOs\PaymentsPrimitivesPaymentRecordsResourceProcessorDetails($value) : parent::assignMember($name, $value),
-            'reported_by' => is_string($value) ? $this->reported_by = \StripeSDK\Enums\Payment\Record\ReportedByEnum::from($value) : parent::assignMember($name, $value),
+            'reported_by' => is_string($value) ? $this->reported_by = \StripeSDK\Enums\ReportedByEnum::from($value) : parent::assignMember($name, $value),
             'shipping_details' => $value === null || $value instanceof \stdClass ? $this->shipping_details = $value === null ? null : new \StripeSDK\DTOs\PaymentsPrimitivesPaymentRecordsResourceShippingDetails($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

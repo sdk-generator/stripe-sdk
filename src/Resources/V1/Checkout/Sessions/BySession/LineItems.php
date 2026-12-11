@@ -21,9 +21,6 @@ final class LineItems extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class LineItems extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -53,10 +49,10 @@ final class LineItems extends \StripeSDK\Client
      *
      * <p>When retrieving a Checkout Session, there is an includable <strong>line_items</strong> property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.</p>
      */
-    public function get(string $session, \StripeSDK\Bodies\Form\V1\Checkout\Sessions\BySession\LineItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Checkout\Sessions\BySession\LineItems\Get $query = null): \StripeSDK\Responses\V1\Checkout\Sessions\BySession\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $session, ?\StripeSDK\Params\Query\V1\Checkout\Sessions\BySession\LineItems\Get $query = null): \StripeSDK\Responses\V1\Checkout\Sessions\BySession\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Checkout\Sessions\BySession\LineItems\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['session' => $session], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['session' => $session], query: $query);
         return $result;
     }
 }

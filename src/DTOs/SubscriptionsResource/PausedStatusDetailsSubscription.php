@@ -18,12 +18,12 @@ final class PausedStatusDetailsSubscription extends \SDKGenerator\Runtime\DTO
     /**
      * The reason that the subscription was paused.
      */
-    public \StripeSDK\Enums\SubscriptionsResource\PausedStatusDetailsSubscription\TypeEnum $type;
+    public \StripeSDK\Enums\Type\DetailsSubscriptionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\SubscriptionsResource\PausedStatusDetailsSubscription\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\DetailsSubscriptionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -10,13 +10,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'name',
         'scope',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'expand' => 'expand',
-            'name' => 'name',
-            'scope' => 'scope',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'nested',
@@ -29,7 +24,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         ],
     ];
 
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public string $name {
         set {
             $this->assigning('name', $value);
@@ -38,7 +33,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     }
     public \StripeSDK\DTOs\V1\Apps\Secrets\Find\Get\Query\QueryScopeDTO $scope;
 
-    public function __construct(string $name, \StripeSDK\DTOs\V1\Apps\Secrets\Find\Get\Query\QueryScopeDTO $scope, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string $name, \StripeSDK\DTOs\V1\Apps\Secrets\Find\Get\Query\QueryScopeDTO $scope, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($expand !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->expand = $expand;

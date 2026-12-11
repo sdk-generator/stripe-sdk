@@ -19,16 +19,9 @@ final class TestClock extends \SDKGenerator\Runtime\DTO
         'frozen_time',
         'id',
         'livemode',
-        'object_',
+        'object',
         'status',
         'status_details',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -80,11 +73,11 @@ final class TestClock extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\TestHelpers\TestClock\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\TestClockEnum $object;
     /**
      * The status of the Test Clock.
      */
-    public \StripeSDK\Enums\TestHelpers\TestClock\StatusEnum $status;
+    public \StripeSDK\Enums\Status\TestClockEnum $status;
     public \StripeSDK\DTOs\Billing\ClocksResourceStatusDetailsStatusDetails $status_details;
 
     protected function assignMember(string $name, mixed $value): void
@@ -96,8 +89,8 @@ final class TestClock extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'name' => $value === null || is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\TestHelpers\TestClock\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\TestHelpers\TestClock\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\TestClockEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\TestClockEnum::from($value) : parent::assignMember($name, $value),
             'status_details' => $value instanceof \stdClass ? $this->status_details = new \StripeSDK\DTOs\Billing\ClocksResourceStatusDetailsStatusDetails($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

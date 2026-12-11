@@ -13,12 +13,12 @@ final class EndBehaviorDTO extends \SDKGenerator\Runtime\DTO
         'missing_payment_method',
     ];
 
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\SubscriptionData\TrialSettings\EndBehavior\PaymentMethodEnum $missing_payment_method;
+    public \StripeSDK\Enums\MissingPaymentMethodEnum $missing_payment_method;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'missing_payment_method' => is_string($value) ? $this->missing_payment_method = \StripeSDK\Enums\V1\Checkout\Sessions\Post\SubscriptionData\TrialSettings\EndBehavior\PaymentMethodEnum::from($value) : parent::assignMember($name, $value),
+            'missing_payment_method' => is_string($value) ? $this->missing_payment_method = \StripeSDK\Enums\MissingPaymentMethodEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

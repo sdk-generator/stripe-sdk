@@ -12,9 +12,9 @@ final class Plans extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your plans.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Plans\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Plans\Get $query = null): \StripeSDK\Responses\V1\Plans\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Plans\Get $query = null): \StripeSDK\Responses\V1\Plans\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->get($query);
     }
 
     /** POST /v1/plans [operationId: PostPlans] */
@@ -34,9 +34,9 @@ final class Plans extends \StripeSDK\StripeAPISDK
      *
      * <p>Deleting plans means new subscribers can’t be added. Existing subscribers aren’t affected.</p>
      */
-    public static function deleteByPlan(string $plan, \StripeSDK\Bodies\Form\V1\Plans\ByPlan\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Plan|\StripeSDK\DTOs\Error|null
+    public static function deleteByPlan(string $plan): \StripeSDK\DTOs\Deleted\Plan|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->deleteByPlan($plan, $body);
+        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->deleteByPlan($plan);
     }
 
     /** GET /v1/plans/{plan} [operationId: GetPlansPlan] */
@@ -45,9 +45,9 @@ final class Plans extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the plan with the given ID.</p>
      */
-    public static function getByPlan(string $plan, \StripeSDK\Bodies\Form\V1\Plans\ByPlan\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Plans\ByPlan\Get $query = null): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
+    public static function getByPlan(string $plan, ?\StripeSDK\Params\Query\V1\Plans\ByPlan\Get $query = null): \StripeSDK\DTOs\Plan|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->getByPlan($plan, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Plans::class)->getByPlan($plan, $query);
     }
 
     /** POST /v1/plans/{plan} [operationId: PostPlansPlan] */

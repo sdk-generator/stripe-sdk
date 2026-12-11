@@ -9,12 +9,12 @@ namespace StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\Rendering;
  */
 final class RenderingPdfDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Invoices\ByInvoice\Post\Rendering\Pdf\PageSizeEnum $page_size;
+    public \StripeSDK\Enums\PageSizeEnum $page_size;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'page_size' => is_string($value) ? $this->page_size = \StripeSDK\Enums\V1\Invoices\ByInvoice\Post\Rendering\Pdf\PageSizeEnum::from($value) : parent::assignMember($name, $value),
+            'page_size' => is_string($value) ? $this->page_size = \StripeSDK\Enums\PageSizeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -34,7 +34,7 @@ final class ProductDataDTO extends \SDKGenerator\Runtime\DTO
             $this->description = $value;
         }
     }
-    public \StripeSDK\Collections\StringCollection $images;
+    public \TypedArray\StringArray $images;
     public \StripeSDK\DTOs\V1\Invoices\ByInvoice\UpdateLines\Post\LinesItem\PriceData\ProductData\DataMetadataMap $metadata;
     public string $name {
         set {
@@ -60,7 +60,8 @@ final class ProductDataDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'images' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->images = new \StripeSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'images' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->images = $list : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\Invoices\ByInvoice\UpdateLines\Post\LinesItem\PriceData\ProductData\DataMetadataMap($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'tax_code' => is_string($value) ? $this->tax_code = $value : parent::assignMember($name, $value),
             'unit_label' => is_string($value) ? $this->unit_label = $value : parent::assignMember($name, $value),

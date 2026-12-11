@@ -18,7 +18,7 @@ final class RaceDetails extends \SDKGenerator\Runtime\DTO
     /**
      * The persons race.
      */
-    public ?\StripeSDK\Collections\Person\RaceDetails\RaceCollection $race;
+    public ?\StripeSDK\Collections\RaceEnumArray $race;
     /**
      * Please specify your race, when other is selected.
      */

@@ -9,8 +9,37 @@ namespace StripeSDK\DTOs\V1\Treasury\OutboundPayments\Post\DestinationPaymentMet
  */
 final class BillingDetailsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\DTOs\V1\Treasury\OutboundPayments\Post\DestinationPaymentMethodData\BillingDetails\DetailsAddressDTO $address;
-    public \StripeSDK\DTOs\V1\Treasury\OutboundPayments\Post\DestinationPaymentMethodData\BillingDetails\DetailsEmailDTO $email;
-    public \StripeSDK\DTOs\V1\Treasury\OutboundPayments\Post\DestinationPaymentMethodData\BillingDetails\DetailsNameDTO $name;
-    public \StripeSDK\DTOs\V1\Treasury\OutboundPayments\Post\DestinationPaymentMethodData\BillingDetails\DetailsPhoneDTO $phone;
+    protected const array VALIDATION = [
+        'name' => [
+            'maxLength' => 5000,
+        ],
+        'phone' => [
+            'maxLength' => 5000,
+        ],
+    ];
+
+    public \StripeSDK\DTOs\V1\Treasury\OutboundPayments\Post\DestinationPaymentMethodData\BillingDetails\DetailsAddressDTO|\SDKGenerator\Runtime\Clear $address;
+    public string|\SDKGenerator\Runtime\Clear $email;
+    public string|\SDKGenerator\Runtime\Clear $name {
+        set {
+            $this->assigning('name', $value);
+            $this->name = $value;
+        }
+    }
+    public string|\SDKGenerator\Runtime\Clear $phone {
+        set {
+            $this->assigning('phone', $value);
+            $this->phone = $value;
+        }
+    }
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'email' => $value === '' ? $this->email = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->email = $value : parent::assignMember($name, $value)),
+            'name' => $value === '' ? $this->name = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->name = $value : parent::assignMember($name, $value)),
+            'phone' => $value === '' ? $this->phone = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->phone = $value : parent::assignMember($name, $value)),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

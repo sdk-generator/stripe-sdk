@@ -19,17 +19,17 @@ final class FinancialAccountsResourceFinancialAddress extends \SDKGenerator\Runt
     /**
      * The list of networks that the address supports
      */
-    public \StripeSDK\Collections\Treasury\FinancialAccountsResourceFinancialAddress\SupportedNetworksCollection $supported_networks;
+    public \StripeSDK\Collections\Network\ReceivedCreditsEnumArray $supported_networks;
     /**
      * The type of financial address
      */
-    public \StripeSDK\Enums\Treasury\FinancialAccountsResourceFinancialAddress\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ResourceFinancialAddressEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'aba' => $value instanceof \stdClass ? $this->aba = new \StripeSDK\DTOs\Treasury\FinancialAccountsResourceAbaRecord($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Treasury\FinancialAccountsResourceFinancialAddress\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ResourceFinancialAddressEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

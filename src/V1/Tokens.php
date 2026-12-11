@@ -24,8 +24,8 @@ final class Tokens extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the token with the given ID.</p>
      */
-    public static function getByToken(string $token, \StripeSDK\Bodies\Form\V1\Tokens\ByToken\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tokens\ByToken\Get $query = null): \StripeSDK\DTOs\Token|\StripeSDK\DTOs\Error|null
+    public static function getByToken(string $token, ?\StripeSDK\Params\Query\V1\Tokens\ByToken\Get $query = null): \StripeSDK\DTOs\Token|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tokens::class)->getByToken($token, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tokens::class)->getByToken($token, $query);
     }
 }

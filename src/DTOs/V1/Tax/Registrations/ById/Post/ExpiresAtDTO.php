@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Tax\Registrations\ById\Post;
 
 final class ExpiresAtDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\Enums\ExpiresAtDTO6Variant1\DTO6Variant1Enum::class, 'int', \StripeSDK\Enums\DTO6Variant3Enum::class];
+    protected const array TYPES = [\StripeSDK\Enums\TrialEndDTOVariant1Enum::class, 'int'];
     protected const array SELECTOR = [
         [
             'json' => [
@@ -22,16 +22,6 @@ final class ExpiresAtDTO extends \SDKGenerator\Runtime\AnyOf
         [
             'json' => [
                 'integer',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
             ],
         ],
     ];

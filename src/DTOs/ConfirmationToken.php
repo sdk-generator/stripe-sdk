@@ -21,15 +21,8 @@ final class ConfirmationToken extends \SDKGenerator\Runtime\DTO
         'created',
         'id',
         'livemode',
-        'object_',
+        'object',
         'use_stripe_sdk',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -81,7 +74,7 @@ final class ConfirmationToken extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\ConfirmationToken\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ConfirmationTokenEnum $object;
     /**
      * ID of the PaymentIntent that this ConfirmationToken was used to confirm, or null if this ConfirmationToken has not yet been used.
      */
@@ -113,7 +106,7 @@ final class ConfirmationToken extends \SDKGenerator\Runtime\DTO
      *
      * The presence of this property will [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the PaymentIntent's Customer, if present, after the PaymentIntent is confirmed and any required actions from the user are complete.
      */
-    public ?\StripeSDK\Enums\ConfirmationToken\FutureUsageEnum $setup_future_usage;
+    public ?\StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum $setup_future_usage;
     /**
      * ID of the SetupIntent that this ConfirmationToken was used to confirm, or null if this ConfirmationToken has not yet been used.
      */
@@ -140,12 +133,13 @@ final class ConfirmationToken extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'mandate_data' => $value === null || $value instanceof \stdClass ? $this->mandate_data = $value === null ? null : new \StripeSDK\DTOs\ConfirmationTokensResource\MandateData($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\ConfirmationToken\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\ConfirmationToken\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ConfirmationTokenEnum::from($value) : parent::assignMember($name, $value),
             'payment_intent' => $value === null || is_string($value) ? $this->payment_intent = $value : parent::assignMember($name, $value),
             'payment_method_options' => $value === null || $value instanceof \stdClass ? $this->payment_method_options = $value === null ? null : new \StripeSDK\DTOs\ConfirmationTokensResource\PaymentMethodOptions($value) : parent::assignMember($name, $value),
             'payment_method_preview' => $value === null || $value instanceof \stdClass ? $this->payment_method_preview = $value === null ? null : new \StripeSDK\DTOs\ConfirmationTokensResource\PaymentMethodPreview($value) : parent::assignMember($name, $value),
             'return_url' => $value === null || is_string($value) ? $this->return_url = $value : parent::assignMember($name, $value),
-            'setup_future_usage' => $value === null || is_string($value) ? $this->setup_future_usage = $value === null ? null : \StripeSDK\Enums\ConfirmationToken\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => $value === null || is_string($value) ? $this->setup_future_usage = $value === null ? null : \StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum::from($value) : parent::assignMember($name, $value),
             'setup_intent' => $value === null || is_string($value) ? $this->setup_intent = $value : parent::assignMember($name, $value),
             'shipping' => $value === null || $value instanceof \stdClass ? $this->shipping = $value === null ? null : new \StripeSDK\DTOs\ConfirmationTokensResource\Shipping($value) : parent::assignMember($name, $value),
             'use_stripe_sdk' => is_bool($value) ? $this->use_stripe_sdk = $value : parent::assignMember($name, $value),

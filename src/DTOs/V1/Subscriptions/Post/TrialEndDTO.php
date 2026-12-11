@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Subscriptions\Post;
 
 final class TrialEndDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\Enums\TrialEndDTO6Variant1\DTO6Variant1Enum::class, 'int'];
+    protected const array TYPES = [\StripeSDK\Enums\TrialEndDTOVariant1Enum::class, 'int'];
     protected const array SELECTOR = [
         [
             'json' => [

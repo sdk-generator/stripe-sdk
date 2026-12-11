@@ -14,17 +14,17 @@ final class MoneyMovementCard extends \SDKGenerator\Runtime\DTO
     /**
      * Describes the presence of the customer during the payment.
      */
-    public ?\StripeSDK\Enums\InsightsResourcesPaymentEvaluation\MoneyMovementCard\CustomerPresenceEnum $customer_presence;
+    public ?\StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum $customer_presence;
     /**
      * Describes the type of payment.
      */
-    public ?\StripeSDK\Enums\InsightsResourcesPaymentEvaluation\MoneyMovementCard\PaymentTypeEnum $payment_type;
+    public ?\StripeSDK\Enums\PaymentTypeEnum $payment_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'customer_presence' => $value === null || is_string($value) ? $this->customer_presence = $value === null ? null : \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\MoneyMovementCard\CustomerPresenceEnum::from($value) : parent::assignMember($name, $value),
-            'payment_type' => $value === null || is_string($value) ? $this->payment_type = $value === null ? null : \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\MoneyMovementCard\PaymentTypeEnum::from($value) : parent::assignMember($name, $value),
+            'customer_presence' => $value === null || is_string($value) ? $this->customer_presence = $value === null ? null : \StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum::from($value) : parent::assignMember($name, $value),
+            'payment_type' => $value === null || is_string($value) ? $this->payment_type = $value === null ? null : \StripeSDK\Enums\PaymentTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

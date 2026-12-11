@@ -4,81 +4,31 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\SubscriptionDetails;
 
-final class BillingSchedulesDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * billing_schedules_update_params
+ */
+final class BillingSchedulesDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\Collections\SchedulesDTOVariant1Collection::class, \StripeSDK\Enums\SchedulesDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'array',
-            ],
-            'items' => [
-                'json' => [
-                    'object',
-                ],
-                'deep' => [
-                    'applies_to' => [
-                        'json' => [
-                            'array',
-                        ],
-                        'items' => [
-                            'json' => [
-                                'object',
-                            ],
-                            'required' => [
-                                'type',
-                            ],
-                            'enum' => [
-                                'type' => [
-                                    'price',
-                                ],
-                            ],
-                        ],
-                    ],
-                    'bill_until' => [
-                        'json' => [
-                            'object',
-                        ],
-                        'required' => [
-                            'type',
-                        ],
-                        'enum' => [
-                            'type' => [
-                                'duration',
-                                'timestamp',
-                            ],
-                        ],
-                        'deep' => [
-                            'duration' => [
-                                'json' => [
-                                    'object',
-                                ],
-                                'required' => [
-                                    'interval',
-                                ],
-                                'enum' => [
-                                    'interval' => [
-                                        'day',
-                                        'month',
-                                        'week',
-                                        'year',
-                                    ],
-                                ],
-                            ],
-                        ],
-                    ],
-                ],
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
+    protected const array VALIDATION = [
+        'key' => [
+            'maxLength' => 200,
         ],
     ];
+
+    public \StripeSDK\Collections\V1\Invoices\CreatePreview\Post\SubscriptionDetails\BillingSchedulesItem\AppliesToArray $applies_to;
+    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\SubscriptionDetails\BillingSchedulesItem\BillUntilDTO $bill_until;
+    public string $key {
+        set {
+            $this->assigning('key', $value);
+            $this->key = $value;
+        }
+    }
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

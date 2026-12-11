@@ -40,7 +40,7 @@ final class Outcome extends \SDKGenerator\Runtime\DTO
     /**
      * An enumerated value providing a more detailed explanation on [how to proceed with an error](https://docs.stripe.com/declines#retrying-issuer-declines).
      */
-    public ?\StripeSDK\Enums\Charge\Outcome\AdviceCodeEnum $advice_code;
+    public ?\StripeSDK\Enums\AdviceCodeEnum $advice_code;
     /**
      * For charges declined by the network, a 2 digit code which indicates the advice returned by the network on how to proceed with an error.
      */
@@ -116,7 +116,7 @@ final class Outcome extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'advice_code' => $value === null || is_string($value) ? $this->advice_code = $value === null ? null : \StripeSDK\Enums\Charge\Outcome\AdviceCodeEnum::from($value) : parent::assignMember($name, $value),
+            'advice_code' => $value === null || is_string($value) ? $this->advice_code = $value === null ? null : \StripeSDK\Enums\AdviceCodeEnum::from($value) : parent::assignMember($name, $value),
             'network_advice_code' => $value === null || is_string($value) ? $this->network_advice_code = $value : parent::assignMember($name, $value),
             'network_decline_code' => $value === null || is_string($value) ? $this->network_decline_code = $value : parent::assignMember($name, $value),
             'network_status' => $value === null || is_string($value) ? $this->network_status = $value : parent::assignMember($name, $value),

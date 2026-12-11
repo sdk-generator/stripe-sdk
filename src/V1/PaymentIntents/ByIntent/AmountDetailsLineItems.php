@@ -12,8 +12,8 @@ final class AmountDetailsLineItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Lists all LineItems of a given PaymentIntent.</p>
      */
-    public static function get(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\AmountDetailsLineItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentIntents\ByIntent\AmountDetailsLineItems\Get $query = null): \StripeSDK\Responses\V1\PaymentIntents\ByIntent\AmountDetailsLineItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $intent, ?\StripeSDK\Params\Query\V1\PaymentIntents\ByIntent\AmountDetailsLineItems\Get $query = null): \StripeSDK\Responses\V1\PaymentIntents\ByIntent\AmountDetailsLineItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents\ByIntent\AmountDetailsLineItems::class)->get($intent, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents\ByIntent\AmountDetailsLineItems::class)->get($intent, $query);
     }
 }

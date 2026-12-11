@@ -11,16 +11,16 @@ namespace StripeSDK\DTOs\V1\Invoices\CreatePreview\Post;
  */
 final class CustomerDetailsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\CustomerDetails\DetailsAddressDTO $address;
-    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\CustomerDetails\DetailsShippingDTO $shipping;
+    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\CustomerDetails\DetailsAddressDTO|\SDKGenerator\Runtime\Clear $address;
+    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\CustomerDetails\DetailsShippingDTO|\SDKGenerator\Runtime\Clear $shipping;
     public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\CustomerDetails\DetailsTaxDTO $tax;
-    public \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\CustomerDetails\TaxExemptEnum $tax_exempt;
-    public \StripeSDK\Collections\V1\Invoices\CreatePreview\Post\CustomerDetails\TaxIdsCollection $tax_ids;
+    public \StripeSDK\Enums\TaxExempt\V1CustomersEnum $tax_exempt;
+    public \StripeSDK\Collections\V1\Invoices\CreatePreview\Post\CustomerDetails\TaxIdsArray $tax_ids;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'tax_exempt' => is_string($value) ? $this->tax_exempt = \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\CustomerDetails\TaxExemptEnum::from($value) : parent::assignMember($name, $value),
+            'tax_exempt' => is_string($value) ? $this->tax_exempt = \StripeSDK\Enums\TaxExempt\V1CustomersEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

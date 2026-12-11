@@ -32,13 +32,13 @@ final class MeterResourceCustomerMappingSettings extends \SDKGenerator\Runtime\D
     /**
      * The method for mapping a meter event to a customer.
      */
-    public \StripeSDK\Enums\Billing\MeterResourceCustomerMappingSettings\TypeEnum $type;
+    public \StripeSDK\Enums\Type\MappingSettingsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'event_payload_key' => is_string($value) ? $this->event_payload_key = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Billing\MeterResourceCustomerMappingSettings\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\MappingSettingsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

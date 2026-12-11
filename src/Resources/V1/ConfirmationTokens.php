@@ -21,9 +21,6 @@ final class ConfirmationTokens extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class ConfirmationTokens extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -53,10 +49,10 @@ final class ConfirmationTokens extends \StripeSDK\Client
      *
      * <p>Retrieves an existing ConfirmationToken object</p>
      */
-    public function getByConfirmationToken(string $confirmation_token, \StripeSDK\Bodies\Form\V1\ConfirmationTokens\ByConfirmationToken\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ConfirmationTokens\ByConfirmationToken\Get $query = null): \StripeSDK\DTOs\ConfirmationToken|\StripeSDK\DTOs\Error|null
+    public function getByConfirmationToken(string $confirmation_token, ?\StripeSDK\Params\Query\V1\ConfirmationTokens\ByConfirmationToken\Get $query = null): \StripeSDK\DTOs\ConfirmationToken|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ConfirmationToken|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_CONFIRMATION_TOKEN), path: ['confirmation_token' => $confirmation_token], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CONFIRMATION_TOKEN), path: ['confirmation_token' => $confirmation_token], query: $query);
         return $result;
     }
 }

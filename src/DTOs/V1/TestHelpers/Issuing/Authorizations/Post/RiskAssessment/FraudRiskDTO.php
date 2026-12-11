@@ -13,13 +13,13 @@ final class FraudRiskDTO extends \SDKGenerator\Runtime\DTO
         'level',
     ];
 
-    public \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\RiskAssessment\FraudRisk\RiskLevelEnum $level;
+    public \StripeSDK\Enums\RiskLevelEnum $level;
     public float $score;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'level' => is_string($value) ? $this->level = \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\RiskAssessment\FraudRisk\RiskLevelEnum::from($value) : parent::assignMember($name, $value),
+            'level' => is_string($value) ? $this->level = \StripeSDK\Enums\RiskLevelEnum::from($value) : parent::assignMember($name, $value),
             'score' => is_float($value) ? $this->score = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

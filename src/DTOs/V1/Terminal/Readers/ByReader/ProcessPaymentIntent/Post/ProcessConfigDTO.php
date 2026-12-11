@@ -11,7 +11,7 @@ namespace StripeSDK\DTOs\V1\Terminal\Readers\ByReader\ProcessPaymentIntent\Post;
  */
 final class ProcessConfigDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Terminal\Readers\ByReader\ProcessPaymentIntent\Post\ProcessConfig\AllowRedisplayEnum $allow_redisplay;
+    public \StripeSDK\Enums\AllowRedisplayEnum $allow_redisplay;
     public bool $enable_customer_cancellation;
     public string $return_url;
     public bool $skip_tipping;
@@ -20,7 +20,7 @@ final class ProcessConfigDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'allow_redisplay' => is_string($value) ? $this->allow_redisplay = \StripeSDK\Enums\V1\Terminal\Readers\ByReader\ProcessPaymentIntent\Post\ProcessConfig\AllowRedisplayEnum::from($value) : parent::assignMember($name, $value),
+            'allow_redisplay' => is_string($value) ? $this->allow_redisplay = \StripeSDK\Enums\AllowRedisplayEnum::from($value) : parent::assignMember($name, $value),
             'enable_customer_cancellation' => is_bool($value) ? $this->enable_customer_cancellation = $value : parent::assignMember($name, $value),
             'return_url' => is_string($value) ? $this->return_url = $value : parent::assignMember($name, $value),
             'skip_tipping' => is_bool($value) ? $this->skip_tipping = $value : parent::assignMember($name, $value),

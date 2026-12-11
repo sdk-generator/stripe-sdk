@@ -57,24 +57,13 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The time window which meter events have been pre-aggregated for, if any.
      */
-    public \StripeSDK\Enums\V1\Billing\Meters\Post\TimeWindowEnum $event_time_window;
+    public \StripeSDK\Enums\EventTimeWindowEnum $event_time_window;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Fields that specify how to calculate a meter event's value.
      */
     public \StripeSDK\DTOs\V1\Billing\Meters\Post\ValueSettingsDTO $value_settings;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'display_name' => is_string($value) ? $this->display_name = $value : parent::assignMember($name, $value),
-            'event_name' => is_string($value) ? $this->event_name = $value : parent::assignMember($name, $value),
-            'event_time_window' => is_string($value) ? $this->event_time_window = \StripeSDK\Enums\V1\Billing\Meters\Post\TimeWindowEnum::from($value) : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

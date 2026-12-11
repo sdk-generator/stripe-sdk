@@ -12,9 +12,9 @@ final class Transactions extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of Issuing <code>Transaction</code> objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Issuing\Transactions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Transactions\Get $query = null): \StripeSDK\Responses\V1\Issuing\Transactions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Issuing\Transactions\Get $query = null): \StripeSDK\Responses\V1\Issuing\Transactions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Transactions::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Transactions::class)->get($query);
     }
 
     /** GET /v1/issuing/transactions/{transaction} [operationId: GetIssuingTransactionsTransaction] */
@@ -23,9 +23,9 @@ final class Transactions extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves an Issuing <code>Transaction</code> object.</p>
      */
-    public static function getByTransaction(string $transaction, \StripeSDK\Bodies\Form\V1\Issuing\Transactions\ByTransaction\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Transactions\ByTransaction\Get $query = null): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
+    public static function getByTransaction(string $transaction, ?\StripeSDK\Params\Query\V1\Issuing\Transactions\ByTransaction\Get $query = null): \StripeSDK\DTOs\Issuing\Transaction|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Transactions::class)->getByTransaction($transaction, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Transactions::class)->getByTransaction($transaction, $query);
     }
 
     /** POST /v1/issuing/transactions/{transaction} [operationId: PostIssuingTransactionsTransaction] */

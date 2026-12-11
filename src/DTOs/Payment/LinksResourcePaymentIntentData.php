@@ -31,7 +31,7 @@ final class LinksResourcePaymentIntentData extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates when the funds will be captured from the customer's account.
      */
-    public ?\StripeSDK\Enums\Payment\LinksResourcePaymentIntentData\CaptureMethodEnum $capture_method;
+    public ?\StripeSDK\Enums\CaptureMethod\PaymentIntentEnum $capture_method;
     /**
      * An arbitrary string attached to the object. Often useful for displaying to users.
      */
@@ -48,7 +48,7 @@ final class LinksResourcePaymentIntentData extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates that you intend to make future payments with the payment method collected during checkout.
      */
-    public ?\StripeSDK\Enums\Payment\LinksResourcePaymentIntentData\FutureUsageEnum $setup_future_usage;
+    public ?\StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum $setup_future_usage;
     /**
      * For a non-card payment, information about the charge that appears on the customer's statement when this payment succeeds in creating a charge.
      */
@@ -80,9 +80,10 @@ final class LinksResourcePaymentIntentData extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'capture_method' => $value === null || is_string($value) ? $this->capture_method = $value === null ? null : \StripeSDK\Enums\Payment\LinksResourcePaymentIntentData\CaptureMethodEnum::from($value) : parent::assignMember($name, $value),
+            'capture_method' => $value === null || is_string($value) ? $this->capture_method = $value === null ? null : \StripeSDK\Enums\CaptureMethod\PaymentIntentEnum::from($value) : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'setup_future_usage' => $value === null || is_string($value) ? $this->setup_future_usage = $value === null ? null : \StripeSDK\Enums\Payment\LinksResourcePaymentIntentData\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Payment\LinksResourcePaymentIntentData\MetadataMap($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => $value === null || is_string($value) ? $this->setup_future_usage = $value === null ? null : \StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum::from($value) : parent::assignMember($name, $value),
             'statement_descriptor' => $value === null || is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
             'statement_descriptor_suffix' => $value === null || is_string($value) ? $this->statement_descriptor_suffix = $value : parent::assignMember($name, $value),
             'transfer_group' => $value === null || is_string($value) ? $this->transfer_group = $value : parent::assignMember($name, $value),

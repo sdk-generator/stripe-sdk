@@ -26,7 +26,7 @@ final class IntentDataDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Enums\V1\PaymentLinks\Post\PaymentIntentData\CaptureMethodEnum $capture_method;
+    public \StripeSDK\Enums\CaptureMethod\PaymentIntentEnum $capture_method;
     public string $description {
         set {
             $this->assigning('description', $value);
@@ -34,7 +34,7 @@ final class IntentDataDTO extends \SDKGenerator\Runtime\DTO
         }
     }
     public \StripeSDK\DTOs\V1\PaymentLinks\Post\PaymentIntentData\DataMetadataMap $metadata;
-    public \StripeSDK\Enums\V1\PaymentLinks\Post\PaymentIntentData\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum $setup_future_usage;
     public string $statement_descriptor {
         set {
             $this->assigning('statement_descriptor', $value);
@@ -57,9 +57,10 @@ final class IntentDataDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\V1\PaymentLinks\Post\PaymentIntentData\CaptureMethodEnum::from($value) : parent::assignMember($name, $value),
+            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\CaptureMethod\PaymentIntentEnum::from($value) : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\V1\PaymentLinks\Post\PaymentIntentData\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\PaymentLinks\Post\PaymentIntentData\DataMetadataMap($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum::from($value) : parent::assignMember($name, $value),
             'statement_descriptor' => is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
             'statement_descriptor_suffix' => is_string($value) ? $this->statement_descriptor_suffix = $value : parent::assignMember($name, $value),
             'transfer_group' => is_string($value) ? $this->transfer_group = $value : parent::assignMember($name, $value),

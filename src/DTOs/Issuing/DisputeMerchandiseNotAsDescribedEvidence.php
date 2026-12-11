@@ -48,7 +48,7 @@ final class DisputeMerchandiseNotAsDescribedEvidence extends \SDKGenerator\Runti
     /**
      * Result of cardholder's attempt to return the product.
      */
-    public ?\StripeSDK\Enums\Issuing\DisputeMerchandiseNotAsDescribedEvidence\ReturnStatusEnum $return_status;
+    public ?\StripeSDK\Enums\ReturnStatus\CanceledEvidenceEnum $return_status;
     /**
      * Date when the product was returned or attempted to be returned.
      * Format: unix-time
@@ -61,7 +61,7 @@ final class DisputeMerchandiseNotAsDescribedEvidence extends \SDKGenerator\Runti
             'explanation' => $value === null || is_string($value) ? $this->explanation = $value : parent::assignMember($name, $value),
             'received_at' => $value === null || is_int($value) ? $this->received_at = $value : parent::assignMember($name, $value),
             'return_description' => $value === null || is_string($value) ? $this->return_description = $value : parent::assignMember($name, $value),
-            'return_status' => $value === null || is_string($value) ? $this->return_status = $value === null ? null : \StripeSDK\Enums\Issuing\DisputeMerchandiseNotAsDescribedEvidence\ReturnStatusEnum::from($value) : parent::assignMember($name, $value),
+            'return_status' => $value === null || is_string($value) ? $this->return_status = $value === null ? null : \StripeSDK\Enums\ReturnStatus\CanceledEvidenceEnum::from($value) : parent::assignMember($name, $value),
             'returned_at' => $value === null || is_int($value) ? $this->returned_at = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

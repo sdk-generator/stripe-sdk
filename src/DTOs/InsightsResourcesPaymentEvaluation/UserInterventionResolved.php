@@ -33,13 +33,13 @@ final class UserInterventionResolved extends \SDKGenerator\Runtime\DTO
     /**
      * Result of the intervention if it has been completed.
      */
-    public ?\StripeSDK\Enums\InsightsResourcesPaymentEvaluation\UserInterventionResolved\OutcomeEnum $outcome;
+    public ?\StripeSDK\Enums\Outcome\InterventionResolvedEnum $outcome;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'outcome' => $value === null || is_string($value) ? $this->outcome = $value === null ? null : \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\UserInterventionResolved\OutcomeEnum::from($value) : parent::assignMember($name, $value),
+            'outcome' => $value === null || is_string($value) ? $this->outcome = $value === null ? null : \StripeSDK\Enums\Outcome\InterventionResolvedEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

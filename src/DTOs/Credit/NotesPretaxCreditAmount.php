@@ -29,13 +29,13 @@ final class NotesPretaxCreditAmount extends \SDKGenerator\Runtime\DTO
     /**
      * Type of the pretax credit amount referenced.
      */
-    public \StripeSDK\Enums\Credit\NotesPretaxCreditAmount\TypeEnum $type;
+    public \StripeSDK\Enums\Type\CreditAmountEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Credit\NotesPretaxCreditAmount\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\CreditAmountEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

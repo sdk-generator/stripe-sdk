@@ -12,17 +12,17 @@ final class SessionMatchingOptions extends \SDKGenerator\Runtime\DTO
     /**
      * Strictness of the DOB matching policy to apply.
      */
-    public \StripeSDK\Enums\Gelato\SessionMatchingOptions\DobEnum $dob;
+    public \StripeSDK\Enums\DobEnum $dob;
     /**
      * Strictness of the name matching policy to apply.
      */
-    public \StripeSDK\Enums\Gelato\SessionMatchingOptions\NameEnum $name;
+    public \StripeSDK\Enums\DobEnum $name;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'dob' => is_string($value) ? $this->dob = \StripeSDK\Enums\Gelato\SessionMatchingOptions\DobEnum::from($value) : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = \StripeSDK\Enums\Gelato\SessionMatchingOptions\NameEnum::from($value) : parent::assignMember($name, $value),
+            'dob' => is_string($value) ? $this->dob = \StripeSDK\Enums\DobEnum::from($value) : parent::assignMember($name, $value),
+            'name' => is_string($value) ? $this->name = \StripeSDK\Enums\DobEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

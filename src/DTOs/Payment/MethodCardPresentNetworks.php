@@ -22,7 +22,7 @@ final class MethodCardPresentNetworks extends \SDKGenerator\Runtime\DTO
     /**
      * All networks available for selection via [payment_method_options.card.network](/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network).
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $available;
+    public \StripeSDK\Collections\StringMaxLength5000Array $available;
     /**
      * The preferred network for the card.
      */
@@ -36,7 +36,7 @@ final class MethodCardPresentNetworks extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'available' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->available = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'available' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->available = $list : parent::assignMember($name, $value),
             'preferred' => $value === null || is_string($value) ? $this->preferred = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

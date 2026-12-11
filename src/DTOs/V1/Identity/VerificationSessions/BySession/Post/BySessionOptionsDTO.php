@@ -11,5 +11,5 @@ namespace StripeSDK\DTOs\V1\Identity\VerificationSessions\BySession\Post;
  */
 final class BySessionOptionsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\DTOs\V1\Identity\VerificationSessions\BySession\Post\Options\OptionsDocumentDTO $document;
+    public \StripeSDK\DTOs\V1\Identity\VerificationSessions\BySession\Post\Options\OptionsDocumentDTO|\SDKGenerator\Runtime\Clear $document;
 }

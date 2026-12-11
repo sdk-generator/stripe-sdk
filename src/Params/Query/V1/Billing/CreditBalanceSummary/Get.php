@@ -9,14 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'filter',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'customer' => 'customer',
-            'customer_account' => 'customer_account',
-            'expand' => 'expand',
-            'filter' => 'filter',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'nested',
@@ -44,10 +38,10 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->customer_account = $value;
         }
     }
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public \StripeSDK\DTOs\V1\Billing\CreditBalanceSummary\Get\Query\QueryFilterDTO $filter;
 
-    public function __construct(\StripeSDK\DTOs\V1\Billing\CreditBalanceSummary\Get\Query\QueryFilterDTO $filter, string|null|\SDKGenerator\Runtime\Omitted $customer = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $customer_account = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(\StripeSDK\DTOs\V1\Billing\CreditBalanceSummary\Get\Query\QueryFilterDTO $filter, string|null|\SDKGenerator\Runtime\Omitted $customer = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $customer_account = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($customer !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->customer = $customer;

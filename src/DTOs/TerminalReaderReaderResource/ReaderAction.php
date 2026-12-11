@@ -58,11 +58,11 @@ final class ReaderAction extends \SDKGenerator\Runtime\DTO
     /**
      * Status of the action performed by the reader.
      */
-    public \StripeSDK\Enums\TerminalReaderReaderResource\ReaderAction\StatusEnum $status;
+    public \StripeSDK\Enums\Status\ReaderActionEnum $status;
     /**
      * Type of action performed by the reader.
      */
-    public \StripeSDK\Enums\TerminalReaderReaderResource\ReaderAction\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ReaderActionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -78,8 +78,8 @@ final class ReaderAction extends \SDKGenerator\Runtime\DTO
             'process_setup_intent' => $value instanceof \stdClass ? $this->process_setup_intent = new \StripeSDK\DTOs\TerminalReaderReaderResource\ProcessSetupIntentAction($value) : parent::assignMember($name, $value),
             'refund_payment' => $value instanceof \stdClass ? $this->refund_payment = new \StripeSDK\DTOs\TerminalReaderReaderResource\RefundPaymentAction($value) : parent::assignMember($name, $value),
             'set_reader_display' => $value instanceof \stdClass ? $this->set_reader_display = new \StripeSDK\DTOs\TerminalReaderReaderResource\SetReaderDisplayAction($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\TerminalReaderReaderResource\ReaderAction\StatusEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\TerminalReaderReaderResource\ReaderAction\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\ReaderActionEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ReaderActionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

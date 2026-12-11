@@ -25,7 +25,7 @@ final class IntentPaymentMethodOptionsAcssDebit extends \SDKGenerator\Runtime\DT
      *
      * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
      */
-    public \StripeSDK\Enums\Payment\IntentPaymentMethodOptionsAcssDebit\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\DebitPaymentMethodOptionsEnum $setup_future_usage;
     /**
      * Controls when Stripe will attempt to debit the funds from the customer's account. The date must be a string in YYYY-MM-DD format. The date must be in the future and between 3 and 15 calendar days from now.
      */
@@ -38,15 +38,15 @@ final class IntentPaymentMethodOptionsAcssDebit extends \SDKGenerator\Runtime\DT
     /**
      * Bank account verification method. The default value is `automatic`.
      */
-    public \StripeSDK\Enums\Payment\IntentPaymentMethodOptionsAcssDebit\VerificationMethodEnum $verification_method;
+    public \StripeSDK\Enums\VerificationMethod\DebitPaymentMethodOptionsEnum $verification_method;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'mandate_options' => $value instanceof \stdClass ? $this->mandate_options = new \StripeSDK\DTOs\Payment\IntentPaymentMethodOptionsMandateOptionsAcssDebit($value) : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\Payment\IntentPaymentMethodOptionsAcssDebit\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\DebitPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             'target_date' => is_string($value) ? $this->target_date = $value : parent::assignMember($name, $value),
-            'verification_method' => is_string($value) ? $this->verification_method = \StripeSDK\Enums\Payment\IntentPaymentMethodOptionsAcssDebit\VerificationMethodEnum::from($value) : parent::assignMember($name, $value),
+            'verification_method' => is_string($value) ? $this->verification_method = \StripeSDK\Enums\VerificationMethod\DebitPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

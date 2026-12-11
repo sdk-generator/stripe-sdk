@@ -24,7 +24,7 @@ final class TransactionsResourceFlowDetails extends \SDKGenerator\Runtime\DTO
     /**
      * Type of the flow that created the Transaction. Set to the same value as `flow_type`.
      */
-    public \StripeSDK\Enums\Treasury\TransactionsResourceFlowDetails\TypeEnum $type;
+    public \StripeSDK\Enums\FlowTypeEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -37,7 +37,7 @@ final class TransactionsResourceFlowDetails extends \SDKGenerator\Runtime\DTO
             'outbound_transfer' => $value instanceof \stdClass ? $this->outbound_transfer = new \StripeSDK\DTOs\Treasury\OutboundTransfer($value) : parent::assignMember($name, $value),
             'received_credit' => $value instanceof \stdClass ? $this->received_credit = new \StripeSDK\DTOs\Treasury\ReceivedCredit($value) : parent::assignMember($name, $value),
             'received_debit' => $value instanceof \stdClass ? $this->received_debit = new \StripeSDK\DTOs\Treasury\ReceivedDebit($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Treasury\TransactionsResourceFlowDetails\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\FlowTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

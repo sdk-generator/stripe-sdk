@@ -26,15 +26,8 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
         'merchant_currency',
         'merchant_data',
         'metadata',
-        'object_',
+        'object',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -115,7 +108,7 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Issuing\Transaction\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\IssuingTransactionEnum $object;
     /**
      * Additional purchase information that is optionally provided by the merchant.
      */
@@ -131,11 +124,11 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
     /**
      * The nature of the transaction.
      */
-    public \StripeSDK\Enums\Issuing\Transaction\TypeEnum $type;
+    public \StripeSDK\Enums\Type\IssuingTransactionEnum $type;
     /**
      * The digital wallet used for this transaction. One of `apple_pay`, `google_pay`, or `samsung_pay`.
      */
-    public ?\StripeSDK\Enums\Issuing\Transaction\WalletEnum $wallet;
+    public ?\StripeSDK\Enums\WalletProviderEnum $wallet;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -149,12 +142,13 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
             'merchant_amount' => is_int($value) ? $this->merchant_amount = $value : parent::assignMember($name, $value),
             'merchant_currency' => is_string($value) ? $this->merchant_currency = $value : parent::assignMember($name, $value),
             'merchant_data' => $value instanceof \stdClass ? $this->merchant_data = new \StripeSDK\DTOs\Issuing\AuthorizationMerchantData($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Issuing\Transaction\MetadataMap($value) : parent::assignMember($name, $value),
             'network_data' => $value === null || $value instanceof \stdClass ? $this->network_data = $value === null ? null : new \StripeSDK\DTOs\Issuing\TransactionNetworkData($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Issuing\Transaction\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\IssuingTransactionEnum::from($value) : parent::assignMember($name, $value),
             'purchase_details' => $value === null || $value instanceof \stdClass ? $this->purchase_details = $value === null ? null : new \StripeSDK\DTOs\Issuing\TransactionPurchaseDetails($value) : parent::assignMember($name, $value),
             'treasury' => $value === null || $value instanceof \stdClass ? $this->treasury = $value === null ? null : new \StripeSDK\DTOs\Issuing\TransactionTreasury($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Issuing\Transaction\TypeEnum::from($value) : parent::assignMember($name, $value),
-            'wallet' => $value === null || is_string($value) ? $this->wallet = $value === null ? null : \StripeSDK\Enums\Issuing\Transaction\WalletEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\IssuingTransactionEnum::from($value) : parent::assignMember($name, $value),
+            'wallet' => $value === null || is_string($value) ? $this->wallet = $value === null ? null : \StripeSDK\Enums\WalletProviderEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

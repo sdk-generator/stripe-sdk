@@ -21,18 +21,18 @@ final class SourcesMandateDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public \StripeSDK\DTOs\V1\Sources\Post\Mandate\MandateAcceptanceDTO $acceptance;
-    public \StripeSDK\DTOs\V1\Sources\Post\Mandate\MandateAmountDTO $amount;
+    public int|\SDKGenerator\Runtime\Clear $amount;
     /**
      * Format: currency
      */
     public string $currency;
-    public \StripeSDK\Enums\V1\Sources\Post\Mandate\MandateIntervalEnum $interval {
+    public \StripeSDK\Enums\Interval\SourcesMandateEnum $interval {
         set {
             $this->assigning('interval', $value);
             $this->interval = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Sources\Post\Mandate\NotificationMethodEnum $notification_method {
+    public \StripeSDK\Enums\NotificationMethodEnum $notification_method {
         set {
             $this->assigning('notification_method', $value);
             $this->notification_method = $value;
@@ -42,9 +42,10 @@ final class SourcesMandateDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
+            'amount' => $value === '' ? $this->amount = \SDKGenerator\Runtime\Clear::Value : (is_int($value) ? $this->amount = $value : parent::assignMember($name, $value)),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\V1\Sources\Post\Mandate\MandateIntervalEnum::from($value) : parent::assignMember($name, $value),
-            'notification_method' => is_string($value) ? $this->notification_method = \StripeSDK\Enums\V1\Sources\Post\Mandate\NotificationMethodEnum::from($value) : parent::assignMember($name, $value),
+            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\Interval\SourcesMandateEnum::from($value) : parent::assignMember($name, $value),
+            'notification_method' => is_string($value) ? $this->notification_method = \StripeSDK\Enums\NotificationMethodEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

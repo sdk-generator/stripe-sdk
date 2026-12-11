@@ -21,9 +21,6 @@ final class BalanceTransactions extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class BalanceTransactions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -53,10 +49,10 @@ final class BalanceTransactions extends \StripeSDK\Client
      *
      * <p>Returns a list of transactions that updated the customer’s <a href="/docs/billing/customer/balance">balances</a>.</p>
      */
-    public function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\BalanceTransactions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BalanceTransactions\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\BalanceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $customer, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BalanceTransactions\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\BalanceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\ByCustomer\BalanceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], query: $query);
         return $result;
     }
 
@@ -74,9 +70,6 @@ final class BalanceTransactions extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -129,9 +122,6 @@ final class BalanceTransactions extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -153,7 +143,6 @@ final class BalanceTransactions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -161,10 +150,10 @@ final class BalanceTransactions extends \StripeSDK\Client
      *
      * <p>Retrieves a specific customer balance transaction that updated the customer’s <a href="/docs/billing/customer/balance">balances</a>.</p>
      */
-    public function getByTransaction(\StripeSDK\PathParams\V1\Customers\ByCustomer\BalanceTransactions\ByTransaction $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\BalanceTransactions\ByTransaction\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BalanceTransactions\ByTransaction\Get $query = null): \StripeSDK\DTOs\Customer\BalanceTransaction|\StripeSDK\DTOs\Error|null
+    public function getByTransaction(\StripeSDK\PathParams\V1\Customers\ByCustomer\BalanceTransactions\ByTransaction $identifier, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BalanceTransactions\ByTransaction\Get $query = null): \StripeSDK\DTOs\Customer\BalanceTransaction|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Customer\BalanceTransaction|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_TRANSACTION), path: $identifier, body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TRANSACTION), path: $identifier, query: $query);
         return $result;
     }
 
@@ -182,9 +171,6 @@ final class BalanceTransactions extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

@@ -23,7 +23,7 @@ final class Toggle extends \SDKGenerator\Runtime\DTO
     /**
      * The toggle's default value. Can be `enabled` or `disabled`.
      */
-    public ?\StripeSDK\Enums\TerminalReaderReaderResource\Toggle\DefaultValueEnum $default_value;
+    public ?\StripeSDK\Enums\Status\ResourcePayoutsEnum $default_value;
     /**
      * The toggle's description text. Maximum 50 characters.
      */
@@ -45,15 +45,15 @@ final class Toggle extends \SDKGenerator\Runtime\DTO
     /**
      * The toggle's collected value. Can be `enabled` or `disabled`.
      */
-    public ?\StripeSDK\Enums\TerminalReaderReaderResource\Toggle\ValueEnum $value;
+    public ?\StripeSDK\Enums\Status\ResourcePayoutsEnum $value;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'default_value' => $value === null || is_string($value) ? $this->default_value = $value === null ? null : \StripeSDK\Enums\TerminalReaderReaderResource\Toggle\DefaultValueEnum::from($value) : parent::assignMember($name, $value),
+            'default_value' => $value === null || is_string($value) ? $this->default_value = $value === null ? null : \StripeSDK\Enums\Status\ResourcePayoutsEnum::from($value) : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'title' => $value === null || is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
-            'value' => $value === null || is_string($value) ? $this->value = $value === null ? null : \StripeSDK\Enums\TerminalReaderReaderResource\Toggle\ValueEnum::from($value) : parent::assignMember($name, $value),
+            'value' => $value === null || is_string($value) ? $this->value = $value === null ? null : \StripeSDK\Enums\Status\ResourcePayoutsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

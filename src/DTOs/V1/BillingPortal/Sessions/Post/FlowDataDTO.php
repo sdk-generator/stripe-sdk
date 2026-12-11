@@ -19,12 +19,12 @@ final class FlowDataDTO extends \SDKGenerator\Runtime\DTO
     public \StripeSDK\DTOs\V1\BillingPortal\Sessions\Post\FlowData\SubscriptionCancelDTO $subscription_cancel;
     public \StripeSDK\DTOs\V1\BillingPortal\Sessions\Post\FlowData\SubscriptionUpdateDTO $subscription_update;
     public \StripeSDK\DTOs\V1\BillingPortal\Sessions\Post\FlowData\UpdateConfirmDTO $subscription_update_confirm;
-    public \StripeSDK\Enums\V1\BillingPortal\Sessions\Post\FlowData\DataTypeEnum $type;
+    public \StripeSDK\Enums\Type\FlowsFlowEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\BillingPortal\Sessions\Post\FlowData\DataTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\FlowsFlowEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

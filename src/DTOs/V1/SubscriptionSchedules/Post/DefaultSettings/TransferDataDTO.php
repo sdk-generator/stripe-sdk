@@ -4,27 +4,24 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\SubscriptionSchedules\Post\DefaultSettings;
 
-final class TransferDataDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * transfer_data_specs
+ */
+final class TransferDataDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\TransferDataDTO6Variant1\DTO6Variant1DTO::class, \StripeSDK\Enums\TransferDataDTO6Variant2\DTO6Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'required' => [
-                'destination',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
+    public const array REQUIRED_FIELDS = [
+        'destination',
     ];
+
+    public float $amount_percent;
+    public string $destination;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'amount_percent' => is_float($value) ? $this->amount_percent = $value : parent::assignMember($name, $value),
+            'destination' => is_string($value) ? $this->destination = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

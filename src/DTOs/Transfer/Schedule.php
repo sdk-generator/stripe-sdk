@@ -43,7 +43,7 @@ final class Schedule extends \SDKGenerator\Runtime\DTO
     /**
      * The days of the month funds will be paid out. Only shown if `interval` is monthly. Payouts scheduled between the 29th and 31st of the month are sent on the last day of shorter months.
      */
-    public \StripeSDK\Collections\IntegerCollection $monthly_payout_days;
+    public \TypedArray\IntegerArray $monthly_payout_days;
     /**
      * The day of the week funds will be paid out, of the style 'monday', 'tuesday', etc. Only shown if `interval` is weekly.
      */
@@ -56,7 +56,7 @@ final class Schedule extends \SDKGenerator\Runtime\DTO
     /**
      * The days of the week when available funds are paid out, specified as an array, for example, [`monday`, `tuesday`]. Only shown if `interval` is weekly.
      */
-    public \StripeSDK\Collections\Transfer\Schedule\PayoutDaysCollection $weekly_payout_days;
+    public \StripeSDK\Collections\WeeklyPayoutDaysEnumArray $weekly_payout_days;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -64,7 +64,7 @@ final class Schedule extends \SDKGenerator\Runtime\DTO
             'delay_days' => is_int($value) ? $this->delay_days = $value : parent::assignMember($name, $value),
             'interval' => is_string($value) ? $this->interval = $value : parent::assignMember($name, $value),
             'monthly_anchor' => is_int($value) ? $this->monthly_anchor = $value : parent::assignMember($name, $value),
-            'monthly_payout_days' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->monthly_payout_days = new \StripeSDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
+            'monthly_payout_days' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\IntegerArray::class, 'int')) !== null ? $this->monthly_payout_days = $list : parent::assignMember($name, $value),
             'weekly_anchor' => is_string($value) ? $this->weekly_anchor = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

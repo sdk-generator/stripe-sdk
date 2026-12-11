@@ -4,27 +4,24 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post;
 
-final class ByConfigurationOfflineDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * offline
+ *
+ * Configurations for collecting transactions offline.
+ */
+final class ByConfigurationOfflineDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\ByConfigurationOfflineDTOVariant1\OfflineDTOVariant1DTO::class, \StripeSDK\Enums\ByConfigurationOfflineDTOVariant2\OfflineDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'required' => [
-                'enabled',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
+    public const array REQUIRED_FIELDS = [
+        'enabled',
     ];
+
+    public bool $enabled;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'enabled' => is_bool($value) ? $this->enabled = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

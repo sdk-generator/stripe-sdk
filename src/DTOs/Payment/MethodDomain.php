@@ -25,15 +25,8 @@ final class MethodDomain extends \SDKGenerator\Runtime\DTO
         'klarna',
         'link',
         'livemode',
-        'object_',
+        'object',
         'paypal',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -84,7 +77,7 @@ final class MethodDomain extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Payment\MethodDomain\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\MethodDomainEnum $object;
     public \StripeSDK\DTOs\Payment\MethodDomainResourcePaymentMethodStatus $paypal;
 
     protected function assignMember(string $name, mixed $value): void
@@ -100,7 +93,7 @@ final class MethodDomain extends \SDKGenerator\Runtime\DTO
             'klarna' => $value instanceof \stdClass ? $this->klarna = new \StripeSDK\DTOs\Payment\MethodDomainResourcePaymentMethodStatus($value) : parent::assignMember($name, $value),
             'link' => $value instanceof \stdClass ? $this->link = new \StripeSDK\DTOs\Payment\MethodDomainResourcePaymentMethodStatus($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Payment\MethodDomain\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\MethodDomainEnum::from($value) : parent::assignMember($name, $value),
             'paypal' => $value instanceof \stdClass ? $this->paypal = new \StripeSDK\DTOs\Payment\MethodDomainResourcePaymentMethodStatus($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

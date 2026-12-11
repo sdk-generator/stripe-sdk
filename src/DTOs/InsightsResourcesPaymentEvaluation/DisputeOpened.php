@@ -29,14 +29,14 @@ final class DisputeOpened extends \SDKGenerator\Runtime\DTO
     /**
      * Reason given by cardholder for dispute.
      */
-    public \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\DisputeOpened\ReasonEnum $reason;
+    public \StripeSDK\Enums\Reason\DisputeOpenedEnum $reason;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'reason' => is_string($value) ? $this->reason = \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\DisputeOpened\ReasonEnum::from($value) : parent::assignMember($name, $value),
+            'reason' => is_string($value) ? $this->reason = \StripeSDK\Enums\Reason\DisputeOpenedEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

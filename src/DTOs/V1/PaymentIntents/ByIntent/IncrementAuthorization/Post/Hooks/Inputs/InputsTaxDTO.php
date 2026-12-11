@@ -13,5 +13,24 @@ final class InputsTaxDTO extends \SDKGenerator\Runtime\DTO
         'calculation',
     ];
 
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\IncrementAuthorization\Post\Hooks\Inputs\Tax\TaxCalculationDTO $calculation;
+    protected const array VALIDATION = [
+        'calculation' => [
+            'maxLength' => 5000,
+        ],
+    ];
+
+    public string|\SDKGenerator\Runtime\Clear $calculation {
+        set {
+            $this->assigning('calculation', $value);
+            $this->calculation = $value;
+        }
+    }
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'calculation' => $value === '' ? $this->calculation = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->calculation = $value : parent::assignMember($name, $value)),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

@@ -20,6 +20,12 @@ final class Post extends \SDKGenerator\Runtime\FormBody
         'features',
     ];
 
+    protected const array VALIDATION = [
+        'name' => [
+            'maxLength' => 256,
+        ],
+    ];
+
     /**
      * The business information shown to customers in the portal.
      */
@@ -27,11 +33,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The default URL to redirect customers to when they click on the portal's link to return to your website. This can be [overridden](https://docs.stripe.com/api/customer_portal/sessions/create#create_portal_session-return_url) when creating the session.
      */
-    public \StripeSDK\DTOs\V1\BillingPortal\Configurations\Post\ReturnUrlDTO $default_return_url;
+    public string|\SDKGenerator\Runtime\Clear $default_return_url;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Information about the features available in the portal.
      */
@@ -47,13 +53,10 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The name of the configuration.
      */
-    public \StripeSDK\DTOs\V1\BillingPortal\Configurations\Post\ConfigurationsNameDTO $name;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
+    public string|\SDKGenerator\Runtime\Clear $name {
+        set {
+            $this->assigning('name', $value);
+            $this->name = $value;
+        }
     }
 }

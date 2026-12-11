@@ -37,7 +37,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The list of payment method types to allow for this SetupIntent. Stripe will only use methods in this list when determining the payment methods to offer. A list of valid payment method types can be found [here](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type).
      */
-    public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\MethodTypesDTO $allowed_payment_method_types;
+    public \StripeSDK\Collections\AllowedPaymentMethodTypes\PaymentIntentEnumArray|\SDKGenerator\Runtime\Clear $allowed_payment_method_types;
     /**
      * If present, the SetupIntent's payment method will be attached to the in-context Stripe Account.
      *
@@ -78,21 +78,21 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The list of payment method types to exclude from use with this SetupIntent.
      */
-    public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\AnyOfExcludedPaymentMethodTypes\MethodTypesDTO $excluded_payment_method_types;
+    public \StripeSDK\Collections\ExcludedPaymentMethodTypesEnumArray|\SDKGenerator\Runtime\Clear $excluded_payment_method_types;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Indicates the directions of money movement for which this payment method is intended to be used.
      *
      * Include `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.
      */
-    public \StripeSDK\Collections\V1\SetupIntents\ByIntent\Post\FlowDirectionsCollection $flow_directions;
+    public \StripeSDK\Collections\FlowDirectionsEnumArray $flow_directions;
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\ByIntentMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\ByIntentMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * ID of the payment method (a PaymentMethod, Card, or saved Source object) to attach to this SetupIntent. To unset this field to null, pass in an empty string.
      */
@@ -120,18 +120,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * Payment method-specific configuration for this SetupIntent.
      */
     public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\MethodOptionsDTO $payment_method_options;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'attach_to_self' => is_bool($value) ? $this->attach_to_self = $value : parent::assignMember($name, $value),
-            'customer' => is_string($value) ? $this->customer = $value : parent::assignMember($name, $value),
-            'customer_account' => is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
-            'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'payment_method' => is_string($value) ? $this->payment_method = $value : parent::assignMember($name, $value),
-            'payment_method_configuration' => is_string($value) ? $this->payment_method_configuration = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

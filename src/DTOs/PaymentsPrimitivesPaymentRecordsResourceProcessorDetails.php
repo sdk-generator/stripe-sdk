@@ -19,13 +19,13 @@ final class PaymentsPrimitivesPaymentRecordsResourceProcessorDetails extends \SD
     /**
      * The processor used for this payment attempt.
      */
-    public \StripeSDK\Enums\PaymentsPrimitivesPaymentRecordsResourceProcessorDetails\TypeEnum $type;
+    public \StripeSDK\Enums\Type\FieldsLabelEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'custom' => $value instanceof \stdClass ? $this->custom = new \StripeSDK\DTOs\PaymentsPrimitivesPaymentRecordsResourceProcessorDetailsResourceCustomDetails($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\PaymentsPrimitivesPaymentRecordsResourceProcessorDetails\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\FieldsLabelEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -22,6 +22,9 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     ];
 
     protected const array VALIDATION = [
+        'business_name' => [
+            'maxLength' => 150,
+        ],
         'default_alipay_account' => [
             'maxLength' => 500,
         ],
@@ -40,6 +43,9 @@ final class Post extends \SDKGenerator\Runtime\FormBody
         'email' => [
             'maxLength' => 512,
         ],
+        'individual_name' => [
+            'maxLength' => 150,
+        ],
         'invoice_prefix' => [
             'maxLength' => 5000,
         ],
@@ -57,7 +63,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The customer's address. Learn about [country-specific requirements for calculating tax](https://docs.stripe.com/invoicing/taxes?dashboard-or-api=dashboard#set-up-customer).
      */
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\ByCustomerAddressDTO $address;
+    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\ByCustomerAddressDTO|\SDKGenerator\Runtime\Clear $address;
     /**
      * An integer amount in cents (or local equivalent) that represents the customer's current balance, which affect the customer's future invoices. A negative amount represents a credit that decreases the amount due on an invoice; a positive amount increases the amount due on an invoice.
      */
@@ -69,7 +75,12 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The customer's business name. This may be up to *150 characters*.
      */
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\BusinessNameDTO $business_name;
+    public string|\SDKGenerator\Runtime\Clear $business_name {
+        set {
+            $this->assigning('business_name', $value);
+            $this->business_name = $value;
+        }
+    }
     /**
      * A token, like the ones returned by [Stripe.js](https://stripe.com/docs/js).
      */
@@ -139,11 +150,16 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The customer's full name. This may be up to *150 characters*.
      */
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\IndividualNameDTO $individual_name;
+    public string|\SDKGenerator\Runtime\Clear $individual_name {
+        set {
+            $this->assigning('individual_name', $value);
+            $this->individual_name = $value;
+        }
+    }
     /**
      * The prefix for the customer used to generate unique invoice numbers. Must be 1–12 uppercase letters or numbers.
      */
@@ -160,7 +176,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\ByCustomerMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\ByCustomerMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * The customer's full name or business name.
      */
@@ -186,11 +202,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Customer's preferred languages, ordered by preference.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $preferred_locales;
+    public \StripeSDK\Collections\StringMaxLength5000Array $preferred_locales;
     /**
      * The customer's shipping information. Appears on invoices emailed to this customer.
      */
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\ByCustomerShippingDTO $shipping;
+    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\ByCustomerShippingDTO|\SDKGenerator\Runtime\Clear $shipping;
     public string $source {
         set {
             $this->assigning('source', $value);
@@ -204,27 +220,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The customer's tax exemption. One of `none`, `exempt`, or `reverse`.
      */
-    public \StripeSDK\Enums\V1\Customers\ByCustomer\Post\TaxExemptEnum $tax_exempt;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'balance' => is_int($value) ? $this->balance = $value : parent::assignMember($name, $value),
-            'default_alipay_account' => is_string($value) ? $this->default_alipay_account = $value : parent::assignMember($name, $value),
-            'default_bank_account' => is_string($value) ? $this->default_bank_account = $value : parent::assignMember($name, $value),
-            'default_card' => is_string($value) ? $this->default_card = $value : parent::assignMember($name, $value),
-            'default_source' => is_string($value) ? $this->default_source = $value : parent::assignMember($name, $value),
-            'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'email' => is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'invoice_prefix' => is_string($value) ? $this->invoice_prefix = $value : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'next_invoice_sequence' => is_int($value) ? $this->next_invoice_sequence = $value : parent::assignMember($name, $value),
-            'phone' => is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
-            'preferred_locales' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->preferred_locales = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'source' => is_string($value) ? $this->source = $value : parent::assignMember($name, $value),
-            'tax_exempt' => is_string($value) ? $this->tax_exempt = \StripeSDK\Enums\V1\Customers\ByCustomer\Post\TaxExemptEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public \StripeSDK\Enums\TaxExempt\V1CustomersEnum $tax_exempt;
 }

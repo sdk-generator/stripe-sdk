@@ -31,13 +31,13 @@ final class MethodNaverPay extends \SDKGenerator\Runtime\DTO
     /**
      * Whether to fund this transaction with Naver Pay points or a card.
      */
-    public \StripeSDK\Enums\Payment\MethodNaverPay\FundingEnum $funding;
+    public \StripeSDK\Enums\Funding\NaverPayEnum $funding;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'buyer_id' => $value === null || is_string($value) ? $this->buyer_id = $value : parent::assignMember($name, $value),
-            'funding' => is_string($value) ? $this->funding = \StripeSDK\Enums\Payment\MethodNaverPay\FundingEnum::from($value) : parent::assignMember($name, $value),
+            'funding' => is_string($value) ? $this->funding = \StripeSDK\Enums\Funding\NaverPayEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

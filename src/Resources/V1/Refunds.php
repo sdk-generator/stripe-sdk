@@ -21,9 +21,6 @@ final class Refunds extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Refunds extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class Refunds extends \StripeSDK\Client
      *
      * <p>Returns a list of all refunds you created. We return the refunds in sorted order, with the most recent refunds appearing first. The 10 most recent refunds are always available by default on the Charge object.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Refunds\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Refunds\Get $query = null): \StripeSDK\Responses\V1\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Refunds\Get $query = null): \StripeSDK\Responses\V1\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class Refunds extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -129,9 +122,6 @@ final class Refunds extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -148,7 +138,6 @@ final class Refunds extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -156,10 +145,10 @@ final class Refunds extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an existing refund.</p>
      */
-    public function getByRefund(string $refund, \StripeSDK\Bodies\Form\V1\Refunds\ByRefund\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Refunds\ByRefund\Get $query = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public function getByRefund(string $refund, ?\StripeSDK\Params\Query\V1\Refunds\ByRefund\Get $query = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_REFUND), path: ['refund' => $refund], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_REFUND), path: ['refund' => $refund], query: $query);
         return $result;
     }
 
@@ -177,9 +166,6 @@ final class Refunds extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

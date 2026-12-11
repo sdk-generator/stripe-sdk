@@ -18,7 +18,7 @@ final class MethodOptionsAfterpayClearpay extends \SDKGenerator\Runtime\DTO
     /**
      * Controls when the funds will be captured from the customer's account.
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsAfterpayClearpay\CaptureMethodEnum $capture_method;
+    public \StripeSDK\Enums\CaptureMethod\MethodOptionsEnum $capture_method;
     /**
      * An internal identifier or reference that this payment corresponds to. You must limit the identifier to 128 characters, and it can only contain letters, numbers, underscores, backslashes, and dashes.
      * This field differs from the statement descriptor and item name.
@@ -38,14 +38,14 @@ final class MethodOptionsAfterpayClearpay extends \SDKGenerator\Runtime\DTO
      *
      * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsAfterpayClearpay\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum $setup_future_usage;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\Payment\MethodOptionsAfterpayClearpay\CaptureMethodEnum::from($value) : parent::assignMember($name, $value),
+            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\CaptureMethod\MethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             'reference' => $value === null || is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\Payment\MethodOptionsAfterpayClearpay\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

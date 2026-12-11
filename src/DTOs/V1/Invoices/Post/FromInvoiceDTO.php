@@ -25,7 +25,7 @@ final class FromInvoiceDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Enums\V1\Invoices\Post\FromInvoice\InvoiceActionEnum $action {
+    public \StripeSDK\Enums\Action\FromInvoiceEnum $action {
         set {
             $this->assigning('action', $value);
             $this->action = $value;
@@ -41,7 +41,7 @@ final class FromInvoiceDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'action' => is_string($value) ? $this->action = \StripeSDK\Enums\V1\Invoices\Post\FromInvoice\InvoiceActionEnum::from($value) : parent::assignMember($name, $value),
+            'action' => is_string($value) ? $this->action = \StripeSDK\Enums\Action\FromInvoiceEnum::from($value) : parent::assignMember($name, $value),
             'invoice' => is_string($value) ? $this->invoice = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

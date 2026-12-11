@@ -20,16 +20,9 @@ final class File extends \SDKGenerator\Runtime\DTO
     public const array REQUIRED_FIELDS = [
         'created',
         'id',
-        'object_',
+        'object',
         'purpose',
         'size',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -85,11 +78,11 @@ final class File extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\File\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\FileEnum $object;
     /**
      * The [purpose](https://docs.stripe.com/file-upload#uploading-a-file) of the uploaded file.
      */
-    public \StripeSDK\Enums\File\PurposeEnum $purpose;
+    public \StripeSDK\Enums\Purpose\FileEnum $purpose;
     /**
      * The size of the file object in bytes.
      */
@@ -129,8 +122,8 @@ final class File extends \SDKGenerator\Runtime\DTO
             'expires_at' => $value === null || is_int($value) ? $this->expires_at = $value : parent::assignMember($name, $value),
             'filename' => $value === null || is_string($value) ? $this->filename = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\File\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'purpose' => is_string($value) ? $this->purpose = \StripeSDK\Enums\File\PurposeEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\FileEnum::from($value) : parent::assignMember($name, $value),
+            'purpose' => is_string($value) ? $this->purpose = \StripeSDK\Enums\Purpose\FileEnum::from($value) : parent::assignMember($name, $value),
             'size' => is_int($value) ? $this->size = $value : parent::assignMember($name, $value),
             'title' => $value === null || is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'type' => $value === null || is_string($value) ? $this->type = $value : parent::assignMember($name, $value),

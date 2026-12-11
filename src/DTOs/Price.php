@@ -24,16 +24,9 @@ final class Price extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'product',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -55,7 +48,7 @@ final class Price extends \SDKGenerator\Runtime\DTO
     /**
      * Describes how to compute the price per period. Either `per_unit` or `tiered`. `per_unit` indicates that the fixed amount (specified in `unit_amount` or `unit_amount_decimal`) will be charged per unit in `quantity` (for prices with `usage_type=licensed`), or per unit of total usage (for prices with `usage_type=metered`). `tiered` indicates that the unit pricing will be computed using a tiering strategy as defined using the `tiers` and `tiers_mode` attributes.
      */
-    public \StripeSDK\Enums\Price\BillingSchemeEnum $billing_scheme;
+    public \StripeSDK\Enums\BillingSchemeEnum $billing_scheme;
     /**
      * Time at which the object was created. Measured in seconds since the Unix epoch.
      * Format: unix-time
@@ -112,7 +105,7 @@ final class Price extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Price\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\DeletedPriceEnum $object;
     /**
      * The ID of the product this price is associated with.
      */
@@ -124,15 +117,15 @@ final class Price extends \SDKGenerator\Runtime\DTO
     /**
      * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
      */
-    public ?\StripeSDK\Enums\Price\TaxBehaviorEnum $tax_behavior;
+    public ?\StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum $tax_behavior;
     /**
      * Each element represents a pricing tier. This parameter requires `billing_scheme` to be set to `tiered`. See also the documentation for `billing_scheme`.
      */
-    public \StripeSDK\Collections\CurrencyOption\TiersCollection $tiers;
+    public \StripeSDK\Collections\PriceTierArray $tiers;
     /**
      * Defines if the tiering price should be `graduated` or `volume` based. In `volume`-based tiering, the maximum quantity within a period determines the per unit price. In `graduated` tiering, pricing can change as the quantity grows.
      */
-    public ?\StripeSDK\Enums\Price\TiersModeEnum $tiers_mode;
+    public ?\StripeSDK\Enums\TiersModeEnum $tiers_mode;
     /**
      * Apply a transformation to the reported usage or set quantity before computing the amount billed. Cannot be combined with `tiers`.
      */
@@ -140,7 +133,7 @@ final class Price extends \SDKGenerator\Runtime\DTO
     /**
      * One of `one_time` or `recurring` depending on whether the price is for a one-time purchase or a recurring (subscription) purchase.
      */
-    public \StripeSDK\Enums\Price\TypeEnum $type;
+    public \StripeSDK\Enums\Type\PriceEnum $type;
     /**
      * The unit amount in cents (or local equivalent) to be charged, represented as a whole integer if possible. Only set if `billing_scheme=per_unit`.
      */
@@ -155,21 +148,23 @@ final class Price extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'active' => is_bool($value) ? $this->active = $value : parent::assignMember($name, $value),
-            'billing_scheme' => is_string($value) ? $this->billing_scheme = \StripeSDK\Enums\Price\BillingSchemeEnum::from($value) : parent::assignMember($name, $value),
+            'billing_scheme' => is_string($value) ? $this->billing_scheme = \StripeSDK\Enums\BillingSchemeEnum::from($value) : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
+            'currency_options' => $value instanceof \stdClass ? $this->currency_options = new \StripeSDK\DTOs\Price\CurrencyOptionsMap($value) : parent::assignMember($name, $value),
             'custom_unit_amount' => $value === null || $value instanceof \stdClass ? $this->custom_unit_amount = $value === null ? null : new \StripeSDK\DTOs\CustomUnitAmount($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'lookup_key' => $value === null || is_string($value) ? $this->lookup_key = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Price\MetadataMap($value) : parent::assignMember($name, $value),
             'nickname' => $value === null || is_string($value) ? $this->nickname = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Price\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\DeletedPriceEnum::from($value) : parent::assignMember($name, $value),
             'recurring' => $value === null || $value instanceof \stdClass ? $this->recurring = $value === null ? null : new \StripeSDK\DTOs\Recurring($value) : parent::assignMember($name, $value),
-            'tax_behavior' => $value === null || is_string($value) ? $this->tax_behavior = $value === null ? null : \StripeSDK\Enums\Price\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
-            'tiers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tiers = new \StripeSDK\Collections\CurrencyOption\TiersCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\PriceTier::class)) : parent::assignMember($name, $value),
-            'tiers_mode' => $value === null || is_string($value) ? $this->tiers_mode = $value === null ? null : \StripeSDK\Enums\Price\TiersModeEnum::from($value) : parent::assignMember($name, $value),
+            'tax_behavior' => $value === null || is_string($value) ? $this->tax_behavior = $value === null ? null : \StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum::from($value) : parent::assignMember($name, $value),
+            'tiers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tiers = new \StripeSDK\Collections\PriceTierArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\PriceTier::class)) : parent::assignMember($name, $value),
+            'tiers_mode' => $value === null || is_string($value) ? $this->tiers_mode = $value === null ? null : \StripeSDK\Enums\TiersModeEnum::from($value) : parent::assignMember($name, $value),
             'transform_quantity' => $value === null || $value instanceof \stdClass ? $this->transform_quantity = $value === null ? null : new \StripeSDK\DTOs\TransformQuantity($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Price\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\PriceEnum::from($value) : parent::assignMember($name, $value),
             'unit_amount' => $value === null || is_int($value) ? $this->unit_amount = $value : parent::assignMember($name, $value),
             'unit_amount_decimal' => $value === null || is_string($value) ? $this->unit_amount_decimal = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

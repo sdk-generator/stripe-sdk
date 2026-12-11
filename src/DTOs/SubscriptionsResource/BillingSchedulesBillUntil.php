@@ -33,7 +33,7 @@ final class BillingSchedulesBillUntil extends \SDKGenerator\Runtime\DTO
     /**
      * Describes how the billing schedule will determine the end date. Either `duration` or `timestamp`.
      */
-    public \StripeSDK\Enums\SubscriptionsResource\BillingSchedulesBillUntil\TypeEnum $type;
+    public \StripeSDK\Enums\Type\BillUntilEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -41,7 +41,7 @@ final class BillingSchedulesBillUntil extends \SDKGenerator\Runtime\DTO
             'computed_timestamp' => is_int($value) ? $this->computed_timestamp = $value : parent::assignMember($name, $value),
             'duration' => $value === null || $value instanceof \stdClass ? $this->duration = $value === null ? null : new \StripeSDK\DTOs\SubscriptionsResource\BillingSchedulesBillUntilDuration($value) : parent::assignMember($name, $value),
             'timestamp' => $value === null || is_int($value) ? $this->timestamp = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\SubscriptionsResource\BillingSchedulesBillUntil\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\BillUntilEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

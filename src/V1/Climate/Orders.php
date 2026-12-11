@@ -13,9 +13,9 @@ final class Orders extends \StripeSDK\StripeAPISDK
      * <p>Lists all Climate order objects. The orders are returned sorted by creation date, with the
      * most recently created orders appearing first.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Climate\Orders\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Climate\Orders\Get $query = null): \StripeSDK\Responses\V1\Climate\Orders\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Climate\Orders\Get $query = null): \StripeSDK\Responses\V1\Climate\Orders\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Climate\Orders::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Climate\Orders::class)->get($query);
     }
 
     /** POST /v1/climate/orders [operationId: PostClimateOrders] */
@@ -36,9 +36,9 @@ final class Orders extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of a Climate order object with the given ID.</p>
      */
-    public static function getByOrder(string $order, \StripeSDK\Bodies\Form\V1\Climate\Orders\ByOrder\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Climate\Orders\ByOrder\Get $query = null): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
+    public static function getByOrder(string $order, ?\StripeSDK\Params\Query\V1\Climate\Orders\ByOrder\Get $query = null): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Climate\Orders::class)->getByOrder($order, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Climate\Orders::class)->getByOrder($order, $query);
     }
 
     /** POST /v1/climate/orders/{order} [operationId: PostClimateOrdersOrder] */

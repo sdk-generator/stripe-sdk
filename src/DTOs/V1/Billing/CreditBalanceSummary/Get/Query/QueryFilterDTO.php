@@ -26,13 +26,13 @@ final class QueryFilterDTO extends \SDKGenerator\Runtime\DTO
             $this->credit_grant = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Billing\CreditBalanceSummary\Get\Query\Filter\FilterTypeEnum $type;
+    public \StripeSDK\Enums\Type\SummaryFilterEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'credit_grant' => is_string($value) ? $this->credit_grant = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Billing\CreditBalanceSummary\Get\Query\Filter\FilterTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\SummaryFilterEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

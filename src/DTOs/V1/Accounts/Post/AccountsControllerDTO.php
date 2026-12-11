@@ -13,13 +13,13 @@ final class AccountsControllerDTO extends \SDKGenerator\Runtime\DTO
 {
     public \StripeSDK\DTOs\V1\Accounts\Post\Controller\ControllerFeesDTO $fees;
     public \StripeSDK\DTOs\V1\Accounts\Post\Controller\ControllerLossesDTO $losses;
-    public \StripeSDK\Enums\V1\Accounts\Post\Controller\RequirementCollectionEnum $requirement_collection;
+    public \StripeSDK\Enums\RequirementCollectionEnum $requirement_collection;
     public \StripeSDK\DTOs\V1\Accounts\Post\Controller\StripeDashboardDTO $stripe_dashboard;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'requirement_collection' => is_string($value) ? $this->requirement_collection = \StripeSDK\Enums\V1\Accounts\Post\Controller\RequirementCollectionEnum::from($value) : parent::assignMember($name, $value),
+            'requirement_collection' => is_string($value) ? $this->requirement_collection = \StripeSDK\Enums\RequirementCollectionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

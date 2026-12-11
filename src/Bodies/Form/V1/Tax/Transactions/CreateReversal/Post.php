@@ -31,7 +31,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * A flat amount to reverse across the entire transaction, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) in negative. This value represents the total amount to refund from the transaction, including taxes.
      */
@@ -39,7 +39,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The line item amounts to reverse.
      */
-    public \StripeSDK\Collections\V1\Tax\Transactions\CreateReversal\Post\LineItemsCollection $line_items;
+    public \StripeSDK\Collections\V1\Tax\Transactions\CreateReversal\Post\LineItemsArray $line_items;
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
@@ -47,7 +47,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * If `partial`, the provided line item or shipping cost amounts are reversed. If `full`, the original transaction is fully reversed.
      */
-    public \StripeSDK\Enums\V1\Tax\Transactions\CreateReversal\Post\CreateReversalModeEnum $mode;
+    public \StripeSDK\Enums\Mode\CreateReversalEnum $mode;
     /**
      * The ID of the Transaction to partially or fully reverse.
      */
@@ -70,16 +70,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * The shipping cost to reverse.
      */
     public \StripeSDK\DTOs\V1\Tax\Transactions\CreateReversal\Post\ShippingCostDTO $shipping_cost;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'flat_amount' => is_int($value) ? $this->flat_amount = $value : parent::assignMember($name, $value),
-            'mode' => is_string($value) ? $this->mode = \StripeSDK\Enums\V1\Tax\Transactions\CreateReversal\Post\CreateReversalModeEnum::from($value) : parent::assignMember($name, $value),
-            'original_transaction' => is_string($value) ? $this->original_transaction = $value : parent::assignMember($name, $value),
-            'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

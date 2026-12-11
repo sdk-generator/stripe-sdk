@@ -56,7 +56,7 @@ final class BusinessProfile extends \SDKGenerator\Runtime\DTO
     /**
      * Whether the business is a minority-owned, women-owned, and/or LGBTQI+ -owned business.
      */
-    public ?\StripeSDK\Collections\Account\BusinessProfile\BusinessDesignationCollection $minority_owned_business_designation;
+    public ?\StripeSDK\Collections\MinorityOwnedBusinessDesignationEnumArray $minority_owned_business_designation;
     public \StripeSDK\DTOs\Account\MonthlyEstimatedRevenue $monthly_estimated_revenue;
     /**
      * The customer-facing business name.

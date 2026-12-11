@@ -12,9 +12,9 @@ final class PersonalizationDesignRejectionReasons extends \SDKGenerator\Runtime\
     /**
      * The reason(s) the card logo was rejected.
      */
-    public ?\StripeSDK\Collections\Issuing\PersonalizationDesignRejectionReasons\CardLogoCollection $card_logo;
+    public ?\StripeSDK\Collections\CardLogo\RejectionReasonsEnumArray $card_logo;
     /**
      * The reason(s) the carrier text was rejected.
      */
-    public ?\StripeSDK\Collections\Issuing\PersonalizationDesignRejectionReasons\CarrierTextCollection $carrier_text;
+    public ?\StripeSDK\Collections\CarrierTextEnumArray $carrier_text;
 }

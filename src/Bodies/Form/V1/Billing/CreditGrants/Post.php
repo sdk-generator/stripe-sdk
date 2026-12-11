@@ -41,7 +41,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The category of this credit grant. It defaults to `paid` if not specified.
      */
-    public \StripeSDK\Enums\V1\Billing\CreditGrants\Post\CreditGrantsCategoryEnum $category;
+    public \StripeSDK\Enums\Category\CreditGrantEnum $category;
     /**
      * ID of the customer receiving the billing credits.
      */
@@ -68,7 +68,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The time when the billing credits expire. If not specified, the billing credits don't expire.
      * Format: unix-time
@@ -91,19 +91,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * The desired priority for applying this credit grant. If not specified, it will be set to the default value of 50. The highest priority is 0 and the lowest is 100.
      */
     public int $priority;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'category' => is_string($value) ? $this->category = \StripeSDK\Enums\V1\Billing\CreditGrants\Post\CreditGrantsCategoryEnum::from($value) : parent::assignMember($name, $value),
-            'customer' => is_string($value) ? $this->customer = $value : parent::assignMember($name, $value),
-            'customer_account' => is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
-            'effective_at' => is_int($value) ? $this->effective_at = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'expires_at' => is_int($value) ? $this->expires_at = $value : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'priority' => is_int($value) ? $this->priority = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

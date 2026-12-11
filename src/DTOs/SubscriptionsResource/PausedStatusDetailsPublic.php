@@ -26,14 +26,14 @@ final class PausedStatusDetailsPublic extends \SDKGenerator\Runtime\DTO
     /**
      * The type of pause.
      */
-    public \StripeSDK\Enums\SubscriptionsResource\PausedStatusDetailsPublic\TypeEnum $type;
+    public \StripeSDK\Enums\Object\SubscriptionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'subscription' => $value instanceof \stdClass ? $this->subscription = new \StripeSDK\DTOs\SubscriptionsResource\PausedStatusDetailsSubscription($value) : parent::assignMember($name, $value),
             'transitioned_at' => is_int($value) ? $this->transitioned_at = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\SubscriptionsResource\PausedStatusDetailsPublic\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Object\SubscriptionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

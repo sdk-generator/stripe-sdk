@@ -28,20 +28,13 @@ final class Link extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'payment_method_collection',
         'phone_number_collection',
         'shipping_options',
         'submit_type',
         'tax_id_collection',
         'url',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -81,7 +74,7 @@ final class Link extends \SDKGenerator\Runtime\DTO
     /**
      * Configuration for collecting the customer's billing address. Defaults to `auto`.
      */
-    public \StripeSDK\Enums\Payment\Link\AddressCollectionEnum $billing_address_collection;
+    public \StripeSDK\Enums\BillingAddressCollectionEnum $billing_address_collection;
     /**
      * When set, provides configuration to gather active consent from customers.
      */
@@ -94,12 +87,12 @@ final class Link extends \SDKGenerator\Runtime\DTO
     /**
      * Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.
      */
-    public \StripeSDK\Collections\Payment\Link\CustomFieldsCollection $custom_fields;
+    public \StripeSDK\Collections\Payment\LinksResourceCustomFieldsArray $custom_fields;
     public \StripeSDK\DTOs\Payment\LinksResourceCustomText $custom_text;
     /**
      * Configuration for Customer creation during checkout.
      */
-    public \StripeSDK\Enums\Payment\Link\CustomerCreationEnum $customer_creation;
+    public \StripeSDK\Enums\CustomerCreationEnum $customer_creation;
     /**
      * Unique identifier for the object.
      */
@@ -142,7 +135,7 @@ final class Link extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Payment\Link\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\PaymentLinkEnum $object;
     /**
      * The account on behalf of which to charge. See the [Connect documentation](https://support.stripe.com/questions/sending-invoices-on-behalf-of-connected-accounts) for details.
      */
@@ -150,7 +143,7 @@ final class Link extends \SDKGenerator\Runtime\DTO
     /**
      * The optional items presented to the customer at checkout.
      */
-    public ?\StripeSDK\Collections\Payment\Link\OptionalItemsCollection $optional_items;
+    public ?\StripeSDK\Collections\Payment\LinksResourceOptionalItemArray $optional_items;
     /**
      * Indicates the parameters to be passed to PaymentIntent creation during checkout.
      */
@@ -158,7 +151,7 @@ final class Link extends \SDKGenerator\Runtime\DTO
     /**
      * Configuration for collecting a payment method during checkout. Defaults to `always`.
      */
-    public \StripeSDK\Enums\Payment\Link\MethodCollectionEnum $payment_method_collection;
+    public \StripeSDK\Enums\CustomerCreationEnum $payment_method_collection;
     /**
      * Payment-method-specific configuration.
      */
@@ -166,7 +159,7 @@ final class Link extends \SDKGenerator\Runtime\DTO
     /**
      * The list of payment method types that customers can use. When `null`, Stripe will dynamically show relevant payment methods you've enabled in your [payment method settings](https://dashboard.stripe.com/settings/payment_methods).
      */
-    public ?\StripeSDK\Collections\Payment\Link\MethodTypesCollection $payment_method_types;
+    public ?\StripeSDK\Collections\PaymentMethodTypes\PaymentLinkEnumArray $payment_method_types;
     public \StripeSDK\DTOs\Payment\LinksResourcePhoneNumberCollection $phone_number_collection;
     /**
      * Settings that restrict the usage of a payment link.
@@ -179,11 +172,11 @@ final class Link extends \SDKGenerator\Runtime\DTO
     /**
      * The shipping rate options applied to the session.
      */
-    public \StripeSDK\Collections\Payment\Link\ShippingOptionsCollection $shipping_options;
+    public \StripeSDK\Collections\Payment\LinksResourceShippingOptionArray $shipping_options;
     /**
      * Indicates the type of transaction being performed which customizes relevant text on the page, such as the submit button.
      */
-    public \StripeSDK\Enums\Payment\Link\SubmitTypeEnum $submit_type;
+    public \StripeSDK\Enums\SubmitTypeEnum $submit_type;
     /**
      * When creating a subscription, the specified configuration data will be used. There must be at least one line item with a recurring price to use `subscription_data`.
      */
@@ -212,28 +205,29 @@ final class Link extends \SDKGenerator\Runtime\DTO
             'application_fee_amount' => $value === null || is_int($value) ? $this->application_fee_amount = $value : parent::assignMember($name, $value),
             'application_fee_percent' => $value === null || is_float($value) ? $this->application_fee_percent = $value : parent::assignMember($name, $value),
             'automatic_tax' => $value instanceof \stdClass ? $this->automatic_tax = new \StripeSDK\DTOs\Payment\LinksResourceAutomaticTax($value) : parent::assignMember($name, $value),
-            'billing_address_collection' => is_string($value) ? $this->billing_address_collection = \StripeSDK\Enums\Payment\Link\AddressCollectionEnum::from($value) : parent::assignMember($name, $value),
+            'billing_address_collection' => is_string($value) ? $this->billing_address_collection = \StripeSDK\Enums\BillingAddressCollectionEnum::from($value) : parent::assignMember($name, $value),
             'consent_collection' => $value === null || $value instanceof \stdClass ? $this->consent_collection = $value === null ? null : new \StripeSDK\DTOs\Payment\LinksResourceConsentCollection($value) : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'custom_fields' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->custom_fields = new \StripeSDK\Collections\Payment\Link\CustomFieldsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\LinksResourceCustomFields::class)) : parent::assignMember($name, $value),
+            'custom_fields' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->custom_fields = new \StripeSDK\Collections\Payment\LinksResourceCustomFieldsArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\LinksResourceCustomFields::class)) : parent::assignMember($name, $value),
             'custom_text' => $value instanceof \stdClass ? $this->custom_text = new \StripeSDK\DTOs\Payment\LinksResourceCustomText($value) : parent::assignMember($name, $value),
-            'customer_creation' => is_string($value) ? $this->customer_creation = \StripeSDK\Enums\Payment\Link\CustomerCreationEnum::from($value) : parent::assignMember($name, $value),
+            'customer_creation' => is_string($value) ? $this->customer_creation = \StripeSDK\Enums\CustomerCreationEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'inactive_message' => $value === null || is_string($value) ? $this->inactive_message = $value : parent::assignMember($name, $value),
             'invoice_creation' => $value === null || $value instanceof \stdClass ? $this->invoice_creation = $value === null ? null : new \StripeSDK\DTOs\Payment\LinksResourceInvoiceCreation($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'managed_payments' => $value === null || $value instanceof \stdClass ? $this->managed_payments = $value === null ? null : new \StripeSDK\DTOs\Payment\PagesCheckoutSessionManagedPayments($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Payment\Link\MetadataMap($value) : parent::assignMember($name, $value),
             'name_collection' => $value instanceof \stdClass ? $this->name_collection = new \StripeSDK\DTOs\Payment\LinksResourceNameCollection($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Payment\Link\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'optional_items' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->optional_items = $value === null ? null : new \StripeSDK\Collections\Payment\Link\OptionalItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\LinksResourceOptionalItem::class)) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\PaymentLinkEnum::from($value) : parent::assignMember($name, $value),
+            'optional_items' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->optional_items = $value === null ? null : new \StripeSDK\Collections\Payment\LinksResourceOptionalItemArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\LinksResourceOptionalItem::class)) : parent::assignMember($name, $value),
             'payment_intent_data' => $value === null || $value instanceof \stdClass ? $this->payment_intent_data = $value === null ? null : new \StripeSDK\DTOs\Payment\LinksResourcePaymentIntentData($value) : parent::assignMember($name, $value),
-            'payment_method_collection' => is_string($value) ? $this->payment_method_collection = \StripeSDK\Enums\Payment\Link\MethodCollectionEnum::from($value) : parent::assignMember($name, $value),
+            'payment_method_collection' => is_string($value) ? $this->payment_method_collection = \StripeSDK\Enums\CustomerCreationEnum::from($value) : parent::assignMember($name, $value),
             'payment_method_options' => $value === null || $value instanceof \stdClass ? $this->payment_method_options = $value === null ? null : new \StripeSDK\DTOs\Payment\LinksResourcePaymentMethodOptions($value) : parent::assignMember($name, $value),
             'phone_number_collection' => $value instanceof \stdClass ? $this->phone_number_collection = new \StripeSDK\DTOs\Payment\LinksResourcePhoneNumberCollection($value) : parent::assignMember($name, $value),
             'restrictions' => $value === null || $value instanceof \stdClass ? $this->restrictions = $value === null ? null : new \StripeSDK\DTOs\Payment\LinksResourceRestrictions($value) : parent::assignMember($name, $value),
             'shipping_address_collection' => $value === null || $value instanceof \stdClass ? $this->shipping_address_collection = $value === null ? null : new \StripeSDK\DTOs\Payment\LinksResourceShippingAddressCollection($value) : parent::assignMember($name, $value),
-            'shipping_options' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->shipping_options = new \StripeSDK\Collections\Payment\Link\ShippingOptionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\LinksResourceShippingOption::class)) : parent::assignMember($name, $value),
-            'submit_type' => is_string($value) ? $this->submit_type = \StripeSDK\Enums\Payment\Link\SubmitTypeEnum::from($value) : parent::assignMember($name, $value),
+            'shipping_options' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->shipping_options = new \StripeSDK\Collections\Payment\LinksResourceShippingOptionArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\LinksResourceShippingOption::class)) : parent::assignMember($name, $value),
+            'submit_type' => is_string($value) ? $this->submit_type = \StripeSDK\Enums\SubmitTypeEnum::from($value) : parent::assignMember($name, $value),
             'subscription_data' => $value === null || $value instanceof \stdClass ? $this->subscription_data = $value === null ? null : new \StripeSDK\DTOs\Payment\LinksResourceSubscriptionData($value) : parent::assignMember($name, $value),
             'tax_id_collection' => $value instanceof \stdClass ? $this->tax_id_collection = new \StripeSDK\DTOs\Payment\LinksResourceTaxIdCollection($value) : parent::assignMember($name, $value),
             'transfer_data' => $value === null || $value instanceof \stdClass ? $this->transfer_data = $value === null ? null : new \StripeSDK\DTOs\Payment\LinksResourceTransferData($value) : parent::assignMember($name, $value),

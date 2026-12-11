@@ -12,9 +12,9 @@ final class PaymentIntents extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of PaymentIntents.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\PaymentIntents\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentIntents\Get $query = null): \StripeSDK\Responses\V1\PaymentIntents\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\PaymentIntents\Get $query = null): \StripeSDK\Responses\V1\PaymentIntents\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents::class)->get($query);
     }
 
     /** POST /v1/payment_intents [operationId: PostPaymentIntents] */
@@ -47,9 +47,9 @@ final class PaymentIntents extends \StripeSDK\StripeAPISDK
      *
      * <p>If you retrieve a PaymentIntent with a publishable key, it only returns a subset of properties. Refer to the <a href="/api/payment_intents/object">payment intent</a> object reference for more details.</p>
      */
-    public static function getByIntent(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentIntents\ByIntent\Get $query = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public static function getByIntent(string $intent, ?\StripeSDK\Params\Query\V1\PaymentIntents\ByIntent\Get $query = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents::class)->getByIntent($intent, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentIntents::class)->getByIntent($intent, $query);
     }
 
     /** POST /v1/payment_intents/{intent} [operationId: PostPaymentIntentsIntent] */

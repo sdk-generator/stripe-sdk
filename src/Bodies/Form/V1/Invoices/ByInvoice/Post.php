@@ -30,11 +30,17 @@ final class Post extends \SDKGenerator\Runtime\FormBody
         'default_payment_method' => [
             'maxLength' => 5000,
         ],
+        'default_source' => [
+            'maxLength' => 5000,
+        ],
         'description' => [
             'maxLength' => 1500,
         ],
         'footer' => [
             'maxLength' => 5000,
+        ],
+        'number' => [
+            'maxLength' => 26,
         ],
         'statement_descriptor' => [
             'maxLength' => 22,
@@ -44,7 +50,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The account tax IDs associated with the invoice. Only editable when the invoice is a draft.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\TaxIdsDTO $account_tax_ids;
+    public \StripeSDK\Collections\StringMaxLength5000Array|\SDKGenerator\Runtime\Clear $account_tax_ids;
     /**
      * A fee in cents (or local equivalent) that will be applied to the invoice and transferred to the application owner's Stripe account. The request must be made with an OAuth key or the Stripe-Account header in order to take an application fee. For more information, see the application fees [documentation](https://docs.stripe.com/billing/invoices/connect#collecting-fees).
      */
@@ -65,11 +71,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Either `charge_automatically` or `send_invoice`. This field can be updated only on `draft` invoices.
      */
-    public \StripeSDK\Enums\V1\Invoices\ByInvoice\Post\CollectionMethodEnum $collection_method;
+    public \StripeSDK\Enums\CollectionMethod\InvoiceEnum $collection_method;
     /**
      * A list of up to 4 custom fields to be displayed on the invoice. If a value for `custom_fields` is specified, the list specified will replace the existing custom field list on this invoice. Pass an empty string to remove previously-defined fields.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\CustomFieldsDTO $custom_fields;
+    public \StripeSDK\Collections\V1\Invoices\ByInvoice\Post\CustomFieldsArray|\SDKGenerator\Runtime\Clear $custom_fields;
     /**
      * The number of days from which the invoice is created until it is due. Only valid for invoices where `collection_method=send_invoice`. This field can only be updated on `draft` invoices.
      */
@@ -86,11 +92,16 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * ID of the default payment source for the invoice. It must belong to the customer associated with the invoice and be in a chargeable state. If not set, defaults to the subscription's default source, if any, or to the customer's default source.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\DefaultSourceDTO $default_source;
+    public string|\SDKGenerator\Runtime\Clear $default_source {
+        set {
+            $this->assigning('default_source', $value);
+            $this->default_source = $value;
+        }
+    }
     /**
      * The tax rates that will apply to any line item that does not have `tax_rates` set. Pass an empty string to remove previously-defined tax rates.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\TaxRatesDTO $default_tax_rates;
+    public \StripeSDK\Collections\StringMaxLength5000Array|\SDKGenerator\Runtime\Clear $default_tax_rates;
     /**
      * An arbitrary string attached to the object. Often useful for displaying to users. Referenced as 'memo' in the Dashboard.
      */
@@ -103,7 +114,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The discounts that will apply to the invoice. Pass an empty string to remove previously-defined discounts.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ByInvoiceDiscountsDTO $discounts;
+    public \StripeSDK\Collections\V1\Invoices\ByInvoice\Post\ByInvoiceDiscountsArray|\SDKGenerator\Runtime\Clear $discounts;
     /**
      * The date on which payment for this invoice is due. Only valid for invoices where `collection_method=send_invoice`. This field can only be updated on `draft` invoices.
      * Format: unix-time
@@ -111,12 +122,13 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     public int $due_date;
     /**
      * The date when this invoice is in effect. Same as `finalized_at` unless overwritten. When defined, this value replaces the system-generated 'Date of issue' printed on the invoice PDF and receipt.
+     * Format: unix-time
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\EffectiveAtDTO $effective_at;
+    public int|\SDKGenerator\Runtime\Clear $effective_at;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Footer to be displayed on the invoice.
      */
@@ -133,15 +145,20 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ByInvoiceMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ByInvoiceMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * Set the number for this invoice. If no number is present then a number will be assigned automatically when the invoice is finalized. In many markets, regulations require invoices to be unique, sequential and / or gapless. You are responsible for ensuring this is true across all your different invoicing systems in the event that you edit the invoice number using our API. If you use only Stripe for your invoices and do not change invoice numbers, Stripe handles this aspect of compliance for you automatically.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ByInvoiceNumberDTO $number;
+    public string|\SDKGenerator\Runtime\Clear $number {
+        set {
+            $this->assigning('number', $value);
+            $this->number = $value;
+        }
+    }
     /**
      * The account (if any) for which the funds of the invoice payment are intended. If set, the invoice will be presented with the branding and support information of the specified account. See the [Invoices with Connect](https://docs.stripe.com/billing/invoices/connect) documentation for details.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\OnBehalfDTO $on_behalf_of;
+    public string|\SDKGenerator\Runtime\Clear $on_behalf_of;
     /**
      * Configuration settings for the PaymentIntent that is generated when the invoice is finalized.
      */
@@ -153,11 +170,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Settings for the cost of shipping for this invoice.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ShippingCostDTO $shipping_cost;
+    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ShippingCostDTO|\SDKGenerator\Runtime\Clear $shipping_cost;
     /**
      * Shipping details for the invoice. The Invoice PDF will use the `shipping_details` value if it is set, otherwise the PDF will render the shipping address from the customer.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ShippingDetailsDTO $shipping_details;
+    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ShippingDetailsDTO|\SDKGenerator\Runtime\Clear $shipping_details;
     /**
      * Extra information about a charge for the customer's credit card statement. It must contain at least one letter. If not specified and this invoice is part of a subscription, the default `statement_descriptor` will be set to the first subscription item's product's `statement_descriptor`.
      */
@@ -170,23 +187,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * If specified, the funds from the invoice will be transferred to the destination and the ID of the resulting transfer will be found on the invoice's charge. This will be unset if you POST an empty value.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\TransferDataDTO $transfer_data;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'application_fee_amount' => is_int($value) ? $this->application_fee_amount = $value : parent::assignMember($name, $value),
-            'auto_advance' => is_bool($value) ? $this->auto_advance = $value : parent::assignMember($name, $value),
-            'automatically_finalizes_at' => is_int($value) ? $this->automatically_finalizes_at = $value : parent::assignMember($name, $value),
-            'collection_method' => is_string($value) ? $this->collection_method = \StripeSDK\Enums\V1\Invoices\ByInvoice\Post\CollectionMethodEnum::from($value) : parent::assignMember($name, $value),
-            'days_until_due' => is_int($value) ? $this->days_until_due = $value : parent::assignMember($name, $value),
-            'default_payment_method' => is_string($value) ? $this->default_payment_method = $value : parent::assignMember($name, $value),
-            'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'due_date' => is_int($value) ? $this->due_date = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'footer' => is_string($value) ? $this->footer = $value : parent::assignMember($name, $value),
-            'statement_descriptor' => is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\TransferDataDTO|\SDKGenerator\Runtime\Clear $transfer_data;
 }

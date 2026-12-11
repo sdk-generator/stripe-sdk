@@ -21,9 +21,6 @@ final class Domains extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,16 +37,15 @@ final class Domains extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
      * <p>List apple pay domains.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\ApplePay\Domains\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ApplePay\Domains\Get $query = null): \StripeSDK\Responses\V1\ApplePay\Domains\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\ApplePay\Domains\Get $query = null): \StripeSDK\Responses\V1\ApplePay\Domains\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\ApplePay\Domains\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -67,9 +63,6 @@ final class Domains extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -115,9 +108,6 @@ final class Domains extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -139,16 +129,15 @@ final class Domains extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
      * <p>Delete an apple pay domain.</p>
      */
-    public function deleteByDomain(string $domain, \StripeSDK\Bodies\Form\V1\ApplePay\Domains\ByDomain\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\ApplePayDomain|\StripeSDK\DTOs\Error|null
+    public function deleteByDomain(string $domain): \StripeSDK\DTOs\Deleted\ApplePayDomain|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\ApplePayDomain|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE_BY_DOMAIN), path: ['domain' => $domain], body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_DOMAIN), path: ['domain' => $domain]);
         return $result;
     }
 
@@ -166,9 +155,6 @@ final class Domains extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -191,16 +177,15 @@ final class Domains extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
      * <p>Retrieve an apple pay domain.</p>
      */
-    public function getByDomain(string $domain, \StripeSDK\Bodies\Form\V1\ApplePay\Domains\ByDomain\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ApplePay\Domains\ByDomain\Get $query = null): \StripeSDK\DTOs\ApplePayDomain|\StripeSDK\DTOs\Error|null
+    public function getByDomain(string $domain, ?\StripeSDK\Params\Query\V1\ApplePay\Domains\ByDomain\Get $query = null): \StripeSDK\DTOs\ApplePayDomain|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ApplePayDomain|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_DOMAIN), path: ['domain' => $domain], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_DOMAIN), path: ['domain' => $domain], query: $query);
         return $result;
     }
 }

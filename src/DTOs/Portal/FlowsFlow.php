@@ -18,7 +18,7 @@ final class FlowsFlow extends \SDKGenerator\Runtime\DTO
     /**
      * Configuration when `flow.type=customer_update`.
      */
-    public ?\StripeSDK\DTOs\Portal\FlowsFlowCustomerUpdate $customer_update;
+    public ?\stdClass $customer_update;
     /**
      * Configuration when `flow.type=subscription_cancel`.
      */
@@ -34,7 +34,7 @@ final class FlowsFlow extends \SDKGenerator\Runtime\DTO
     /**
      * Type of flow that the customer will go through.
      */
-    public \StripeSDK\Enums\Portal\FlowsFlow\TypeEnum $type;
+    public \StripeSDK\Enums\Type\FlowsFlowEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -43,7 +43,7 @@ final class FlowsFlow extends \SDKGenerator\Runtime\DTO
             'subscription_cancel' => $value === null || $value instanceof \stdClass ? $this->subscription_cancel = $value === null ? null : new \StripeSDK\DTOs\Portal\FlowsFlowSubscriptionCancel($value) : parent::assignMember($name, $value),
             'subscription_update' => $value === null || $value instanceof \stdClass ? $this->subscription_update = $value === null ? null : new \StripeSDK\DTOs\Portal\FlowsFlowSubscriptionUpdate($value) : parent::assignMember($name, $value),
             'subscription_update_confirm' => $value === null || $value instanceof \stdClass ? $this->subscription_update_confirm = $value === null ? null : new \StripeSDK\DTOs\Portal\FlowsFlowSubscriptionUpdateConfirm($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Portal\FlowsFlow\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\FlowsFlowEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

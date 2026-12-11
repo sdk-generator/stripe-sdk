@@ -12,9 +12,9 @@ final class Cardholders extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of Issuing <code>Cardholder</code> objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Issuing\Cardholders\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Cardholders\Get $query = null): \StripeSDK\Responses\V1\Issuing\Cardholders\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Issuing\Cardholders\Get $query = null): \StripeSDK\Responses\V1\Issuing\Cardholders\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Cardholders::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Cardholders::class)->get($query);
     }
 
     /** POST /v1/issuing/cardholders [operationId: PostIssuingCardholders] */
@@ -34,9 +34,9 @@ final class Cardholders extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves an Issuing <code>Cardholder</code> object.</p>
      */
-    public static function getByCardholder(string $cardholder, \StripeSDK\Bodies\Form\V1\Issuing\Cardholders\ByCardholder\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Cardholders\ByCardholder\Get $query = null): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
+    public static function getByCardholder(string $cardholder, ?\StripeSDK\Params\Query\V1\Issuing\Cardholders\ByCardholder\Get $query = null): \StripeSDK\DTOs\Issuing\Cardholder|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Cardholders::class)->getByCardholder($cardholder, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Cardholders::class)->getByCardholder($cardholder, $query);
     }
 
     /** POST /v1/issuing/cardholders/{cardholder} [operationId: PostIssuingCardholdersCardholder] */

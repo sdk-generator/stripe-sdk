@@ -11,14 +11,14 @@ namespace StripeSDK\DTOs\V1\PaymentMethods\ByPaymentMethod\Post;
  */
 final class BankAccountDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\PaymentMethods\ByPaymentMethod\Post\UsBankAccount\HolderTypeEnum $account_holder_type;
-    public \StripeSDK\Enums\V1\PaymentMethods\ByPaymentMethod\Post\UsBankAccount\AccountTypeEnum $account_type;
+    public \StripeSDK\Enums\AccountHolderType\BankAccountEnum $account_holder_type;
+    public \StripeSDK\Enums\AccountType\BankAccountEnum $account_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'account_holder_type' => is_string($value) ? $this->account_holder_type = \StripeSDK\Enums\V1\PaymentMethods\ByPaymentMethod\Post\UsBankAccount\HolderTypeEnum::from($value) : parent::assignMember($name, $value),
-            'account_type' => is_string($value) ? $this->account_type = \StripeSDK\Enums\V1\PaymentMethods\ByPaymentMethod\Post\UsBankAccount\AccountTypeEnum::from($value) : parent::assignMember($name, $value),
+            'account_holder_type' => is_string($value) ? $this->account_holder_type = \StripeSDK\Enums\AccountHolderType\BankAccountEnum::from($value) : parent::assignMember($name, $value),
+            'account_type' => is_string($value) ? $this->account_type = \StripeSDK\Enums\AccountType\BankAccountEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

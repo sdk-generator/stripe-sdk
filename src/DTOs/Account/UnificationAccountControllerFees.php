@@ -16,12 +16,12 @@ final class UnificationAccountControllerFees extends \SDKGenerator\Runtime\DTO
     /**
      * A value indicating the responsible payer of a bundle of Stripe fees for pricing-control eligible products on this account. Learn more about [fee behavior on connected accounts](https://docs.stripe.com/connect/direct-charges-fee-payer-behavior).
      */
-    public \StripeSDK\Enums\Account\UnificationAccountControllerFees\PayerEnum $payer;
+    public \StripeSDK\Enums\PayerEnum $payer;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'payer' => is_string($value) ? $this->payer = \StripeSDK\Enums\Account\UnificationAccountControllerFees\PayerEnum::from($value) : parent::assignMember($name, $value),
+            'payer' => is_string($value) ? $this->payer = \StripeSDK\Enums\PayerEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -17,7 +17,7 @@ final class CustomerUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * The types of customer updates that are supported. When empty, customers are not updateable.
      */
-    public \StripeSDK\Collections\Portal\CustomerUpdate\AllowedUpdatesCollection $allowed_updates;
+    public \StripeSDK\Collections\AllowedUpdatesEnumArray $allowed_updates;
     /**
      * Whether the feature is enabled.
      */

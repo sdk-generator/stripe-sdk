@@ -29,7 +29,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The Unix timestamp for the expiry time of the secret, after which the secret deletes.
      * Format: unix-time
@@ -57,15 +57,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * Specifies the scoping of the secret. Requests originating from UI extensions can only access account-scoped secrets or secrets scoped to their own user.
      */
     public \StripeSDK\DTOs\V1\Apps\Secrets\Post\SecretsScopeDTO $scope;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'expires_at' => is_int($value) ? $this->expires_at = $value : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'payload' => is_string($value) ? $this->payload = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

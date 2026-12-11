@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Setup\IntentPaymentMethodOptions;
 
 final class BizumDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\DTOs\Setup\IntentPaymentMethodOptionsBizum::class, \StripeSDK\DTOs\Setup\IntentTypeSpecificPaymentMethodOptionsClient::class];
+    protected const array TYPES = [\stdClass::class, \StripeSDK\DTOs\Setup\IntentTypeSpecificPaymentMethodOptionsClient::class];
     protected const array SELECTOR = [
         [
             'json' => [

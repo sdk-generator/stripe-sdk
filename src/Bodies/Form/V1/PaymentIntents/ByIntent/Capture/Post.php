@@ -39,7 +39,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Defaults to `true`. When capturing a PaymentIntent, setting `final_capture` to `false` notifies Stripe to not release the remaining uncaptured funds to make sure that they're captured in future requests. You can only use this setting when [multicapture](https://docs.stripe.com/payments/multicapture) is available for PaymentIntents.
      */
@@ -51,11 +51,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Capture\Post\CaptureMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Capture\Post\CaptureMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * Provides industry-specific information about the charge.
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Capture\Post\PaymentDetailsDTO $payment_details;
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Capture\Post\PaymentDetailsDTO|\SDKGenerator\Runtime\Clear $payment_details;
     /**
      * Text that appears on the customer's statement as the statement descriptor for a non-card charge. This value overrides the account's default statement descriptor. For information about requirements, including the 22-character limit, see [the Statement Descriptor docs](https://docs.stripe.com/get-started/account/statement-descriptors).
      *
@@ -81,17 +81,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * is captured. Learn more about the [use case for connected accounts](https://docs.stripe.com/payments/connected-accounts).
      */
     public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Capture\Post\TransferDataDTO $transfer_data;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount_to_capture' => is_int($value) ? $this->amount_to_capture = $value : parent::assignMember($name, $value),
-            'application_fee_amount' => is_int($value) ? $this->application_fee_amount = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'final_capture' => is_bool($value) ? $this->final_capture = $value : parent::assignMember($name, $value),
-            'statement_descriptor' => is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
-            'statement_descriptor_suffix' => is_string($value) ? $this->statement_descriptor_suffix = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

@@ -19,16 +19,16 @@ final class ThreeDSecureDetailsCharge extends \SDKGenerator\Runtime\DTO
      * For authenticated transactions: how the customer was authenticated by
      * the issuing bank.
      */
-    public ?\StripeSDK\Enums\ThreeDSecureDetailsCharge\AuthenticationFlowEnum $authentication_flow;
+    public ?\StripeSDK\Enums\AuthenticationFlowEnum $authentication_flow;
     /**
      * The Electronic Commerce Indicator (ECI). A protocol-level field
      * indicating what degree of authentication was performed.
      */
-    public ?\StripeSDK\Enums\ThreeDSecureDetailsCharge\CommerceIndicatorEnum $electronic_commerce_indicator;
+    public ?\StripeSDK\Enums\ElectronicCommerceIndicator\SecureDetailsEnum $electronic_commerce_indicator;
     /**
      * The exemption requested via 3DS and accepted by the issuer at authentication time.
      */
-    public ?\StripeSDK\Enums\ThreeDSecureDetailsCharge\ExemptionIndicatorEnum $exemption_indicator;
+    public ?\StripeSDK\Enums\ExemptionIndicatorEnum $exemption_indicator;
     /**
      * Whether Stripe requested the value of `exemption_indicator` in the transaction. This will depend on
      * the outcome of Stripe's internal risk assessment.
@@ -37,12 +37,12 @@ final class ThreeDSecureDetailsCharge extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates the outcome of 3D Secure authentication.
      */
-    public ?\StripeSDK\Enums\ThreeDSecureDetailsCharge\ResultEnum $result;
+    public ?\StripeSDK\Enums\Result\ResourceThreeDSecureEnum $result;
     /**
      * Additional information about why 3D Secure succeeded or failed based
      * on the `result`.
      */
-    public ?\StripeSDK\Enums\ThreeDSecureDetailsCharge\ResultReasonEnum $result_reason;
+    public ?\StripeSDK\Enums\ResultReasonEnum $result_reason;
     /**
      * The 3D Secure 1 XID or 3D Secure 2 Directory Server Transaction ID
      * (dsTransId) for this payment.
@@ -56,19 +56,19 @@ final class ThreeDSecureDetailsCharge extends \SDKGenerator\Runtime\DTO
     /**
      * The version of 3D Secure that was used.
      */
-    public ?\StripeSDK\Enums\ThreeDSecureDetailsCharge\VersionEnum $version;
+    public ?\StripeSDK\Enums\VersionEnum $version;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'authentication_flow' => $value === null || is_string($value) ? $this->authentication_flow = $value === null ? null : \StripeSDK\Enums\ThreeDSecureDetailsCharge\AuthenticationFlowEnum::from($value) : parent::assignMember($name, $value),
-            'electronic_commerce_indicator' => $value === null || is_string($value) ? $this->electronic_commerce_indicator = $value === null ? null : \StripeSDK\Enums\ThreeDSecureDetailsCharge\CommerceIndicatorEnum::from($value) : parent::assignMember($name, $value),
-            'exemption_indicator' => $value === null || is_string($value) ? $this->exemption_indicator = $value === null ? null : \StripeSDK\Enums\ThreeDSecureDetailsCharge\ExemptionIndicatorEnum::from($value) : parent::assignMember($name, $value),
+            'authentication_flow' => $value === null || is_string($value) ? $this->authentication_flow = $value === null ? null : \StripeSDK\Enums\AuthenticationFlowEnum::from($value) : parent::assignMember($name, $value),
+            'electronic_commerce_indicator' => $value === null || is_string($value) ? $this->electronic_commerce_indicator = $value === null ? null : \StripeSDK\Enums\ElectronicCommerceIndicator\SecureDetailsEnum::from($value) : parent::assignMember($name, $value),
+            'exemption_indicator' => $value === null || is_string($value) ? $this->exemption_indicator = $value === null ? null : \StripeSDK\Enums\ExemptionIndicatorEnum::from($value) : parent::assignMember($name, $value),
             'exemption_indicator_applied' => is_bool($value) ? $this->exemption_indicator_applied = $value : parent::assignMember($name, $value),
-            'result' => $value === null || is_string($value) ? $this->result = $value === null ? null : \StripeSDK\Enums\ThreeDSecureDetailsCharge\ResultEnum::from($value) : parent::assignMember($name, $value),
-            'result_reason' => $value === null || is_string($value) ? $this->result_reason = $value === null ? null : \StripeSDK\Enums\ThreeDSecureDetailsCharge\ResultReasonEnum::from($value) : parent::assignMember($name, $value),
+            'result' => $value === null || is_string($value) ? $this->result = $value === null ? null : \StripeSDK\Enums\Result\ResourceThreeDSecureEnum::from($value) : parent::assignMember($name, $value),
+            'result_reason' => $value === null || is_string($value) ? $this->result_reason = $value === null ? null : \StripeSDK\Enums\ResultReasonEnum::from($value) : parent::assignMember($name, $value),
             'transaction_id' => $value === null || is_string($value) ? $this->transaction_id = $value : parent::assignMember($name, $value),
-            'version' => $value === null || is_string($value) ? $this->version = $value === null ? null : \StripeSDK\Enums\ThreeDSecureDetailsCharge\VersionEnum::from($value) : parent::assignMember($name, $value),
+            'version' => $value === null || is_string($value) ? $this->version = $value === null ? null : \StripeSDK\Enums\VersionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

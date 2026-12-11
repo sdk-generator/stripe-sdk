@@ -27,7 +27,7 @@ final class CancellationDetails extends \SDKGenerator\Runtime\DTO
     /**
      * The customer submitted reason for why they canceled, if the subscription was canceled explicitly by the user.
      */
-    public ?\StripeSDK\Enums\CancellationDetails\FeedbackEnum $feedback;
+    public ?\StripeSDK\Enums\Feedback\CancellationDetailsEnum $feedback;
     /**
      * Customized feedback options that provide deeper insight into why the subscription was canceled, if the subscription was canceled explicitly by the user.
      */
@@ -35,14 +35,14 @@ final class CancellationDetails extends \SDKGenerator\Runtime\DTO
     /**
      * Why this subscription was canceled.
      */
-    public ?\StripeSDK\Enums\CancellationDetails\ReasonEnum $reason;
+    public ?\StripeSDK\Enums\Reason\CancellationDetailsEnum $reason;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'comment' => $value === null || is_string($value) ? $this->comment = $value : parent::assignMember($name, $value),
-            'feedback' => $value === null || is_string($value) ? $this->feedback = $value === null ? null : \StripeSDK\Enums\CancellationDetails\FeedbackEnum::from($value) : parent::assignMember($name, $value),
-            'reason' => $value === null || is_string($value) ? $this->reason = $value === null ? null : \StripeSDK\Enums\CancellationDetails\ReasonEnum::from($value) : parent::assignMember($name, $value),
+            'feedback' => $value === null || is_string($value) ? $this->feedback = $value === null ? null : \StripeSDK\Enums\Feedback\CancellationDetailsEnum::from($value) : parent::assignMember($name, $value),
+            'reason' => $value === null || is_string($value) ? $this->reason = $value === null ? null : \StripeSDK\Enums\Reason\CancellationDetailsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -21,9 +21,6 @@ final class Configurations extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Configurations extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Returns a list of <code>Configuration</code> objects.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Terminal\Configurations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Terminal\Configurations\Get $query = null): \StripeSDK\Responses\V1\Terminal\Configurations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Terminal\Configurations\Get $query = null): \StripeSDK\Responses\V1\Terminal\Configurations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Terminal\Configurations\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class Configurations extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class Configurations extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -143,7 +133,6 @@ final class Configurations extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -151,10 +140,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Deletes a <code>Configuration</code> object.</p>
      */
-    public function deleteByConfiguration(string $configuration, \StripeSDK\Bodies\Form\V1\Terminal\Configurations\ByConfiguration\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\DeletedTerminal\Configuration|\StripeSDK\DTOs\Error|null
+    public function deleteByConfiguration(string $configuration): \StripeSDK\DTOs\DeletedTerminal\Configuration|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\DeletedTerminal\Configuration|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE_BY_CONFIGURATION), path: ['configuration' => $configuration], body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_CONFIGURATION), path: ['configuration' => $configuration]);
         return $result;
     }
 
@@ -172,9 +161,6 @@ final class Configurations extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -197,7 +183,6 @@ final class Configurations extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -205,10 +190,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Retrieves a <code>Configuration</code> object.</p>
      */
-    public function getByConfiguration(string $configuration, \StripeSDK\Bodies\Form\V1\Terminal\Configurations\ByConfiguration\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Terminal\Configurations\ByConfiguration\Get $query = null): \StripeSDK\Responses\V1\Terminal\Configurations\ByConfiguration\GetStatus200\ByConfigurationGetStatus200Response|\StripeSDK\DTOs\Error|null
+    public function getByConfiguration(string $configuration, ?\StripeSDK\Params\Query\V1\Terminal\Configurations\ByConfiguration\Get $query = null): \StripeSDK\Responses\V1\Terminal\Configurations\ByConfiguration\GetStatus200\ByConfigurationGetStatus200Response|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Terminal\Configurations\ByConfiguration\GetStatus200\ByConfigurationGetStatus200Response|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_CONFIGURATION), path: ['configuration' => $configuration], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CONFIGURATION), path: ['configuration' => $configuration], query: $query);
         return $result;
     }
 
@@ -226,9 +211,6 @@ final class Configurations extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

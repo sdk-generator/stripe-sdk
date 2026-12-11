@@ -12,9 +12,9 @@ final class PersonalizationDesigns extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of personalization design objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Issuing\PersonalizationDesigns\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\PersonalizationDesigns\Get $query = null): \StripeSDK\Responses\V1\Issuing\PersonalizationDesigns\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Issuing\PersonalizationDesigns\Get $query = null): \StripeSDK\Responses\V1\Issuing\PersonalizationDesigns\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\PersonalizationDesigns::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\PersonalizationDesigns::class)->get($query);
     }
 
     /** POST /v1/issuing/personalization_designs [operationId: PostIssuingPersonalizationDesigns] */
@@ -34,9 +34,9 @@ final class PersonalizationDesigns extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a personalization design object.</p>
      */
-    public static function getByPersonalizationDesign(string $personalization_design, \StripeSDK\Bodies\Form\V1\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Get $query = null): \StripeSDK\DTOs\Issuing\PersonalizationDesign|\StripeSDK\DTOs\Error|null
+    public static function getByPersonalizationDesign(string $personalization_design, ?\StripeSDK\Params\Query\V1\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Get $query = null): \StripeSDK\DTOs\Issuing\PersonalizationDesign|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\PersonalizationDesigns::class)->getByPersonalizationDesign($personalization_design, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\PersonalizationDesigns::class)->getByPersonalizationDesign($personalization_design, $query);
     }
 
     /** POST /v1/issuing/personalization_designs/{personalization_design} [operationId: PostIssuingPersonalizationDesignsPersonalizationDesign] */

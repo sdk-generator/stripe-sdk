@@ -21,9 +21,6 @@ final class Account extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Account extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class Account extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an account.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Account\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Account\Get $query = null): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Account\Get $query = null): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

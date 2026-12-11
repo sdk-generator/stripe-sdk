@@ -11,7 +11,7 @@ namespace StripeSDK\DTOs\V1\Tokens\Post;
  */
 final class TokensAccountDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Tokens\Post\Account\BusinessTypeEnum $business_type;
+    public \StripeSDK\Enums\BusinessTypeEnum $business_type;
     public \StripeSDK\DTOs\V1\Tokens\Post\Account\AccountCompanyDTO $company;
     public \StripeSDK\DTOs\V1\Tokens\Post\Account\AccountIndividualDTO $individual;
     public bool $tos_shown_and_accepted;
@@ -19,7 +19,7 @@ final class TokensAccountDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'business_type' => is_string($value) ? $this->business_type = \StripeSDK\Enums\V1\Tokens\Post\Account\BusinessTypeEnum::from($value) : parent::assignMember($name, $value),
+            'business_type' => is_string($value) ? $this->business_type = \StripeSDK\Enums\BusinessTypeEnum::from($value) : parent::assignMember($name, $value),
             'tos_shown_and_accepted' => is_bool($value) ? $this->tos_shown_and_accepted = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

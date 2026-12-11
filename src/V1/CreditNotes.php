@@ -12,9 +12,9 @@ final class CreditNotes extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of credit notes.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\CreditNotes\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\CreditNotes\Get $query = null): \StripeSDK\Responses\V1\CreditNotes\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\CreditNotes\Get $query = null): \StripeSDK\Responses\V1\CreditNotes\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes::class)->get($query);
     }
 
     /** POST /v1/credit_notes [operationId: PostCreditNotes] */
@@ -48,9 +48,9 @@ final class CreditNotes extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the credit note object with the given identifier.</p>
      */
-    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\CreditNotes\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\CreditNotes\ById\Get $query = null): \StripeSDK\DTOs\Credit\Note|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, ?\StripeSDK\Params\Query\V1\CreditNotes\ById\Get $query = null): \StripeSDK\DTOs\Credit\Note|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes::class)->getById($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes::class)->getById($id, $query);
     }
 
     /** POST /v1/credit_notes/{id} [operationId: PostCreditNotesId] */

@@ -21,9 +21,6 @@ final class ValueLists extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class ValueLists extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class ValueLists extends \StripeSDK\Client
      *
      * <p>Returns a list of <code>ValueList</code> objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Radar\ValueLists\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Radar\ValueLists\Get $query = null): \StripeSDK\Responses\V1\Radar\ValueLists\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Radar\ValueLists\Get $query = null): \StripeSDK\Responses\V1\Radar\ValueLists\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Radar\ValueLists\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class ValueLists extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class ValueLists extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -143,7 +133,6 @@ final class ValueLists extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -151,10 +140,10 @@ final class ValueLists extends \StripeSDK\Client
      *
      * <p>Deletes a <code>ValueList</code> object, also deleting any items contained within the value list. To be deleted, a value list must not be referenced in any rules.</p>
      */
-    public function deleteByValueList(string $value_list, \StripeSDK\Bodies\Form\V1\Radar\ValueLists\ByValueList\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\DeletedRadar\ValueList|\StripeSDK\DTOs\Error|null
+    public function deleteByValueList(string $value_list): \StripeSDK\DTOs\DeletedRadar\ValueList|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\DeletedRadar\ValueList|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE_BY_VALUE_LIST), path: ['value_list' => $value_list], body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_VALUE_LIST), path: ['value_list' => $value_list]);
         return $result;
     }
 
@@ -172,9 +161,6 @@ final class ValueLists extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -197,7 +183,6 @@ final class ValueLists extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -205,10 +190,10 @@ final class ValueLists extends \StripeSDK\Client
      *
      * <p>Retrieves a <code>ValueList</code> object.</p>
      */
-    public function getByValueList(string $value_list, \StripeSDK\Bodies\Form\V1\Radar\ValueLists\ByValueList\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Radar\ValueLists\ByValueList\Get $query = null): \StripeSDK\DTOs\Radar\ValueList|\StripeSDK\DTOs\Error|null
+    public function getByValueList(string $value_list, ?\StripeSDK\Params\Query\V1\Radar\ValueLists\ByValueList\Get $query = null): \StripeSDK\DTOs\Radar\ValueList|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Radar\ValueList|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_VALUE_LIST), path: ['value_list' => $value_list], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_VALUE_LIST), path: ['value_list' => $value_list], query: $query);
         return $result;
     }
 
@@ -226,9 +211,6 @@ final class ValueLists extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

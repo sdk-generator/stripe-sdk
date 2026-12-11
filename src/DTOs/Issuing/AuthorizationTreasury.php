@@ -23,11 +23,11 @@ final class AuthorizationTreasury extends \SDKGenerator\Runtime\DTO
     /**
      * The array of [ReceivedCredits](https://docs.stripe.com/api/treasury/received_credits) associated with this authorization
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $received_credits;
+    public \StripeSDK\Collections\StringMaxLength5000Array $received_credits;
     /**
      * The array of [ReceivedDebits](https://docs.stripe.com/api/treasury/received_debits) associated with this authorization
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $received_debits;
+    public \StripeSDK\Collections\StringMaxLength5000Array $received_debits;
     /**
      * The Treasury [Transaction](https://docs.stripe.com/api/treasury/transactions) associated with this authorization
      */
@@ -41,8 +41,8 @@ final class AuthorizationTreasury extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'received_credits' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->received_credits = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'received_debits' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->received_debits = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'received_credits' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->received_credits = $list : parent::assignMember($name, $value),
+            'received_debits' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->received_debits = $list : parent::assignMember($name, $value),
             'transaction' => $value === null || is_string($value) ? $this->transaction = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

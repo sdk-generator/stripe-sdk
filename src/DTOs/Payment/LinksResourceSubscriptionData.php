@@ -48,6 +48,7 @@ final class LinksResourceSubscriptionData extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'invoice_settings' => $value instanceof \stdClass ? $this->invoice_settings = new \StripeSDK\DTOs\Payment\LinksResourceSubscriptionDataInvoiceSettings($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Payment\LinksResourceSubscriptionData\MetadataMap($value) : parent::assignMember($name, $value),
             'trial_period_days' => $value === null || is_int($value) ? $this->trial_period_days = $value : parent::assignMember($name, $value),
             'trial_settings' => $value === null || $value instanceof \stdClass ? $this->trial_settings = $value === null ? null : new \StripeSDK\DTOs\SubscriptionsTrialsResourceTrialSettings($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

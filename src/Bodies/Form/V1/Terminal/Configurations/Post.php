@@ -41,11 +41,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Configuration for cellular connectivity.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\Post\ConfigurationsCellularDTO $cellular;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\Post\ConfigurationsCellularDTO|\SDKGenerator\Runtime\Clear $cellular;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Name of the configuration
      */
@@ -58,7 +58,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Configurations for collecting transactions offline.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\Post\ConfigurationsOfflineDTO $offline;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\Post\ConfigurationsOfflineDTO|\SDKGenerator\Runtime\Clear $offline;
     /**
      * Reboot time settings for readers. that support customized reboot time configuration.
      */
@@ -74,7 +74,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Tipping configurations for readers that support on-reader tips.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\Post\ConfigurationsTippingDTO $tipping;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\Post\ConfigurationsTippingDTO|\SDKGenerator\Runtime\Clear $tipping;
     /**
      * An object containing device type specific settings for Verifone M425 readers.
      */
@@ -98,14 +98,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Configurations for connecting to a WiFi network.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\Post\ConfigurationsWifiDTO $wifi;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\Post\ConfigurationsWifiDTO|\SDKGenerator\Runtime\Clear $wifi;
 }

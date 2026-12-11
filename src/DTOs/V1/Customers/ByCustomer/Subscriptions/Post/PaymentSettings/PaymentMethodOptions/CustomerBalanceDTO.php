@@ -4,24 +4,19 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\PaymentSettings\PaymentMethodOptions;
 
-final class CustomerBalanceDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * invoice_payment_method_options_param
+ */
+final class CustomerBalanceDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\CustomerBalanceDTO2Variant1\DTO2Variant1DTO::class, \StripeSDK\Enums\CustomerBalanceDTO2Variant2\DTO2Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\CustomerBalance\BankTransferDTO $bank_transfer;
+    public string $funding_type;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'funding_type' => is_string($value) ? $this->funding_type = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

@@ -12,9 +12,9 @@ final class Sessions extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of Checkout Sessions.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Checkout\Sessions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Checkout\Sessions\Get $query = null): \StripeSDK\Responses\V1\Checkout\Sessions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Checkout\Sessions\Get $query = null): \StripeSDK\Responses\V1\Checkout\Sessions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Checkout\Sessions::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Checkout\Sessions::class)->get($query);
     }
 
     /** POST /v1/checkout/sessions [operationId: PostCheckoutSessions] */
@@ -34,9 +34,9 @@ final class Sessions extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a Checkout Session object.</p>
      */
-    public static function getBySession(string $session, \StripeSDK\Bodies\Form\V1\Checkout\Sessions\BySession\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Checkout\Sessions\BySession\Get $query = null): \StripeSDK\DTOs\Checkout\Session|\StripeSDK\DTOs\Error|null
+    public static function getBySession(string $session, ?\StripeSDK\Params\Query\V1\Checkout\Sessions\BySession\Get $query = null): \StripeSDK\DTOs\Checkout\Session|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Checkout\Sessions::class)->getBySession($session, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Checkout\Sessions::class)->getBySession($session, $query);
     }
 
     /** POST /v1/checkout/sessions/{session} [operationId: PostCheckoutSessionsSession] */

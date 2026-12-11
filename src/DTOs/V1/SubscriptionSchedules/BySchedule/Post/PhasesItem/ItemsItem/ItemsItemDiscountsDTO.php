@@ -4,24 +4,49 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\PhasesItem\ItemsItem;
 
-final class ItemsItemDiscountsDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * schedule_discounts_data_param
+ */
+final class ItemsItemDiscountsDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\Collections\ItemsItemDiscountsDTO9Variant1Array\DTO9Variant1Collection::class, \StripeSDK\Enums\ItemsItemDiscountsDTO9Variant2\DTO9Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'array',
-            ],
+    protected const array VALIDATION = [
+        'coupon' => [
+            'maxLength' => 5000,
         ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
+        'discount' => [
+            'maxLength' => 5000,
+        ],
+        'promotion_code' => [
+            'maxLength' => 5000,
         ],
     ];
+
+    public string $coupon {
+        set {
+            $this->assigning('coupon', $value);
+            $this->coupon = $value;
+        }
+    }
+    public string $discount {
+        set {
+            $this->assigning('discount', $value);
+            $this->discount = $value;
+        }
+    }
+    public string $promotion_code {
+        set {
+            $this->assigning('promotion_code', $value);
+            $this->promotion_code = $value;
+        }
+    }
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'coupon' => is_string($value) ? $this->coupon = $value : parent::assignMember($name, $value),
+            'discount' => is_string($value) ? $this->discount = $value : parent::assignMember($name, $value),
+            'promotion_code' => is_string($value) ? $this->promotion_code = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

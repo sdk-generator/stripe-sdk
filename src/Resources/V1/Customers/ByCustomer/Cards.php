@@ -21,9 +21,6 @@ final class Cards extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class Cards extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -57,10 +53,10 @@ final class Cards extends \StripeSDK\Client
      *
      * @deprecated
      */
-    public function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Cards\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Cards\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $customer, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Cards\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], query: $query);
         return $result;
     }
 
@@ -78,9 +74,6 @@ final class Cards extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -137,9 +130,6 @@ final class Cards extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -191,9 +181,6 @@ final class Cards extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -218,7 +205,6 @@ final class Cards extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -228,10 +214,10 @@ final class Cards extends \StripeSDK\Client
      *
      * @deprecated
      */
-    public function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Cards\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Cards\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Cards\ById\Get $query = null): \StripeSDK\DTOs\Card|\StripeSDK\DTOs\Error|null
+    public function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Cards\ById $identifier, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Cards\ById\Get $query = null): \StripeSDK\DTOs\Card|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Card|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -249,9 +235,6 @@ final class Cards extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

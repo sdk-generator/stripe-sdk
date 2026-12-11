@@ -4,29 +4,30 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Accounts\ByAccount\Persons\Post;
 
-final class PersonsDobDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * date_of_birth_specs
+ *
+ * The person's date of birth.
+ */
+final class PersonsDobDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\PersonsDobDTOVariant1\DobDTOVariant1DTO::class, \StripeSDK\Enums\PersonsDobDTOVariant2\DobDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'required' => [
-                'day',
-                'month',
-                'year',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
+    public const array REQUIRED_FIELDS = [
+        'day',
+        'month',
+        'year',
     ];
+
+    public int $day;
+    public int $month;
+    public int $year;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'day' => is_int($value) ? $this->day = $value : parent::assignMember($name, $value),
+            'month' => is_int($value) ? $this->month = $value : parent::assignMember($name, $value),
+            'year' => is_int($value) ? $this->year = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

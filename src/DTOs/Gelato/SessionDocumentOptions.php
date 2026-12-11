@@ -12,7 +12,7 @@ final class SessionDocumentOptions extends \SDKGenerator\Runtime\DTO
     /**
      * Array of strings of allowed identity document types. If the provided identity document isn’t one of the allowed types, the verification check will fail with a document_type_not_allowed error code.
      */
-    public \StripeSDK\Collections\Gelato\SessionDocumentOptions\AllowedTypesCollection $allowed_types;
+    public \StripeSDK\Collections\Type\DocumentReportEnumArray $allowed_types;
     /**
      * Collect an ID number and perform an [ID number check](https://docs.stripe.com/identity/verification-checks?type=id-number) with the document’s extracted name and date of birth.
      */

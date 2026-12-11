@@ -19,7 +19,7 @@ final class CartesBancairesDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Enums\V1\SetupIntents\Post\PaymentMethodOptions\Card\ThreeDSecure\NetworkOptions\CartesBancaires\CbAvalgoEnum $cb_avalgo;
+    public \StripeSDK\Enums\CbAvalgoEnum $cb_avalgo;
     public string $cb_exemption {
         set {
             $this->assigning('cb_exemption', $value);
@@ -31,7 +31,7 @@ final class CartesBancairesDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'cb_avalgo' => is_string($value) ? $this->cb_avalgo = \StripeSDK\Enums\V1\SetupIntents\Post\PaymentMethodOptions\Card\ThreeDSecure\NetworkOptions\CartesBancaires\CbAvalgoEnum::from($value) : parent::assignMember($name, $value),
+            'cb_avalgo' => is_string($value) ? $this->cb_avalgo = \StripeSDK\Enums\CbAvalgoEnum::from($value) : parent::assignMember($name, $value),
             'cb_exemption' => is_string($value) ? $this->cb_exemption = $value : parent::assignMember($name, $value),
             'cb_score' => is_int($value) ? $this->cb_score = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

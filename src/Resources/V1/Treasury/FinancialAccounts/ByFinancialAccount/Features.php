@@ -21,9 +21,6 @@ final class Features extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class Features extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -53,10 +49,10 @@ final class Features extends \StripeSDK\Client
      *
      * <p>Retrieves Features information associated with the FinancialAccount.</p>
      */
-    public function get(string $financial_account, \StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features\Get $query = null): \StripeSDK\DTOs\Treasury\FinancialAccountFeatures|\StripeSDK\DTOs\Error|null
+    public function get(string $financial_account, ?\StripeSDK\Params\Query\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features\Get $query = null): \StripeSDK\DTOs\Treasury\FinancialAccountFeatures|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\FinancialAccountFeatures|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['financial_account' => $financial_account], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['financial_account' => $financial_account], query: $query);
         return $result;
     }
 
@@ -74,9 +70,6 @@ final class Features extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

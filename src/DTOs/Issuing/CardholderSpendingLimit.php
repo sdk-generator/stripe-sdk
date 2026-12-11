@@ -21,17 +21,17 @@ final class CardholderSpendingLimit extends \SDKGenerator\Runtime\DTO
     /**
      * Array of strings containing [categories](https://docs.stripe.com/api#issuing_authorization_object-merchant_data-category) this limit applies to. Omitting this field will apply the limit to all categories.
      */
-    public ?\StripeSDK\Collections\Issuing\CardholderSpendingLimit\CategoriesCollection $categories;
+    public ?\StripeSDK\Collections\AllowedCategoriesEnumArray $categories;
     /**
      * Interval (or event) to which the amount applies.
      */
-    public \StripeSDK\Enums\Issuing\CardholderSpendingLimit\IntervalEnum $interval;
+    public \StripeSDK\Enums\Interval\SpendingLimitEnum $interval;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\Issuing\CardholderSpendingLimit\IntervalEnum::from($value) : parent::assignMember($name, $value),
+            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\Interval\SpendingLimitEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -9,5 +9,5 @@ namespace StripeSDK\DTOs\V1\BillingPortal\Configurations\ByConfiguration\Post\Fe
  */
 final class PeriodEndDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\DTOs\V1\BillingPortal\Configurations\ByConfiguration\Post\Features\SubscriptionUpdate\ScheduleAtPeriodEnd\EndConditionsDTO $conditions;
+    public \StripeSDK\Collections\V1\BillingPortal\Configurations\ByConfiguration\Post\Features\SubscriptionUpdate\ScheduleAtPeriodEnd\EndConditionsArray|\SDKGenerator\Runtime\Clear $conditions;
 }

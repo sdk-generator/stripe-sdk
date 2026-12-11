@@ -6,12 +6,7 @@ namespace StripeSDK\Params\Query\V1\SetupIntents\ByIntent;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'client_secret' => 'client_secret',
-            'expand' => 'expand',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'nested',
@@ -29,9 +24,9 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->client_secret = $value;
         }
     }
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
 
-    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $client_secret = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $client_secret = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($client_secret !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->client_secret = $client_secret;

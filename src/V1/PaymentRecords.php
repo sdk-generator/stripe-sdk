@@ -12,9 +12,9 @@ final class PaymentRecords extends \StripeSDK\StripeAPISDK
      *
      * <p>List all the Payment Records for a given merchant.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\PaymentRecords\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentRecords\Get $query = null): \StripeSDK\Responses\V1\PaymentRecords\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\PaymentRecords\Get $query = null): \StripeSDK\Responses\V1\PaymentRecords\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentRecords::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentRecords::class)->get($query);
     }
 
     /** GET /v1/payment_records/{id} [operationId: GetPaymentRecordsId] */
@@ -23,8 +23,8 @@ final class PaymentRecords extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a Payment Record with the given ID</p>
      */
-    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\PaymentRecords\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentRecords\ById\Get $query = null): \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, ?\StripeSDK\Params\Query\V1\PaymentRecords\ById\Get $query = null): \StripeSDK\DTOs\Payment\Record|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentRecords::class)->getById($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentRecords::class)->getById($id, $query);
     }
 }

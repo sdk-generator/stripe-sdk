@@ -30,7 +30,7 @@ final class MethodDetailsAchDebit extends \SDKGenerator\Runtime\DTO
     /**
      * Type of entity that holds the account. This can be either `individual` or `company`.
      */
-    public ?\StripeSDK\Enums\Payment\MethodDetailsAchDebit\HolderTypeEnum $account_holder_type;
+    public ?\StripeSDK\Enums\AccountHolderType\BankAccountEnum $account_holder_type;
     /**
      * Name of the bank associated with the bank account.
      */
@@ -80,7 +80,7 @@ final class MethodDetailsAchDebit extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'account_holder_type' => $value === null || is_string($value) ? $this->account_holder_type = $value === null ? null : \StripeSDK\Enums\Payment\MethodDetailsAchDebit\HolderTypeEnum::from($value) : parent::assignMember($name, $value),
+            'account_holder_type' => $value === null || is_string($value) ? $this->account_holder_type = $value === null ? null : \StripeSDK\Enums\AccountHolderType\BankAccountEnum::from($value) : parent::assignMember($name, $value),
             'bank_name' => $value === null || is_string($value) ? $this->bank_name = $value : parent::assignMember($name, $value),
             'country' => $value === null || is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
             'fingerprint' => $value === null || is_string($value) ? $this->fingerprint = $value : parent::assignMember($name, $value),

@@ -31,13 +31,13 @@ final class RegistrationsResourceCountryOptionsUsStateSalesTaxElection extends \
     /**
      * The type of the election for the state sales tax registration.
      */
-    public \StripeSDK\Enums\TaxProduct\RegistrationsResourceCountryOptionsUsStateSalesTaxElection\TypeEnum $type;
+    public \StripeSDK\Enums\Type\TaxElectionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'jurisdiction' => is_string($value) ? $this->jurisdiction = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\TaxProduct\RegistrationsResourceCountryOptionsUsStateSalesTaxElection\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\TaxElectionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -9,12 +9,12 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\WalletOptions;
  */
 final class OptionsLinkDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\WalletOptions\Link\LinkDisplayEnum $display;
+    public \StripeSDK\Enums\DisplayEnum $display;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'display' => is_string($value) ? $this->display = \StripeSDK\Enums\V1\Checkout\Sessions\Post\WalletOptions\Link\LinkDisplayEnum::from($value) : parent::assignMember($name, $value),
+            'display' => is_string($value) ? $this->display = \StripeSDK\Enums\DisplayEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

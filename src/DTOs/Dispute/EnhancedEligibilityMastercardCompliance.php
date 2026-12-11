@@ -16,12 +16,12 @@ final class EnhancedEligibilityMastercardCompliance extends \SDKGenerator\Runtim
     /**
      * Mastercard compliance eligibility status.
      */
-    public \StripeSDK\Enums\Dispute\EnhancedEligibilityMastercardCompliance\StatusEnum $status;
+    public \StripeSDK\Enums\Status\MastercardComplianceEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Dispute\EnhancedEligibilityMastercardCompliance\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\MastercardComplianceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

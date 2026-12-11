@@ -21,9 +21,6 @@ final class ReportTypes extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class ReportTypes extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class ReportTypes extends \StripeSDK\Client
      *
      * <p>Returns a full list of Report Types.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Reporting\ReportTypes\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Reporting\ReportTypes\Get $query = null): \StripeSDK\Responses\V1\Reporting\ReportTypes\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Reporting\ReportTypes\Get $query = null): \StripeSDK\Responses\V1\Reporting\ReportTypes\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Reporting\ReportTypes\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -70,9 +66,6 @@ final class ReportTypes extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -89,7 +82,6 @@ final class ReportTypes extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -97,10 +89,10 @@ final class ReportTypes extends \StripeSDK\Client
      *
      * <p>Retrieves the details of a Report Type. (Certain report types require a <a href="https://stripe.com/docs/keys#test-live-modes">live-mode API key</a>.)</p>
      */
-    public function getByReportType(string $report_type, \StripeSDK\Bodies\Form\V1\Reporting\ReportTypes\ByReportType\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Reporting\ReportTypes\ByReportType\Get $query = null): \StripeSDK\DTOs\Reporting\ReportType|\StripeSDK\DTOs\Error|null
+    public function getByReportType(string $report_type, ?\StripeSDK\Params\Query\V1\Reporting\ReportTypes\ByReportType\Get $query = null): \StripeSDK\DTOs\Reporting\ReportType|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Reporting\ReportType|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_REPORT_TYPE), path: ['report_type' => $report_type], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_REPORT_TYPE), path: ['report_type' => $report_type], query: $query);
         return $result;
     }
 }

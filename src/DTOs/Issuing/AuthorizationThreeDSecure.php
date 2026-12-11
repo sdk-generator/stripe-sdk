@@ -16,12 +16,12 @@ final class AuthorizationThreeDSecure extends \SDKGenerator\Runtime\DTO
     /**
      * The outcome of the 3D Secure authentication request.
      */
-    public \StripeSDK\Enums\Issuing\AuthorizationThreeDSecure\ResultEnum $result;
+    public \StripeSDK\Enums\Result\AuthorizationThreeDSecureEnum $result;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'result' => is_string($value) ? $this->result = \StripeSDK\Enums\Issuing\AuthorizationThreeDSecure\ResultEnum::from($value) : parent::assignMember($name, $value),
+            'result' => is_string($value) ? $this->result = \StripeSDK\Enums\Result\AuthorizationThreeDSecureEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

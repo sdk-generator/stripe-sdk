@@ -21,9 +21,6 @@ final class Refunds extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -48,7 +45,6 @@ final class Refunds extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -56,10 +52,10 @@ final class Refunds extends \StripeSDK\Client
      *
      * <p>By default, you can see the 10 most recent refunds stored directly on the application fee object, but you can also retrieve details about a specific refund stored on the application fee.</p>
      */
-    public function getById(\StripeSDK\PathParams\V1\ApplicationFees\ByFee\Refunds\ById $identifier, \StripeSDK\Bodies\Form\V1\ApplicationFees\ByFee\Refunds\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ApplicationFees\ByFee\Refunds\ById\Get $query = null): \StripeSDK\DTOs\FeeRefund|\StripeSDK\DTOs\Error|null
+    public function getById(\StripeSDK\PathParams\V1\ApplicationFees\ByFee\Refunds\ById $identifier, ?\StripeSDK\Params\Query\V1\ApplicationFees\ByFee\Refunds\ById\Get $query = null): \StripeSDK\DTOs\FeeRefund|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\FeeRefund|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -77,9 +73,6 @@ final class Refunds extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

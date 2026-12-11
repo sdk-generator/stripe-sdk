@@ -21,9 +21,6 @@ final class Subscriptions extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class Subscriptions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -53,10 +49,10 @@ final class Subscriptions extends \StripeSDK\Client
      *
      * <p>You can see a list of the customer’s active subscriptions. Note that the 10 most recent active subscriptions are always available by default on the customer object. If you need more than those 10, you can use the limit and starting_after parameters to page through additional subscriptions.</p>
      */
-    public function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Subscriptions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Subscriptions\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $customer, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Subscriptions\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Customers\ByCustomer\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], query: $query);
         return $result;
     }
 
@@ -74,9 +70,6 @@ final class Subscriptions extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -128,9 +121,6 @@ final class Subscriptions extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -190,9 +180,6 @@ final class Subscriptions extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -217,7 +204,6 @@ final class Subscriptions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -225,10 +211,10 @@ final class Subscriptions extends \StripeSDK\Client
      *
      * <p>Retrieves the subscription with the given ID.</p>
      */
-    public function getBySubscriptionExposedId(\StripeSDK\PathParams\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Get $query = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public function getBySubscriptionExposedId(\StripeSDK\PathParams\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId $identifier, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Get $query = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_SUBSCRIPTION_EXPOSED_ID), path: $identifier, body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SUBSCRIPTION_EXPOSED_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -246,9 +232,6 @@ final class Subscriptions extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

@@ -9,14 +9,14 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
  */
 final class AfterpayClearpayDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\AfterpayClearpay\CaptureMethodEnum $capture_method;
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\AfterpayClearpay\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\CaptureMethod\MethodOptionsEnum $capture_method;
+    public \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum $setup_future_usage;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\AfterpayClearpay\CaptureMethodEnum::from($value) : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\AfterpayClearpay\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\CaptureMethod\MethodOptionsEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

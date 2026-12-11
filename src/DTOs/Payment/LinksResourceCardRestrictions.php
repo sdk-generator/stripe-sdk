@@ -16,5 +16,5 @@ final class LinksResourceCardRestrictions extends \SDKGenerator\Runtime\DTO
     /**
      * The card brands to block. If a customer enters or selects a card belonging to a blocked brand, they can't complete the payment.
      */
-    public \StripeSDK\Collections\Payment\LinksResourceCardRestrictions\BrandsBlockedCollection $brands_blocked;
+    public \StripeSDK\Collections\BrandsBlockedEnumArray $brands_blocked;
 }

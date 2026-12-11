@@ -27,7 +27,7 @@ final class RequirementsError extends \SDKGenerator\Runtime\DTO
     /**
      * The code for the type of error.
      */
-    public \StripeSDK\Enums\Account\RequirementsError\CodeEnum $code;
+    public \StripeSDK\Enums\Code\RequirementsErrorEnum $code;
     /**
      * An informative message that indicates the error type and provides additional details about the error.
      */
@@ -50,7 +50,7 @@ final class RequirementsError extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'code' => is_string($value) ? $this->code = \StripeSDK\Enums\Account\RequirementsError\CodeEnum::from($value) : parent::assignMember($name, $value),
+            'code' => is_string($value) ? $this->code = \StripeSDK\Enums\Code\RequirementsErrorEnum::from($value) : parent::assignMember($name, $value),
             'reason' => is_string($value) ? $this->reason = $value : parent::assignMember($name, $value),
             'requirement' => is_string($value) ? $this->requirement = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

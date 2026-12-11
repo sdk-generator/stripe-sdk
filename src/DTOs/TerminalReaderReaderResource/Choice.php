@@ -36,7 +36,7 @@ final class Choice extends \SDKGenerator\Runtime\DTO
     /**
      * The button style for the choice. Can be `primary` or `secondary`.
      */
-    public ?\StripeSDK\Enums\TerminalReaderReaderResource\Choice\StyleEnum $style;
+    public ?\StripeSDK\Enums\StyleEnum $style;
     /**
      * The text to be selected. Maximum 30 characters.
      */
@@ -51,7 +51,7 @@ final class Choice extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'id' => $value === null || is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'style' => $value === null || is_string($value) ? $this->style = $value === null ? null : \StripeSDK\Enums\TerminalReaderReaderResource\Choice\StyleEnum::from($value) : parent::assignMember($name, $value),
+            'style' => $value === null || is_string($value) ? $this->style = $value === null ? null : \StripeSDK\Enums\StyleEnum::from($value) : parent::assignMember($name, $value),
             'text' => is_string($value) ? $this->text = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

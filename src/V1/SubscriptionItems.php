@@ -12,9 +12,9 @@ final class SubscriptionItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your subscription items for a given subscription.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\SubscriptionItems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SubscriptionItems\Get $query = null): \StripeSDK\Responses\V1\SubscriptionItems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\SubscriptionItems\Get $query = null): \StripeSDK\Responses\V1\SubscriptionItems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->get($query);
     }
 
     /** POST /v1/subscription_items [operationId: PostSubscriptionItems] */
@@ -45,9 +45,9 @@ final class SubscriptionItems extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the subscription item with the given ID.</p>
      */
-    public static function getByItem(string $item, \StripeSDK\Bodies\Form\V1\SubscriptionItems\ByItem\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SubscriptionItems\ByItem\Get $query = null): \StripeSDK\DTOs\Subscription\Item|\StripeSDK\DTOs\Error|null
+    public static function getByItem(string $item, ?\StripeSDK\Params\Query\V1\SubscriptionItems\ByItem\Get $query = null): \StripeSDK\DTOs\Subscription\Item|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->getByItem($item, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionItems::class)->getByItem($item, $query);
     }
 
     /** POST /v1/subscription_items/{item} [operationId: PostSubscriptionItemsItem] */

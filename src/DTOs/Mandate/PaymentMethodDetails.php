@@ -20,24 +20,24 @@ final class PaymentMethodDetails extends \SDKGenerator\Runtime\DTO
     ];
 
     public \StripeSDK\DTOs\Mandate\AcssDebit $acss_debit;
-    public \StripeSDK\DTOs\Mandate\AmazonPay $amazon_pay;
+    public \stdClass $amazon_pay;
     public \StripeSDK\DTOs\Mandate\AuBecsDebit $au_becs_debit;
     public \StripeSDK\DTOs\Mandate\BacsDebit $bacs_debit;
     public \StripeSDK\DTOs\Mandate\Blik $blik;
     public \StripeSDK\DTOs\Card\MandatePaymentMethodDetails $card;
-    public \StripeSDK\DTOs\Mandate\Cashapp $cashapp;
-    public \StripeSDK\DTOs\Mandate\KakaoPay $kakao_pay;
-    public \StripeSDK\DTOs\Mandate\Klarna $klarna;
-    public \StripeSDK\DTOs\Mandate\KrCard $kr_card;
-    public \StripeSDK\DTOs\Mandate\Link $link;
-    public \StripeSDK\DTOs\Mandate\NaverPay $naver_pay;
-    public \StripeSDK\DTOs\Mandate\NzBankAccount $nz_bank_account;
+    public \stdClass $cashapp;
+    public \stdClass $kakao_pay;
+    public \stdClass $klarna;
+    public \stdClass $kr_card;
+    public \stdClass $link;
+    public \stdClass $naver_pay;
+    public \stdClass $nz_bank_account;
     public \StripeSDK\DTOs\Mandate\Paypal $paypal;
     public \StripeSDK\DTOs\Mandate\Payto $payto;
     public \StripeSDK\DTOs\Mandate\Pix $pix;
-    public \StripeSDK\DTOs\Mandate\RevolutPay $revolut_pay;
+    public \stdClass $revolut_pay;
     public \StripeSDK\DTOs\Mandate\SepaDebit $sepa_debit;
-    public \StripeSDK\DTOs\Mandate\Twint $twint;
+    public \stdClass $twint;
     /**
      * This mandate corresponds with a specific payment method type. The `payment_method_details` includes an additional hash with the same name and contains mandate information that's specific to that payment method.
      */

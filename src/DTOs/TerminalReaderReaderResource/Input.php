@@ -36,11 +36,11 @@ final class Input extends \SDKGenerator\Runtime\DTO
     /**
      * List of toggles being collected. Values are present if collection is complete.
      */
-    public ?\StripeSDK\Collections\TerminalReaderReaderResource\Input\TogglesCollection $toggles;
+    public ?\StripeSDK\Collections\TerminalReaderReaderResource\ToggleArray $toggles;
     /**
      * Type of input being collected.
      */
-    public \StripeSDK\Enums\TerminalReaderReaderResource\Input\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ResourceInputEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -54,8 +54,8 @@ final class Input extends \SDKGenerator\Runtime\DTO
             'signature' => $value instanceof \stdClass ? $this->signature = new \StripeSDK\DTOs\TerminalReaderReaderResource\Signature($value) : parent::assignMember($name, $value),
             'skipped' => is_bool($value) ? $this->skipped = $value : parent::assignMember($name, $value),
             'text' => $value instanceof \stdClass ? $this->text = new \StripeSDK\DTOs\TerminalReaderReaderResource\Text($value) : parent::assignMember($name, $value),
-            'toggles' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->toggles = $value === null ? null : new \StripeSDK\Collections\TerminalReaderReaderResource\Input\TogglesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TerminalReaderReaderResource\Toggle::class)) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\TerminalReaderReaderResource\Input\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'toggles' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->toggles = $value === null ? null : new \StripeSDK\Collections\TerminalReaderReaderResource\ToggleArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TerminalReaderReaderResource\Toggle::class)) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ResourceInputEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -21,9 +21,6 @@ final class Invoiceitems extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Invoiceitems extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class Invoiceitems extends \StripeSDK\Client
      *
      * <p>Returns a list of your invoice items. Invoice items are returned sorted by creation date, with the most recently created invoice items appearing first.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Invoiceitems\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Invoiceitems\Get $query = null): \StripeSDK\Responses\V1\Invoiceitems\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Invoiceitems\Get $query = null): \StripeSDK\Responses\V1\Invoiceitems\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Invoiceitems\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class Invoiceitems extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class Invoiceitems extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -143,7 +133,6 @@ final class Invoiceitems extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -151,10 +140,10 @@ final class Invoiceitems extends \StripeSDK\Client
      *
      * <p>Deletes an invoice item, removing it from an invoice. Deleting invoice items is only possible when they’re not attached to invoices, or if it’s attached to a draft invoice.</p>
      */
-    public function deleteByInvoiceitem(string $invoiceitem, \StripeSDK\Bodies\Form\V1\Invoiceitems\ByInvoiceitem\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Invoiceitem|\StripeSDK\DTOs\Error|null
+    public function deleteByInvoiceitem(string $invoiceitem): \StripeSDK\DTOs\Deleted\Invoiceitem|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\Invoiceitem|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE_BY_INVOICEITEM), path: ['invoiceitem' => $invoiceitem], body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_INVOICEITEM), path: ['invoiceitem' => $invoiceitem]);
         return $result;
     }
 
@@ -172,9 +161,6 @@ final class Invoiceitems extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -197,7 +183,6 @@ final class Invoiceitems extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -205,10 +190,10 @@ final class Invoiceitems extends \StripeSDK\Client
      *
      * <p>Retrieves the invoice item with the given ID.</p>
      */
-    public function getByInvoiceitem(string $invoiceitem, \StripeSDK\Bodies\Form\V1\Invoiceitems\ByInvoiceitem\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Invoiceitems\ByInvoiceitem\Get $query = null): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
+    public function getByInvoiceitem(string $invoiceitem, ?\StripeSDK\Params\Query\V1\Invoiceitems\ByInvoiceitem\Get $query = null): \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Invoiceitem|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_INVOICEITEM), path: ['invoiceitem' => $invoiceitem], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_INVOICEITEM), path: ['invoiceitem' => $invoiceitem], query: $query);
         return $result;
     }
 
@@ -226,9 +211,6 @@ final class Invoiceitems extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

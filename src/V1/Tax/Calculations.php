@@ -23,8 +23,8 @@ final class Calculations extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a Tax <code>Calculation</code> object, if the calculation hasn’t expired.</p>
      */
-    public static function getByCalculation(string $calculation, \StripeSDK\Bodies\Form\V1\Tax\Calculations\ByCalculation\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Calculations\ByCalculation\Get $query = null): \StripeSDK\DTOs\Tax\Calculation|\StripeSDK\DTOs\Error|null
+    public static function getByCalculation(string $calculation, ?\StripeSDK\Params\Query\V1\Tax\Calculations\ByCalculation\Get $query = null): \StripeSDK\DTOs\Tax\Calculation|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Calculations::class)->getByCalculation($calculation, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Calculations::class)->getByCalculation($calculation, $query);
     }
 }

@@ -21,9 +21,6 @@ final class Dispute extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,16 +42,15 @@ final class Dispute extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
      * <p>Retrieve a dispute for a specified charge.</p>
      */
-    public function get(string $charge, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Dispute\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Charges\ByCharge\Dispute\Get $query = null): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
+    public function get(string $charge, ?\StripeSDK\Params\Query\V1\Charges\ByCharge\Dispute\Get $query = null): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['charge' => $charge], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['charge' => $charge], query: $query);
         return $result;
     }
 
@@ -72,9 +68,6 @@ final class Dispute extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

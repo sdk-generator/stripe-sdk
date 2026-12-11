@@ -76,7 +76,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * eligible payment methods rather than an explicit static list. Only payment methods that
      * are both dynamically eligible and present in this list will be offered to the customer.
      */
-    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\MethodTypesCollection $allowed_payment_method_types;
+    public \StripeSDK\Collections\AllowedPaymentMethodTypes\CheckoutSessionsEnumArray $allowed_payment_method_types;
     /**
      * Settings for automatic tax lookup for this session and resulting payments, invoices, and subscriptions.
      */
@@ -84,7 +84,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specify whether Checkout should collect the customer's billing address. Defaults to `auto`.
      */
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\AddressCollectionEnum $billing_address_collection;
+    public \StripeSDK\Enums\BillingAddressCollectionEnum $billing_address_collection;
     /**
      * The branding settings for the Checkout Session. This parameter is not allowed if ui_mode is `elements`.
      */
@@ -116,7 +116,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.
      */
-    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\CustomFieldsCollection $custom_fields;
+    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\CustomFieldsArray $custom_fields;
     /**
      * Display additional text for your customers using custom text. You can't set this parameter if `ui_mode` is `elements`.
      */
@@ -160,7 +160,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      *
      * Can only be set in `payment` and `setup` mode.
      */
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\CustomerCreationEnum $customer_creation;
+    public \StripeSDK\Enums\CustomerCreationEnum $customer_creation;
     /**
      * If provided, this value will be used when the Customer object is created.
      * If not provided, customers will be asked to enter their email address.
@@ -176,15 +176,15 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The coupon or promotion code to apply to this Session. Currently, only up to one may be specified.
      */
-    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\SessionsDiscountsCollection $discounts;
+    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\SessionsDiscountsArray $discounts;
     /**
      * A list of the types of payment methods (e.g., `card`) that should be excluded from this Checkout Session. This should only be used when payment methods for this Checkout Session are managed through the [Stripe Dashboard](https://dashboard.stripe.com/settings/payment_methods).
      */
-    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\ExcludedPaymentMethodTypesArray\MethodTypesCollection $excluded_payment_method_types;
+    public \StripeSDK\Collections\ExcludedPaymentMethodTypesEnumArray $excluded_payment_method_types;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The Epoch time in seconds at which the Checkout Session will expire. It can be anywhere from 30 minutes to 24 hours after Checkout Session creation. By default, this value is 24 hours from creation.
      * Format: unix-time
@@ -210,11 +210,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      *
      * For `subscription` mode, there is a maximum of 20 line items with recurring Prices and 20 line items with one-time Prices. Line items with one-time Prices will be on the initial invoice only.
      */
-    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\LineItemsCollection $line_items;
+    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\LineItemsArray $line_items;
     /**
      * The IETF language tag of the locale Checkout is displayed in. If blank or `auto`, the browser's locale is used.
      */
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\SessionsLocaleEnum $locale;
+    public \StripeSDK\Enums\Locale\CheckoutSessionEnum $locale;
     /**
      * Settings for Managed Payments for this Checkout Session and resulting [PaymentIntents](/api/payment_intents/object), [Invoices](/api/invoices/object), and [Subscriptions](/api/subscriptions/object).
      */
@@ -226,7 +226,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The mode of the Checkout Session. Pass `subscription` if the Checkout Session includes at least one recurring item.
      */
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\SessionsModeEnum $mode;
+    public \StripeSDK\Enums\Mode\CheckoutSessionEnum $mode;
     /**
      * Controls name collection settings for the session.
      *
@@ -246,11 +246,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      *
      * You can't set this parameter if `ui_mode` is `elements` or `form`.
      */
-    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\OptionalItemsCollection $optional_items;
+    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\OptionalItemsArray $optional_items;
     /**
      * Where the user is coming from. This informs the optimizations that are applied to the session. You can't set this parameter if `ui_mode` is `elements`.
      */
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\OriginContextEnum $origin_context;
+    public \StripeSDK\Enums\OriginContextEnum $origin_context;
     /**
      * A subset of parameters to be passed to PaymentIntent creation for Checkout Sessions in `payment` mode.
      */
@@ -263,7 +263,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      *
      * If you'd like information on how to collect a payment method outside of Checkout, read the guide on configuring [subscriptions with a free trial](https://docs.stripe.com/payments/checkout/free-trials).
      */
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\MethodCollectionEnum $payment_method_collection;
+    public \StripeSDK\Enums\CustomerCreationEnum $payment_method_collection;
     /**
      * The ID of the payment method configuration to use with this Checkout session.
      */
@@ -297,7 +297,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * This parameter applies to `ui_mode: embedded_page`. Learn more about the [redirect behavior](https://docs.stripe.com/payments/checkout/custom-success-page?payment-ui=embedded-form) of embedded sessions. Defaults to `always`.
      */
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\OnCompletionEnum $redirect_on_completion;
+    public \StripeSDK\Enums\RedirectOnCompletionEnum $redirect_on_completion;
     /**
      * The URL to redirect your customer back to after they authenticate or cancel their payment on the
      * payment method's app or site. This parameter is required if `ui_mode` is `embedded_page` or `elements`
@@ -319,7 +319,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The shipping rate options to apply to this Session. Up to a maximum of 5.
      */
-    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\ShippingOptionsCollection $shipping_options;
+    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\ShippingOptionsArray $shipping_options;
     /**
      * Describes the type of transaction being performed by Checkout in order
      * to customize relevant text on the page, such as the submit button.
@@ -327,7 +327,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * `payment` or `subscription` mode. If blank or `auto`, `pay` is used.
      * You can't set this parameter if `ui_mode` is `elements`.
      */
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\SubmitTypeEnum $submit_type;
+    public \StripeSDK\Enums\SubmitTypeEnum $submit_type;
     /**
      * A subset of parameters to be passed to subscription creation for Checkout Sessions in `subscription` mode.
      */
@@ -347,38 +347,9 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The UI mode of the Session. Defaults to `hosted_page`.
      */
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\UiModeEnum $ui_mode;
+    public \StripeSDK\Enums\UiModeEnum $ui_mode;
     /**
      * Wallet-specific configuration.
      */
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\WalletOptionsDTO $wallet_options;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'allow_promotion_codes' => is_bool($value) ? $this->allow_promotion_codes = $value : parent::assignMember($name, $value),
-            'billing_address_collection' => is_string($value) ? $this->billing_address_collection = \StripeSDK\Enums\V1\Checkout\Sessions\Post\AddressCollectionEnum::from($value) : parent::assignMember($name, $value),
-            'cancel_url' => is_string($value) ? $this->cancel_url = $value : parent::assignMember($name, $value),
-            'client_reference_id' => is_string($value) ? $this->client_reference_id = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'customer' => is_string($value) ? $this->customer = $value : parent::assignMember($name, $value),
-            'customer_account' => is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
-            'customer_creation' => is_string($value) ? $this->customer_creation = \StripeSDK\Enums\V1\Checkout\Sessions\Post\CustomerCreationEnum::from($value) : parent::assignMember($name, $value),
-            'customer_email' => is_string($value) ? $this->customer_email = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'expires_at' => is_int($value) ? $this->expires_at = $value : parent::assignMember($name, $value),
-            'integration_identifier' => is_string($value) ? $this->integration_identifier = $value : parent::assignMember($name, $value),
-            'locale' => is_string($value) ? $this->locale = \StripeSDK\Enums\V1\Checkout\Sessions\Post\SessionsLocaleEnum::from($value) : parent::assignMember($name, $value),
-            'mode' => is_string($value) ? $this->mode = \StripeSDK\Enums\V1\Checkout\Sessions\Post\SessionsModeEnum::from($value) : parent::assignMember($name, $value),
-            'origin_context' => is_string($value) ? $this->origin_context = \StripeSDK\Enums\V1\Checkout\Sessions\Post\OriginContextEnum::from($value) : parent::assignMember($name, $value),
-            'payment_method_collection' => is_string($value) ? $this->payment_method_collection = \StripeSDK\Enums\V1\Checkout\Sessions\Post\MethodCollectionEnum::from($value) : parent::assignMember($name, $value),
-            'payment_method_configuration' => is_string($value) ? $this->payment_method_configuration = $value : parent::assignMember($name, $value),
-            'redirect_on_completion' => is_string($value) ? $this->redirect_on_completion = \StripeSDK\Enums\V1\Checkout\Sessions\Post\OnCompletionEnum::from($value) : parent::assignMember($name, $value),
-            'return_url' => is_string($value) ? $this->return_url = $value : parent::assignMember($name, $value),
-            'submit_type' => is_string($value) ? $this->submit_type = \StripeSDK\Enums\V1\Checkout\Sessions\Post\SubmitTypeEnum::from($value) : parent::assignMember($name, $value),
-            'success_url' => is_string($value) ? $this->success_url = $value : parent::assignMember($name, $value),
-            'ui_mode' => is_string($value) ? $this->ui_mode = \StripeSDK\Enums\V1\Checkout\Sessions\Post\UiModeEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

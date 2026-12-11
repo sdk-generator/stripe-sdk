@@ -12,9 +12,9 @@ final class Suppliers extends \StripeSDK\StripeAPISDK
      *
      * <p>Lists all available Climate supplier objects.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Climate\Suppliers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Climate\Suppliers\Get $query = null): \StripeSDK\Responses\V1\Climate\Suppliers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Climate\Suppliers\Get $query = null): \StripeSDK\Responses\V1\Climate\Suppliers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Climate\Suppliers::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Climate\Suppliers::class)->get($query);
     }
 
     /** GET /v1/climate/suppliers/{supplier} [operationId: GetClimateSuppliersSupplier] */
@@ -23,8 +23,8 @@ final class Suppliers extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a Climate supplier object.</p>
      */
-    public static function getBySupplier(string $supplier, \StripeSDK\Bodies\Form\V1\Climate\Suppliers\BySupplier\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Climate\Suppliers\BySupplier\Get $query = null): \StripeSDK\DTOs\Climate\Supplier|\StripeSDK\DTOs\Error|null
+    public static function getBySupplier(string $supplier, ?\StripeSDK\Params\Query\V1\Climate\Suppliers\BySupplier\Get $query = null): \StripeSDK\DTOs\Climate\Supplier|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Climate\Suppliers::class)->getBySupplier($supplier, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Climate\Suppliers::class)->getBySupplier($supplier, $query);
     }
 }

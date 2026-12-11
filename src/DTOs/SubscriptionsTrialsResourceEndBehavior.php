@@ -18,12 +18,12 @@ final class SubscriptionsTrialsResourceEndBehavior extends \SDKGenerator\Runtime
     /**
      * Indicates how the subscription should change when the trial ends if the user did not provide a payment method.
      */
-    public \StripeSDK\Enums\SubscriptionsTrialsResourceEndBehavior\PaymentMethodEnum $missing_payment_method;
+    public \StripeSDK\Enums\MissingPaymentMethodEnum $missing_payment_method;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'missing_payment_method' => is_string($value) ? $this->missing_payment_method = \StripeSDK\Enums\SubscriptionsTrialsResourceEndBehavior\PaymentMethodEnum::from($value) : parent::assignMember($name, $value),
+            'missing_payment_method' => is_string($value) ? $this->missing_payment_method = \StripeSDK\Enums\MissingPaymentMethodEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

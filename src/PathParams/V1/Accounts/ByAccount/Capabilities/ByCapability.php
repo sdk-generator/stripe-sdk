@@ -4,19 +4,11 @@ declare(strict_types=1);
 
 namespace StripeSDK\PathParams\V1\Accounts\ByAccount\Capabilities;
 
-final class ByCapability extends \SDKGenerator\Runtime\DTO
+final class ByCapability extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'account',
         'capability',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'account' => 'account',
-            'capability' => 'capability',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -32,4 +24,11 @@ final class ByCapability extends \SDKGenerator\Runtime\DTO
         }
     }
     public string $capability;
+
+    public function __construct(string $account, string $capability)
+    {
+        $this->account = $account;
+        $this->capability = $capability;
+        $this->validateLevel('request');
+    }
 }

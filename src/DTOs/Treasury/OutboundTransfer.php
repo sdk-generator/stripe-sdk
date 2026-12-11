@@ -26,18 +26,11 @@ final class OutboundTransfer extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'statement_descriptor',
         'status',
         'status_transitions',
         'transaction',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -141,7 +134,7 @@ final class OutboundTransfer extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Treasury\OutboundTransfer\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\OutboundTransferEnum $object;
     /**
      * Details about a returned OutboundTransfer. Only set when the status is `returned`.
      */
@@ -158,7 +151,7 @@ final class OutboundTransfer extends \SDKGenerator\Runtime\DTO
     /**
      * Current status of the OutboundTransfer: `processing`, `failed`, `canceled`, `posted`, `returned`. An OutboundTransfer is `processing` if it has been created and is pending. The status changes to `posted` once the OutboundTransfer has been "confirmed" and funds have left the account, or to `failed` or `canceled`. If an OutboundTransfer fails to arrive at its destination, its status will change to `returned`.
      */
-    public \StripeSDK\Enums\Treasury\OutboundTransfer\StatusEnum $status;
+    public \StripeSDK\Enums\Status\OutboundPaymentEnum $status;
     public \StripeSDK\DTOs\Treasury\OutboundTransfersResourceStatusTransitions $status_transitions;
     /**
      * Details about network-specific tracking information if available.
@@ -184,10 +177,11 @@ final class OutboundTransfer extends \SDKGenerator\Runtime\DTO
             'hosted_regulatory_receipt_url' => $value === null || is_string($value) ? $this->hosted_regulatory_receipt_url = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Treasury\OutboundTransfer\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Treasury\OutboundTransfer\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\OutboundTransferEnum::from($value) : parent::assignMember($name, $value),
             'returned_details' => $value === null || $value instanceof \stdClass ? $this->returned_details = $value === null ? null : new \StripeSDK\DTOs\Treasury\OutboundTransfersResourceReturnedDetails($value) : parent::assignMember($name, $value),
             'statement_descriptor' => is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Treasury\OutboundTransfer\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\OutboundPaymentEnum::from($value) : parent::assignMember($name, $value),
             'status_transitions' => $value instanceof \stdClass ? $this->status_transitions = new \StripeSDK\DTOs\Treasury\OutboundTransfersResourceStatusTransitions($value) : parent::assignMember($name, $value),
             'tracking_details' => $value === null || $value instanceof \stdClass ? $this->tracking_details = $value === null ? null : new \StripeSDK\DTOs\Treasury\OutboundTransfersResourceOutboundTransferResourceTrackingDetails($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

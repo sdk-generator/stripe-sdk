@@ -21,9 +21,6 @@ final class PaymentIntents extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class PaymentIntents extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class PaymentIntents extends \StripeSDK\Client
      *
      * <p>Returns a list of PaymentIntents.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\PaymentIntents\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentIntents\Get $query = null): \StripeSDK\Responses\V1\PaymentIntents\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\PaymentIntents\Get $query = null): \StripeSDK\Responses\V1\PaymentIntents\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\PaymentIntents\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class PaymentIntents extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -128,9 +121,6 @@ final class PaymentIntents extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -152,7 +142,6 @@ final class PaymentIntents extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -164,10 +153,10 @@ final class PaymentIntents extends \StripeSDK\Client
      *
      * <p>If you retrieve a PaymentIntent with a publishable key, it only returns a subset of properties. Refer to the <a href="/api/payment_intents/object">payment intent</a> object reference for more details.</p>
      */
-    public function getByIntent(string $intent, \StripeSDK\Bodies\Form\V1\PaymentIntents\ByIntent\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentIntents\ByIntent\Get $query = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
+    public function getByIntent(string $intent, ?\StripeSDK\Params\Query\V1\PaymentIntents\ByIntent\Get $query = null): \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Intent|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_INTENT), path: ['intent' => $intent], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_INTENT), path: ['intent' => $intent], query: $query);
         return $result;
     }
 
@@ -185,9 +174,6 @@ final class PaymentIntents extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

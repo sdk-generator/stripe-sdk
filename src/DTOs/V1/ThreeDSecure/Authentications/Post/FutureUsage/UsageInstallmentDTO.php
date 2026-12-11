@@ -17,7 +17,7 @@ final class UsageInstallmentDTO extends \SDKGenerator\Runtime\DTO
 
     public int $amount;
     public \StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\FutureUsage\Installment\InstallmentExpiryDTO $expiry;
-    public \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\FutureUsage\Installment\InstallmentIntervalEnum $interval;
+    public \StripeSDK\Enums\Interval\ResourceInstallmentEnum $interval;
     public int $interval_count;
     public int $number;
 
@@ -25,7 +25,7 @@ final class UsageInstallmentDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\FutureUsage\Installment\InstallmentIntervalEnum::from($value) : parent::assignMember($name, $value),
+            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\Interval\ResourceInstallmentEnum::from($value) : parent::assignMember($name, $value),
             'interval_count' => is_int($value) ? $this->interval_count = $value : parent::assignMember($name, $value),
             'number' => is_int($value) ? $this->number = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

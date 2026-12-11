@@ -24,14 +24,14 @@ final class FlowsFlowAfterCompletion extends \SDKGenerator\Runtime\DTO
     /**
      * The specified type of behavior after the flow is completed.
      */
-    public \StripeSDK\Enums\Portal\FlowsFlowAfterCompletion\TypeEnum $type;
+    public \StripeSDK\Enums\Type\FlowAfterCompletionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'hosted_confirmation' => $value === null || $value instanceof \stdClass ? $this->hosted_confirmation = $value === null ? null : new \StripeSDK\DTOs\Portal\FlowsAfterCompletionHostedConfirmation($value) : parent::assignMember($name, $value),
             'redirect' => $value === null || $value instanceof \stdClass ? $this->redirect = $value === null ? null : new \StripeSDK\DTOs\Portal\FlowsAfterCompletionRedirect($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Portal\FlowsFlowAfterCompletion\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\FlowAfterCompletionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

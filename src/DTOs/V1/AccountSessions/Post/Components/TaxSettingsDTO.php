@@ -14,7 +14,7 @@ final class TaxSettingsDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public bool $enabled;
-    public \StripeSDK\DTOs\V1\AccountSessions\Post\Components\TaxSettings\SettingsFeaturesDTO $features;
+    public \stdClass $features;
 
     protected function assignMember(string $name, mixed $value): void
     {

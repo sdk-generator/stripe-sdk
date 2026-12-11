@@ -21,9 +21,6 @@ final class Sources extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -70,9 +67,6 @@ final class Sources extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -94,7 +88,6 @@ final class Sources extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -102,10 +95,10 @@ final class Sources extends \StripeSDK\Client
      *
      * <p>Retrieves an existing source object. Supply the unique source ID from a source creation request and Stripe will return the corresponding up-to-date source object information.</p>
      */
-    public function getBySource(string $source, \StripeSDK\Bodies\Form\V1\Sources\BySource\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Sources\BySource\Get $query = null): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
+    public function getBySource(string $source, ?\StripeSDK\Params\Query\V1\Sources\BySource\Get $query = null): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_SOURCE), path: ['source' => $source], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SOURCE), path: ['source' => $source], query: $query);
         return $result;
     }
 
@@ -123,9 +116,6 @@ final class Sources extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

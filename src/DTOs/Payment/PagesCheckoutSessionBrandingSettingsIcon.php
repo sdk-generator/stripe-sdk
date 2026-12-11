@@ -34,7 +34,7 @@ final class PagesCheckoutSessionBrandingSettingsIcon extends \SDKGenerator\Runti
     /**
      * The type of image for the icon. Must be one of `file` or `url`.
      */
-    public \StripeSDK\Enums\Payment\PagesCheckoutSessionBrandingSettingsIcon\TypeEnum $type;
+    public \StripeSDK\Enums\Type\SettingsIconEnum $type;
     /**
      * The URL of the image. Present when `type` is `url`.
      */
@@ -49,7 +49,7 @@ final class PagesCheckoutSessionBrandingSettingsIcon extends \SDKGenerator\Runti
     {
         match ($name) {
             'file' => is_string($value) ? $this->file = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Payment\PagesCheckoutSessionBrandingSettingsIcon\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\SettingsIconEnum::from($value) : parent::assignMember($name, $value),
             'url' => is_string($value) ? $this->url = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

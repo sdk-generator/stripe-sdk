@@ -12,7 +12,7 @@ final class MethodOptionsPix extends \SDKGenerator\Runtime\DTO
     /**
      * Determines if the amount includes the IOF tax.
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsPix\IncludesIofEnum $amount_includes_iof;
+    public \StripeSDK\Enums\AmountIncludesIofEnum $amount_includes_iof;
     /**
      * The number of seconds (between 10 and 1209600) after which Pix payment will expire.
      */
@@ -31,16 +31,16 @@ final class MethodOptionsPix extends \SDKGenerator\Runtime\DTO
      *
      * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsPix\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\PayPaymentMethodOptionsEnum $setup_future_usage;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'amount_includes_iof' => is_string($value) ? $this->amount_includes_iof = \StripeSDK\Enums\Payment\MethodOptionsPix\IncludesIofEnum::from($value) : parent::assignMember($name, $value),
+            'amount_includes_iof' => is_string($value) ? $this->amount_includes_iof = \StripeSDK\Enums\AmountIncludesIofEnum::from($value) : parent::assignMember($name, $value),
             'expires_after_seconds' => $value === null || is_int($value) ? $this->expires_after_seconds = $value : parent::assignMember($name, $value),
             'expires_at' => $value === null || is_int($value) ? $this->expires_at = $value : parent::assignMember($name, $value),
             'mandate_options' => $value instanceof \stdClass ? $this->mandate_options = new \StripeSDK\DTOs\Payment\MethodOptionsMandateOptionsPix($value) : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\Payment\MethodOptionsPix\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\PayPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

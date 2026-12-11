@@ -6,21 +6,7 @@ namespace StripeSDK\Params\Query\V1\Apps\Installs;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'account' => 'account',
-            'app' => 'app',
-            'approval_required' => 'approval_required',
-            'channel' => 'channel',
-            'created' => 'created',
-            'created_by' => 'created_by',
-            'ending_before' => 'ending_before',
-            'expand' => 'expand',
-            'limit' => 'limit',
-            'starting_after' => 'starting_after',
-            'status' => 'status',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'created' => 'nested',
@@ -61,7 +47,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         }
     }
     public ?bool $approval_required;
-    public ?\StripeSDK\Enums\V1\Apps\Installs\Get\Query\QueryChannelEnum $channel;
+    public ?\StripeSDK\Enums\Channel\AppsInstallsEnum $channel;
     public ?\StripeSDK\DTOs\V1\Apps\Installs\Get\Query\QueryCreatedDTO $created;
     public ?string $created_by {
         set {
@@ -75,7 +61,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->ending_before = $value;
         }
     }
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public ?int $limit;
     public ?string $starting_after {
         set {
@@ -83,14 +69,14 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->starting_after = $value;
         }
     }
-    public ?\StripeSDK\Enums\V1\Apps\Installs\Get\Query\QueryStatusEnum $status {
+    public ?\StripeSDK\Enums\Status\AppsInstallEnum $status {
         set {
             $this->assigning('status', $value);
             $this->status = $value;
         }
     }
 
-    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $account = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $app = \SDKGenerator\Runtime\Omitted::Value, bool|null|\SDKGenerator\Runtime\Omitted $approval_required = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\V1\Apps\Installs\Get\Query\QueryChannelEnum|null|\SDKGenerator\Runtime\Omitted $channel = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Apps\Installs\Get\Query\QueryCreatedDTO|null|\SDKGenerator\Runtime\Omitted $created = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $created_by = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\V1\Apps\Installs\Get\Query\QueryStatusEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $account = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $app = \SDKGenerator\Runtime\Omitted::Value, bool|null|\SDKGenerator\Runtime\Omitted $approval_required = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\Channel\AppsInstallsEnum|null|\SDKGenerator\Runtime\Omitted $channel = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Apps\Installs\Get\Query\QueryCreatedDTO|null|\SDKGenerator\Runtime\Omitted $created = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $created_by = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\Status\AppsInstallEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($account !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->account = $account;

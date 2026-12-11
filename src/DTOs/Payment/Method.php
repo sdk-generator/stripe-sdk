@@ -20,15 +20,8 @@ final class Method extends \SDKGenerator\Runtime\DTO
         'created',
         'id',
         'livemode',
-        'object_',
+        'object',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -41,19 +34,19 @@ final class Method extends \SDKGenerator\Runtime\DTO
     ];
 
     public \StripeSDK\DTOs\Payment\MethodAcssDebit $acss_debit;
-    public \StripeSDK\DTOs\Payment\MethodAffirm $affirm;
-    public \StripeSDK\DTOs\Payment\MethodAfterpayClearpay $afterpay_clearpay;
-    public \StripeSDK\DTOs\Payment\FlowsPrivatePaymentMethodsAlipay $alipay;
+    public \stdClass $affirm;
+    public \stdClass $afterpay_clearpay;
+    public \stdClass $alipay;
     /**
      * This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.
      */
-    public \StripeSDK\Enums\Payment\Method\AllowRedisplayEnum $allow_redisplay;
-    public \StripeSDK\DTOs\Payment\MethodAlma $alma;
-    public \StripeSDK\DTOs\Payment\MethodAmazonPay $amazon_pay;
+    public \StripeSDK\Enums\AllowRedisplayEnum $allow_redisplay;
+    public \stdClass $alma;
+    public \stdClass $amazon_pay;
     public \StripeSDK\DTOs\Payment\MethodAuBecsDebit $au_becs_debit;
     public \StripeSDK\DTOs\Payment\MethodBacsDebit $bacs_debit;
-    public \StripeSDK\DTOs\Payment\MethodBancontact $bancontact;
-    public \StripeSDK\DTOs\Payment\MethodBillie $billie;
+    public \stdClass $bancontact;
+    public \stdClass $billie;
     public \StripeSDK\DTOs\Billing\Details $billing_details;
     public \StripeSDK\DTOs\Payment\MethodBizum $bizum;
     public \StripeSDK\DTOs\Payment\MethodBlik $blik;
@@ -66,7 +59,7 @@ final class Method extends \SDKGenerator\Runtime\DTO
      * Format: unix-time
      */
     public int $created;
-    public \StripeSDK\DTOs\Payment\MethodCrypto $crypto;
+    public \stdClass $crypto;
     public \StripeSDK\DTOs\Payment\MethodCustom $custom;
     /**
      * The ID of the Customer to which this PaymentMethod is saved. This will not be set when the PaymentMethod has not been saved to a Customer.
@@ -78,11 +71,11 @@ final class Method extends \SDKGenerator\Runtime\DTO
             $this->customer_account = $value;
         }
     }
-    public \StripeSDK\DTOs\Payment\MethodCustomerBalance $customer_balance;
+    public \stdClass $customer_balance;
     public \StripeSDK\DTOs\Payment\MethodEps $eps;
     public \StripeSDK\DTOs\Payment\MethodFpx $fpx;
-    public \StripeSDK\DTOs\Payment\MethodGiropay $giropay;
-    public \StripeSDK\DTOs\Payment\MethodGrabpay $grabpay;
+    public \stdClass $giropay;
+    public \stdClass $grabpay;
     /**
      * Unique identifier for the object.
      */
@@ -94,63 +87,63 @@ final class Method extends \SDKGenerator\Runtime\DTO
     }
     public \StripeSDK\DTOs\Payment\MethodIdeal $ideal;
     public \StripeSDK\DTOs\Payment\MethodInteracPresent $interac_present;
-    public \StripeSDK\DTOs\Payment\MethodKakaoPay $kakao_pay;
+    public \stdClass $kakao_pay;
     public \StripeSDK\DTOs\Payment\MethodKlarna $klarna;
-    public \StripeSDK\DTOs\Payment\MethodKonbini $konbini;
+    public \stdClass $konbini;
     public \StripeSDK\DTOs\Payment\MethodKrCard $kr_card;
     public \StripeSDK\DTOs\Payment\MethodLink $link;
     /**
      * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
      */
     public bool $livemode;
-    public \StripeSDK\DTOs\Payment\MethodMbWay $mb_way;
+    public \stdClass $mb_way;
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
      */
     public ?\StripeSDK\DTOs\Payment\Method\MetadataMap $metadata;
-    public \StripeSDK\DTOs\Payment\MethodMobilepay $mobilepay;
-    public \StripeSDK\DTOs\Payment\MethodMultibanco $multibanco;
+    public \stdClass $mobilepay;
+    public \stdClass $multibanco;
     public \StripeSDK\DTOs\Payment\MethodNaverPay $naver_pay;
     public \StripeSDK\DTOs\Payment\MethodNzBankAccount $nz_bank_account;
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Payment\Method\ObjectEnum $object_;
-    public \StripeSDK\DTOs\Payment\MethodOxxo $oxxo;
+    public \StripeSDK\Enums\Object\PaymentMethodEnum $object;
+    public \stdClass $oxxo;
     public \StripeSDK\DTOs\Payment\MethodP24 $p24;
-    public \StripeSDK\DTOs\Payment\MethodPayByBank $pay_by_bank;
-    public \StripeSDK\DTOs\Payment\MethodPayco $payco;
-    public \StripeSDK\DTOs\Payment\MethodPaynow $paynow;
+    public \stdClass $pay_by_bank;
+    public \stdClass $payco;
+    public \stdClass $paynow;
     public \StripeSDK\DTOs\Payment\MethodPaypal $paypal;
-    public \StripeSDK\DTOs\Payment\MethodPaypay $paypay;
+    public \stdClass $paypay;
     public \StripeSDK\DTOs\Payment\MethodPayto $payto;
     public \StripeSDK\DTOs\Payment\MethodPix $pix;
-    public \StripeSDK\DTOs\Payment\MethodPromptpay $promptpay;
+    public \stdClass $promptpay;
     public \StripeSDK\DTOs\Radar\RadarOptions $radar_options;
-    public \StripeSDK\DTOs\Payment\MethodRevolutPay $revolut_pay;
-    public \StripeSDK\DTOs\Payment\MethodSamsungPay $samsung_pay;
-    public \StripeSDK\DTOs\Payment\MethodSatispay $satispay;
-    public \StripeSDK\DTOs\Payment\MethodScalapay $scalapay;
+    public \stdClass $revolut_pay;
+    public \stdClass $samsung_pay;
+    public \stdClass $satispay;
+    public \stdClass $scalapay;
     public \StripeSDK\DTOs\Payment\MethodSepaDebit $sepa_debit;
-    public \StripeSDK\DTOs\Payment\MethodSequra $sequra;
+    public \stdClass $sequra;
     public \StripeSDK\DTOs\Payment\MethodSofort $sofort;
-    public \StripeSDK\DTOs\Payment\MethodSunbit $sunbit;
-    public \StripeSDK\DTOs\Payment\MethodSwish $swish;
-    public \StripeSDK\DTOs\Payment\MethodTwint $twint;
+    public \stdClass $sunbit;
+    public \stdClass $swish;
+    public \stdClass $twint;
     /**
      * The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a name matching this value. It contains additional information specific to the PaymentMethod type.
      */
-    public \StripeSDK\Enums\Payment\Method\TypeEnum $type;
+    public \StripeSDK\Enums\Type\MethodPreviewEnum $type;
     public \StripeSDK\DTOs\Payment\MethodUpi $upi;
     public \StripeSDK\DTOs\Payment\MethodUsBankAccount $us_bank_account;
-    public \StripeSDK\DTOs\Payment\MethodWechatPay $wechat_pay;
-    public \StripeSDK\DTOs\Payment\MethodZip $zip;
+    public \stdClass $wechat_pay;
+    public \stdClass $zip;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'acss_debit' => $value instanceof \stdClass ? $this->acss_debit = new \StripeSDK\DTOs\Payment\MethodAcssDebit($value) : parent::assignMember($name, $value),
-            'allow_redisplay' => is_string($value) ? $this->allow_redisplay = \StripeSDK\Enums\Payment\Method\AllowRedisplayEnum::from($value) : parent::assignMember($name, $value),
+            'allow_redisplay' => is_string($value) ? $this->allow_redisplay = \StripeSDK\Enums\AllowRedisplayEnum::from($value) : parent::assignMember($name, $value),
             'au_becs_debit' => $value instanceof \stdClass ? $this->au_becs_debit = new \StripeSDK\DTOs\Payment\MethodAuBecsDebit($value) : parent::assignMember($name, $value),
             'bacs_debit' => $value instanceof \stdClass ? $this->bacs_debit = new \StripeSDK\DTOs\Payment\MethodBacsDebit($value) : parent::assignMember($name, $value),
             'billing_details' => $value instanceof \stdClass ? $this->billing_details = new \StripeSDK\DTOs\Billing\Details($value) : parent::assignMember($name, $value),
@@ -172,9 +165,10 @@ final class Method extends \SDKGenerator\Runtime\DTO
             'kr_card' => $value instanceof \stdClass ? $this->kr_card = new \StripeSDK\DTOs\Payment\MethodKrCard($value) : parent::assignMember($name, $value),
             'link' => $value instanceof \stdClass ? $this->link = new \StripeSDK\DTOs\Payment\MethodLink($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Payment\Method\MetadataMap($value) : parent::assignMember($name, $value),
             'naver_pay' => $value instanceof \stdClass ? $this->naver_pay = new \StripeSDK\DTOs\Payment\MethodNaverPay($value) : parent::assignMember($name, $value),
             'nz_bank_account' => $value instanceof \stdClass ? $this->nz_bank_account = new \StripeSDK\DTOs\Payment\MethodNzBankAccount($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Payment\Method\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\PaymentMethodEnum::from($value) : parent::assignMember($name, $value),
             'p24' => $value instanceof \stdClass ? $this->p24 = new \StripeSDK\DTOs\Payment\MethodP24($value) : parent::assignMember($name, $value),
             'paypal' => $value instanceof \stdClass ? $this->paypal = new \StripeSDK\DTOs\Payment\MethodPaypal($value) : parent::assignMember($name, $value),
             'payto' => $value instanceof \stdClass ? $this->payto = new \StripeSDK\DTOs\Payment\MethodPayto($value) : parent::assignMember($name, $value),
@@ -182,7 +176,7 @@ final class Method extends \SDKGenerator\Runtime\DTO
             'radar_options' => $value instanceof \stdClass ? $this->radar_options = new \StripeSDK\DTOs\Radar\RadarOptions($value) : parent::assignMember($name, $value),
             'sepa_debit' => $value instanceof \stdClass ? $this->sepa_debit = new \StripeSDK\DTOs\Payment\MethodSepaDebit($value) : parent::assignMember($name, $value),
             'sofort' => $value instanceof \stdClass ? $this->sofort = new \StripeSDK\DTOs\Payment\MethodSofort($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Payment\Method\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\MethodPreviewEnum::from($value) : parent::assignMember($name, $value),
             'upi' => $value instanceof \stdClass ? $this->upi = new \StripeSDK\DTOs\Payment\MethodUpi($value) : parent::assignMember($name, $value),
             'us_bank_account' => $value instanceof \stdClass ? $this->us_bank_account = new \StripeSDK\DTOs\Payment\MethodUsBankAccount($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

@@ -16,12 +16,12 @@ final class TrialOffersDurationDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public \StripeSDK\DTOs\V1\ProductCatalog\TrialOffers\Post\Duration\DurationRelativeDTO $relative;
-    public \StripeSDK\Enums\V1\ProductCatalog\TrialOffers\Post\Duration\DurationTypeEnum $type;
+    public \StripeSDK\Enums\Type\OfferDurationEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\ProductCatalog\TrialOffers\Post\Duration\DurationTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\OfferDurationEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

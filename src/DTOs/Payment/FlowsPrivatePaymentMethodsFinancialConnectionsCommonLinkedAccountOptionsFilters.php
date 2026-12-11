@@ -12,5 +12,5 @@ final class FlowsPrivatePaymentMethodsFinancialConnectionsCommonLinkedAccountOpt
     /**
      * The account subcategories to use to filter for possible accounts to link. Valid subcategories are `checking` and `savings`.
      */
-    public \StripeSDK\Collections\Payment\FlowsPrivatePaymentMethodsFinancialConnectionsCommonLinkedAccountOptionsFilters\AccountSubcategoriesCollection $account_subcategories;
+    public \StripeSDK\Collections\AccountType\BankAccountEnumArray $account_subcategories;
 }

@@ -56,7 +56,7 @@ final class IdNumberReport extends \SDKGenerator\Runtime\DTO
     /**
      * Type of ID number.
      */
-    public ?\StripeSDK\Enums\Gelato\IdNumberReport\NumberTypeEnum $id_number_type;
+    public ?\StripeSDK\Enums\IdNumberTypeEnum $id_number_type;
     /**
      * Last name.
      */
@@ -69,7 +69,7 @@ final class IdNumberReport extends \SDKGenerator\Runtime\DTO
     /**
      * Status of this `id_number` check.
      */
-    public \StripeSDK\Enums\Gelato\IdNumberReport\StatusEnum $status;
+    public \StripeSDK\Enums\Status\DocumentReportEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -78,9 +78,9 @@ final class IdNumberReport extends \SDKGenerator\Runtime\DTO
             'error' => $value === null || $value instanceof \stdClass ? $this->error = $value === null ? null : new \StripeSDK\DTOs\Gelato\IdNumberReportError($value) : parent::assignMember($name, $value),
             'first_name' => $value === null || is_string($value) ? $this->first_name = $value : parent::assignMember($name, $value),
             'id_number' => $value === null || is_string($value) ? $this->id_number = $value : parent::assignMember($name, $value),
-            'id_number_type' => $value === null || is_string($value) ? $this->id_number_type = $value === null ? null : \StripeSDK\Enums\Gelato\IdNumberReport\NumberTypeEnum::from($value) : parent::assignMember($name, $value),
+            'id_number_type' => $value === null || is_string($value) ? $this->id_number_type = $value === null ? null : \StripeSDK\Enums\IdNumberTypeEnum::from($value) : parent::assignMember($name, $value),
             'last_name' => $value === null || is_string($value) ? $this->last_name = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Gelato\IdNumberReport\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\DocumentReportEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

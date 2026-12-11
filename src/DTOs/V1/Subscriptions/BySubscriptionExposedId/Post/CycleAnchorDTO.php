@@ -15,12 +15,12 @@ final class CycleAnchorDTO extends \SDKGenerator\Runtime\DTO
         'type',
     ];
 
-    public \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\BillingCycleAnchor\AnchorTypeEnum $type;
+    public \StripeSDK\Enums\BillingCycleAnchor\SubscriptionUpdateEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\BillingCycleAnchor\AnchorTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\BillingCycleAnchor\SubscriptionUpdateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

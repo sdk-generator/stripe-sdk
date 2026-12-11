@@ -4,24 +4,33 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Products\ById\Post;
 
-final class MarketingFeaturesDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * features
+ */
+final class MarketingFeaturesDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\Collections\FeaturesDTOVariant1Collection::class, \StripeSDK\Enums\FeaturesDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'array',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
+    public const array REQUIRED_FIELDS = [
+        'name',
+    ];
+
+    protected const array VALIDATION = [
+        'name' => [
+            'maxLength' => 5000,
         ],
     ];
+
+    public string $name {
+        set {
+            $this->assigning('name', $value);
+            $this->name = $value;
+        }
+    }
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

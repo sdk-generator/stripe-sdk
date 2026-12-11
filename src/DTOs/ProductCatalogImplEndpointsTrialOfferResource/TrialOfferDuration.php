@@ -17,13 +17,13 @@ final class TrialOfferDuration extends \SDKGenerator\Runtime\DTO
     /**
      * The type of trial offer duration.
      */
-    public \StripeSDK\Enums\ProductCatalogImplEndpointsTrialOfferResource\TrialOfferDuration\TypeEnum $type;
+    public \StripeSDK\Enums\Type\OfferDurationEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'relative' => $value instanceof \stdClass ? $this->relative = new \StripeSDK\DTOs\ProductCatalogImplEndpointsTrialOfferResource\RelativeDuration($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\ProductCatalogImplEndpointsTrialOfferResource\TrialOfferDuration\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\OfferDurationEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -4,24 +4,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\PaymentSettings\PaymentMethodOptions;
 
-final class OptionsBlikDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * subscription_payment_method_options_param
+ */
+final class OptionsBlikDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\OptionsBlikDTO2Variant1\DTO2Variant1DTO::class, \StripeSDK\Enums\OptionsBlikDTO2Variant2\DTO2Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\PaymentSettings\PaymentMethodOptions\Blik\MandateOptionsDTO $mandate_options;
 }

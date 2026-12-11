@@ -17,7 +17,7 @@ final class OutboundPaymentsResourceReturnedStatus extends \SDKGenerator\Runtime
     /**
      * Reason for the return.
      */
-    public \StripeSDK\Enums\Treasury\OutboundPaymentsResourceReturnedStatus\CodeEnum $code;
+    public \StripeSDK\Enums\Code\ReturnedStatusEnum $code;
     /**
      * The Transaction associated with this object.
      */
@@ -26,7 +26,7 @@ final class OutboundPaymentsResourceReturnedStatus extends \SDKGenerator\Runtime
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'code' => is_string($value) ? $this->code = \StripeSDK\Enums\Treasury\OutboundPaymentsResourceReturnedStatus\CodeEnum::from($value) : parent::assignMember($name, $value),
+            'code' => is_string($value) ? $this->code = \StripeSDK\Enums\Code\ReturnedStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

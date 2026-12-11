@@ -20,18 +20,18 @@ final class CardDetailsResourceInstallmentPlan extends \SDKGenerator\Runtime\DTO
     /**
      * For `fixed_count` installment plans, this is the interval between installment payments your customer will make to their credit card. One of `month`.
      */
-    public ?\StripeSDK\Enums\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetailsResourceInstallmentPlan\IntervalEnum $interval;
+    public ?\StripeSDK\Enums\Interval\InstallmentsPlanEnum $interval;
     /**
      * Type of installment plan, one of `fixed_count`, `revolving`, or `bonus`.
      */
-    public \StripeSDK\Enums\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetailsResourceInstallmentPlan\TypeEnum $type;
+    public \StripeSDK\Enums\Type\InstallmentsPlanEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'count' => $value === null || is_int($value) ? $this->count = $value : parent::assignMember($name, $value),
-            'interval' => $value === null || is_string($value) ? $this->interval = $value === null ? null : \StripeSDK\Enums\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetailsResourceInstallmentPlan\IntervalEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetailsResourceInstallmentPlan\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'interval' => $value === null || is_string($value) ? $this->interval = $value === null ? null : \StripeSDK\Enums\Interval\InstallmentsPlanEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\InstallmentsPlanEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

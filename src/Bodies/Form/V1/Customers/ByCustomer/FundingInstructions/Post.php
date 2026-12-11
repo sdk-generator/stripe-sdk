@@ -29,19 +29,9 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The `funding_type` to get the instructions for.
      */
-    public \StripeSDK\Enums\V1\Customers\ByCustomer\FundingInstructions\Post\FundingTypeEnum $funding_type;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'funding_type' => is_string($value) ? $this->funding_type = \StripeSDK\Enums\V1\Customers\ByCustomer\FundingInstructions\Post\FundingTypeEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public \StripeSDK\Enums\FundingTypeEnum $funding_type;
 }

@@ -37,9 +37,9 @@ final class CreditNotesLinesDTO extends \SDKGenerator\Runtime\DTO
     }
     public \StripeSDK\DTOs\V1\CreditNotes\Post\LinesItem\LinesItemMetadataMap $metadata;
     public int $quantity;
-    public \StripeSDK\DTOs\V1\CreditNotes\Post\LinesItem\TaxAmountsDTO $tax_amounts;
-    public \StripeSDK\DTOs\V1\CreditNotes\Post\LinesItem\TaxRatesDTO $tax_rates;
-    public \StripeSDK\Enums\V1\CreditNotes\Post\LinesItem\LinesItemTypeEnum $type;
+    public \StripeSDK\Collections\V1\CreditNotes\Post\LinesItem\TaxAmountsArray|\SDKGenerator\Runtime\Clear $tax_amounts;
+    public \StripeSDK\Collections\StringMaxLength5000Array|\SDKGenerator\Runtime\Clear $tax_rates;
+    public \StripeSDK\Enums\Type\LineItemEnum $type;
     public int $unit_amount;
     /**
      * Format: decimal
@@ -52,8 +52,10 @@ final class CreditNotesLinesDTO extends \SDKGenerator\Runtime\DTO
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'invoice_line_item' => is_string($value) ? $this->invoice_line_item = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\CreditNotes\Post\LinesItem\LinesItemMetadataMap($value) : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\CreditNotes\Post\LinesItem\LinesItemTypeEnum::from($value) : parent::assignMember($name, $value),
+            'tax_rates' => $value === '' ? $this->tax_rates = \SDKGenerator\Runtime\Clear::Value : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->tax_rates = $list : parent::assignMember($name, $value)),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\LineItemEnum::from($value) : parent::assignMember($name, $value),
             'unit_amount' => is_int($value) ? $this->unit_amount = $value : parent::assignMember($name, $value),
             'unit_amount_decimal' => is_string($value) ? $this->unit_amount_decimal = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

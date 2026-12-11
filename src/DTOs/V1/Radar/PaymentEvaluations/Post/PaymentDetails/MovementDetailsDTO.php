@@ -14,12 +14,12 @@ final class MovementDetailsDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public \StripeSDK\DTOs\V1\Radar\PaymentEvaluations\Post\PaymentDetails\MoneyMovementDetails\DetailsCardDTO $card;
-    public \StripeSDK\Enums\V1\Radar\PaymentEvaluations\Post\PaymentDetails\MoneyMovementDetails\MovementTypeEnum $money_movement_type;
+    public \StripeSDK\Enums\Type\FundingDetailsEnum $money_movement_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'money_movement_type' => is_string($value) ? $this->money_movement_type = \StripeSDK\Enums\V1\Radar\PaymentEvaluations\Post\PaymentDetails\MoneyMovementDetails\MovementTypeEnum::from($value) : parent::assignMember($name, $value),
+            'money_movement_type' => is_string($value) ? $this->money_movement_type = \StripeSDK\Enums\Type\FundingDetailsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

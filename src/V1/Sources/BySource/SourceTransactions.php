@@ -10,9 +10,9 @@ final class SourceTransactions extends \StripeSDK\StripeAPISDK
     /**
      * <p>List source transactions for a given source.</p>
      */
-    public static function get(string $source, \StripeSDK\Bodies\Form\V1\Sources\BySource\SourceTransactions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Sources\BySource\SourceTransactions\Get $query = null): \StripeSDK\Responses\V1\Sources\BySource\SourceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $source, ?\StripeSDK\Params\Query\V1\Sources\BySource\SourceTransactions\Get $query = null): \StripeSDK\Responses\V1\Sources\BySource\SourceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Sources\BySource\SourceTransactions::class)->get($source, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Sources\BySource\SourceTransactions::class)->get($source, $query);
     }
 
     /** GET /v1/sources/{source}/source_transactions/{source_transaction} [operationId: GetSourcesSourceSourceTransactionsSourceTransaction] */
@@ -21,8 +21,8 @@ final class SourceTransactions extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieve an existing source transaction object. Supply the unique source ID from a source creation request and the source transaction ID and Stripe will return the corresponding up-to-date source object information.</p>
      */
-    public static function getBySourceTransaction(\StripeSDK\PathParams\V1\Sources\BySource\SourceTransactions\BySourceTransaction $identifier, \StripeSDK\Bodies\Form\V1\Sources\BySource\SourceTransactions\BySourceTransaction\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Sources\BySource\SourceTransactions\BySourceTransaction\Get $query = null): \StripeSDK\DTOs\Source\Transaction|\StripeSDK\DTOs\Error|null
+    public static function getBySourceTransaction(\StripeSDK\PathParams\V1\Sources\BySource\SourceTransactions\BySourceTransaction $identifier, ?\StripeSDK\Params\Query\V1\Sources\BySource\SourceTransactions\BySourceTransaction\Get $query = null): \StripeSDK\DTOs\Source\Transaction|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Sources\BySource\SourceTransactions::class)->getBySourceTransaction($identifier, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Sources\BySource\SourceTransactions::class)->getBySourceTransaction($identifier, $query);
     }
 }

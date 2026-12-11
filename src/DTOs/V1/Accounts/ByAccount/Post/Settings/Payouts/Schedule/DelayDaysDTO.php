@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Settings\Payouts\Schedule;
 
 final class DelayDaysDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\Enums\DTO2Variant1Enum::class, 'int'];
+    protected const array TYPES = [\StripeSDK\Enums\DelayDaysDTOVariant1Enum::class, 'int'];
     protected const array SELECTOR = [
         [
             'json' => [

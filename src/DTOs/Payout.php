@@ -27,18 +27,11 @@ final class Payout extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'method',
-        'object_',
+        'object',
         'reconciliation_status',
         'source_type',
         'status',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -170,7 +163,7 @@ final class Payout extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Payout\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\PayoutEnum $object;
     /**
      * If the payout reverses another, this is the ID of the original payout.
      */
@@ -187,7 +180,7 @@ final class Payout extends \SDKGenerator\Runtime\DTO
     /**
      * If `completed`, you can use the [Balance Transactions API](https://docs.stripe.com/api/balance_transactions/list#balance_transaction_list-payout) to list all balance transactions that are paid out in this payout.
      */
-    public \StripeSDK\Enums\Payout\ReconciliationStatusEnum $reconciliation_status;
+    public \StripeSDK\Enums\ReconciliationStatusEnum $reconciliation_status;
     /**
      * If the payout reverses, this is the ID of the payout that reverses this payout.
      */
@@ -226,7 +219,7 @@ final class Payout extends \SDKGenerator\Runtime\DTO
     /**
      * Can be `bank_account` or `card`.
      */
-    public \StripeSDK\Enums\Payout\TypeEnum $type;
+    public \StripeSDK\Enums\Type\PayoutEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -242,15 +235,16 @@ final class Payout extends \SDKGenerator\Runtime\DTO
             'failure_message' => $value === null || is_string($value) ? $this->failure_message = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Payout\MetadataMap($value) : parent::assignMember($name, $value),
             'method' => is_string($value) ? $this->method = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Payout\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\PayoutEnum::from($value) : parent::assignMember($name, $value),
             'payout_method' => $value === null || is_string($value) ? $this->payout_method = $value : parent::assignMember($name, $value),
-            'reconciliation_status' => is_string($value) ? $this->reconciliation_status = \StripeSDK\Enums\Payout\ReconciliationStatusEnum::from($value) : parent::assignMember($name, $value),
+            'reconciliation_status' => is_string($value) ? $this->reconciliation_status = \StripeSDK\Enums\ReconciliationStatusEnum::from($value) : parent::assignMember($name, $value),
             'source_type' => is_string($value) ? $this->source_type = $value : parent::assignMember($name, $value),
             'statement_descriptor' => $value === null || is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = $value : parent::assignMember($name, $value),
             'trace_id' => $value === null || $value instanceof \stdClass ? $this->trace_id = $value === null ? null : new \StripeSDK\DTOs\PayoutsTraceId($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Payout\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\PayoutEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

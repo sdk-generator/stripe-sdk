@@ -12,9 +12,9 @@ final class EarlyFraudWarnings extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of early fraud warnings.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Radar\EarlyFraudWarnings\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Radar\EarlyFraudWarnings\Get $query = null): \StripeSDK\Responses\V1\Radar\EarlyFraudWarnings\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Radar\EarlyFraudWarnings\Get $query = null): \StripeSDK\Responses\V1\Radar\EarlyFraudWarnings\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Radar\EarlyFraudWarnings::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Radar\EarlyFraudWarnings::class)->get($query);
     }
 
     /** GET /v1/radar/early_fraud_warnings/{early_fraud_warning} [operationId: GetRadarEarlyFraudWarningsEarlyFraudWarning] */
@@ -25,8 +25,8 @@ final class EarlyFraudWarnings extends \StripeSDK\StripeAPISDK
      *
      * <p>Please refer to the <a href="#early_fraud_warning_object">early fraud warning</a> object reference for more details.</p>
      */
-    public static function getByEarlyFraudWarning(string $early_fraud_warning, \StripeSDK\Bodies\Form\V1\Radar\EarlyFraudWarnings\ByEarlyFraudWarning\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Radar\EarlyFraudWarnings\ByEarlyFraudWarning\Get $query = null): \StripeSDK\DTOs\Radar\EarlyFraudWarning|\StripeSDK\DTOs\Error|null
+    public static function getByEarlyFraudWarning(string $early_fraud_warning, ?\StripeSDK\Params\Query\V1\Radar\EarlyFraudWarnings\ByEarlyFraudWarning\Get $query = null): \StripeSDK\DTOs\Radar\EarlyFraudWarning|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Radar\EarlyFraudWarnings::class)->getByEarlyFraudWarning($early_fraud_warning, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Radar\EarlyFraudWarnings::class)->getByEarlyFraudWarning($early_fraud_warning, $query);
     }
 }

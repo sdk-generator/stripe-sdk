@@ -11,17 +11,10 @@ final class IntentAmountDetailsLineItem extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',
-        'object_',
+        'object',
         'product_name',
         'quantity',
         'unit_cost',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -57,7 +50,7 @@ final class IntentAmountDetailsLineItem extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Payment\IntentAmountDetailsLineItem\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\DetailsLineItemEnum $object;
     /**
      * Payment method-specific information for line items.
      */
@@ -109,7 +102,7 @@ final class IntentAmountDetailsLineItem extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'discount_amount' => $value === null || is_int($value) ? $this->discount_amount = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Payment\IntentAmountDetailsLineItem\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\DetailsLineItemEnum::from($value) : parent::assignMember($name, $value),
             'payment_method_options' => $value === null || $value instanceof \stdClass ? $this->payment_method_options = $value === null ? null : new \StripeSDK\DTOs\Payment\FlowsAmountDetailsResourceLineItemsListResourceLineItemResourcePaymentMethodOptions($value) : parent::assignMember($name, $value),
             'product_code' => $value === null || is_string($value) ? $this->product_code = $value : parent::assignMember($name, $value),
             'product_name' => is_string($value) ? $this->product_name = $value : parent::assignMember($name, $value),

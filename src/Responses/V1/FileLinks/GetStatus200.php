@@ -12,15 +12,8 @@ final class GetStatus200 extends \SDKGenerator\Runtime\DTO
     public const array REQUIRED_FIELDS = [
         'data',
         'has_more',
-        'object_',
+        'object',
         'url',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -33,7 +26,7 @@ final class GetStatus200 extends \SDKGenerator\Runtime\DTO
     /**
      * Details about each object.
      */
-    public \StripeSDK\Collections\File\Links\DataCollection $data;
+    public \StripeSDK\Collections\FileLinkArray $data;
     /**
      * True if this list has another page of items after this one that can be fetched.
      */
@@ -41,7 +34,7 @@ final class GetStatus200 extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value. Always has the value `list`.
      */
-    public \StripeSDK\Enums\V1\FileLinks\GetStatus200\GetStatus200ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ExternalAccountsEnum $object;
     /**
      * The URL where this list can be accessed.
      */
@@ -55,9 +48,9 @@ final class GetStatus200 extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'data' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->data = new \StripeSDK\Collections\File\Links\DataCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\FileLink::class)) : parent::assignMember($name, $value),
+            'data' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->data = new \StripeSDK\Collections\FileLinkArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\FileLink::class)) : parent::assignMember($name, $value),
             'has_more' => is_bool($value) ? $this->has_more = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\V1\FileLinks\GetStatus200\GetStatus200ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ExternalAccountsEnum::from($value) : parent::assignMember($name, $value),
             'url' => is_string($value) ? $this->url = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

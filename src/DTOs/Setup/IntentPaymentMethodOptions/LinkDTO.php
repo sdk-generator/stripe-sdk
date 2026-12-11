@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Setup\IntentPaymentMethodOptions;
 
 final class LinkDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\DTOs\Setup\IntentPaymentMethodOptionsLink::class, \StripeSDK\DTOs\Setup\IntentTypeSpecificPaymentMethodOptionsClient::class];
+    protected const array TYPES = [\stdClass::class, \StripeSDK\DTOs\Setup\IntentTypeSpecificPaymentMethodOptionsClient::class];
     protected const array SELECTOR = [
         [
             'json' => [

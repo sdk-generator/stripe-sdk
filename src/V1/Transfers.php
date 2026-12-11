@@ -12,9 +12,9 @@ final class Transfers extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of existing transfers sent to connected accounts. The transfers are returned in sorted order, with the most recently created transfers appearing first.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Transfers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Transfers\Get $query = null): \StripeSDK\Responses\V1\Transfers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Transfers\Get $query = null): \StripeSDK\Responses\V1\Transfers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Transfers::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Transfers::class)->get($query);
     }
 
     /** POST /v1/transfers [operationId: PostTransfers] */
@@ -34,9 +34,9 @@ final class Transfers extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing transfer. Supply the unique transfer ID from either a transfer creation request or the transfer list, and Stripe will return the corresponding transfer information.</p>
      */
-    public static function getByTransfer(string $transfer, \StripeSDK\Bodies\Form\V1\Transfers\ByTransfer\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Transfers\ByTransfer\Get $query = null): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
+    public static function getByTransfer(string $transfer, ?\StripeSDK\Params\Query\V1\Transfers\ByTransfer\Get $query = null): \StripeSDK\DTOs\Transfer|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Transfers::class)->getByTransfer($transfer, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Transfers::class)->getByTransfer($transfer, $query);
     }
 
     /** POST /v1/transfers/{transfer} [operationId: PostTransfersTransfer] */

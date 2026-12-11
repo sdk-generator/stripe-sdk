@@ -34,16 +34,9 @@ final class Token extends \SDKGenerator\Runtime\DTO
         'created',
         'id',
         'livemode',
-        'object_',
+        'object',
         'type',
         'used',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -90,7 +83,7 @@ final class Token extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Token\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\TokenEnum $object;
     /**
      * Type of the token: `account`, `bank_account`, `card`, or `pii`.
      */
@@ -114,7 +107,7 @@ final class Token extends \SDKGenerator\Runtime\DTO
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Token\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\TokenEnum::from($value) : parent::assignMember($name, $value),
             'type' => is_string($value) ? $this->type = $value : parent::assignMember($name, $value),
             'used' => is_bool($value) ? $this->used = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

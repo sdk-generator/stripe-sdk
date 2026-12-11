@@ -16,7 +16,7 @@ final class MethodOptionsCardInstallments extends \SDKGenerator\Runtime\DTO
     /**
      * Installment plans that may be selected for this PaymentIntent.
      */
-    public ?\StripeSDK\Collections\Payment\MethodOptionsCardInstallments\AvailablePlansCollection $available_plans;
+    public ?\StripeSDK\Collections\Payment\MethodDetailsCardInstallmentsPlanArray $available_plans;
     /**
      * Whether Installments are enabled for this PaymentIntent.
      */
@@ -29,7 +29,7 @@ final class MethodOptionsCardInstallments extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'available_plans' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->available_plans = $value === null ? null : new \StripeSDK\Collections\Payment\MethodOptionsCardInstallments\AvailablePlansCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\MethodDetailsCardInstallmentsPlan::class)) : parent::assignMember($name, $value),
+            'available_plans' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->available_plans = $value === null ? null : new \StripeSDK\Collections\Payment\MethodDetailsCardInstallmentsPlanArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\MethodDetailsCardInstallmentsPlan::class)) : parent::assignMember($name, $value),
             'enabled' => is_bool($value) ? $this->enabled = $value : parent::assignMember($name, $value),
             'plan' => $value === null || $value instanceof \stdClass ? $this->plan = $value === null ? null : new \StripeSDK\DTOs\Payment\MethodDetailsCardInstallmentsPlan($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

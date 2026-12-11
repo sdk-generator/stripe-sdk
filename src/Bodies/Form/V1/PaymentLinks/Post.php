@@ -64,7 +64,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Configuration for collecting the customer's billing address. Defaults to `auto`.
      */
-    public \StripeSDK\Enums\V1\PaymentLinks\Post\AddressCollectionEnum $billing_address_collection;
+    public \StripeSDK\Enums\BillingAddressCollectionEnum $billing_address_collection;
     /**
      * Configure fields to gather active consent from customers.
      */
@@ -77,7 +77,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.
      */
-    public \StripeSDK\Collections\V1\PaymentLinks\Post\CustomFieldsCollection $custom_fields;
+    public \StripeSDK\Collections\V1\PaymentLinks\Post\CustomFieldsArray $custom_fields;
     /**
      * Display additional text for your customers using custom text. You can't set this parameter if `ui_mode` is `elements`.
      */
@@ -85,11 +85,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Configures whether [checkout sessions](https://docs.stripe.com/api/checkout/sessions) created by this payment link create a [Customer](https://docs.stripe.com/api/customers).
      */
-    public \StripeSDK\Enums\V1\PaymentLinks\Post\CustomerCreationEnum $customer_creation;
+    public \StripeSDK\Enums\CustomerCreationEnum $customer_creation;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The custom message to be displayed to a customer when a payment link is no longer active.
      */
@@ -106,7 +106,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The line items representing what is being sold. Each line item represents an item being sold. Up to 20 line items are supported.
      */
-    public \StripeSDK\Collections\V1\PaymentLinks\Post\LineItemsCollection $line_items;
+    public \StripeSDK\Collections\V1\PaymentLinks\Post\LineItemsArray $line_items;
     /**
      * Settings for Managed Payments for this Payment Link and resulting [CheckoutSessions](/api/checkout/sessions/object), [PaymentIntents](/api/payment_intents/object), [Invoices](/api/invoices/object), and [Subscriptions](/api/subscriptions/object).
      */
@@ -128,7 +128,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * There is a maximum of 10 optional items allowed on a payment link, and the existing limits on the number of line items allowed on a payment link apply to the combined number of line items and optional items.
      * There is a maximum of 20 combined line items and optional items.
      */
-    public \StripeSDK\Collections\V1\PaymentLinks\Post\OptionalItemsCollection $optional_items;
+    public \StripeSDK\Collections\V1\PaymentLinks\Post\OptionalItemsArray $optional_items;
     /**
      * A subset of parameters to be passed to PaymentIntent creation for Checkout Sessions in `payment` mode.
      */
@@ -140,7 +140,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      *
      * If you'd like information on how to collect a payment method outside of Checkout, read the guide on [configuring subscriptions with a free trial](https://docs.stripe.com/payments/checkout/free-trials).
      */
-    public \StripeSDK\Enums\V1\PaymentLinks\Post\MethodCollectionEnum $payment_method_collection;
+    public \StripeSDK\Enums\CustomerCreationEnum $payment_method_collection;
     /**
      * Payment-method-specific configuration.
      */
@@ -148,7 +148,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The list of payment method types that customers can use. If no value is passed, Stripe will dynamically show relevant payment methods from your [payment method settings](https://dashboard.stripe.com/settings/payment_methods) (20+ payment methods [supported](https://docs.stripe.com/payments/payment-methods/integration-options#payment-method-product-support)).
      */
-    public \StripeSDK\Collections\V1\PaymentLinks\Post\MethodTypesCollection $payment_method_types;
+    public \StripeSDK\Collections\PaymentMethodTypes\PaymentLinkEnumArray $payment_method_types;
     /**
      * Controls phone number collection settings during checkout.
      *
@@ -166,11 +166,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The shipping rate options to apply to [checkout sessions](https://docs.stripe.com/api/checkout/sessions) created by this payment link.
      */
-    public \StripeSDK\Collections\V1\PaymentLinks\Post\ShippingOptionsCollection $shipping_options;
+    public \StripeSDK\Collections\V1\PaymentLinks\Post\ShippingOptionsArray $shipping_options;
     /**
      * Describes the type of transaction being performed in order to customize relevant text on the page, such as the submit button. Changing this value will also affect the hostname in the [url](https://docs.stripe.com/api/payment_links/payment_links/object#url) property (example: `donate.stripe.com`).
      */
-    public \StripeSDK\Enums\V1\PaymentLinks\Post\SubmitTypeEnum $submit_type;
+    public \StripeSDK\Enums\SubmitTypeEnum $submit_type;
     /**
      * When creating a subscription, the specified configuration data will be used. There must be at least one line item with a recurring price to use `subscription_data`.
      */
@@ -183,22 +183,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * The account (if any) the payments will be attributed to for tax reporting, and where funds from each payment will be transferred to.
      */
     public \StripeSDK\DTOs\V1\PaymentLinks\Post\TransferDataDTO $transfer_data;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'allow_promotion_codes' => is_bool($value) ? $this->allow_promotion_codes = $value : parent::assignMember($name, $value),
-            'application_fee_amount' => is_int($value) ? $this->application_fee_amount = $value : parent::assignMember($name, $value),
-            'application_fee_percent' => is_float($value) ? $this->application_fee_percent = $value : parent::assignMember($name, $value),
-            'billing_address_collection' => is_string($value) ? $this->billing_address_collection = \StripeSDK\Enums\V1\PaymentLinks\Post\AddressCollectionEnum::from($value) : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'customer_creation' => is_string($value) ? $this->customer_creation = \StripeSDK\Enums\V1\PaymentLinks\Post\CustomerCreationEnum::from($value) : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'inactive_message' => is_string($value) ? $this->inactive_message = $value : parent::assignMember($name, $value),
-            'on_behalf_of' => is_string($value) ? $this->on_behalf_of = $value : parent::assignMember($name, $value),
-            'payment_method_collection' => is_string($value) ? $this->payment_method_collection = \StripeSDK\Enums\V1\PaymentLinks\Post\MethodCollectionEnum::from($value) : parent::assignMember($name, $value),
-            'submit_type' => is_string($value) ? $this->submit_type = \StripeSDK\Enums\V1\PaymentLinks\Post\SubmitTypeEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

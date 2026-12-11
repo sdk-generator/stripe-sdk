@@ -21,9 +21,6 @@ final class PhysicalBundles extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class PhysicalBundles extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class PhysicalBundles extends \StripeSDK\Client
      *
      * <p>Returns a list of physical bundle objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Issuing\PhysicalBundles\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\PhysicalBundles\Get $query = null): \StripeSDK\Responses\V1\Issuing\PhysicalBundles\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Issuing\PhysicalBundles\Get $query = null): \StripeSDK\Responses\V1\Issuing\PhysicalBundles\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Issuing\PhysicalBundles\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class PhysicalBundles extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -94,7 +87,6 @@ final class PhysicalBundles extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -102,10 +94,10 @@ final class PhysicalBundles extends \StripeSDK\Client
      *
      * <p>Retrieves a physical bundle object.</p>
      */
-    public function getByPhysicalBundle(string $physical_bundle, \StripeSDK\Bodies\Form\V1\Issuing\PhysicalBundles\ByPhysicalBundle\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\PhysicalBundles\ByPhysicalBundle\Get $query = null): \StripeSDK\DTOs\Issuing\PhysicalBundle|\StripeSDK\DTOs\Error|null
+    public function getByPhysicalBundle(string $physical_bundle, ?\StripeSDK\Params\Query\V1\Issuing\PhysicalBundles\ByPhysicalBundle\Get $query = null): \StripeSDK\DTOs\Issuing\PhysicalBundle|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\PhysicalBundle|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_PHYSICAL_BUNDLE), path: ['physical_bundle' => $physical_bundle], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PHYSICAL_BUNDLE), path: ['physical_bundle' => $physical_bundle], query: $query);
         return $result;
     }
 }

@@ -12,9 +12,9 @@ final class Refunds extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of all refunds you created. We return the refunds in sorted order, with the most recent refunds appearing first. The 10 most recent refunds are always available by default on the Charge object.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Refunds\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Refunds\Get $query = null): \StripeSDK\Responses\V1\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Refunds\Get $query = null): \StripeSDK\Responses\V1\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Refunds::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Refunds::class)->get($query);
     }
 
     /** POST /v1/refunds [operationId: PostRefunds] */
@@ -44,9 +44,9 @@ final class Refunds extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing refund.</p>
      */
-    public static function getByRefund(string $refund, \StripeSDK\Bodies\Form\V1\Refunds\ByRefund\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Refunds\ByRefund\Get $query = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
+    public static function getByRefund(string $refund, ?\StripeSDK\Params\Query\V1\Refunds\ByRefund\Get $query = null): \StripeSDK\DTOs\Refund|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Refunds::class)->getByRefund($refund, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Refunds::class)->getByRefund($refund, $query);
     }
 
     /** POST /v1/refunds/{refund} [operationId: PostRefundsRefund] */

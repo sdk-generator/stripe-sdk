@@ -33,17 +33,10 @@ final class Session extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'mode',
-        'object_',
+        'object',
         'payment_method_types',
         'payment_status',
         'shipping_options',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -97,7 +90,7 @@ final class Session extends \SDKGenerator\Runtime\DTO
     /**
      * A list of the types of payment methods (e.g., `card`) this Checkout Session can accept.
      */
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $allowed_payment_method_types;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $allowed_payment_method_types;
     /**
      * Total of all items before discounts or taxes are applied.
      */
@@ -110,7 +103,7 @@ final class Session extends \SDKGenerator\Runtime\DTO
     /**
      * Describes whether Checkout should collect the customer's billing address. Defaults to `auto`.
      */
-    public ?\StripeSDK\Enums\Checkout\Session\AddressCollectionEnum $billing_address_collection;
+    public ?\StripeSDK\Enums\BillingAddressCollectionEnum $billing_address_collection;
     public \StripeSDK\DTOs\Payment\PagesCheckoutSessionBrandingSettings $branding_settings;
     /**
      * If set, Checkout displays a back button and customers will be directed to this URL if they decide to cancel payment and return to your website.
@@ -171,7 +164,7 @@ final class Session extends \SDKGenerator\Runtime\DTO
     /**
      * Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.
      */
-    public \StripeSDK\Collections\Checkout\Session\CustomFieldsCollection $custom_fields;
+    public \StripeSDK\Collections\Payment\PagesCheckoutSessionCustomFieldsArray $custom_fields;
     public \StripeSDK\DTOs\Payment\PagesCheckoutSessionCustomText $custom_text;
     /**
      * The ID of the customer for this Session.
@@ -193,7 +186,7 @@ final class Session extends \SDKGenerator\Runtime\DTO
     /**
      * Configure whether a Checkout Session creates a Customer when the Checkout Session completes.
      */
-    public ?\StripeSDK\Enums\Checkout\Session\CustomerCreationEnum $customer_creation;
+    public ?\StripeSDK\Enums\CustomerCreationEnum $customer_creation;
     /**
      * The customer details including the customer's tax exempt status and the customer's tax IDs. Customer's address details are not present on Sessions in `setup` mode.
      */
@@ -214,11 +207,11 @@ final class Session extends \SDKGenerator\Runtime\DTO
     /**
      * List of coupons and promotion codes attached to the Checkout Session.
      */
-    public ?\StripeSDK\Collections\Checkout\Session\DiscountsCollection $discounts;
+    public ?\StripeSDK\Collections\Payment\PagesCheckoutSessionDiscountArray $discounts;
     /**
      * A list of the types of payment methods (e.g., `card`) that should be excluded from this Checkout Session. This should only be used when payment methods for this Checkout Session are managed through the [Stripe Dashboard](https://dashboard.stripe.com/settings/payment_methods).
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $excluded_payment_method_types;
+    public \StripeSDK\Collections\StringMaxLength5000Array $excluded_payment_method_types;
     /**
      * The timestamp at which the Checkout Session will expire.
      * Format: unix-time
@@ -261,7 +254,7 @@ final class Session extends \SDKGenerator\Runtime\DTO
     /**
      * The IETF language tag of the locale Checkout is displayed in. If blank or `auto`, the browser's locale is used.
      */
-    public ?\StripeSDK\Enums\Checkout\Session\LocaleEnum $locale;
+    public ?\StripeSDK\Enums\Locale\CheckoutSessionEnum $locale;
     /**
      * Settings for Managed Payments for this Checkout Session and resulting [PaymentIntents](/api/payment_intents/object), [Invoices](/api/invoices/object), and [Subscriptions](/api/subscriptions/object).
      */
@@ -273,20 +266,20 @@ final class Session extends \SDKGenerator\Runtime\DTO
     /**
      * The mode of the Checkout Session.
      */
-    public \StripeSDK\Enums\Checkout\Session\ModeEnum $mode;
+    public \StripeSDK\Enums\Mode\CheckoutSessionEnum $mode;
     public \StripeSDK\DTOs\Payment\PagesCheckoutSessionNameCollection $name_collection;
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Checkout\Session\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\CheckoutSessionEnum $object;
     /**
      * The optional items presented to the customer at checkout.
      */
-    public ?\StripeSDK\Collections\Checkout\Session\OptionalItemsCollection $optional_items;
+    public ?\StripeSDK\Collections\Payment\PagesCheckoutSessionOptionalItemArray $optional_items;
     /**
      * Where the user is coming from. This informs the optimizations that are applied to the session.
      */
-    public ?\StripeSDK\Enums\Checkout\Session\OriginContextEnum $origin_context;
+    public ?\StripeSDK\Enums\OriginContextEnum $origin_context;
     /**
      * The ID of the PaymentIntent for Checkout Sessions in `payment` mode. You can't confirm or cancel the PaymentIntent for a Checkout Session. To cancel, [expire the Checkout Session](https://docs.stripe.com/api/checkout/sessions/expire) instead.
      */
@@ -298,7 +291,7 @@ final class Session extends \SDKGenerator\Runtime\DTO
     /**
      * Configure whether a Checkout Session should collect a payment method for sessions with mode `payment`. Defaults to `always`.
      */
-    public ?\StripeSDK\Enums\Checkout\Session\MethodCollectionEnum $payment_method_collection;
+    public ?\StripeSDK\Enums\CustomerCreationEnum $payment_method_collection;
     /**
      * Information about the payment method configuration used for this Checkout session if using dynamic payment methods.
      */
@@ -311,12 +304,12 @@ final class Session extends \SDKGenerator\Runtime\DTO
      * A list of the types of payment methods (e.g. card) this Checkout
      * Session is allowed to accept.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $payment_method_types;
+    public \StripeSDK\Collections\StringMaxLength5000Array $payment_method_types;
     /**
      * The payment status of the Checkout Session, one of `paid`, `unpaid`, or `no_payment_required`.
      * You can use this value to decide when to fulfill your customer's order.
      */
-    public \StripeSDK\Enums\Checkout\Session\PaymentStatusEnum $payment_status;
+    public \StripeSDK\Enums\PaymentStatusEnum $payment_status;
     /**
      * This property is used to set up permissions for various actions (e.g., update) on the CheckoutSession object.
      *
@@ -337,7 +330,7 @@ final class Session extends \SDKGenerator\Runtime\DTO
     /**
      * This parameter applies to `ui_mode: embedded_page`. Learn more about the [redirect behavior](https://docs.stripe.com/payments/checkout/custom-success-page?payment-ui=embedded-form) of embedded sessions. Defaults to `always`.
      */
-    public \StripeSDK\Enums\Checkout\Session\OnCompletionEnum $redirect_on_completion;
+    public \StripeSDK\Enums\RedirectOnCompletionEnum $redirect_on_completion;
     /**
      * Applies to Checkout Sessions with `ui_mode: embedded_page` or `ui_mode: elements`. The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site.
      */
@@ -366,17 +359,17 @@ final class Session extends \SDKGenerator\Runtime\DTO
     /**
      * The shipping rate options applied to this Session.
      */
-    public \StripeSDK\Collections\Checkout\Session\ShippingOptionsCollection $shipping_options;
+    public \StripeSDK\Collections\Payment\PagesCheckoutSessionShippingOptionArray $shipping_options;
     /**
      * The status of the Checkout Session, one of `open`, `complete`, or `expired`.
      */
-    public ?\StripeSDK\Enums\Checkout\Session\StatusEnum $status;
+    public ?\StripeSDK\Enums\Status\CheckoutSessionEnum $status;
     /**
      * Describes the type of transaction being performed by Checkout in order to customize
      * relevant text on the page, such as the submit button. `submit_type` can only be
      * specified on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.
      */
-    public ?\StripeSDK\Enums\Checkout\Session\SubmitTypeEnum $submit_type;
+    public ?\StripeSDK\Enums\SubmitTypeEnum $submit_type;
     /**
      * The ID of the [Subscription](https://docs.stripe.com/api/subscriptions) for Checkout Sessions in `subscription` mode.
      */
@@ -399,7 +392,7 @@ final class Session extends \SDKGenerator\Runtime\DTO
     /**
      * The UI mode of the Session. Defaults to `hosted_page`.
      */
-    public ?\StripeSDK\Enums\Checkout\Session\UiModeEnum $ui_mode;
+    public ?\StripeSDK\Enums\UiModeEnum $ui_mode;
     /**
      * The URL to the Checkout Session. Applies to Checkout Sessions with `ui_mode: hosted_page`. Redirect customers to this URL to take them to Checkout. If you’re using [Custom Domains](https://docs.stripe.com/payments/checkout/custom-domains), the URL will use your subdomain. Otherwise, it’ll use `checkout.stripe.com.`
      * This value is only present when the session is active.
@@ -421,11 +414,11 @@ final class Session extends \SDKGenerator\Runtime\DTO
             'adaptive_pricing' => $value === null || $value instanceof \stdClass ? $this->adaptive_pricing = $value === null ? null : new \StripeSDK\DTOs\Payment\PagesCheckoutSessionAdaptivePricing($value) : parent::assignMember($name, $value),
             'after_expiration' => $value === null || $value instanceof \stdClass ? $this->after_expiration = $value === null ? null : new \StripeSDK\DTOs\Payment\PagesCheckoutSessionAfterExpiration($value) : parent::assignMember($name, $value),
             'allow_promotion_codes' => $value === null || is_bool($value) ? $this->allow_promotion_codes = $value : parent::assignMember($name, $value),
-            'allowed_payment_method_types' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item))) ? $this->allowed_payment_method_types = $value === null ? null : new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'allowed_payment_method_types' => $value === null ? $this->allowed_payment_method_types = null : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->allowed_payment_method_types = $list : parent::assignMember($name, $value)),
             'amount_subtotal' => $value === null || is_int($value) ? $this->amount_subtotal = $value : parent::assignMember($name, $value),
             'amount_total' => $value === null || is_int($value) ? $this->amount_total = $value : parent::assignMember($name, $value),
             'automatic_tax' => $value instanceof \stdClass ? $this->automatic_tax = new \StripeSDK\DTOs\Payment\PagesCheckoutSessionAutomaticTax($value) : parent::assignMember($name, $value),
-            'billing_address_collection' => $value === null || is_string($value) ? $this->billing_address_collection = $value === null ? null : \StripeSDK\Enums\Checkout\Session\AddressCollectionEnum::from($value) : parent::assignMember($name, $value),
+            'billing_address_collection' => $value === null || is_string($value) ? $this->billing_address_collection = $value === null ? null : \StripeSDK\Enums\BillingAddressCollectionEnum::from($value) : parent::assignMember($name, $value),
             'branding_settings' => $value instanceof \stdClass ? $this->branding_settings = new \StripeSDK\DTOs\Payment\PagesCheckoutSessionBrandingSettings($value) : parent::assignMember($name, $value),
             'cancel_url' => $value === null || is_string($value) ? $this->cancel_url = $value : parent::assignMember($name, $value),
             'client_reference_id' => $value === null || is_string($value) ? $this->client_reference_id = $value : parent::assignMember($name, $value),
@@ -436,47 +429,48 @@ final class Session extends \SDKGenerator\Runtime\DTO
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => $value === null || is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'currency_conversion' => $value === null || $value instanceof \stdClass ? $this->currency_conversion = $value === null ? null : new \StripeSDK\DTOs\Payment\PagesCheckoutSessionCurrencyConversion($value) : parent::assignMember($name, $value),
-            'custom_fields' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->custom_fields = new \StripeSDK\Collections\Checkout\Session\CustomFieldsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\PagesCheckoutSessionCustomFields::class)) : parent::assignMember($name, $value),
+            'custom_fields' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->custom_fields = new \StripeSDK\Collections\Payment\PagesCheckoutSessionCustomFieldsArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\PagesCheckoutSessionCustomFields::class)) : parent::assignMember($name, $value),
             'custom_text' => $value instanceof \stdClass ? $this->custom_text = new \StripeSDK\DTOs\Payment\PagesCheckoutSessionCustomText($value) : parent::assignMember($name, $value),
             'customer_account' => $value === null || is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
-            'customer_creation' => $value === null || is_string($value) ? $this->customer_creation = $value === null ? null : \StripeSDK\Enums\Checkout\Session\CustomerCreationEnum::from($value) : parent::assignMember($name, $value),
+            'customer_creation' => $value === null || is_string($value) ? $this->customer_creation = $value === null ? null : \StripeSDK\Enums\CustomerCreationEnum::from($value) : parent::assignMember($name, $value),
             'customer_details' => $value === null || $value instanceof \stdClass ? $this->customer_details = $value === null ? null : new \StripeSDK\DTOs\Payment\PagesCheckoutSessionCustomerDetails($value) : parent::assignMember($name, $value),
             'customer_email' => $value === null || is_string($value) ? $this->customer_email = $value : parent::assignMember($name, $value),
-            'discounts' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->discounts = $value === null ? null : new \StripeSDK\Collections\Checkout\Session\DiscountsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\PagesCheckoutSessionDiscount::class)) : parent::assignMember($name, $value),
-            'excluded_payment_method_types' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->excluded_payment_method_types = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'discounts' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->discounts = $value === null ? null : new \StripeSDK\Collections\Payment\PagesCheckoutSessionDiscountArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\PagesCheckoutSessionDiscount::class)) : parent::assignMember($name, $value),
+            'excluded_payment_method_types' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->excluded_payment_method_types = $list : parent::assignMember($name, $value),
             'expires_at' => is_int($value) ? $this->expires_at = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'integration_identifier' => $value === null || is_string($value) ? $this->integration_identifier = $value : parent::assignMember($name, $value),
             'invoice_creation' => $value === null || $value instanceof \stdClass ? $this->invoice_creation = $value === null ? null : new \StripeSDK\DTOs\Payment\PagesCheckoutSessionInvoiceCreation($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'locale' => $value === null || is_string($value) ? $this->locale = $value === null ? null : \StripeSDK\Enums\Checkout\Session\LocaleEnum::from($value) : parent::assignMember($name, $value),
+            'locale' => $value === null || is_string($value) ? $this->locale = $value === null ? null : \StripeSDK\Enums\Locale\CheckoutSessionEnum::from($value) : parent::assignMember($name, $value),
             'managed_payments' => $value === null || $value instanceof \stdClass ? $this->managed_payments = $value === null ? null : new \StripeSDK\DTOs\Payment\PagesCheckoutSessionManagedPayments($value) : parent::assignMember($name, $value),
-            'mode' => is_string($value) ? $this->mode = \StripeSDK\Enums\Checkout\Session\ModeEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Checkout\Session\MetadataMap($value) : parent::assignMember($name, $value),
+            'mode' => is_string($value) ? $this->mode = \StripeSDK\Enums\Mode\CheckoutSessionEnum::from($value) : parent::assignMember($name, $value),
             'name_collection' => $value instanceof \stdClass ? $this->name_collection = new \StripeSDK\DTOs\Payment\PagesCheckoutSessionNameCollection($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Checkout\Session\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'optional_items' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->optional_items = $value === null ? null : new \StripeSDK\Collections\Checkout\Session\OptionalItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\PagesCheckoutSessionOptionalItem::class)) : parent::assignMember($name, $value),
-            'origin_context' => $value === null || is_string($value) ? $this->origin_context = $value === null ? null : \StripeSDK\Enums\Checkout\Session\OriginContextEnum::from($value) : parent::assignMember($name, $value),
-            'payment_method_collection' => $value === null || is_string($value) ? $this->payment_method_collection = $value === null ? null : \StripeSDK\Enums\Checkout\Session\MethodCollectionEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\CheckoutSessionEnum::from($value) : parent::assignMember($name, $value),
+            'optional_items' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->optional_items = $value === null ? null : new \StripeSDK\Collections\Payment\PagesCheckoutSessionOptionalItemArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\PagesCheckoutSessionOptionalItem::class)) : parent::assignMember($name, $value),
+            'origin_context' => $value === null || is_string($value) ? $this->origin_context = $value === null ? null : \StripeSDK\Enums\OriginContextEnum::from($value) : parent::assignMember($name, $value),
+            'payment_method_collection' => $value === null || is_string($value) ? $this->payment_method_collection = $value === null ? null : \StripeSDK\Enums\CustomerCreationEnum::from($value) : parent::assignMember($name, $value),
             'payment_method_configuration_details' => $value === null || $value instanceof \stdClass ? $this->payment_method_configuration_details = $value === null ? null : new \StripeSDK\DTOs\Payment\MethodConfigBizPaymentMethodConfigurationDetails($value) : parent::assignMember($name, $value),
             'payment_method_options' => $value === null || $value instanceof \stdClass ? $this->payment_method_options = $value === null ? null : new \StripeSDK\DTOs\Checkout\SessionPaymentMethodOptions($value) : parent::assignMember($name, $value),
-            'payment_method_types' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->payment_method_types = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'payment_status' => is_string($value) ? $this->payment_status = \StripeSDK\Enums\Checkout\Session\PaymentStatusEnum::from($value) : parent::assignMember($name, $value),
+            'payment_method_types' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->payment_method_types = $list : parent::assignMember($name, $value),
+            'payment_status' => is_string($value) ? $this->payment_status = \StripeSDK\Enums\PaymentStatusEnum::from($value) : parent::assignMember($name, $value),
             'permissions' => $value === null || $value instanceof \stdClass ? $this->permissions = $value === null ? null : new \StripeSDK\DTOs\Payment\PagesCheckoutSessionPermissions($value) : parent::assignMember($name, $value),
             'phone_number_collection' => $value instanceof \stdClass ? $this->phone_number_collection = new \StripeSDK\DTOs\Payment\PagesCheckoutSessionPhoneNumberCollection($value) : parent::assignMember($name, $value),
             'presentment_details' => $value instanceof \stdClass ? $this->presentment_details = new \StripeSDK\DTOs\Payment\FlowsPaymentIntentPresentmentDetails($value) : parent::assignMember($name, $value),
             'recovered_from' => $value === null || is_string($value) ? $this->recovered_from = $value : parent::assignMember($name, $value),
-            'redirect_on_completion' => is_string($value) ? $this->redirect_on_completion = \StripeSDK\Enums\Checkout\Session\OnCompletionEnum::from($value) : parent::assignMember($name, $value),
+            'redirect_on_completion' => is_string($value) ? $this->redirect_on_completion = \StripeSDK\Enums\RedirectOnCompletionEnum::from($value) : parent::assignMember($name, $value),
             'return_url' => is_string($value) ? $this->return_url = $value : parent::assignMember($name, $value),
             'saved_payment_method_options' => $value === null || $value instanceof \stdClass ? $this->saved_payment_method_options = $value === null ? null : new \StripeSDK\DTOs\Payment\PagesCheckoutSessionSavedPaymentMethodOptions($value) : parent::assignMember($name, $value),
             'shipping_address_collection' => $value === null || $value instanceof \stdClass ? $this->shipping_address_collection = $value === null ? null : new \StripeSDK\DTOs\Payment\PagesCheckoutSessionShippingAddressCollection($value) : parent::assignMember($name, $value),
             'shipping_cost' => $value === null || $value instanceof \stdClass ? $this->shipping_cost = $value === null ? null : new \StripeSDK\DTOs\Payment\PagesCheckoutSessionShippingCost($value) : parent::assignMember($name, $value),
-            'shipping_options' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->shipping_options = new \StripeSDK\Collections\Checkout\Session\ShippingOptionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\PagesCheckoutSessionShippingOption::class)) : parent::assignMember($name, $value),
-            'status' => $value === null || is_string($value) ? $this->status = $value === null ? null : \StripeSDK\Enums\Checkout\Session\StatusEnum::from($value) : parent::assignMember($name, $value),
-            'submit_type' => $value === null || is_string($value) ? $this->submit_type = $value === null ? null : \StripeSDK\Enums\Checkout\Session\SubmitTypeEnum::from($value) : parent::assignMember($name, $value),
+            'shipping_options' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->shipping_options = new \StripeSDK\Collections\Payment\PagesCheckoutSessionShippingOptionArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\PagesCheckoutSessionShippingOption::class)) : parent::assignMember($name, $value),
+            'status' => $value === null || is_string($value) ? $this->status = $value === null ? null : \StripeSDK\Enums\Status\CheckoutSessionEnum::from($value) : parent::assignMember($name, $value),
+            'submit_type' => $value === null || is_string($value) ? $this->submit_type = $value === null ? null : \StripeSDK\Enums\SubmitTypeEnum::from($value) : parent::assignMember($name, $value),
             'success_url' => $value === null || is_string($value) ? $this->success_url = $value : parent::assignMember($name, $value),
             'tax_id_collection' => $value instanceof \stdClass ? $this->tax_id_collection = new \StripeSDK\DTOs\Payment\PagesCheckoutSessionTaxIdCollection($value) : parent::assignMember($name, $value),
             'total_details' => $value === null || $value instanceof \stdClass ? $this->total_details = $value === null ? null : new \StripeSDK\DTOs\Payment\PagesCheckoutSessionTotalDetails($value) : parent::assignMember($name, $value),
-            'ui_mode' => $value === null || is_string($value) ? $this->ui_mode = $value === null ? null : \StripeSDK\Enums\Checkout\Session\UiModeEnum::from($value) : parent::assignMember($name, $value),
+            'ui_mode' => $value === null || is_string($value) ? $this->ui_mode = $value === null ? null : \StripeSDK\Enums\UiModeEnum::from($value) : parent::assignMember($name, $value),
             'url' => $value === null || is_string($value) ? $this->url = $value : parent::assignMember($name, $value),
             'wallet_options' => $value === null || $value instanceof \stdClass ? $this->wallet_options = $value === null ? null : new \StripeSDK\DTOs\Checkout\SessionWalletOptions($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

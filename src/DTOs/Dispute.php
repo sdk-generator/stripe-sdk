@@ -28,16 +28,9 @@ final class Dispute extends \SDKGenerator\Runtime\DTO
         'is_charge_refundable',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'reason',
         'status',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -56,7 +49,7 @@ final class Dispute extends \SDKGenerator\Runtime\DTO
     /**
      * List of zero, one, or two balance transactions that show funds withdrawn and reinstated to your Stripe account as a result of this dispute.
      */
-    public \StripeSDK\Collections\Dispute\BalanceTransactionsCollection $balance_transactions;
+    public \StripeSDK\Collections\Balance\TransactionArray $balance_transactions;
     /**
      * ID of the charge that's disputed.
      */
@@ -74,7 +67,7 @@ final class Dispute extends \SDKGenerator\Runtime\DTO
     /**
      * List of eligibility types that are included in `enhanced_evidence`.
      */
-    public \StripeSDK\Collections\Dispute\EligibilityTypesCollection $enhanced_eligibility_types;
+    public \StripeSDK\Collections\EnhancedEligibilityTypesEnumArray $enhanced_eligibility_types;
     public \StripeSDK\DTOs\Dispute\Evidence $evidence;
     public \StripeSDK\DTOs\Dispute\EvidenceDetails $evidence_details;
     /**
@@ -101,7 +94,7 @@ final class Dispute extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Dispute\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\DisputeEnum $object;
     /**
      * ID of the PaymentIntent that's disputed.
      */
@@ -119,13 +112,13 @@ final class Dispute extends \SDKGenerator\Runtime\DTO
     /**
      * The current status of a dispute. Possible values include:`warning_needs_response`, `warning_under_review`, `warning_closed`, `needs_response`, `under_review`, `won`, `lost`, or `prevented`.
      */
-    public \StripeSDK\Enums\Dispute\StatusEnum $status;
+    public \StripeSDK\Enums\Status\DisputeEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'balance_transactions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->balance_transactions = new \StripeSDK\Collections\Dispute\BalanceTransactionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Balance\Transaction::class)) : parent::assignMember($name, $value),
+            'balance_transactions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->balance_transactions = new \StripeSDK\Collections\Balance\TransactionArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Balance\Transaction::class)) : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'evidence' => $value instanceof \stdClass ? $this->evidence = new \StripeSDK\DTOs\Dispute\Evidence($value) : parent::assignMember($name, $value),
@@ -133,10 +126,11 @@ final class Dispute extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'is_charge_refundable' => is_bool($value) ? $this->is_charge_refundable = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Dispute\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Dispute\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\DisputeEnum::from($value) : parent::assignMember($name, $value),
             'payment_method_details' => $value instanceof \stdClass ? $this->payment_method_details = new \StripeSDK\DTOs\Dispute\PaymentMethodDetails($value) : parent::assignMember($name, $value),
             'reason' => is_string($value) ? $this->reason = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Dispute\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\DisputeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -12,7 +12,7 @@ final class MethodOptionsSofort extends \SDKGenerator\Runtime\DTO
     /**
      * Preferred language of the SOFORT authorization page that the customer is redirected to.
      */
-    public ?\StripeSDK\Enums\Payment\MethodOptionsSofort\PreferredLanguageEnum $preferred_language;
+    public ?\StripeSDK\Enums\PreferredLanguage\RecordSofortEnum $preferred_language;
     /**
      * Indicates that you intend to make future payments with this PaymentIntent's payment method.
      *
@@ -22,13 +22,13 @@ final class MethodOptionsSofort extends \SDKGenerator\Runtime\DTO
      *
      * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsSofort\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\PayPaymentMethodOptionsEnum $setup_future_usage;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'preferred_language' => $value === null || is_string($value) ? $this->preferred_language = $value === null ? null : \StripeSDK\Enums\Payment\MethodOptionsSofort\PreferredLanguageEnum::from($value) : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\Payment\MethodOptionsSofort\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'preferred_language' => $value === null || is_string($value) ? $this->preferred_language = $value === null ? null : \StripeSDK\Enums\PreferredLanguage\RecordSofortEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\PayPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

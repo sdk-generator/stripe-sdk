@@ -22,15 +22,8 @@ final class BankAccount extends \SDKGenerator\Runtime\DTO
         'currency',
         'id',
         'last4',
-        'object_',
+        'object',
         'status',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -100,7 +93,7 @@ final class BankAccount extends \SDKGenerator\Runtime\DTO
     /**
      * A set of available payout methods for this bank account. Only values from this set should be passed as the `method` when creating a payout.
      */
-    public ?\StripeSDK\Collections\BankAccount\PayoutMethodsCollection $available_payout_methods;
+    public ?\StripeSDK\Collections\MethodEnumArray $available_payout_methods;
     /**
      * Name of the bank associated with the routing number (e.g., `WELLS FARGO`).
      */
@@ -170,7 +163,7 @@ final class BankAccount extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\BankAccount\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\BankAccountEnum $object;
     /**
      * Information about the requirements for the bank account, including what information needs to be collected.
      */
@@ -210,7 +203,8 @@ final class BankAccount extends \SDKGenerator\Runtime\DTO
             'future_requirements' => $value === null || $value instanceof \stdClass ? $this->future_requirements = $value === null ? null : new \StripeSDK\DTOs\ExternalAccountRequirements($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'last4' => is_string($value) ? $this->last4 = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\BankAccount\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\BankAccount\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\BankAccountEnum::from($value) : parent::assignMember($name, $value),
             'requirements' => $value === null || $value instanceof \stdClass ? $this->requirements = $value === null ? null : new \StripeSDK\DTOs\ExternalAccountRequirements($value) : parent::assignMember($name, $value),
             'routing_number' => $value === null || is_string($value) ? $this->routing_number = $value : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = $value : parent::assignMember($name, $value),

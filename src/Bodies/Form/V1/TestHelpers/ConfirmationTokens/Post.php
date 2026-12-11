@@ -22,7 +22,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * ID of an existing PaymentMethod.
      */
@@ -49,20 +49,9 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      *
      * The presence of this property will [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the PaymentIntent's Customer, if present, after the PaymentIntent is confirmed and any required actions from the user are complete.
      */
-    public \StripeSDK\Enums\V1\TestHelpers\ConfirmationTokens\Post\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum $setup_future_usage;
     /**
      * Shipping information for this ConfirmationToken.
      */
     public \StripeSDK\DTOs\V1\TestHelpers\ConfirmationTokens\Post\ConfirmationTokensShippingDTO $shipping;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'payment_method' => is_string($value) ? $this->payment_method = $value : parent::assignMember($name, $value),
-            'return_url' => is_string($value) ? $this->return_url = $value : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\V1\TestHelpers\ConfirmationTokens\Post\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

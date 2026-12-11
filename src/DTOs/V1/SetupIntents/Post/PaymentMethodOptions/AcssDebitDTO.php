@@ -9,15 +9,15 @@ namespace StripeSDK\DTOs\V1\SetupIntents\Post\PaymentMethodOptions;
  */
 final class AcssDebitDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\SetupIntents\Post\PaymentMethodOptions\AcssDebit\DebitCurrencyEnum $currency;
+    public \StripeSDK\Enums\CurrencyEnum $currency;
     public \StripeSDK\DTOs\V1\SetupIntents\Post\PaymentMethodOptions\AcssDebit\MandateOptionsDTO $mandate_options;
-    public \StripeSDK\Enums\V1\SetupIntents\Post\PaymentMethodOptions\AcssDebit\VerificationMethodEnum $verification_method;
+    public \StripeSDK\Enums\VerificationMethod\DebitPaymentMethodOptionsEnum $verification_method;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'currency' => is_string($value) ? $this->currency = \StripeSDK\Enums\V1\SetupIntents\Post\PaymentMethodOptions\AcssDebit\DebitCurrencyEnum::from($value) : parent::assignMember($name, $value),
-            'verification_method' => is_string($value) ? $this->verification_method = \StripeSDK\Enums\V1\SetupIntents\Post\PaymentMethodOptions\AcssDebit\VerificationMethodEnum::from($value) : parent::assignMember($name, $value),
+            'currency' => is_string($value) ? $this->currency = \StripeSDK\Enums\CurrencyEnum::from($value) : parent::assignMember($name, $value),
+            'verification_method' => is_string($value) ? $this->verification_method = \StripeSDK\Enums\VerificationMethod\DebitPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

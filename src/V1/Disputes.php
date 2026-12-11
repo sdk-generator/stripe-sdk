@@ -12,9 +12,9 @@ final class Disputes extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your disputes.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Disputes\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Disputes\Get $query = null): \StripeSDK\Responses\V1\Disputes\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Disputes\Get $query = null): \StripeSDK\Responses\V1\Disputes\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Disputes::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Disputes::class)->get($query);
     }
 
     /** GET /v1/disputes/{dispute} [operationId: GetDisputesDispute] */
@@ -23,9 +23,9 @@ final class Disputes extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the dispute with the given ID.</p>
      */
-    public static function getByDispute(string $dispute, \StripeSDK\Bodies\Form\V1\Disputes\ByDispute\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Disputes\ByDispute\Get $query = null): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
+    public static function getByDispute(string $dispute, ?\StripeSDK\Params\Query\V1\Disputes\ByDispute\Get $query = null): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Disputes::class)->getByDispute($dispute, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Disputes::class)->getByDispute($dispute, $query);
     }
 
     /** POST /v1/disputes/{dispute} [operationId: PostDisputesDispute] */

@@ -25,11 +25,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow.
      */
-    public \StripeSDK\Enums\V1\Terminal\Readers\ByReader\ProcessSetupIntent\Post\AllowRedisplayEnum $allow_redisplay;
+    public \StripeSDK\Enums\AllowRedisplayEnum $allow_redisplay;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Configuration overrides for this setup, such as MOTO and customer cancellation settings.
      */
@@ -42,15 +42,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
             $this->assigning('setup_intent', $value);
             $this->setup_intent = $value;
         }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'allow_redisplay' => is_string($value) ? $this->allow_redisplay = \StripeSDK\Enums\V1\Terminal\Readers\ByReader\ProcessSetupIntent\Post\AllowRedisplayEnum::from($value) : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'setup_intent' => is_string($value) ? $this->setup_intent = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
     }
 }

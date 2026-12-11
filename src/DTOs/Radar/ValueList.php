@@ -23,14 +23,7 @@ final class ValueList extends \SDKGenerator\Runtime\DTO
         'livemode',
         'metadata',
         'name',
-        'object_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
+        'object',
     ];
 
     protected const array VALIDATION = [
@@ -83,7 +76,7 @@ final class ValueList extends \SDKGenerator\Runtime\DTO
     /**
      * The type of items in the value list. One of `card_fingerprint`, `card_bin`, `crypto_fingerprint`, `email`, `ip_address`, `country`, `string`, `case_sensitive_string`, `customer_id`, `account`, `sepa_debit_fingerprint`, or `us_bank_account_fingerprint`.
      */
-    public \StripeSDK\Enums\Radar\ValueList\TypeEnum $item_type;
+    public \StripeSDK\Enums\ItemTypeEnum $item_type;
     /**
      * List of items contained within this value list.
      */
@@ -108,7 +101,7 @@ final class ValueList extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Radar\ValueList\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ValueListEnum $object;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -117,10 +110,11 @@ final class ValueList extends \SDKGenerator\Runtime\DTO
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'created_by' => is_string($value) ? $this->created_by = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'item_type' => is_string($value) ? $this->item_type = \StripeSDK\Enums\Radar\ValueList\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'item_type' => is_string($value) ? $this->item_type = \StripeSDK\Enums\ItemTypeEnum::from($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Radar\ValueList\MetadataMap($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Radar\ValueList\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ValueListEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

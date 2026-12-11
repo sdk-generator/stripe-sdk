@@ -21,9 +21,6 @@ final class Pdf extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -48,7 +45,6 @@ final class Pdf extends \StripeSDK\Client
             ],
         ],
         'serverUrl' => 'https://files.stripe.com',
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -56,10 +52,10 @@ final class Pdf extends \StripeSDK\Client
      *
      * <p>Download the PDF for a finalized quote. Explanation for special handling can be found <a href="https://docs.stripe.com/quotes/overview#quote_pdf">here</a></p>
      */
-    public function get(string $quote, \StripeSDK\Bodies\Form\V1\Quotes\ByQuote\Pdf\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Quotes\ByQuote\Pdf\Get $query = null): \Psr\Http\Message\ResponseInterface|\StripeSDK\DTOs\Error|null
+    public function get(string $quote, ?\StripeSDK\Params\Query\V1\Quotes\ByQuote\Pdf\Get $query = null): \Psr\Http\Message\ResponseInterface|\StripeSDK\DTOs\Error|null
     {
         /** @var \Psr\Http\Message\ResponseInterface|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['quote' => $quote], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['quote' => $quote], query: $query);
         return $result;
     }
 }

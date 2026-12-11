@@ -4,31 +4,19 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\PaymentSettings\PaymentMethodOptions;
 
-final class BankAccountDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * invoice_payment_method_options_param
+ */
+final class BankAccountDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\BankAccountDTO11Variant1\DTO11Variant1DTO::class, \StripeSDK\Enums\DTO11Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'enum' => [
-                'verification_method' => [
-                    'automatic',
-                    'instant',
-                    'microdeposits',
-                ],
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\UsBankAccount\FinancialConnectionsDTO $financial_connections;
+    public \StripeSDK\Enums\VerificationMethod\DebitPaymentMethodOptionsEnum $verification_method;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'verification_method' => is_string($value) ? $this->verification_method = \StripeSDK\Enums\VerificationMethod\DebitPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

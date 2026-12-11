@@ -25,13 +25,13 @@ final class ThresholdFiltersDTO extends \SDKGenerator\Runtime\DTO
             $this->customer = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Billing\Alerts\Post\UsageThreshold\FiltersItem\FiltersItemTypeEnum $type;
+    public \StripeSDK\Enums\Object\CustomerEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'customer' => is_string($value) ? $this->customer = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Billing\Alerts\Post\UsageThreshold\FiltersItem\FiltersItemTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Object\CustomerEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

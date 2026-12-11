@@ -19,31 +19,31 @@ final class AttemptPaymentMethodDetails extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsAcssDebit $acss_debit;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsAmazonPay $amazon_pay;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsAuBecsDebit $au_becs_debit;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsBacsDebit $bacs_debit;
+    public \stdClass $acss_debit;
+    public \stdClass $amazon_pay;
+    public \stdClass $au_becs_debit;
+    public \stdClass $bacs_debit;
     public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsBancontact $bancontact;
     public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsBlik $blik;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsBoleto $boleto;
+    public \stdClass $boleto;
     public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsCard $card;
     public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsCardPresent $card_present;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsCashapp $cashapp;
+    public \stdClass $cashapp;
     public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsIdeal $ideal;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsKakaoPay $kakao_pay;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsKlarna $klarna;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsKrCard $kr_card;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsLink $link;
+    public \stdClass $kakao_pay;
+    public \stdClass $klarna;
+    public \stdClass $kr_card;
+    public \stdClass $link;
     public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsNaverPay $naver_pay;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsNzBankAccount $nz_bank_account;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsPaypal $paypal;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsPayto $payto;
+    public \stdClass $nz_bank_account;
+    public \stdClass $paypal;
+    public \stdClass $payto;
     public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsPix $pix;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsRevolutPay $revolut_pay;
-    public \StripeSDK\DTOs\Payment\FlowsPrivatePaymentMethodsSatispaySetupAttemptDetails $satispay;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsSepaDebit $sepa_debit;
+    public \stdClass $revolut_pay;
+    public \stdClass $satispay;
+    public \stdClass $sepa_debit;
     public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsSofort $sofort;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsTwint $twint;
+    public \stdClass $twint;
     /**
      * The type of the payment method used in the SetupIntent (e.g., `card`). An additional hash is included on `payment_method_details` with a name matching this value. It contains confirmation-specific information for the payment method.
      */
@@ -53,8 +53,8 @@ final class AttemptPaymentMethodDetails extends \SDKGenerator\Runtime\DTO
             $this->type = $value;
         }
     }
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsUpi $upi;
-    public \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetailsUsBankAccount $us_bank_account;
+    public \stdClass $upi;
+    public \stdClass $us_bank_account;
 
     protected function assignMember(string $name, mixed $value): void
     {

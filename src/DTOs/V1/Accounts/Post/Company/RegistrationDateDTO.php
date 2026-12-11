@@ -4,29 +4,28 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Accounts\Post\Company;
 
-final class RegistrationDateDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * registration_date_specs
+ */
+final class RegistrationDateDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\DateDTOVariant1DTO::class, \StripeSDK\Enums\DateDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'required' => [
-                'day',
-                'month',
-                'year',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
+    public const array REQUIRED_FIELDS = [
+        'day',
+        'month',
+        'year',
     ];
+
+    public int $day;
+    public int $month;
+    public int $year;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'day' => is_int($value) ? $this->day = $value : parent::assignMember($name, $value),
+            'month' => is_int($value) ? $this->month = $value : parent::assignMember($name, $value),
+            'year' => is_int($value) ? $this->year = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

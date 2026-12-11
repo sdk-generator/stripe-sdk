@@ -12,9 +12,9 @@ final class PaymentMethodDomains extends \StripeSDK\StripeAPISDK
      *
      * <p>Lists the details of existing payment method domains.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\PaymentMethodDomains\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentMethodDomains\Get $query = null): \StripeSDK\Responses\V1\PaymentMethodDomains\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\PaymentMethodDomains\Get $query = null): \StripeSDK\Responses\V1\PaymentMethodDomains\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains::class)->get($query);
     }
 
     /** POST /v1/payment_method_domains [operationId: PostPaymentMethodDomains] */
@@ -34,9 +34,9 @@ final class PaymentMethodDomains extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing payment method domain.</p>
      */
-    public static function getByPaymentMethodDomain(string $payment_method_domain, \StripeSDK\Bodies\Form\V1\PaymentMethodDomains\ByPaymentMethodDomain\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentMethodDomains\ByPaymentMethodDomain\Get $query = null): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
+    public static function getByPaymentMethodDomain(string $payment_method_domain, ?\StripeSDK\Params\Query\V1\PaymentMethodDomains\ByPaymentMethodDomain\Get $query = null): \StripeSDK\DTOs\Payment\MethodDomain|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains::class)->getByPaymentMethodDomain($payment_method_domain, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodDomains::class)->getByPaymentMethodDomain($payment_method_domain, $query);
     }
 
     /** POST /v1/payment_method_domains/{payment_method_domain} [operationId: PostPaymentMethodDomainsPaymentMethodDomain] */

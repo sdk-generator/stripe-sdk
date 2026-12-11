@@ -29,14 +29,14 @@ final class NoteRefund extends \SDKGenerator\Runtime\DTO
     /**
      * Type of the refund, one of `refund` or `payment_record_refund`.
      */
-    public ?\StripeSDK\Enums\Credit\NoteRefund\TypeEnum $type;
+    public ?\StripeSDK\Enums\Type\NoteRefundEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount_refunded' => is_int($value) ? $this->amount_refunded = $value : parent::assignMember($name, $value),
             'payment_record_refund' => $value === null || $value instanceof \stdClass ? $this->payment_record_refund = $value === null ? null : new \StripeSDK\DTOs\Credit\NotesPaymentRecordRefund($value) : parent::assignMember($name, $value),
-            'type' => $value === null || is_string($value) ? $this->type = $value === null ? null : \StripeSDK\Enums\Credit\NoteRefund\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => $value === null || is_string($value) ? $this->type = $value === null ? null : \StripeSDK\Enums\Type\NoteRefundEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

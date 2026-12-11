@@ -17,12 +17,12 @@ final class AfterCompletionDTO extends \SDKGenerator\Runtime\DTO
 
     public \StripeSDK\DTOs\V1\PaymentLinks\Post\AfterCompletion\HostedConfirmationDTO $hosted_confirmation;
     public \StripeSDK\DTOs\V1\PaymentLinks\Post\AfterCompletion\CompletionRedirectDTO $redirect;
-    public \StripeSDK\Enums\V1\PaymentLinks\Post\AfterCompletion\CompletionTypeEnum $type;
+    public \StripeSDK\Enums\Type\ResourceAfterCompletionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\PaymentLinks\Post\AfterCompletion\CompletionTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ResourceAfterCompletionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

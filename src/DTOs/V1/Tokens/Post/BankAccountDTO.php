@@ -46,7 +46,7 @@ final class BankAccountDTO extends \SDKGenerator\Runtime\DTO
             $this->account_holder_name = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Tokens\Post\BankAccount\HolderTypeEnum $account_holder_type {
+    public \StripeSDK\Enums\AccountHolderType\BankAccountEnum $account_holder_type {
         set {
             $this->assigning('account_holder_type', $value);
             $this->account_holder_type = $value;
@@ -58,7 +58,7 @@ final class BankAccountDTO extends \SDKGenerator\Runtime\DTO
             $this->account_number = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Tokens\Post\BankAccount\AccountTypeEnum $account_type {
+    public \StripeSDK\Enums\AccountType\DTO4Variant1Enum $account_type {
         set {
             $this->assigning('account_type', $value);
             $this->account_type = $value;
@@ -91,9 +91,9 @@ final class BankAccountDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'account_holder_name' => is_string($value) ? $this->account_holder_name = $value : parent::assignMember($name, $value),
-            'account_holder_type' => is_string($value) ? $this->account_holder_type = \StripeSDK\Enums\V1\Tokens\Post\BankAccount\HolderTypeEnum::from($value) : parent::assignMember($name, $value),
+            'account_holder_type' => is_string($value) ? $this->account_holder_type = \StripeSDK\Enums\AccountHolderType\BankAccountEnum::from($value) : parent::assignMember($name, $value),
             'account_number' => is_string($value) ? $this->account_number = $value : parent::assignMember($name, $value),
-            'account_type' => is_string($value) ? $this->account_type = \StripeSDK\Enums\V1\Tokens\Post\BankAccount\AccountTypeEnum::from($value) : parent::assignMember($name, $value),
+            'account_type' => is_string($value) ? $this->account_type = \StripeSDK\Enums\AccountType\DTO4Variant1Enum::from($value) : parent::assignMember($name, $value),
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'payment_method' => is_string($value) ? $this->payment_method = $value : parent::assignMember($name, $value),

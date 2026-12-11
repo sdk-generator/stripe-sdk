@@ -32,7 +32,7 @@ final class PriceDataDTO extends \SDKGenerator\Runtime\DTO
         }
     }
     public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\ScheduleDetails\PhasesItem\ItemsItem\PriceData\DataRecurringDTO $recurring;
-    public \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\ScheduleDetails\PhasesItem\ItemsItem\PriceData\TaxBehaviorEnum $tax_behavior;
+    public \StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum $tax_behavior;
     public int $unit_amount;
     /**
      * Format: decimal
@@ -44,7 +44,7 @@ final class PriceDataDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'product' => is_string($value) ? $this->product = $value : parent::assignMember($name, $value),
-            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\ScheduleDetails\PhasesItem\ItemsItem\PriceData\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
+            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum::from($value) : parent::assignMember($name, $value),
             'unit_amount' => is_int($value) ? $this->unit_amount = $value : parent::assignMember($name, $value),
             'unit_amount_decimal' => is_string($value) ? $this->unit_amount_decimal = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

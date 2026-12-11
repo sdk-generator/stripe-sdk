@@ -12,9 +12,9 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      *
      * <p>You can see a list of the customer’s active subscriptions. Note that the 10 most recent active subscriptions are always available by default on the customer object. If you need more than those 10, you can use the limit and starting_after parameters to page through additional subscriptions.</p>
      */
-    public static function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Subscriptions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Subscriptions\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $customer, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Subscriptions\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->get($customer, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->get($customer, $query);
     }
 
     /** POST /v1/customers/{customer}/subscriptions [operationId: PostCustomersCustomerSubscriptions] */
@@ -49,9 +49,9 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the subscription with the given ID.</p>
      */
-    public static function getBySubscriptionExposedId(\StripeSDK\PathParams\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Get $query = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public static function getBySubscriptionExposedId(\StripeSDK\PathParams\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId $identifier, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Get $query = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->getBySubscriptionExposedId($identifier, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Subscriptions::class)->getBySubscriptionExposedId($identifier, $query);
     }
 
     /** POST /v1/customers/{customer}/subscriptions/{subscription_exposed_id} [operationId: PostCustomersCustomerSubscriptionsSubscriptionExposedId] */

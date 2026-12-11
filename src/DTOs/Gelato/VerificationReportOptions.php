@@ -10,7 +10,7 @@ namespace StripeSDK\DTOs\Gelato;
 final class VerificationReportOptions extends \SDKGenerator\Runtime\DTO
 {
     public \StripeSDK\DTOs\Gelato\ReportDocumentOptions $document;
-    public \StripeSDK\DTOs\Gelato\ReportIdNumberOptions $id_number;
+    public \stdClass $id_number;
 
     protected function assignMember(string $name, mixed $value): void
     {

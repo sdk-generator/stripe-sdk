@@ -34,14 +34,14 @@ final class QueryPaymentDTO extends \SDKGenerator\Runtime\DTO
             $this->payment_record = $value;
         }
     }
-    public \StripeSDK\Enums\V1\InvoicePayments\Get\Query\Payment\PaymentTypeEnum $type;
+    public \StripeSDK\Enums\Type\PaymentsPaymentEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'payment_intent' => is_string($value) ? $this->payment_intent = $value : parent::assignMember($name, $value),
             'payment_record' => is_string($value) ? $this->payment_record = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\InvoicePayments\Get\Query\Payment\PaymentTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\PaymentsPaymentEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

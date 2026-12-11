@@ -14,13 +14,13 @@ final class TaxLiabilityDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public string $account;
-    public \StripeSDK\Enums\V1\SubscriptionSchedules\Post\DefaultSettings\AutomaticTax\Liability\LiabilityTypeEnum $type;
+    public \StripeSDK\Enums\Type\AccountReferenceEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'account' => is_string($value) ? $this->account = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\SubscriptionSchedules\Post\DefaultSettings\AutomaticTax\Liability\LiabilityTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\AccountReferenceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

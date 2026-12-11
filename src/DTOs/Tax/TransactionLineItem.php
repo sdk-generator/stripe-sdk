@@ -16,19 +16,12 @@ final class TransactionLineItem extends \SDKGenerator\Runtime\DTO
         'amount_tax',
         'id',
         'livemode',
-        'object_',
+        'object',
         'quantity',
         'reference',
         'tax_behavior',
         'tax_code',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -74,7 +67,7 @@ final class TransactionLineItem extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Tax\TransactionLineItem\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\TransactionLineItemEnum $object;
     /**
      * The ID of an existing [Product](https://docs.stripe.com/api/products/object).
      */
@@ -104,7 +97,7 @@ final class TransactionLineItem extends \SDKGenerator\Runtime\DTO
     /**
      * Specifies whether the `amount` includes taxes. If `tax_behavior=inclusive`, then the amount includes taxes.
      */
-    public \StripeSDK\Enums\Tax\TransactionLineItem\TaxBehaviorEnum $tax_behavior;
+    public \StripeSDK\Enums\TaxBehavior\TaxesTaxEnum $tax_behavior;
     /**
      * The [tax code](https://docs.stripe.com/tax/tax-categories) ID used for this resource.
      */
@@ -117,7 +110,7 @@ final class TransactionLineItem extends \SDKGenerator\Runtime\DTO
     /**
      * If `reversal`, this line item reverses an earlier transaction.
      */
-    public \StripeSDK\Enums\Tax\TransactionLineItem\TypeEnum $type;
+    public \StripeSDK\Enums\Type\TaxTransactionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -126,14 +119,15 @@ final class TransactionLineItem extends \SDKGenerator\Runtime\DTO
             'amount_tax' => is_int($value) ? $this->amount_tax = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Tax\TransactionLineItem\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Tax\TransactionLineItem\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\TransactionLineItemEnum::from($value) : parent::assignMember($name, $value),
             'product' => $value === null || is_string($value) ? $this->product = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
             'reversal' => $value === null || $value instanceof \stdClass ? $this->reversal = $value === null ? null : new \StripeSDK\DTOs\TaxProduct\ResourceTaxTransactionLineItemResourceReversal($value) : parent::assignMember($name, $value),
-            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\Tax\TransactionLineItem\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
+            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\TaxBehavior\TaxesTaxEnum::from($value) : parent::assignMember($name, $value),
             'tax_code' => is_string($value) ? $this->tax_code = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Tax\TransactionLineItem\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\TaxTransactionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

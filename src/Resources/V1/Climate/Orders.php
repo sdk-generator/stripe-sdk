@@ -21,9 +21,6 @@ final class Orders extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Orders extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -49,10 +45,10 @@ final class Orders extends \StripeSDK\Client
      * <p>Lists all Climate order objects. The orders are returned sorted by creation date, with the
      * most recently created orders appearing first.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Climate\Orders\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Climate\Orders\Get $query = null): \StripeSDK\Responses\V1\Climate\Orders\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Climate\Orders\Get $query = null): \StripeSDK\Responses\V1\Climate\Orders\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Climate\Orders\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -70,9 +66,6 @@ final class Orders extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -121,9 +114,6 @@ final class Orders extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -145,7 +135,6 @@ final class Orders extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -153,10 +142,10 @@ final class Orders extends \StripeSDK\Client
      *
      * <p>Retrieves the details of a Climate order object with the given ID.</p>
      */
-    public function getByOrder(string $order, \StripeSDK\Bodies\Form\V1\Climate\Orders\ByOrder\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Climate\Orders\ByOrder\Get $query = null): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
+    public function getByOrder(string $order, ?\StripeSDK\Params\Query\V1\Climate\Orders\ByOrder\Get $query = null): \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Climate\Order|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_ORDER), path: ['order' => $order], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ORDER), path: ['order' => $order], query: $query);
         return $result;
     }
 
@@ -174,9 +163,6 @@ final class Orders extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

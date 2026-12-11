@@ -11,12 +11,12 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post;
  */
 final class MethodDataDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodData\AllowRedisplayEnum $allow_redisplay;
+    public \StripeSDK\Enums\AllowRedisplayEnum $allow_redisplay;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'allow_redisplay' => is_string($value) ? $this->allow_redisplay = \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodData\AllowRedisplayEnum::from($value) : parent::assignMember($name, $value),
+            'allow_redisplay' => is_string($value) ? $this->allow_redisplay = \StripeSDK\Enums\AllowRedisplayEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

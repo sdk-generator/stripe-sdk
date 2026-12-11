@@ -21,9 +21,6 @@ final class Payouts extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Payouts extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class Payouts extends \StripeSDK\Client
      *
      * <p>Returns a list of existing payouts sent to third-party bank accounts or payouts that Stripe sent to you. The payouts return in sorted order, with the most recently created payouts appearing first.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Payouts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Payouts\Get $query = null): \StripeSDK\Responses\V1\Payouts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Payouts\Get $query = null): \StripeSDK\Responses\V1\Payouts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Payouts\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class Payouts extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -123,9 +116,6 @@ final class Payouts extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -147,7 +137,6 @@ final class Payouts extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -155,10 +144,10 @@ final class Payouts extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an existing payout. Supply the unique payout ID from either a payout creation request or the payout list. Stripe returns the corresponding payout information.</p>
      */
-    public function getByPayout(string $payout, \StripeSDK\Bodies\Form\V1\Payouts\ByPayout\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Payouts\ByPayout\Get $query = null): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
+    public function getByPayout(string $payout, ?\StripeSDK\Params\Query\V1\Payouts\ByPayout\Get $query = null): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_PAYOUT), path: ['payout' => $payout], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PAYOUT), path: ['payout' => $payout], query: $query);
         return $result;
     }
 
@@ -176,9 +165,6 @@ final class Payouts extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

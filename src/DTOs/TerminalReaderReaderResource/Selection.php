@@ -27,7 +27,7 @@ final class Selection extends \SDKGenerator\Runtime\DTO
     /**
      * List of possible choices to be selected
      */
-    public \StripeSDK\Collections\TerminalReaderReaderResource\Selection\ChoicesCollection $choices;
+    public \StripeSDK\Collections\TerminalReaderReaderResource\ChoiceArray $choices;
     /**
      * The id of the selected choice
      */
@@ -50,7 +50,7 @@ final class Selection extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'choices' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->choices = new \StripeSDK\Collections\TerminalReaderReaderResource\Selection\ChoicesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TerminalReaderReaderResource\Choice::class)) : parent::assignMember($name, $value),
+            'choices' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->choices = new \StripeSDK\Collections\TerminalReaderReaderResource\ChoiceArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TerminalReaderReaderResource\Choice::class)) : parent::assignMember($name, $value),
             'id' => $value === null || is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'text' => $value === null || is_string($value) ? $this->text = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

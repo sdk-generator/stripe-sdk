@@ -12,9 +12,9 @@ final class WebhookEndpoints extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your webhook endpoints.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\WebhookEndpoints\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\WebhookEndpoints\Get $query = null): \StripeSDK\Responses\V1\WebhookEndpoints\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\WebhookEndpoints\Get $query = null): \StripeSDK\Responses\V1\WebhookEndpoints\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\WebhookEndpoints::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\WebhookEndpoints::class)->get($query);
     }
 
     /** POST /v1/webhook_endpoints [operationId: PostWebhookEndpoints] */
@@ -34,9 +34,9 @@ final class WebhookEndpoints extends \StripeSDK\StripeAPISDK
      *
      * <p>You can also delete webhook endpoints via the <a href="https://dashboard.stripe.com/account/webhooks">webhook endpoint management</a> page of the Stripe dashboard.</p>
      */
-    public static function deleteByWebhookEndpoint(string $webhook_endpoint, \StripeSDK\Bodies\Form\V1\WebhookEndpoints\ByWebhookEndpoint\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\WebhookEndpoint|\StripeSDK\DTOs\Error|null
+    public static function deleteByWebhookEndpoint(string $webhook_endpoint): \StripeSDK\DTOs\Deleted\WebhookEndpoint|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\WebhookEndpoints::class)->deleteByWebhookEndpoint($webhook_endpoint, $body);
+        return self::client()->resource(\StripeSDK\Resources\V1\WebhookEndpoints::class)->deleteByWebhookEndpoint($webhook_endpoint);
     }
 
     /** GET /v1/webhook_endpoints/{webhook_endpoint} [operationId: GetWebhookEndpointsWebhookEndpoint] */
@@ -45,9 +45,9 @@ final class WebhookEndpoints extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the webhook endpoint with the given ID.</p>
      */
-    public static function getByWebhookEndpoint(string $webhook_endpoint, \StripeSDK\Bodies\Form\V1\WebhookEndpoints\ByWebhookEndpoint\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\WebhookEndpoints\ByWebhookEndpoint\Get $query = null): \StripeSDK\DTOs\WebhookEndpoint|\StripeSDK\DTOs\Error|null
+    public static function getByWebhookEndpoint(string $webhook_endpoint, ?\StripeSDK\Params\Query\V1\WebhookEndpoints\ByWebhookEndpoint\Get $query = null): \StripeSDK\DTOs\WebhookEndpoint|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\WebhookEndpoints::class)->getByWebhookEndpoint($webhook_endpoint, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\WebhookEndpoints::class)->getByWebhookEndpoint($webhook_endpoint, $query);
     }
 
     /** POST /v1/webhook_endpoints/{webhook_endpoint} [operationId: PostWebhookEndpointsWebhookEndpoint] */

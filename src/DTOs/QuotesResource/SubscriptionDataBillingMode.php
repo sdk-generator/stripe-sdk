@@ -19,13 +19,13 @@ final class SubscriptionDataBillingMode extends \SDKGenerator\Runtime\DTO
     /**
      * Controls how prorations and invoices for subscriptions are calculated and orchestrated.
      */
-    public \StripeSDK\Enums\QuotesResource\SubscriptionDataBillingMode\TypeEnum $type;
+    public \StripeSDK\Enums\Type\DataBillingModeEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'flexible' => $value instanceof \stdClass ? $this->flexible = new \StripeSDK\DTOs\SubscriptionsResource\BillingModeFlexible($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\QuotesResource\SubscriptionDataBillingMode\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\DataBillingModeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

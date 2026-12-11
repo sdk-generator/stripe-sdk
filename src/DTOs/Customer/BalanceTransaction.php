@@ -24,15 +24,8 @@ final class BalanceTransaction extends \SDKGenerator\Runtime\DTO
         'ending_balance',
         'id',
         'livemode',
-        'object_',
+        'object',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -119,11 +112,11 @@ final class BalanceTransaction extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Customer\BalanceTransaction\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\CustomerBalanceTransactionEnum $object;
     /**
      * Transaction type: `adjustment`, `applied_to_invoice`, `credit_note`, `initial`, `invoice_overpaid`, `invoice_too_large`, `invoice_too_small`, `unspent_receiver_credit`, `unapplied_from_invoice`, `checkout_session_subscription_payment`, or `checkout_session_subscription_payment_canceled`. See the [Customer Balance page](https://docs.stripe.com/billing/customer/balance#types) to learn more about transaction types.
      */
-    public \StripeSDK\Enums\Customer\BalanceTransaction\TypeEnum $type;
+    public \StripeSDK\Enums\Type\CustomerBalanceTransactionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -136,8 +129,9 @@ final class BalanceTransaction extends \SDKGenerator\Runtime\DTO
             'ending_balance' => is_int($value) ? $this->ending_balance = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Customer\BalanceTransaction\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Customer\BalanceTransaction\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Customer\BalanceTransaction\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\CustomerBalanceTransactionEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\CustomerBalanceTransactionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

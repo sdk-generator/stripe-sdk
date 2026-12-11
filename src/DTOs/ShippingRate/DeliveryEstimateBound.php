@@ -17,7 +17,7 @@ final class DeliveryEstimateBound extends \SDKGenerator\Runtime\DTO
     /**
      * A unit of time.
      */
-    public \StripeSDK\Enums\ShippingRate\DeliveryEstimateBound\UnitEnum $unit;
+    public \StripeSDK\Enums\Unit\EstimateBoundEnum $unit;
     /**
      * Must be greater than 0.
      */
@@ -26,7 +26,7 @@ final class DeliveryEstimateBound extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'unit' => is_string($value) ? $this->unit = \StripeSDK\Enums\ShippingRate\DeliveryEstimateBound\UnitEnum::from($value) : parent::assignMember($name, $value),
+            'unit' => is_string($value) ? $this->unit = \StripeSDK\Enums\Unit\EstimateBoundEnum::from($value) : parent::assignMember($name, $value),
             'value' => is_int($value) ? $this->value = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -83,7 +83,7 @@ final class ByAccountCompanyDTO extends \SDKGenerator\Runtime\DTO
     }
     public bool $owners_provided;
     public \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Company\OwnershipDeclarationDTO $ownership_declaration;
-    public \StripeSDK\Enums\V1\Accounts\ByAccount\Post\Company\ExemptionReasonEnum $ownership_exemption_reason;
+    public \StripeSDK\Enums\OwnershipExemptionReason\AccountsCompanyEnum $ownership_exemption_reason;
     public string $phone {
         set {
             $this->assigning('phone', $value);
@@ -91,7 +91,7 @@ final class ByAccountCompanyDTO extends \SDKGenerator\Runtime\DTO
         }
     }
     public \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Company\PlaceBusinessDTO $principal_place_of_business;
-    public \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Company\RegistrationDateDTO $registration_date;
+    public \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Company\RegistrationDateDTO|\SDKGenerator\Runtime\Clear $registration_date;
     public string $registration_number {
         set {
             $this->assigning('registration_number', $value);
@@ -99,7 +99,7 @@ final class ByAccountCompanyDTO extends \SDKGenerator\Runtime\DTO
         }
     }
     public \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Company\RepresentativeDeclarationDTO $representative_declaration;
-    public \StripeSDK\Enums\V1\Accounts\ByAccount\Post\Company\CompanyStructureEnum $structure;
+    public \StripeSDK\Enums\Structure\AccountsCompanyEnum $structure;
     public string $tax_id {
         set {
             $this->assigning('tax_id', $value);
@@ -131,10 +131,10 @@ final class ByAccountCompanyDTO extends \SDKGenerator\Runtime\DTO
             'name_kana' => is_string($value) ? $this->name_kana = $value : parent::assignMember($name, $value),
             'name_kanji' => is_string($value) ? $this->name_kanji = $value : parent::assignMember($name, $value),
             'owners_provided' => is_bool($value) ? $this->owners_provided = $value : parent::assignMember($name, $value),
-            'ownership_exemption_reason' => is_string($value) ? $this->ownership_exemption_reason = \StripeSDK\Enums\V1\Accounts\ByAccount\Post\Company\ExemptionReasonEnum::from($value) : parent::assignMember($name, $value),
+            'ownership_exemption_reason' => is_string($value) ? $this->ownership_exemption_reason = \StripeSDK\Enums\OwnershipExemptionReason\AccountsCompanyEnum::from($value) : parent::assignMember($name, $value),
             'phone' => is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
             'registration_number' => is_string($value) ? $this->registration_number = $value : parent::assignMember($name, $value),
-            'structure' => is_string($value) ? $this->structure = \StripeSDK\Enums\V1\Accounts\ByAccount\Post\Company\CompanyStructureEnum::from($value) : parent::assignMember($name, $value),
+            'structure' => is_string($value) ? $this->structure = \StripeSDK\Enums\Structure\AccountsCompanyEnum::from($value) : parent::assignMember($name, $value),
             'tax_id' => is_string($value) ? $this->tax_id = $value : parent::assignMember($name, $value),
             'tax_id_registrar' => is_string($value) ? $this->tax_id_registrar = $value : parent::assignMember($name, $value),
             'vat_id' => is_string($value) ? $this->vat_id = $value : parent::assignMember($name, $value),

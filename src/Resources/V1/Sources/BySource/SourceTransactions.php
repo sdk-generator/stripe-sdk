@@ -21,9 +21,6 @@ final class SourceTransactions extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,16 +42,15 @@ final class SourceTransactions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
      * <p>List source transactions for a given source.</p>
      */
-    public function get(string $source, \StripeSDK\Bodies\Form\V1\Sources\BySource\SourceTransactions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Sources\BySource\SourceTransactions\Get $query = null): \StripeSDK\Responses\V1\Sources\BySource\SourceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $source, ?\StripeSDK\Params\Query\V1\Sources\BySource\SourceTransactions\Get $query = null): \StripeSDK\Responses\V1\Sources\BySource\SourceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Sources\BySource\SourceTransactions\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['source' => $source], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['source' => $source], query: $query);
         return $result;
     }
 
@@ -72,9 +68,6 @@ final class SourceTransactions extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -100,7 +93,6 @@ final class SourceTransactions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -108,10 +100,10 @@ final class SourceTransactions extends \StripeSDK\Client
      *
      * <p>Retrieve an existing source transaction object. Supply the unique source ID from a source creation request and the source transaction ID and Stripe will return the corresponding up-to-date source object information.</p>
      */
-    public function getBySourceTransaction(\StripeSDK\PathParams\V1\Sources\BySource\SourceTransactions\BySourceTransaction $identifier, \StripeSDK\Bodies\Form\V1\Sources\BySource\SourceTransactions\BySourceTransaction\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Sources\BySource\SourceTransactions\BySourceTransaction\Get $query = null): \StripeSDK\DTOs\Source\Transaction|\StripeSDK\DTOs\Error|null
+    public function getBySourceTransaction(\StripeSDK\PathParams\V1\Sources\BySource\SourceTransactions\BySourceTransaction $identifier, ?\StripeSDK\Params\Query\V1\Sources\BySource\SourceTransactions\BySourceTransaction\Get $query = null): \StripeSDK\DTOs\Source\Transaction|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Source\Transaction|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_SOURCE_TRANSACTION), path: $identifier, body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SOURCE_TRANSACTION), path: $identifier, query: $query);
         return $result;
     }
 }

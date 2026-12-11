@@ -17,13 +17,13 @@ final class PeriodStartDTO extends \SDKGenerator\Runtime\DTO
      * Format: unix-time
      */
     public int $timestamp;
-    public \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\AddInvoiceItemsItem\Period\Start\StartTypeEnum $type;
+    public \StripeSDK\Enums\Type\ItemsPeriodStartEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'timestamp' => is_int($value) ? $this->timestamp = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\AddInvoiceItemsItem\Period\Start\StartTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ItemsPeriodStartEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

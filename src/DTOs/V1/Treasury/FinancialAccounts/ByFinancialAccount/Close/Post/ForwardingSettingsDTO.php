@@ -28,14 +28,14 @@ final class ForwardingSettingsDTO extends \SDKGenerator\Runtime\DTO
             $this->payment_method = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Treasury\FinancialAccounts\ByFinancialAccount\Close\Post\ForwardingSettings\SettingsTypeEnum $type;
+    public \StripeSDK\Enums\Type\ForwardingSettingsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'financial_account' => is_string($value) ? $this->financial_account = $value : parent::assignMember($name, $value),
             'payment_method' => is_string($value) ? $this->payment_method = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Treasury\FinancialAccounts\ByFinancialAccount\Close\Post\ForwardingSettings\SettingsTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ForwardingSettingsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

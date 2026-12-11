@@ -4,19 +4,11 @@ declare(strict_types=1);
 
 namespace StripeSDK\PathParams\V1\ApplicationFees\ByFee\Refunds;
 
-final class ById extends \SDKGenerator\Runtime\DTO
+final class ById extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'fee',
         'id',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'fee' => 'fee',
-            'id' => 'id',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -39,5 +31,12 @@ final class ById extends \SDKGenerator\Runtime\DTO
             $this->assigning('id', $value);
             $this->id = $value;
         }
+    }
+
+    public function __construct(string $fee, string $id)
+    {
+        $this->fee = $fee;
+        $this->id = $id;
+        $this->validateLevel('request');
     }
 }

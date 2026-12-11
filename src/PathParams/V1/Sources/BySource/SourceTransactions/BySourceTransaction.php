@@ -4,19 +4,11 @@ declare(strict_types=1);
 
 namespace StripeSDK\PathParams\V1\Sources\BySource\SourceTransactions;
 
-final class BySourceTransaction extends \SDKGenerator\Runtime\DTO
+final class BySourceTransaction extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'source',
         'source_transaction',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'source' => 'source',
-            'source_transaction' => 'source_transaction',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -39,5 +31,12 @@ final class BySourceTransaction extends \SDKGenerator\Runtime\DTO
             $this->assigning('source_transaction', $value);
             $this->source_transaction = $value;
         }
+    }
+
+    public function __construct(string $source, string $source_transaction)
+    {
+        $this->source = $source;
+        $this->source_transaction = $source_transaction;
+        $this->validateLevel('request');
     }
 }

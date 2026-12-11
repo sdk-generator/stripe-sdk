@@ -21,14 +21,14 @@ final class FinalizeAmountFleetDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public \StripeSDK\DTOs\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\FinalizeAmount\Post\Fleet\PromptDataDTO $cardholder_prompt_data;
-    public \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\FinalizeAmount\Post\Fleet\PurchaseTypeEnum $purchase_type {
+    public \StripeSDK\Enums\PurchaseTypeEnum $purchase_type {
         set {
             $this->assigning('purchase_type', $value);
             $this->purchase_type = $value;
         }
     }
     public \StripeSDK\DTOs\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\FinalizeAmount\Post\Fleet\ReportedBreakdownDTO $reported_breakdown;
-    public \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\FinalizeAmount\Post\Fleet\ServiceTypeEnum $service_type {
+    public \StripeSDK\Enums\ServiceTypeEnum $service_type {
         set {
             $this->assigning('service_type', $value);
             $this->service_type = $value;
@@ -38,8 +38,8 @@ final class FinalizeAmountFleetDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'purchase_type' => is_string($value) ? $this->purchase_type = \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\FinalizeAmount\Post\Fleet\PurchaseTypeEnum::from($value) : parent::assignMember($name, $value),
-            'service_type' => is_string($value) ? $this->service_type = \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\FinalizeAmount\Post\Fleet\ServiceTypeEnum::from($value) : parent::assignMember($name, $value),
+            'purchase_type' => is_string($value) ? $this->purchase_type = \StripeSDK\Enums\PurchaseTypeEnum::from($value) : parent::assignMember($name, $value),
+            'service_type' => is_string($value) ? $this->service_type = \StripeSDK\Enums\ServiceTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

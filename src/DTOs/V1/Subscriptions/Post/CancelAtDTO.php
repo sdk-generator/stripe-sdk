@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Subscriptions\Post;
 
 final class CancelAtDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = ['int', \StripeSDK\Enums\CancelAtDTO4Variant2\DTO4Variant2Enum::class];
+    protected const array TYPES = ['int', \StripeSDK\Enums\CancelAtDTOVariant2Enum::class];
     protected const array SELECTOR = [
         [
             'json' => [

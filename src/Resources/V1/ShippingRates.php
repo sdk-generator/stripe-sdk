@@ -21,9 +21,6 @@ final class ShippingRates extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class ShippingRates extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class ShippingRates extends \StripeSDK\Client
      *
      * <p>Returns a list of your shipping rates.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\ShippingRates\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ShippingRates\Get $query = null): \StripeSDK\Responses\V1\ShippingRates\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\ShippingRates\Get $query = null): \StripeSDK\Responses\V1\ShippingRates\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\ShippingRates\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class ShippingRates extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class ShippingRates extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -143,7 +133,6 @@ final class ShippingRates extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -151,10 +140,10 @@ final class ShippingRates extends \StripeSDK\Client
      *
      * <p>Returns the shipping rate object with the given ID.</p>
      */
-    public function getByShippingRateToken(string $shipping_rate_token, \StripeSDK\Bodies\Form\V1\ShippingRates\ByShippingRateToken\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ShippingRates\ByShippingRateToken\Get $query = null): \StripeSDK\DTOs\ShippingRate|\StripeSDK\DTOs\Error|null
+    public function getByShippingRateToken(string $shipping_rate_token, ?\StripeSDK\Params\Query\V1\ShippingRates\ByShippingRateToken\Get $query = null): \StripeSDK\DTOs\ShippingRate|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ShippingRate|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_SHIPPING_RATE_TOKEN), path: ['shipping_rate_token' => $shipping_rate_token], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SHIPPING_RATE_TOKEN), path: ['shipping_rate_token' => $shipping_rate_token], query: $query);
         return $result;
     }
 
@@ -172,9 +161,6 @@ final class ShippingRates extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

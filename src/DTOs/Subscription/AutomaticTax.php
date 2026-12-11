@@ -16,7 +16,7 @@ final class AutomaticTax extends \SDKGenerator\Runtime\DTO
     /**
      * If Stripe disabled automatic tax, this enum describes why.
      */
-    public ?\StripeSDK\Enums\Subscription\AutomaticTax\DisabledReasonEnum $disabled_reason;
+    public ?\StripeSDK\Enums\DisabledReason\PhaseAutomaticTaxEnum $disabled_reason;
     /**
      * Whether Stripe automatically computes tax on this subscription.
      */
@@ -29,7 +29,7 @@ final class AutomaticTax extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'disabled_reason' => $value === null || is_string($value) ? $this->disabled_reason = $value === null ? null : \StripeSDK\Enums\Subscription\AutomaticTax\DisabledReasonEnum::from($value) : parent::assignMember($name, $value),
+            'disabled_reason' => $value === null || is_string($value) ? $this->disabled_reason = $value === null ? null : \StripeSDK\Enums\DisabledReason\PhaseAutomaticTaxEnum::from($value) : parent::assignMember($name, $value),
             'enabled' => is_bool($value) ? $this->enabled = $value : parent::assignMember($name, $value),
             'liability' => $value === null || $value instanceof \stdClass ? $this->liability = $value === null ? null : new \StripeSDK\DTOs\ConnectAccountReference($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

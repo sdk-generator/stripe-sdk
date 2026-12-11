@@ -61,11 +61,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The authentication `flow` of the source to create. `flow` is one of `redirect`, `receiver`, `code_verification`, `none`. It is generally inferred unless a type supports multiple flows.
      */
-    public \StripeSDK\Enums\V1\Sources\Post\SourcesFlowEnum $flow {
+    public \StripeSDK\Enums\FlowEnum $flow {
         set {
             $this->assigning('flow', $value);
             $this->flow = $value;
@@ -128,27 +128,10 @@ final class Post extends \SDKGenerator\Runtime\FormBody
             $this->type = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Sources\Post\SourcesUsageEnum $usage {
+    public \StripeSDK\Enums\UsageEnum $usage {
         set {
             $this->assigning('usage', $value);
             $this->usage = $value;
         }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'customer' => is_string($value) ? $this->customer = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'flow' => is_string($value) ? $this->flow = \StripeSDK\Enums\V1\Sources\Post\SourcesFlowEnum::from($value) : parent::assignMember($name, $value),
-            'original_source' => is_string($value) ? $this->original_source = $value : parent::assignMember($name, $value),
-            'statement_descriptor' => is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
-            'token' => is_string($value) ? $this->token = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = $value : parent::assignMember($name, $value),
-            'usage' => is_string($value) ? $this->usage = \StripeSDK\Enums\V1\Sources\Post\SourcesUsageEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
     }
 }

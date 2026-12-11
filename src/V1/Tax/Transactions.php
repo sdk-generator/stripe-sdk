@@ -12,8 +12,8 @@ final class Transactions extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a Tax <code>Transaction</code> object.</p>
      */
-    public static function getByTransaction(string $transaction, \StripeSDK\Bodies\Form\V1\Tax\Transactions\ByTransaction\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Transactions\ByTransaction\Get $query = null): \StripeSDK\DTOs\Tax\Transaction|\StripeSDK\DTOs\Error|null
+    public static function getByTransaction(string $transaction, ?\StripeSDK\Params\Query\V1\Tax\Transactions\ByTransaction\Get $query = null): \StripeSDK\DTOs\Tax\Transaction|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Transactions::class)->getByTransaction($transaction, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Transactions::class)->getByTransaction($transaction, $query);
     }
 }

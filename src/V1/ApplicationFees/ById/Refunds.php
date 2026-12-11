@@ -12,9 +12,9 @@ final class Refunds extends \StripeSDK\StripeAPISDK
      *
      * <p>You can see a list of the refunds belonging to a specific application fee. Note that the 10 most recent refunds are always available by default on the application fee object. If you need more than those 10, you can use this API method and the <code>limit</code> and <code>starting_after</code> parameters to page through additional refunds.</p>
      */
-    public static function get(string $id, \StripeSDK\Bodies\Form\V1\ApplicationFees\ById\Refunds\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ApplicationFees\ById\Refunds\Get $query = null): \StripeSDK\Responses\V1\ApplicationFees\ById\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $id, ?\StripeSDK\Params\Query\V1\ApplicationFees\ById\Refunds\Get $query = null): \StripeSDK\Responses\V1\ApplicationFees\ById\Refunds\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ApplicationFees\ById\Refunds::class)->get($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\ApplicationFees\ById\Refunds::class)->get($id, $query);
     }
 
     /** POST /v1/application_fees/{id}/refunds [operationId: PostApplicationFeesIdRefunds] */

@@ -18,7 +18,7 @@ final class BaseConfigClaim extends \SDKGenerator\Runtime\DTO
      * Whether the embedded component is enabled.
      */
     public bool $enabled;
-    public \StripeSDK\DTOs\ConnectEmbedded\BaseFeatures $features;
+    public \stdClass $features;
 
     protected function assignMember(string $name, mixed $value): void
     {

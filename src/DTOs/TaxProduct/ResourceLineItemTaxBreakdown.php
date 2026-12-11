@@ -25,7 +25,7 @@ final class ResourceLineItemTaxBreakdown extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates whether the jurisdiction was determined by the origin (merchant's address) or destination (customer's address).
      */
-    public \StripeSDK\Enums\TaxProduct\ResourceLineItemTaxBreakdown\SourcingEnum $sourcing;
+    public \StripeSDK\Enums\SourcingEnum $sourcing;
     /**
      * Details regarding the rate for this tax. This field will be `null` when the tax is not imposed, for example if the product is exempt from tax.
      */
@@ -33,7 +33,7 @@ final class ResourceLineItemTaxBreakdown extends \SDKGenerator\Runtime\DTO
     /**
      * The reasoning behind this tax, for example, if the product is tax exempt. The possible values for this field may be extended as new tax rules are supported.
      */
-    public \StripeSDK\Enums\TaxProduct\ResourceLineItemTaxBreakdown\TaxabilityReasonEnum $taxability_reason;
+    public \StripeSDK\Enums\TaxabilityReason\TaxAmountEnum $taxability_reason;
     /**
      * The amount on which tax is calculated, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).
      */
@@ -44,9 +44,9 @@ final class ResourceLineItemTaxBreakdown extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'jurisdiction' => $value instanceof \stdClass ? $this->jurisdiction = new \StripeSDK\DTOs\TaxProduct\ResourceJurisdiction($value) : parent::assignMember($name, $value),
-            'sourcing' => is_string($value) ? $this->sourcing = \StripeSDK\Enums\TaxProduct\ResourceLineItemTaxBreakdown\SourcingEnum::from($value) : parent::assignMember($name, $value),
+            'sourcing' => is_string($value) ? $this->sourcing = \StripeSDK\Enums\SourcingEnum::from($value) : parent::assignMember($name, $value),
             'tax_rate_details' => $value === null || $value instanceof \stdClass ? $this->tax_rate_details = $value === null ? null : new \StripeSDK\DTOs\TaxProduct\ResourceLineItemTaxRateDetails($value) : parent::assignMember($name, $value),
-            'taxability_reason' => is_string($value) ? $this->taxability_reason = \StripeSDK\Enums\TaxProduct\ResourceLineItemTaxBreakdown\TaxabilityReasonEnum::from($value) : parent::assignMember($name, $value),
+            'taxability_reason' => is_string($value) ? $this->taxability_reason = \StripeSDK\Enums\TaxabilityReason\TaxAmountEnum::from($value) : parent::assignMember($name, $value),
             'taxable_amount' => is_int($value) ? $this->taxable_amount = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -25,7 +25,7 @@ final class Cart extends \SDKGenerator\Runtime\DTO
     /**
      * List of line items in the cart.
      */
-    public \StripeSDK\Collections\TerminalReaderReaderResource\Cart\LineItemsCollection $line_items;
+    public \StripeSDK\Collections\TerminalReaderReaderResource\LineItemArray $line_items;
     /**
      * Tax amount for the entire cart. A positive integer in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
      */
@@ -39,7 +39,7 @@ final class Cart extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'line_items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->line_items = new \StripeSDK\Collections\TerminalReaderReaderResource\Cart\LineItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TerminalReaderReaderResource\LineItem::class)) : parent::assignMember($name, $value),
+            'line_items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->line_items = new \StripeSDK\Collections\TerminalReaderReaderResource\LineItemArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TerminalReaderReaderResource\LineItem::class)) : parent::assignMember($name, $value),
             'tax' => $value === null || is_int($value) ? $this->tax = $value : parent::assignMember($name, $value),
             'total' => is_int($value) ? $this->total = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

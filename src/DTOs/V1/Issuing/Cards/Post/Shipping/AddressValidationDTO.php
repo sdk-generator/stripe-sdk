@@ -13,12 +13,12 @@ final class AddressValidationDTO extends \SDKGenerator\Runtime\DTO
         'mode',
     ];
 
-    public \StripeSDK\Enums\V1\Issuing\Cards\Post\Shipping\AddressValidation\ValidationModeEnum $mode;
+    public \StripeSDK\Enums\Mode\AddressValidationEnum $mode;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'mode' => is_string($value) ? $this->mode = \StripeSDK\Enums\V1\Issuing\Cards\Post\Shipping\AddressValidation\ValidationModeEnum::from($value) : parent::assignMember($name, $value),
+            'mode' => is_string($value) ? $this->mode = \StripeSDK\Enums\Mode\AddressValidationEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -9,12 +9,12 @@ namespace StripeSDK\DTOs\V1\Accounts\Post\Controller;
  */
 final class StripeDashboardDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Accounts\Post\Controller\StripeDashboard\DashboardTypeEnum $type;
+    public \StripeSDK\Enums\Type\StripeDashboardEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Accounts\Post\Controller\StripeDashboard\DashboardTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\StripeDashboardEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

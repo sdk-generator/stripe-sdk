@@ -16,12 +16,12 @@ final class TopupResourceUsBankAccount extends \SDKGenerator\Runtime\DTO
     /**
      * The US bank transfer network used for this top-up. The default is `ach`.
      */
-    public \StripeSDK\Enums\TopupResourceUsBankAccount\NetworkEnum $network;
+    public \StripeSDK\Enums\Network\TransfersPaymentMethodDetailsUsBankAccountEnum $network;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\TopupResourceUsBankAccount\NetworkEnum::from($value) : parent::assignMember($name, $value),
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\TransfersPaymentMethodDetailsUsBankAccountEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

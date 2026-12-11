@@ -12,9 +12,9 @@ final class Installs extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of app installs. An app developer or embedding platform filtering by its own app sees the installs across the accounts that installed it; other callers see the installs on their own account. The key selects the environment: a live key lists live installs, a sandbox API key lists the installs on that sandbox, and the key of an app’s managed sandbox filtering by <code>app</code> lists that app’s installs across every sandbox. For existing accounts that still use legacy test mode, a test mode key lists legacy test mode installs.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Apps\Installs\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Apps\Installs\Get $query = null): \StripeSDK\Responses\V1\Apps\Installs\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Apps\Installs\Get $query = null): \StripeSDK\Responses\V1\Apps\Installs\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Installs::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Installs::class)->get($query);
     }
 
     /** POST /v1/apps/installs [operationId: PostAppsInstalls] */
@@ -34,9 +34,9 @@ final class Installs extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves an app install. The installing account, the app’s developer (with the keys of the account that owns the app or of the app’s managed sandbox), and the embedding platform that created the install can retrieve it.</p>
      */
-    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\Apps\Installs\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Apps\Installs\ById\Get $query = null): \StripeSDK\DTOs\Apps\Install|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, ?\StripeSDK\Params\Query\V1\Apps\Installs\ById\Get $query = null): \StripeSDK\DTOs\Apps\Install|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Installs::class)->getById($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Installs::class)->getById($id, $query);
     }
 
     /** POST /v1/apps/installs/{id} [operationId: PostAppsInstallsId] */

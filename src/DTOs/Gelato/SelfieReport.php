@@ -49,7 +49,7 @@ final class SelfieReport extends \SDKGenerator\Runtime\DTO
     /**
      * Status of this `selfie` check.
      */
-    public \StripeSDK\Enums\Gelato\SelfieReport\StatusEnum $status;
+    public \StripeSDK\Enums\Status\DocumentReportEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -57,7 +57,7 @@ final class SelfieReport extends \SDKGenerator\Runtime\DTO
             'document' => $value === null || is_string($value) ? $this->document = $value : parent::assignMember($name, $value),
             'error' => $value === null || $value instanceof \stdClass ? $this->error = $value === null ? null : new \StripeSDK\DTOs\Gelato\SelfieReportError($value) : parent::assignMember($name, $value),
             'selfie' => $value === null || is_string($value) ? $this->selfie = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Gelato\SelfieReport\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\DocumentReportEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

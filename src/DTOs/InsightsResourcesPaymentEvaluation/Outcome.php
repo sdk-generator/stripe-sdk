@@ -36,7 +36,7 @@ final class Outcome extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates the outcome of the payment evaluation.
      */
-    public \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\Outcome\TypeEnum $type;
+    public \StripeSDK\Enums\Type\EvaluationOutcomeEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -45,7 +45,7 @@ final class Outcome extends \SDKGenerator\Runtime\DTO
             'payment_intent_id' => is_string($value) ? $this->payment_intent_id = $value : parent::assignMember($name, $value),
             'rejected' => $value instanceof \stdClass ? $this->rejected = new \StripeSDK\DTOs\InsightsResourcesPaymentEvaluation\Rejected($value) : parent::assignMember($name, $value),
             'succeeded' => $value instanceof \stdClass ? $this->succeeded = new \StripeSDK\DTOs\InsightsResourcesPaymentEvaluation\Succeeded($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\Outcome\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\EvaluationOutcomeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

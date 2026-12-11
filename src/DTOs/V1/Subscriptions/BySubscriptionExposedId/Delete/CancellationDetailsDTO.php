@@ -12,13 +12,21 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Delete;
 final class CancellationDetailsDTO extends \SDKGenerator\Runtime\DTO
 {
     protected const array VALIDATION = [
+        'comment' => [
+            'maxLength' => 5000,
+        ],
         'feedback_option' => [
             'maxLength' => 5000,
         ],
     ];
 
-    public \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Delete\CancellationDetails\DetailsCommentDTO $comment;
-    public \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Delete\CancellationDetails\DetailsFeedbackEnum $feedback;
+    public string|\SDKGenerator\Runtime\Clear $comment {
+        set {
+            $this->assigning('comment', $value);
+            $this->comment = $value;
+        }
+    }
+    public \StripeSDK\Enums\Feedback\IdCancellationDetailsEnum $feedback;
     public string $feedback_option {
         set {
             $this->assigning('feedback_option', $value);
@@ -29,7 +37,8 @@ final class CancellationDetailsDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'feedback' => is_string($value) ? $this->feedback = \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Delete\CancellationDetails\DetailsFeedbackEnum::from($value) : parent::assignMember($name, $value),
+            'comment' => $value === '' ? $this->comment = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->comment = $value : parent::assignMember($name, $value)),
+            'feedback' => is_string($value) ? $this->feedback = \StripeSDK\Enums\Feedback\IdCancellationDetailsEnum::from($value) : parent::assignMember($name, $value),
             'feedback_option' => is_string($value) ? $this->feedback_option = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

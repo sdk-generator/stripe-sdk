@@ -18,7 +18,7 @@ final class SelfieReportError extends \SDKGenerator\Runtime\DTO
     /**
      * A short machine-readable string giving the reason for the verification failure.
      */
-    public ?\StripeSDK\Enums\Gelato\SelfieReportError\CodeEnum $code;
+    public ?\StripeSDK\Enums\Code\SelfieReportErrorEnum $code;
     /**
      * A human-readable message giving the reason for the failure. These messages can be shown to your users.
      */
@@ -32,7 +32,7 @@ final class SelfieReportError extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'code' => $value === null || is_string($value) ? $this->code = $value === null ? null : \StripeSDK\Enums\Gelato\SelfieReportError\CodeEnum::from($value) : parent::assignMember($name, $value),
+            'code' => $value === null || is_string($value) ? $this->code = $value === null ? null : \StripeSDK\Enums\Code\SelfieReportErrorEnum::from($value) : parent::assignMember($name, $value),
             'reason' => $value === null || is_string($value) ? $this->reason = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -4,27 +4,16 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post;
 
-final class AddressCollectionDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * shipping_address_collection_params
+ *
+ * Configuration for collecting the customer's shipping address.
+ */
+final class AddressCollectionDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\AddressCollectionDTOVariant1\CollectionDTOVariant1DTO::class, \StripeSDK\Enums\AddressCollectionDTOVariant2\CollectionDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'required' => [
-                'allowed_countries',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
+    public const array REQUIRED_FIELDS = [
+        'allowed_countries',
     ];
+
+    public \StripeSDK\Collections\AllowedCountriesEnumArray $allowed_countries;
 }

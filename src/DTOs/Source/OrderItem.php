@@ -9,13 +9,6 @@ namespace StripeSDK\DTOs\Source;
  */
 final class OrderItem extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'parent' => 'parent_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'parent_' => 'parent',
-    ];
-
     protected const array VALIDATION = [
         'currency' => [
             'maxLength' => 5000,
@@ -23,7 +16,7 @@ final class OrderItem extends \SDKGenerator\Runtime\DTO
         'description' => [
             'maxLength' => 5000,
         ],
-        'parent_' => [
+        'parent' => [
             'maxLength' => 5000,
         ],
         'type' => [
@@ -56,10 +49,10 @@ final class OrderItem extends \SDKGenerator\Runtime\DTO
     /**
      * The ID of the associated object for this line item. Expandable if not null (e.g., expandable to a SKU).
      */
-    public ?string $parent_ {
+    public ?string $parent {
         set {
-            $this->assigning('parent_', $value);
-            $this->parent_ = $value;
+            $this->assigning('parent', $value);
+            $this->parent = $value;
         }
     }
     /**
@@ -82,7 +75,7 @@ final class OrderItem extends \SDKGenerator\Runtime\DTO
             'amount' => $value === null || is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'currency' => $value === null || is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'parent' => $value === null || is_string($value) ? $this->parent_ = $value : parent::assignMember($name, $value),
+            'parent' => $value === null || is_string($value) ? $this->parent = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
             'type' => $value === null || is_string($value) ? $this->type = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

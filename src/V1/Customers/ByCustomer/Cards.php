@@ -16,9 +16,9 @@ final class Cards extends \StripeSDK\StripeAPISDK
      *
      * @deprecated
      */
-    public static function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Cards\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Cards\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $customer, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Cards\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Cards\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Cards::class)->get($customer, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Cards::class)->get($customer, $query);
     }
 
     /** POST /v1/customers/{customer}/cards [operationId: PostCustomersCustomerCards] */
@@ -55,9 +55,9 @@ final class Cards extends \StripeSDK\StripeAPISDK
      *
      * @deprecated
      */
-    public static function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Cards\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Cards\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Cards\ById\Get $query = null): \StripeSDK\DTOs\Card|\StripeSDK\DTOs\Error|null
+    public static function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Cards\ById $identifier, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Cards\ById\Get $query = null): \StripeSDK\DTOs\Card|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Cards::class)->getById($identifier, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Cards::class)->getById($identifier, $query);
     }
 
     /** POST /v1/customers/{customer}/cards/{id} [operationId: PostCustomersCustomerCardsId] */

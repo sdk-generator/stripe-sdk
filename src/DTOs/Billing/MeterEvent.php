@@ -16,16 +16,9 @@ final class MeterEvent extends \SDKGenerator\Runtime\DTO
         'event_name',
         'identifier',
         'livemode',
-        'object_',
+        'object',
         'payload',
         'timestamp',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -67,7 +60,7 @@ final class MeterEvent extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Billing\MeterEvent\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\MeterEventEnum $object;
     /**
      * The payload of the event. This contains the fields corresponding to a meter's `customer_mapping.event_payload_key` (default is `stripe_customer_id`) and `value_settings.event_payload_key` (default is `value`). Read more about the [payload](https://docs.stripe.com/billing/subscriptions/usage-based/meters/configure#meter-configuration-attributes).
      */
@@ -85,7 +78,8 @@ final class MeterEvent extends \SDKGenerator\Runtime\DTO
             'event_name' => is_string($value) ? $this->event_name = $value : parent::assignMember($name, $value),
             'identifier' => is_string($value) ? $this->identifier = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Billing\MeterEvent\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\MeterEventEnum::from($value) : parent::assignMember($name, $value),
+            'payload' => $value instanceof \stdClass ? $this->payload = new \StripeSDK\DTOs\Billing\MeterEvent\PayloadMap($value) : parent::assignMember($name, $value),
             'timestamp' => is_int($value) ? $this->timestamp = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

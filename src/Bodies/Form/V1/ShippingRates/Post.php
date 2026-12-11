@@ -39,7 +39,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Describes a fixed amount to charge for shipping. Must be present if type is `fixed_amount`.
      */
@@ -51,7 +51,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies whether the rate is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`.
      */
-    public \StripeSDK\Enums\V1\ShippingRates\Post\TaxBehaviorEnum $tax_behavior;
+    public \StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum $tax_behavior;
     /**
      * A [tax code](https://docs.stripe.com/tax/tax-categories) ID. The Shipping tax code is `txcd_92010001`.
      */
@@ -59,17 +59,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The type of calculation to use on the shipping rate.
      */
-    public \StripeSDK\Enums\V1\ShippingRates\Post\ShippingRatesTypeEnum $type;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'display_name' => is_string($value) ? $this->display_name = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\V1\ShippingRates\Post\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
-            'tax_code' => is_string($value) ? $this->tax_code = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\ShippingRates\Post\ShippingRatesTypeEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public \StripeSDK\Enums\Type\ShippingRateEnum $type;
 }

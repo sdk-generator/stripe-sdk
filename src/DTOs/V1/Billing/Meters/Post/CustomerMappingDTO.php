@@ -28,13 +28,13 @@ final class CustomerMappingDTO extends \SDKGenerator\Runtime\DTO
             $this->event_payload_key = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Billing\Meters\Post\CustomerMapping\MappingTypeEnum $type;
+    public \StripeSDK\Enums\Type\MappingSettingsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'event_payload_key' => is_string($value) ? $this->event_payload_key = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Billing\Meters\Post\CustomerMapping\MappingTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\MappingSettingsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

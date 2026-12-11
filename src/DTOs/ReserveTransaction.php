@@ -13,14 +13,7 @@ final class ReserveTransaction extends \SDKGenerator\Runtime\DTO
         'amount',
         'currency',
         'id',
-        'object_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
+        'object',
     ];
 
     protected const array VALIDATION = [
@@ -59,7 +52,7 @@ final class ReserveTransaction extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\ReserveTransaction\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ReserveTransactionEnum $object;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -68,7 +61,7 @@ final class ReserveTransaction extends \SDKGenerator\Runtime\DTO
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\ReserveTransaction\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ReserveTransactionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

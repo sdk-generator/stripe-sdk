@@ -15,8 +15,8 @@ final class PaymentsPayoutsDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\DTOs\V1\BalanceSettings\Post\Payments\Payouts\ByCurrencyDTO $automatic_transfer_rules_by_currency;
-    public \StripeSDK\DTOs\V1\BalanceSettings\Post\Payments\Payouts\AnyOfMinimumBalanceByCurrency\ByCurrencyDTO $minimum_balance_by_currency;
+    public \StripeSDK\DTOs\V1\BalanceSettings\Post\Payments\Payouts\ByCurrencyMap|\SDKGenerator\Runtime\Clear $automatic_transfer_rules_by_currency;
+    public \StripeSDK\DTOs\V1\BalanceSettings\Post\Payments\Payouts\MinimumBalanceByCurrencyMap\ByCurrencyMap|\SDKGenerator\Runtime\Clear $minimum_balance_by_currency;
     public \StripeSDK\DTOs\V1\BalanceSettings\Post\Payments\Payouts\PayoutsScheduleDTO $schedule;
     public string $statement_descriptor {
         set {
@@ -28,6 +28,8 @@ final class PaymentsPayoutsDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
+            'automatic_transfer_rules_by_currency' => $value === '' ? $this->automatic_transfer_rules_by_currency = \SDKGenerator\Runtime\Clear::Value : ($value instanceof \stdClass ? $this->automatic_transfer_rules_by_currency = new \StripeSDK\DTOs\V1\BalanceSettings\Post\Payments\Payouts\ByCurrencyMap($value) : parent::assignMember($name, $value)),
+            'minimum_balance_by_currency' => $value === '' ? $this->minimum_balance_by_currency = \SDKGenerator\Runtime\Clear::Value : ($value instanceof \stdClass ? $this->minimum_balance_by_currency = new \StripeSDK\DTOs\V1\BalanceSettings\Post\Payments\Payouts\MinimumBalanceByCurrencyMap\ByCurrencyMap($value) : parent::assignMember($name, $value)),
             'statement_descriptor' => is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

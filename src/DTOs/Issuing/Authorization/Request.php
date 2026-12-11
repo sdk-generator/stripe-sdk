@@ -89,7 +89,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
     /**
      * When an authorization is approved or declined by you or by Stripe, this field provides additional detail on the reason for the outcome.
      */
-    public \StripeSDK\Enums\Issuing\Authorization\Request\ReasonEnum $reason;
+    public \StripeSDK\Enums\Reason\AuthorizationRequestEnum $reason;
     /**
      * If the `request_history.reason` is `webhook_error` because the direct webhook response is invalid (for example, parsing errors or missing parameters), we surface a more detailed error message via this field.
      */
@@ -117,7 +117,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
             'merchant_amount' => is_int($value) ? $this->merchant_amount = $value : parent::assignMember($name, $value),
             'merchant_currency' => is_string($value) ? $this->merchant_currency = $value : parent::assignMember($name, $value),
             'network_risk_score' => $value === null || is_int($value) ? $this->network_risk_score = $value : parent::assignMember($name, $value),
-            'reason' => is_string($value) ? $this->reason = \StripeSDK\Enums\Issuing\Authorization\Request\ReasonEnum::from($value) : parent::assignMember($name, $value),
+            'reason' => is_string($value) ? $this->reason = \StripeSDK\Enums\Reason\AuthorizationRequestEnum::from($value) : parent::assignMember($name, $value),
             'reason_message' => $value === null || is_string($value) ? $this->reason_message = $value : parent::assignMember($name, $value),
             'requested_at' => $value === null || is_int($value) ? $this->requested_at = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

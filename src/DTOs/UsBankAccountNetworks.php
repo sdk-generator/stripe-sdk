@@ -31,7 +31,7 @@ final class UsBankAccountNetworks extends \SDKGenerator\Runtime\DTO
     /**
      * All supported networks.
      */
-    public \StripeSDK\Collections\UsBankAccountNetworks\SupportedCollection $supported;
+    public \StripeSDK\Collections\Network\PaymentsPaymentMethodDetailsUsBankAccountEnumArray $supported;
 
     protected function assignMember(string $name, mixed $value): void
     {

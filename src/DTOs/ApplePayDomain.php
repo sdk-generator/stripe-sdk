@@ -14,14 +14,7 @@ final class ApplePayDomain extends \SDKGenerator\Runtime\DTO
         'domain_name',
         'id',
         'livemode',
-        'object_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
+        'object',
     ];
 
     protected const array VALIDATION = [
@@ -60,7 +53,7 @@ final class ApplePayDomain extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\ApplePayDomain\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\PayDomainEnum $object;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -69,7 +62,7 @@ final class ApplePayDomain extends \SDKGenerator\Runtime\DTO
             'domain_name' => is_string($value) ? $this->domain_name = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\ApplePayDomain\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\PayDomainEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

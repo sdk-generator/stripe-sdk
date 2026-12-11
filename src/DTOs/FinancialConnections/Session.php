@@ -15,15 +15,8 @@ final class Session extends \SDKGenerator\Runtime\DTO
         'accounts',
         'id',
         'livemode',
-        'object_',
+        'object',
         'permissions',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -75,15 +68,15 @@ final class Session extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\FinancialConnections\Session\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ConnectionsSessionEnum $object;
     /**
      * Permissions requested for accounts collected during this session.
      */
-    public \StripeSDK\Collections\FinancialConnections\Session\PermissionsCollection $permissions;
+    public \StripeSDK\Collections\PermissionsEnumArray $permissions;
     /**
      * Data features requested to be retrieved upon account creation.
      */
-    public ?\StripeSDK\Collections\FinancialConnections\Session\PrefetchCollection $prefetch;
+    public ?\StripeSDK\Collections\PrefetchEnumArray $prefetch;
     /**
      * For webview integrations only. Upon completing OAuth login in the native browser, the user will be redirected to this URL to return to your app.
      */
@@ -105,7 +98,7 @@ final class Session extends \SDKGenerator\Runtime\DTO
             'limits' => $value instanceof \stdClass ? $this->limits = new \StripeSDK\DTOs\BankConnectionsResource\LinkAccountSessionLimits($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'manual_entry' => $value instanceof \stdClass ? $this->manual_entry = new \StripeSDK\DTOs\BankConnectionsResource\LinkAccountSessionManualEntry($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\FinancialConnections\Session\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ConnectionsSessionEnum::from($value) : parent::assignMember($name, $value),
             'return_url' => is_string($value) ? $this->return_url = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

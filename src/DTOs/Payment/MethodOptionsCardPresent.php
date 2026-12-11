@@ -12,7 +12,7 @@ final class MethodOptionsCardPresent extends \SDKGenerator\Runtime\DTO
     /**
      * Controls when the funds will be captured from the customer's account.
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsCardPresent\CaptureMethodEnum $capture_method;
+    public \StripeSDK\Enums\CaptureMethod\CardPresentEnum $capture_method;
     /**
      * Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
      */
@@ -26,7 +26,7 @@ final class MethodOptionsCardPresent extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\Payment\MethodOptionsCardPresent\CaptureMethodEnum::from($value) : parent::assignMember($name, $value),
+            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\CaptureMethod\CardPresentEnum::from($value) : parent::assignMember($name, $value),
             'request_extended_authorization' => $value === null || is_bool($value) ? $this->request_extended_authorization = $value : parent::assignMember($name, $value),
             'request_incremental_authorization_support' => $value === null || is_bool($value) ? $this->request_incremental_authorization_support = $value : parent::assignMember($name, $value),
             'routing' => $value instanceof \stdClass ? $this->routing = new \StripeSDK\DTOs\Payment\MethodOptionsCardPresentRouting($value) : parent::assignMember($name, $value),

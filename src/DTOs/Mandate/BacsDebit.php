@@ -42,7 +42,7 @@ final class BacsDebit extends \SDKGenerator\Runtime\DTO
     /**
      * The status of the mandate on the Bacs network. Can be one of `pending`, `revoked`, `refused`, or `accepted`.
      */
-    public \StripeSDK\Enums\Mandate\BacsDebit\NetworkStatusEnum $network_status;
+    public \StripeSDK\Enums\NetworkStatusEnum $network_status;
     /**
      * The unique reference identifying the mandate on the Bacs network.
      */
@@ -55,7 +55,7 @@ final class BacsDebit extends \SDKGenerator\Runtime\DTO
     /**
      * When the mandate is revoked on the Bacs network this field displays the reason for the revocation.
      */
-    public ?\StripeSDK\Enums\Mandate\BacsDebit\RevocationReasonEnum $revocation_reason;
+    public ?\StripeSDK\Enums\RevocationReasonEnum $revocation_reason;
     /**
      * The service user number for the account on this mandate.
      */
@@ -79,9 +79,9 @@ final class BacsDebit extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'display_name' => $value === null || is_string($value) ? $this->display_name = $value : parent::assignMember($name, $value),
-            'network_status' => is_string($value) ? $this->network_status = \StripeSDK\Enums\Mandate\BacsDebit\NetworkStatusEnum::from($value) : parent::assignMember($name, $value),
+            'network_status' => is_string($value) ? $this->network_status = \StripeSDK\Enums\NetworkStatusEnum::from($value) : parent::assignMember($name, $value),
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
-            'revocation_reason' => $value === null || is_string($value) ? $this->revocation_reason = $value === null ? null : \StripeSDK\Enums\Mandate\BacsDebit\RevocationReasonEnum::from($value) : parent::assignMember($name, $value),
+            'revocation_reason' => $value === null || is_string($value) ? $this->revocation_reason = $value === null ? null : \StripeSDK\Enums\RevocationReasonEnum::from($value) : parent::assignMember($name, $value),
             'service_user_number' => $value === null || is_string($value) ? $this->service_user_number = $value : parent::assignMember($name, $value),
             'url' => is_string($value) ? $this->url = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

@@ -20,13 +20,13 @@ final class CardApplePay extends \SDKGenerator\Runtime\DTO
     /**
      * Reason the card is ineligible for Apple Pay
      */
-    public ?\StripeSDK\Enums\Issuing\CardApplePay\IneligibleReasonEnum $ineligible_reason;
+    public ?\StripeSDK\Enums\IneligibleReasonEnum $ineligible_reason;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'eligible' => is_bool($value) ? $this->eligible = $value : parent::assignMember($name, $value),
-            'ineligible_reason' => $value === null || is_string($value) ? $this->ineligible_reason = $value === null ? null : \StripeSDK\Enums\Issuing\CardApplePay\IneligibleReasonEnum::from($value) : parent::assignMember($name, $value),
+            'ineligible_reason' => $value === null || is_string($value) ? $this->ineligible_reason = $value === null ? null : \StripeSDK\Enums\IneligibleReasonEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

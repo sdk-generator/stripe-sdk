@@ -6,17 +6,7 @@ namespace StripeSDK\Params\Query\V1\Issuing\PersonalizationDesigns;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'ending_before' => 'ending_before',
-            'expand' => 'expand',
-            'limit' => 'limit',
-            'lookup_keys' => 'lookup_keys',
-            'preferences' => 'preferences',
-            'starting_after' => 'starting_after',
-            'status' => 'status',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'nested',
@@ -39,9 +29,9 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->ending_before = $value;
         }
     }
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public ?int $limit;
-    public ?\StripeSDK\Collections\V1\Issuing\PersonalizationDesigns\Get\Query\LookupKeysCollection $lookup_keys;
+    public ?\StripeSDK\Collections\StringMaxLength200Array $lookup_keys;
     public ?\StripeSDK\DTOs\V1\Issuing\PersonalizationDesigns\Get\Query\QueryPreferencesDTO $preferences;
     public ?string $starting_after {
         set {
@@ -49,9 +39,9 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->starting_after = $value;
         }
     }
-    public ?\StripeSDK\Enums\V1\Issuing\PersonalizationDesigns\Get\Query\QueryStatusEnum $status;
+    public ?\StripeSDK\Enums\Status\PersonalizationDesignEnum $status;
 
-    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\V1\Issuing\PersonalizationDesigns\Get\Query\LookupKeysCollection|null|\SDKGenerator\Runtime\Omitted $lookup_keys = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Issuing\PersonalizationDesigns\Get\Query\QueryPreferencesDTO|null|\SDKGenerator\Runtime\Omitted $preferences = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\V1\Issuing\PersonalizationDesigns\Get\Query\QueryStatusEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength200Array|null|\SDKGenerator\Runtime\Omitted $lookup_keys = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Issuing\PersonalizationDesigns\Get\Query\QueryPreferencesDTO|null|\SDKGenerator\Runtime\Omitted $preferences = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\Status\PersonalizationDesignEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($ending_before !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->ending_before = $ending_before;

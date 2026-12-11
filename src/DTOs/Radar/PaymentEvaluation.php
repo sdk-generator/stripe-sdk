@@ -16,16 +16,9 @@ final class PaymentEvaluation extends \SDKGenerator\Runtime\DTO
         'events',
         'id',
         'livemode',
-        'object_',
+        'object',
         'recommended_action',
         'signals',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -44,7 +37,7 @@ final class PaymentEvaluation extends \SDKGenerator\Runtime\DTO
     /**
      * Event information associated with the payment evaluation, such as refunds, dispute, early fraud warnings, or user interventions.
      */
-    public \StripeSDK\Collections\Radar\PaymentEvaluation\EventsCollection $events;
+    public \StripeSDK\Collections\InsightsResourcesPaymentEvaluation\EventArray $events;
     /**
      * Unique identifier for the object.
      */
@@ -65,7 +58,7 @@ final class PaymentEvaluation extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Radar\PaymentEvaluation\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\PaymentEvaluationEnum $object;
     /**
      * Indicates the final outcome for the payment evaluation.
      */
@@ -74,7 +67,7 @@ final class PaymentEvaluation extends \SDKGenerator\Runtime\DTO
     /**
      * Recommended action based on the score of the `fraudulent_payment` signal. Possible values are `block`, `continue` and `request_three_d_secure`.
      */
-    public \StripeSDK\Enums\Radar\PaymentEvaluation\RecommendedActionEnum $recommended_action;
+    public \StripeSDK\Enums\RecommendedActionEnum $recommended_action;
     public \StripeSDK\DTOs\InsightsResourcesPaymentEvaluation\Signals $signals;
 
     protected function assignMember(string $name, mixed $value): void
@@ -83,13 +76,14 @@ final class PaymentEvaluation extends \SDKGenerator\Runtime\DTO
             'client_device_metadata_details' => $value instanceof \stdClass ? $this->client_device_metadata_details = new \StripeSDK\DTOs\InsightsResourcesPaymentEvaluation\ClientDeviceMetadata($value) : parent::assignMember($name, $value),
             'created_at' => is_int($value) ? $this->created_at = $value : parent::assignMember($name, $value),
             'customer_details' => $value instanceof \stdClass ? $this->customer_details = new \StripeSDK\DTOs\InsightsResourcesPaymentEvaluation\CustomerDetails($value) : parent::assignMember($name, $value),
-            'events' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->events = new \StripeSDK\Collections\Radar\PaymentEvaluation\EventsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\InsightsResourcesPaymentEvaluation\Event::class)) : parent::assignMember($name, $value),
+            'events' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->events = new \StripeSDK\Collections\InsightsResourcesPaymentEvaluation\EventArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\InsightsResourcesPaymentEvaluation\Event::class)) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Radar\PaymentEvaluation\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Radar\PaymentEvaluation\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\PaymentEvaluationEnum::from($value) : parent::assignMember($name, $value),
             'outcome' => $value === null || $value instanceof \stdClass ? $this->outcome = $value === null ? null : new \StripeSDK\DTOs\InsightsResourcesPaymentEvaluation\Outcome($value) : parent::assignMember($name, $value),
             'payment_details' => $value instanceof \stdClass ? $this->payment_details = new \StripeSDK\DTOs\InsightsResourcesPaymentEvaluation\PaymentDetails($value) : parent::assignMember($name, $value),
-            'recommended_action' => is_string($value) ? $this->recommended_action = \StripeSDK\Enums\Radar\PaymentEvaluation\RecommendedActionEnum::from($value) : parent::assignMember($name, $value),
+            'recommended_action' => is_string($value) ? $this->recommended_action = \StripeSDK\Enums\RecommendedActionEnum::from($value) : parent::assignMember($name, $value),
             'signals' => $value instanceof \stdClass ? $this->signals = new \StripeSDK\DTOs\InsightsResourcesPaymentEvaluation\Signals($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -12,8 +12,8 @@ final class Find extends \StripeSDK\StripeAPISDK
      *
      * <p>Finds a secret in the secret store by name and scope.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Apps\Secrets\Find\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Apps\Secrets\Find\Get $query = null): \StripeSDK\DTOs\Apps\Secret|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Apps\Secrets\Find\Get $query = null): \StripeSDK\DTOs\Apps\Secret|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Secrets\Find::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Apps\Secrets\Find::class)->get($query);
     }
 }

@@ -4,37 +4,20 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions;
 
-final class OptionsBancontactDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * payment_method_options_param
+ */
+final class OptionsBancontactDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\OptionsBancontactDTO5Variant1\DTO5Variant1DTO::class, \StripeSDK\Enums\OptionsBancontactDTO5Variant2\DTO5Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'enum' => [
-                'preferred_language' => [
-                    'de',
-                    'en',
-                    'fr',
-                    'nl',
-                ],
-                'setup_future_usage' => [
-                    '',
-                    'none',
-                    'off_session',
-                ],
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\Enums\PreferredLanguage\OptionsBancontactEnum $preferred_language;
+    public \StripeSDK\Enums\SetupFutureUsage\OptionsBlikEnum $setup_future_usage;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'preferred_language' => is_string($value) ? $this->preferred_language = \StripeSDK\Enums\PreferredLanguage\OptionsBancontactEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\OptionsBlikEnum::from($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

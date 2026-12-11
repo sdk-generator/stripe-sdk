@@ -28,16 +28,9 @@ final class Transfer extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'reversals',
         'reversed',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -114,7 +107,7 @@ final class Transfer extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Transfer\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\TransferEnum $object;
     /**
      * A list of reversals that have been applied to the transfer.
      */
@@ -156,7 +149,8 @@ final class Transfer extends \SDKGenerator\Runtime\DTO
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Transfer\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Transfer\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\TransferEnum::from($value) : parent::assignMember($name, $value),
             'reversed' => is_bool($value) ? $this->reversed = $value : parent::assignMember($name, $value),
             'source_type' => is_string($value) ? $this->source_type = $value : parent::assignMember($name, $value),
             'transfer_group' => $value === null || is_string($value) ? $this->transfer_group = $value : parent::assignMember($name, $value),

@@ -16,15 +16,8 @@ final class SigmaApiQuery extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'name',
-        'object_',
+        'object',
         'sql',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -68,7 +61,7 @@ final class SigmaApiQuery extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Sigma\SigmaApiQuery\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ApiQueryEnum $object;
     /**
      * The sql statement for the query.
      */
@@ -86,7 +79,7 @@ final class SigmaApiQuery extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Sigma\SigmaApiQuery\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ApiQueryEnum::from($value) : parent::assignMember($name, $value),
             'sql' => is_string($value) ? $this->sql = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

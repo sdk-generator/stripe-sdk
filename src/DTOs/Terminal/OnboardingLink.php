@@ -14,15 +14,8 @@ final class OnboardingLink extends \SDKGenerator\Runtime\DTO
     public const array REQUIRED_FIELDS = [
         'link_options',
         'link_type',
-        'object_',
+        'object',
         'redirect_url',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -38,8 +31,8 @@ final class OnboardingLink extends \SDKGenerator\Runtime\DTO
     /**
      * The type of link being generated.
      */
-    public \StripeSDK\Enums\Terminal\OnboardingLink\LinkTypeEnum $link_type;
-    public \StripeSDK\Enums\Terminal\OnboardingLink\ObjectEnum $object_;
+    public \StripeSDK\Enums\LinkTypeEnum $link_type;
+    public \StripeSDK\Enums\Object\OnboardingLinkEnum $object;
     /**
      * Stripe account ID to generate the link for.
      */
@@ -63,8 +56,8 @@ final class OnboardingLink extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'link_options' => $value instanceof \stdClass ? $this->link_options = new \StripeSDK\DTOs\TerminalOnboardingLinkLinkOptions($value) : parent::assignMember($name, $value),
-            'link_type' => is_string($value) ? $this->link_type = \StripeSDK\Enums\Terminal\OnboardingLink\LinkTypeEnum::from($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Terminal\OnboardingLink\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'link_type' => is_string($value) ? $this->link_type = \StripeSDK\Enums\LinkTypeEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\OnboardingLinkEnum::from($value) : parent::assignMember($name, $value),
             'on_behalf_of' => $value === null || is_string($value) ? $this->on_behalf_of = $value : parent::assignMember($name, $value),
             'redirect_url' => is_string($value) ? $this->redirect_url = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

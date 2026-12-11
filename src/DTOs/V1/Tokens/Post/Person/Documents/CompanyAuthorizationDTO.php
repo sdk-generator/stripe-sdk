@@ -9,5 +9,5 @@ namespace StripeSDK\DTOs\V1\Tokens\Post\Person\Documents;
  */
 final class CompanyAuthorizationDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Collections\V1\Tokens\Post\Person\Documents\CompanyAuthorization\AuthorizationFilesCollection $files;
+    public \StripeSDK\Collections\V1\Tokens\Post\Person\Documents\CompanyAuthorization\AuthorizationFilesArray $files;
 }

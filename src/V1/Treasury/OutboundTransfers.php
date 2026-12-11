@@ -12,9 +12,9 @@ final class OutboundTransfers extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of OutboundTransfers sent from the specified FinancialAccount.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Treasury\OutboundTransfers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\OutboundTransfers\Get $query = null): \StripeSDK\Responses\V1\Treasury\OutboundTransfers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Treasury\OutboundTransfers\Get $query = null): \StripeSDK\Responses\V1\Treasury\OutboundTransfers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\OutboundTransfers::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\OutboundTransfers::class)->get($query);
     }
 
     /** POST /v1/treasury/outbound_transfers [operationId: PostTreasuryOutboundTransfers] */
@@ -34,8 +34,8 @@ final class OutboundTransfers extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundTransfer creation request or OutboundTransfer list.</p>
      */
-    public static function getByOutboundTransfer(string $outbound_transfer, \StripeSDK\Bodies\Form\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Get $query = null): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
+    public static function getByOutboundTransfer(string $outbound_transfer, ?\StripeSDK\Params\Query\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Get $query = null): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\OutboundTransfers::class)->getByOutboundTransfer($outbound_transfer, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\OutboundTransfers::class)->getByOutboundTransfer($outbound_transfer, $query);
     }
 }

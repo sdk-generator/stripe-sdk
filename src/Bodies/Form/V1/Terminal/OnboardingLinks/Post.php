@@ -25,7 +25,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Specific fields needed to generate the desired link type.
      */
@@ -33,7 +33,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The type of link being generated.
      */
-    public \StripeSDK\Enums\V1\Terminal\OnboardingLinks\Post\LinkTypeEnum $link_type;
+    public \StripeSDK\Enums\LinkTypeEnum $link_type;
     /**
      * Stripe account ID to generate the link for.
      */
@@ -42,15 +42,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
             $this->assigning('on_behalf_of', $value);
             $this->on_behalf_of = $value;
         }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'link_type' => is_string($value) ? $this->link_type = \StripeSDK\Enums\V1\Terminal\OnboardingLinks\Post\LinkTypeEnum::from($value) : parent::assignMember($name, $value),
-            'on_behalf_of' => is_string($value) ? $this->on_behalf_of = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
     }
 }

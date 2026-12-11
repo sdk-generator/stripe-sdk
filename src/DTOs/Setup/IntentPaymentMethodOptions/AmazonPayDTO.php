@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Setup\IntentPaymentMethodOptions;
 
 final class AmazonPayDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\DTOs\Setup\IntentPaymentMethodOptionsAmazonPay::class, \StripeSDK\DTOs\Setup\IntentTypeSpecificPaymentMethodOptionsClient::class];
+    protected const array TYPES = [\stdClass::class, \StripeSDK\DTOs\Setup\IntentTypeSpecificPaymentMethodOptionsClient::class];
     protected const array SELECTOR = [
         [
             'json' => [

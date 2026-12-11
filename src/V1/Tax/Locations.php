@@ -16,9 +16,9 @@ final class Locations extends \StripeSDK\StripeAPISDK
      *
      * <p>You can paginate through the list by using the <code>limit</code> parameter to control the number of results returned in each request.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Tax\Locations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Locations\Get $query = null): \StripeSDK\Responses\V1\Tax\Locations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Tax\Locations\Get $query = null): \StripeSDK\Responses\V1\Tax\Locations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Locations::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Locations::class)->get($query);
     }
 
     /** POST /v1/tax/locations [operationId: PostTaxLocations] */
@@ -38,8 +38,8 @@ final class Locations extends \StripeSDK\StripeAPISDK
      *
      * <p>Fetch the details of a specific tax location using its unique identifier. Use a tax location to calculate taxes based on the location of the end product, such as a performance, instead of the customer address. For more details, check the <a href="https://docs.stripe.com/tax/tax-for-tickets/integration-guide">integration guide</a>.</p>
      */
-    public static function getByLocation(string $location, \StripeSDK\Bodies\Form\V1\Tax\Locations\ByLocation\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Locations\ByLocation\Get $query = null): \StripeSDK\DTOs\Tax\Location|\StripeSDK\DTOs\Error|null
+    public static function getByLocation(string $location, ?\StripeSDK\Params\Query\V1\Tax\Locations\ByLocation\Get $query = null): \StripeSDK\DTOs\Tax\Location|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Locations::class)->getByLocation($location, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Locations::class)->getByLocation($location, $query);
     }
 }

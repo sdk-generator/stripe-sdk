@@ -4,46 +4,32 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PaymentSettings\PaymentMethodOptions;
 
-final class OptionsCardDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * subscription_payment_method_options_param
+ */
+final class OptionsCardDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\OptionsCardDTO9Variant1\DTO9Variant1DTO::class, \StripeSDK\Enums\OptionsCardDTO9Variant2\DTO9Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'enum' => [
-                'network' => [
-                    'amex',
-                    'cartes_bancaires',
-                    'diners',
-                    'discover',
-                    'eftpos_au',
-                    'girocard',
-                    'interac',
-                    'jcb',
-                    'link',
-                    'mastercard',
-                    'unionpay',
-                    'unknown',
-                    'visa',
-                ],
-                'request_three_d_secure' => [
-                    'any',
-                    'automatic',
-                    'challenge',
-                ],
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
+    protected const array VALIDATION = [
+        'network' => [
+            'maxLength' => 5000,
         ],
     ];
+
+    public \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PaymentSettings\PaymentMethodOptions\Card\MandateOptionsDTO $mandate_options;
+    public \StripeSDK\Enums\Network\OptionsCardEnum $network {
+        set {
+            $this->assigning('network', $value);
+            $this->network = $value;
+        }
+    }
+    public \StripeSDK\Enums\RequestThreeDSecureEnum $request_three_d_secure;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\OptionsCardEnum::from($value) : parent::assignMember($name, $value),
+            'request_three_d_secure' => is_string($value) ? $this->request_three_d_secure = \StripeSDK\Enums\RequestThreeDSecureEnum::from($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

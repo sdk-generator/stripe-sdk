@@ -43,19 +43,19 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The coupons, promotion codes & existing discounts which apply to the invoice item or invoice line item. Item discounts are applied before invoice discounts. Pass an empty string to remove previously-defined discounts.
      */
-    public \StripeSDK\DTOs\V1\Invoiceitems\ByInvoiceitem\Post\ByInvoiceitemDiscountsDTO $discounts;
+    public \StripeSDK\Collections\V1\Invoiceitems\ByInvoiceitem\Post\ByInvoiceitemDiscountsArray|\SDKGenerator\Runtime\Clear $discounts;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Pass an empty string to remove previously-defined invoicing rules. Setting invoicing rules is not supported.
      */
-    public \StripeSDK\Enums\V1\Invoiceitems\ByInvoiceitem\Post\InvoicingRulesEnum $invoicing_rules;
+    public \StripeSDK\Enums\AuthorizationFilesDTOVariant2Enum $invoicing_rules;
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\Invoiceitems\ByInvoiceitem\Post\ByInvoiceitemMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Invoiceitems\ByInvoiceitem\Post\ByInvoiceitemMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * The period associated with this invoice item. When set to different values, the period will be rendered on the invoice. If you have [Stripe Revenue Recognition](https://docs.stripe.com/revenue-recognition) enabled, the period will be used to recognize and defer revenue. See the [Revenue Recognition documentation](https://docs.stripe.com/revenue-recognition/methodology/subscriptions-and-invoicing) for details.
      */
@@ -80,34 +80,18 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
      */
-    public \StripeSDK\Enums\V1\Invoiceitems\ByInvoiceitem\Post\TaxBehaviorEnum $tax_behavior;
+    public \StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum $tax_behavior;
     /**
      * A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
      */
-    public \StripeSDK\DTOs\V1\Invoiceitems\ByInvoiceitem\Post\TaxCodeDTO $tax_code;
+    public string|\SDKGenerator\Runtime\Clear $tax_code;
     /**
      * The tax rates which apply to the invoice item. When set, the `default_tax_rates` on the invoice do not apply to this invoice item. Pass an empty string to remove previously-defined tax rates.
      */
-    public \StripeSDK\DTOs\V1\Invoiceitems\ByInvoiceitem\Post\TaxRatesDTO $tax_rates;
+    public \StripeSDK\Collections\StringMaxLength5000Array|\SDKGenerator\Runtime\Clear $tax_rates;
     /**
      * The decimal unit amount in cents (or local equivalent) of the charge to be applied to the upcoming invoice. This `unit_amount_decimal` will be multiplied by the quantity to get the full amount. Passing in a negative `unit_amount_decimal` will reduce the `amount_due` on the invoice. Accepts at most 12 decimal places.
      * Format: decimal
      */
     public string $unit_amount_decimal;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'discountable' => is_bool($value) ? $this->discountable = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'invoicing_rules' => is_string($value) ? $this->invoicing_rules = \StripeSDK\Enums\V1\Invoiceitems\ByInvoiceitem\Post\InvoicingRulesEnum::from($value) : parent::assignMember($name, $value),
-            'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
-            'quantity_decimal' => is_string($value) ? $this->quantity_decimal = $value : parent::assignMember($name, $value),
-            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\V1\Invoiceitems\ByInvoiceitem\Post\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
-            'unit_amount_decimal' => is_string($value) ? $this->unit_amount_decimal = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

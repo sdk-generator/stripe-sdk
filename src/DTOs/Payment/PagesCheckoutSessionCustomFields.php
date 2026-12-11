@@ -42,7 +42,7 @@ final class PagesCheckoutSessionCustomFields extends \SDKGenerator\Runtime\DTO
     /**
      * The type of the field.
      */
-    public \StripeSDK\Enums\Payment\PagesCheckoutSessionCustomFields\TypeEnum $type;
+    public \StripeSDK\Enums\Type\CustomFieldsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -53,7 +53,7 @@ final class PagesCheckoutSessionCustomFields extends \SDKGenerator\Runtime\DTO
             'numeric' => $value instanceof \stdClass ? $this->numeric = new \StripeSDK\DTOs\Payment\PagesCheckoutSessionCustomFieldsNumeric($value) : parent::assignMember($name, $value),
             'optional' => is_bool($value) ? $this->optional = $value : parent::assignMember($name, $value),
             'text' => $value instanceof \stdClass ? $this->text = new \StripeSDK\DTOs\Payment\PagesCheckoutSessionCustomFieldsText($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Payment\PagesCheckoutSessionCustomFields\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\CustomFieldsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

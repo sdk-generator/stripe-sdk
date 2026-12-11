@@ -16,20 +16,20 @@ final class OptionsCardDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\MandateOptionsDTO $mandate_options;
-    public \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\CardNetworkEnum $network {
+    public \StripeSDK\Enums\Network\OptionsCardEnum $network {
         set {
             $this->assigning('network', $value);
             $this->network = $value;
         }
     }
-    public \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\DSecureEnum $request_three_d_secure;
+    public \StripeSDK\Enums\RequestThreeDSecureEnum $request_three_d_secure;
     public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\DSecureDTO $three_d_secure;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\CardNetworkEnum::from($value) : parent::assignMember($name, $value),
-            'request_three_d_secure' => is_string($value) ? $this->request_three_d_secure = \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\DSecureEnum::from($value) : parent::assignMember($name, $value),
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\OptionsCardEnum::from($value) : parent::assignMember($name, $value),
+            'request_three_d_secure' => is_string($value) ? $this->request_three_d_secure = \StripeSDK\Enums\RequestThreeDSecureEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

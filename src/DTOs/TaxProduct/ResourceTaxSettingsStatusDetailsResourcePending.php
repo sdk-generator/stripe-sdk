@@ -12,12 +12,12 @@ final class ResourceTaxSettingsStatusDetailsResourcePending extends \SDKGenerato
     /**
      * The list of missing fields that are required to perform calculations. It includes the entry `head_office` when the status is `pending`. It is recommended to set the optional values even if they aren't listed as required for calculating taxes. Calculations can fail if missing fields aren't explicitly provided on every call.
      */
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $missing_fields;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $missing_fields;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'missing_fields' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item))) ? $this->missing_fields = $value === null ? null : new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'missing_fields' => $value === null ? $this->missing_fields = null : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->missing_fields = $list : parent::assignMember($name, $value)),
             default => parent::assignMember($name, $value),
         };
     }

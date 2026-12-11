@@ -16,18 +16,11 @@ final class CalculationLineItem extends \SDKGenerator\Runtime\DTO
         'amount_tax',
         'id',
         'livemode',
-        'object_',
+        'object',
         'quantity',
         'reference',
         'tax_behavior',
         'tax_code',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -76,7 +69,7 @@ final class CalculationLineItem extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Tax\CalculationLineItem\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\CalculationLineItemEnum $object;
     /**
      * Indicates the line item represents a performance where the venue location might determine the tax, not the customer address. Leave empty if the tax code doesn't require a tax location. If you provide this value for tax codes with an `optional` location requirement, it overrides the customer address.
      */
@@ -111,11 +104,11 @@ final class CalculationLineItem extends \SDKGenerator\Runtime\DTO
     /**
      * Specifies whether the `amount` includes taxes. If `tax_behavior=inclusive`, then the amount includes taxes.
      */
-    public \StripeSDK\Enums\Tax\CalculationLineItem\TaxBehaviorEnum $tax_behavior;
+    public \StripeSDK\Enums\TaxBehavior\TaxesTaxEnum $tax_behavior;
     /**
      * Detailed account of taxes relevant to this line item.
      */
-    public ?\StripeSDK\Collections\Tax\CalculationLineItem\TaxBreakdownCollection $tax_breakdown;
+    public ?\StripeSDK\Collections\TaxProduct\ResourceLineItemTaxBreakdownArray $tax_breakdown;
     /**
      * The [tax code](https://docs.stripe.com/tax/tax-categories) ID used for this resource.
      */
@@ -133,13 +126,14 @@ final class CalculationLineItem extends \SDKGenerator\Runtime\DTO
             'amount_tax' => is_int($value) ? $this->amount_tax = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Tax\CalculationLineItem\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Tax\CalculationLineItem\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\CalculationLineItemEnum::from($value) : parent::assignMember($name, $value),
             'performance_location' => $value === null || is_string($value) ? $this->performance_location = $value : parent::assignMember($name, $value),
             'product' => $value === null || is_string($value) ? $this->product = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
-            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\Tax\CalculationLineItem\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
-            'tax_breakdown' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->tax_breakdown = $value === null ? null : new \StripeSDK\Collections\Tax\CalculationLineItem\TaxBreakdownCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxProduct\ResourceLineItemTaxBreakdown::class)) : parent::assignMember($name, $value),
+            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\TaxBehavior\TaxesTaxEnum::from($value) : parent::assignMember($name, $value),
+            'tax_breakdown' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->tax_breakdown = $value === null ? null : new \StripeSDK\Collections\TaxProduct\ResourceLineItemTaxBreakdownArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxProduct\ResourceLineItemTaxBreakdown::class)) : parent::assignMember($name, $value),
             'tax_code' => is_string($value) ? $this->tax_code = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

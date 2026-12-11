@@ -4,19 +4,11 @@ declare(strict_types=1);
 
 namespace StripeSDK\PathParams\V1\Customers\ByCustomer\BankAccounts\ById;
 
-final class Verify extends \SDKGenerator\Runtime\DTO
+final class Verify extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'customer',
         'id',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'customer' => 'customer',
-            'id' => 'id',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -39,5 +31,12 @@ final class Verify extends \SDKGenerator\Runtime\DTO
             $this->assigning('id', $value);
             $this->id = $value;
         }
+    }
+
+    public function __construct(string $customer, string $id)
+    {
+        $this->customer = $customer;
+        $this->id = $id;
+        $this->validateLevel('request');
     }
 }

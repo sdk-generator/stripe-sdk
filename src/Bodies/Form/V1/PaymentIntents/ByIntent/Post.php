@@ -49,7 +49,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The list of payment method types allowed for use with this payment. Stripe automatically returns compatible payment methods from this list in the `payment_method_types` field of the response, based on the other PaymentIntent parameters, such as `currency`, `amount`, and `customer`.
      */
-    public \StripeSDK\Collections\V1\PaymentIntents\ByIntent\Post\MethodTypesCollection $allowed_payment_method_types;
+    public \StripeSDK\Collections\AllowedPaymentMethodTypes\PaymentIntentEnumArray $allowed_payment_method_types;
     /**
      * Amount intended to be collected by this PaymentIntent. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency). The minimum amount is $0.50 US or [equivalent in charge currency](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts). The amount value supports up to eight digits (e.g., a value of 99999999 for a USD charge of $999,999.99).
      */
@@ -57,15 +57,15 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Provides industry-specific information about the amount.
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\AmountDetailsDTO $amount_details;
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\AmountDetailsDTO|\SDKGenerator\Runtime\Clear $amount_details;
     /**
      * The amount of the application fee (if any) that will be requested to be applied to the payment and transferred to the application owner's Stripe account. The amount of the application fee collected will be capped at the total amount captured. For more information, see the PaymentIntents [use case for connected accounts](https://docs.stripe.com/payments/connected-accounts).
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\FeeAmountDTO $application_fee_amount;
+    public int|\SDKGenerator\Runtime\Clear $application_fee_amount;
     /**
      * Controls when the funds will be captured from the customer's account.
      */
-    public \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Post\CaptureMethodEnum $capture_method;
+    public \StripeSDK\Enums\CaptureMethod\PaymentIntentEnum $capture_method;
     /**
      * Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
      * Format: currency
@@ -109,11 +109,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The list of payment method types to exclude from use with this payment.
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\MethodTypesDTO $excluded_payment_method_types;
+    public \StripeSDK\Collections\ExcludedPaymentMethodTypesEnumArray|\SDKGenerator\Runtime\Clear $excluded_payment_method_types;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Automations to be run during the PaymentIntent lifecycle
      */
@@ -121,11 +121,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\ByIntentMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\ByIntentMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * Provides industry-specific information about the charge.
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentDetailsDTO $payment_details;
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentDetailsDTO|\SDKGenerator\Runtime\Clear $payment_details;
     /**
      * ID of the payment method (a PaymentMethod, Card, or [compatible Source](https://docs.stripe.com/payments/payment-methods/transitioning#compatibility) object) to attach to this PaymentIntent. To unset this field to null, pass in an empty string.
      */
@@ -157,7 +157,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Email address that the receipt for the resulting payment will be sent to. If `receipt_email` is specified for a payment in live mode, a receipt will be sent regardless of your [email settings](https://dashboard.stripe.com/account/emails).
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\ReceiptEmailDTO $receipt_email;
+    public string|\SDKGenerator\Runtime\Clear $receipt_email;
     /**
      * Indicates that you intend to make future payments with this PaymentIntent's payment method.
      *
@@ -169,11 +169,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      *
      * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
      */
-    public \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Post\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\ByIntentEnum $setup_future_usage;
     /**
      * Shipping information for this PaymentIntent.
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\ByIntentShippingDTO $shipping;
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\ByIntentShippingDTO|\SDKGenerator\Runtime\Clear $shipping;
     /**
      * Text that appears on the customer's statement as the statement descriptor for a non-card charge. This value overrides the account's default statement descriptor. For information about requirements, including the 22-character limit, see [the Statement Descriptor docs](https://docs.stripe.com/get-started/account/statement-descriptors).
      *
@@ -202,24 +202,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * A string that identifies the resulting payment as part of a group. You can only provide `transfer_group` if it hasn't been set. Learn more about the [use case for connected accounts](https://docs.stripe.com/payments/connected-accounts).
      */
     public string $transfer_group;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Post\CaptureMethodEnum::from($value) : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'customer' => is_string($value) ? $this->customer = $value : parent::assignMember($name, $value),
-            'customer_account' => is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
-            'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'payment_method' => is_string($value) ? $this->payment_method = $value : parent::assignMember($name, $value),
-            'payment_method_configuration' => is_string($value) ? $this->payment_method_configuration = $value : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Post\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
-            'statement_descriptor' => is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
-            'statement_descriptor_suffix' => is_string($value) ? $this->statement_descriptor_suffix = $value : parent::assignMember($name, $value),
-            'transfer_group' => is_string($value) ? $this->transfer_group = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

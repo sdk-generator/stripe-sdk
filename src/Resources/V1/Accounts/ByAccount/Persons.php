@@ -21,9 +21,6 @@ final class Persons extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class Persons extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -53,10 +49,10 @@ final class Persons extends \StripeSDK\Client
      *
      * <p>Returns a list of people associated with the account’s legal entity. The people are returned sorted by creation date, with the most recent people appearing first.</p>
      */
-    public function get(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Persons\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\Persons\Get $query = null): \StripeSDK\Responses\V1\Accounts\ByAccount\Persons\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $account, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\Persons\Get $query = null): \StripeSDK\Responses\V1\Accounts\ByAccount\Persons\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Accounts\ByAccount\Persons\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['account' => $account], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['account' => $account], query: $query);
         return $result;
     }
 
@@ -74,9 +70,6 @@ final class Persons extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -129,9 +122,6 @@ final class Persons extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -156,7 +146,6 @@ final class Persons extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -164,10 +153,10 @@ final class Persons extends \StripeSDK\Client
      *
      * <p>Deletes an existing person’s relationship to the account’s legal entity. Any person with a relationship for an account can be deleted through the API, except if the person is the <code>representative</code>. If your integration is using the <code>executive</code> parameter, you cannot delete the only verified <code>executive</code> on file.</p>
      */
-    public function deleteByPerson(\StripeSDK\PathParams\V1\Accounts\ByAccount\Persons\ByPerson $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Persons\ByPerson\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Person|\StripeSDK\DTOs\Error|null
+    public function deleteByPerson(\StripeSDK\PathParams\V1\Accounts\ByAccount\Persons\ByPerson $identifier): \StripeSDK\DTOs\Deleted\Person|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\Person|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE_BY_PERSON), path: $identifier, body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_PERSON), path: $identifier);
         return $result;
     }
 
@@ -185,9 +174,6 @@ final class Persons extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -213,7 +199,6 @@ final class Persons extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -221,10 +206,10 @@ final class Persons extends \StripeSDK\Client
      *
      * <p>Retrieves an existing person.</p>
      */
-    public function getByPerson(\StripeSDK\PathParams\V1\Accounts\ByAccount\Persons\ByPerson $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Persons\ByPerson\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\Persons\ByPerson\Get $query = null): \StripeSDK\DTOs\Person|\StripeSDK\DTOs\Error|null
+    public function getByPerson(\StripeSDK\PathParams\V1\Accounts\ByAccount\Persons\ByPerson $identifier, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\Persons\ByPerson\Get $query = null): \StripeSDK\DTOs\Person|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Person|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_PERSON), path: $identifier, body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PERSON), path: $identifier, query: $query);
         return $result;
     }
 
@@ -242,9 +227,6 @@ final class Persons extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

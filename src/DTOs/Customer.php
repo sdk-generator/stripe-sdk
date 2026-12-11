@@ -16,14 +16,7 @@ final class Customer extends \SDKGenerator\Runtime\DTO
         'created',
         'id',
         'livemode',
-        'object_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
+        'object',
     ];
 
     protected const array VALIDATION = [
@@ -195,7 +188,7 @@ final class Customer extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Customer\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\CustomerEnum $object;
     /**
      * The customer's phone number.
      */
@@ -208,7 +201,7 @@ final class Customer extends \SDKGenerator\Runtime\DTO
     /**
      * The customer's preferred locales (languages), ordered by preference.
      */
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $preferred_locales;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $preferred_locales;
     /**
      * Mailing and shipping address for the customer. Appears on invoices emailed to this customer.
      */
@@ -225,7 +218,7 @@ final class Customer extends \SDKGenerator\Runtime\DTO
     /**
      * Describes the customer's tax exemption status, which is `none`, `exempt`, or `reverse`. When set to `reverse`, invoice and receipt PDFs include the following text: **"Reverse charge"**.
      */
-    public ?\StripeSDK\Enums\Customer\TaxExemptEnum $tax_exempt;
+    public ?\StripeSDK\Enums\TaxExempt\CustomerEnum $tax_exempt;
     /**
      * The customer's tax IDs.
      */
@@ -251,17 +244,19 @@ final class Customer extends \SDKGenerator\Runtime\DTO
             'email' => $value === null || is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'individual_name' => is_string($value) ? $this->individual_name = $value : parent::assignMember($name, $value),
+            'invoice_credit_balance' => $value instanceof \stdClass ? $this->invoice_credit_balance = new \StripeSDK\DTOs\Customer\CreditBalanceMap($value) : parent::assignMember($name, $value),
             'invoice_prefix' => $value === null || is_string($value) ? $this->invoice_prefix = $value : parent::assignMember($name, $value),
             'invoice_settings' => $value instanceof \stdClass ? $this->invoice_settings = new \StripeSDK\DTOs\Invoice\SettingCustomerSetting($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Customer\MetadataMap($value) : parent::assignMember($name, $value),
             'name' => $value === null || is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'next_invoice_sequence' => is_int($value) ? $this->next_invoice_sequence = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Customer\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\CustomerEnum::from($value) : parent::assignMember($name, $value),
             'phone' => $value === null || is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
-            'preferred_locales' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item))) ? $this->preferred_locales = $value === null ? null : new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'preferred_locales' => $value === null ? $this->preferred_locales = null : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->preferred_locales = $list : parent::assignMember($name, $value)),
             'shipping' => $value === null || $value instanceof \stdClass ? $this->shipping = $value === null ? null : new \StripeSDK\DTOs\Shipping($value) : parent::assignMember($name, $value),
             'tax' => $value instanceof \stdClass ? $this->tax = new \StripeSDK\DTOs\Customer\Tax($value) : parent::assignMember($name, $value),
-            'tax_exempt' => $value === null || is_string($value) ? $this->tax_exempt = $value === null ? null : \StripeSDK\Enums\Customer\TaxExemptEnum::from($value) : parent::assignMember($name, $value),
+            'tax_exempt' => $value === null || is_string($value) ? $this->tax_exempt = $value === null ? null : \StripeSDK\Enums\TaxExempt\CustomerEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

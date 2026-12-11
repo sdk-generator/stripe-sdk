@@ -17,17 +17,10 @@ final class Account extends \SDKGenerator\Runtime\DTO
         'id',
         'institution_name',
         'livemode',
-        'object_',
+        'object',
         'status',
         'subcategory',
         'supported_payment_method_types',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -52,7 +45,7 @@ final class Account extends \SDKGenerator\Runtime\DTO
     /**
      * Details about the account numbers.
      */
-    public ?\StripeSDK\Collections\FinancialConnections\Account\AccountNumbersCollection $account_numbers;
+    public ?\StripeSDK\Collections\BankConnectionsResource\AccountNumberDetailsArray $account_numbers;
     /**
      * The most recent information about the account's balance.
      */
@@ -64,7 +57,7 @@ final class Account extends \SDKGenerator\Runtime\DTO
     /**
      * The type of the account. Account category is further divided in `subcategory`.
      */
-    public \StripeSDK\Enums\FinancialConnections\Account\CategoryEnum $category;
+    public \StripeSDK\Enums\Category\ConnectionsAccountEnum $category;
     /**
      * Time at which the object was created. Measured in seconds since the Unix epoch.
      * Format: unix-time
@@ -113,7 +106,7 @@ final class Account extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\FinancialConnections\Account\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ConnectionsAccountEnum $object;
     /**
      * The most recent information about the account's owners.
      */
@@ -125,11 +118,11 @@ final class Account extends \SDKGenerator\Runtime\DTO
     /**
      * The list of permissions granted by this account.
      */
-    public ?\StripeSDK\Collections\FinancialConnections\Account\PermissionsCollection $permissions;
+    public ?\StripeSDK\Collections\PermissionsEnumArray $permissions;
     /**
      * The status of the link to the account.
      */
-    public \StripeSDK\Enums\FinancialConnections\Account\StatusEnum $status;
+    public \StripeSDK\Enums\Status\ConnectionsAccountEnum $status;
     public \StripeSDK\DTOs\BankConnectionsResource\AccountStatusDetails $status_details;
     /**
      * If `category` is `cash`, one of:
@@ -147,15 +140,15 @@ final class Account extends \SDKGenerator\Runtime\DTO
      *
      * If `category` is `investment` or `other`, this will be `other`.
      */
-    public \StripeSDK\Enums\FinancialConnections\Account\SubcategoryEnum $subcategory;
+    public \StripeSDK\Enums\SubcategoryEnum $subcategory;
     /**
      * The list of data refresh subscriptions requested on this account.
      */
-    public ?\StripeSDK\Collections\FinancialConnections\Account\SubscriptionsCollection $subscriptions;
+    public ?\StripeSDK\Collections\SubscriptionsEnumArray $subscriptions;
     /**
      * The [PaymentMethod type](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type)(s) that can be created from this account.
      */
-    public \StripeSDK\Collections\FinancialConnections\Account\MethodTypesCollection $supported_payment_method_types;
+    public \StripeSDK\Collections\SupportedPaymentMethodTypesEnumArray $supported_payment_method_types;
     /**
      * The state of the most recent attempt to refresh the account transactions.
      */
@@ -165,21 +158,21 @@ final class Account extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'account_holder' => $value === null || $value instanceof \stdClass ? $this->account_holder = $value === null ? null : new \StripeSDK\DTOs\BankConnectionsResource\Accountholder($value) : parent::assignMember($name, $value),
-            'account_numbers' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->account_numbers = $value === null ? null : new \StripeSDK\Collections\FinancialConnections\Account\AccountNumbersCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\BankConnectionsResource\AccountNumberDetails::class)) : parent::assignMember($name, $value),
+            'account_numbers' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->account_numbers = $value === null ? null : new \StripeSDK\Collections\BankConnectionsResource\AccountNumberDetailsArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\BankConnectionsResource\AccountNumberDetails::class)) : parent::assignMember($name, $value),
             'balance' => $value === null || $value instanceof \stdClass ? $this->balance = $value === null ? null : new \StripeSDK\DTOs\BankConnectionsResource\Balance($value) : parent::assignMember($name, $value),
             'balance_refresh' => $value === null || $value instanceof \stdClass ? $this->balance_refresh = $value === null ? null : new \StripeSDK\DTOs\BankConnectionsResource\BalanceRefresh($value) : parent::assignMember($name, $value),
-            'category' => is_string($value) ? $this->category = \StripeSDK\Enums\FinancialConnections\Account\CategoryEnum::from($value) : parent::assignMember($name, $value),
+            'category' => is_string($value) ? $this->category = \StripeSDK\Enums\Category\ConnectionsAccountEnum::from($value) : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'display_name' => $value === null || is_string($value) ? $this->display_name = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'institution_name' => is_string($value) ? $this->institution_name = $value : parent::assignMember($name, $value),
             'last4' => $value === null || is_string($value) ? $this->last4 = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\FinancialConnections\Account\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ConnectionsAccountEnum::from($value) : parent::assignMember($name, $value),
             'ownership_refresh' => $value === null || $value instanceof \stdClass ? $this->ownership_refresh = $value === null ? null : new \StripeSDK\DTOs\BankConnectionsResource\OwnershipRefresh($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\FinancialConnections\Account\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\ConnectionsAccountEnum::from($value) : parent::assignMember($name, $value),
             'status_details' => $value instanceof \stdClass ? $this->status_details = new \StripeSDK\DTOs\BankConnectionsResource\AccountStatusDetails($value) : parent::assignMember($name, $value),
-            'subcategory' => is_string($value) ? $this->subcategory = \StripeSDK\Enums\FinancialConnections\Account\SubcategoryEnum::from($value) : parent::assignMember($name, $value),
+            'subcategory' => is_string($value) ? $this->subcategory = \StripeSDK\Enums\SubcategoryEnum::from($value) : parent::assignMember($name, $value),
             'transaction_refresh' => $value === null || $value instanceof \stdClass ? $this->transaction_refresh = $value === null ? null : new \StripeSDK\DTOs\BankConnectionsResource\TransactionRefresh($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

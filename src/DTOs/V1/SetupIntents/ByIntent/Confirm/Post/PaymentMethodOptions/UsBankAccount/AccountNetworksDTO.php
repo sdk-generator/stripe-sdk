@@ -9,5 +9,5 @@ namespace StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOpti
  */
 final class AccountNetworksDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Collections\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\UsBankAccount\Networks\NetworksRequestedCollection $requested;
+    public \StripeSDK\Collections\Network\PaymentsPaymentMethodDetailsUsBankAccountEnumArray $requested;
 }

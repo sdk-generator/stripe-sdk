@@ -38,7 +38,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * How the card details were provided. Defaults to online.
      */
-    public \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\AuthorizationMethodEnum $authorization_method;
+    public \StripeSDK\Enums\AuthorizationMethodEnum $authorization_method;
     /**
      * Card associated with this authorization.
      */
@@ -56,7 +56,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Fleet-specific information for authorizations using Fleet cards.
      */
@@ -64,7 +64,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Probability that this transaction can be disputed in the event of fraud. Assessed by comparing the characteristics of the authorization to card network rules.
      */
-    public \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\DisputabilityLikelihoodEnum $fraud_disputability_likelihood;
+    public \StripeSDK\Enums\FraudDisputabilityLikelihoodEnum $fraud_disputability_likelihood;
     /**
      * Information about fuel that was purchased with this transaction.
      */
@@ -101,22 +101,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The digital wallet used for this transaction. One of `apple_pay`, `google_pay`, or `samsung_pay`. Will populate as `null` when no digital wallet was utilized.
      */
-    public \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\AuthorizationsWalletEnum $wallet;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'authorization_method' => is_string($value) ? $this->authorization_method = \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\AuthorizationMethodEnum::from($value) : parent::assignMember($name, $value),
-            'card' => is_string($value) ? $this->card = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'fraud_disputability_likelihood' => is_string($value) ? $this->fraud_disputability_likelihood = \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\DisputabilityLikelihoodEnum::from($value) : parent::assignMember($name, $value),
-            'is_amount_controllable' => is_bool($value) ? $this->is_amount_controllable = $value : parent::assignMember($name, $value),
-            'merchant_amount' => is_int($value) ? $this->merchant_amount = $value : parent::assignMember($name, $value),
-            'merchant_currency' => is_string($value) ? $this->merchant_currency = $value : parent::assignMember($name, $value),
-            'wallet' => is_string($value) ? $this->wallet = \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\AuthorizationsWalletEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public \StripeSDK\Enums\WalletProviderEnum $wallet;
 }

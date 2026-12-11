@@ -16,12 +16,12 @@ final class FlowsPrivatePaymentMethodsCardDetailsApiResourceMulticapture extends
     /**
      * Indicates whether or not multiple captures are supported.
      */
-    public \StripeSDK\Enums\Payment\FlowsPrivatePaymentMethodsCardDetailsApiResourceMulticapture\StatusEnum $status;
+    public \StripeSDK\Enums\Status\IncrementalAuthorizationEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Payment\FlowsPrivatePaymentMethodsCardDetailsApiResourceMulticapture\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\IncrementalAuthorizationEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

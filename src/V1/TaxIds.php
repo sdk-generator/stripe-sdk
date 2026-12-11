@@ -12,9 +12,9 @@ final class TaxIds extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of tax IDs.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\TaxIds\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TaxIds\Get $query = null): \StripeSDK\Responses\V1\TaxIds\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\TaxIds\Get $query = null): \StripeSDK\Responses\V1\TaxIds\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TaxIds::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\TaxIds::class)->get($query);
     }
 
     /** POST /v1/tax_ids [operationId: PostTaxIds] */
@@ -34,9 +34,9 @@ final class TaxIds extends \StripeSDK\StripeAPISDK
      *
      * <p>Deletes an existing account or customer <code>tax_id</code> object.</p>
      */
-    public static function deleteById(string $id, \StripeSDK\Bodies\Form\V1\TaxIds\ById\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\TaxId|\StripeSDK\DTOs\Error|null
+    public static function deleteById(string $id): \StripeSDK\DTOs\Deleted\TaxId|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TaxIds::class)->deleteById($id, $body);
+        return self::client()->resource(\StripeSDK\Resources\V1\TaxIds::class)->deleteById($id);
     }
 
     /** GET /v1/tax_ids/{id} [operationId: GetTaxIdsId] */
@@ -45,8 +45,8 @@ final class TaxIds extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves an account or customer <code>tax_id</code> object.</p>
      */
-    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\TaxIds\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TaxIds\ById\Get $query = null): \StripeSDK\DTOs\TaxId|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, ?\StripeSDK\Params\Query\V1\TaxIds\ById\Get $query = null): \StripeSDK\DTOs\TaxId|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TaxIds::class)->getById($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\TaxIds::class)->getById($id, $query);
     }
 }

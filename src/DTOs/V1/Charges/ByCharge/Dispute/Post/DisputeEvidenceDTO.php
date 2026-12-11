@@ -126,7 +126,7 @@ final class DisputeEvidenceDTO extends \SDKGenerator\Runtime\DTO
             $this->duplicate_charge_id = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\Charges\ByCharge\Dispute\Post\Evidence\EnhancedEvidenceDTO $enhanced_evidence;
+    public \StripeSDK\DTOs\V1\Charges\ByCharge\Dispute\Post\Evidence\EnhancedEvidenceDTO|\SDKGenerator\Runtime\Clear $enhanced_evidence;
     public string $product_description {
         set {
             $this->assigning('product_description', $value);

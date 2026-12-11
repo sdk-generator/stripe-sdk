@@ -23,9 +23,9 @@ final class CustomerAcceptanceDTO extends \SDKGenerator\Runtime\DTO
      * Format: unix-time
      */
     public int $accepted_at;
-    public \StripeSDK\DTOs\MandateDataDTOVariant1\CustomerAcceptance\AcceptanceOfflineDTO $offline;
+    public \stdClass $offline;
     public \StripeSDK\DTOs\MandateDataDTOVariant1\CustomerAcceptance\AcceptanceOnlineDTO $online;
-    public \StripeSDK\Enums\MandateDataDTOVariant1\CustomerAcceptance\AcceptanceTypeEnum $type {
+    public \StripeSDK\Enums\Type\CustomerAcceptanceEnum $type {
         set {
             $this->assigning('type', $value);
             $this->type = $value;
@@ -36,7 +36,7 @@ final class CustomerAcceptanceDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'accepted_at' => is_int($value) ? $this->accepted_at = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\MandateDataDTOVariant1\CustomerAcceptance\AcceptanceTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\CustomerAcceptanceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

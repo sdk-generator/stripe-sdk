@@ -21,9 +21,6 @@ final class PromotionCodes extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class PromotionCodes extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class PromotionCodes extends \StripeSDK\Client
      *
      * <p>Returns a list of your promotion codes.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\PromotionCodes\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PromotionCodes\Get $query = null): \StripeSDK\Responses\V1\PromotionCodes\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\PromotionCodes\Get $query = null): \StripeSDK\Responses\V1\PromotionCodes\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\PromotionCodes\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class PromotionCodes extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class PromotionCodes extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -143,7 +133,6 @@ final class PromotionCodes extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -151,10 +140,10 @@ final class PromotionCodes extends \StripeSDK\Client
      *
      * <p>Retrieves the promotion code with the given ID. In order to retrieve a promotion code by the customer-facing <code>code</code> use <a href="/docs/api/promotion_codes/list">list</a> with the desired <code>code</code>.</p>
      */
-    public function getByPromotionCode(string $promotion_code, \StripeSDK\Bodies\Form\V1\PromotionCodes\ByPromotionCode\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PromotionCodes\ByPromotionCode\Get $query = null): \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null
+    public function getByPromotionCode(string $promotion_code, ?\StripeSDK\Params\Query\V1\PromotionCodes\ByPromotionCode\Get $query = null): \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_PROMOTION_CODE), path: ['promotion_code' => $promotion_code], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PROMOTION_CODE), path: ['promotion_code' => $promotion_code], query: $query);
         return $result;
     }
 
@@ -172,9 +161,6 @@ final class PromotionCodes extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

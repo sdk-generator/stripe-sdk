@@ -16,14 +16,7 @@ final class ProductFeature extends \SDKGenerator\Runtime\DTO
         'entitlement_feature',
         'id',
         'livemode',
-        'object_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
+        'object',
     ];
 
     protected const array VALIDATION = [
@@ -49,7 +42,7 @@ final class ProductFeature extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\ProductFeature\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ProductFeatureEnum $object;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -57,7 +50,7 @@ final class ProductFeature extends \SDKGenerator\Runtime\DTO
             'entitlement_feature' => $value instanceof \stdClass ? $this->entitlement_feature = new \StripeSDK\DTOs\Entitlements\Feature($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\ProductFeature\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ProductFeatureEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

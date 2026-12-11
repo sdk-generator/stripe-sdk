@@ -21,9 +21,6 @@ final class Authentications extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Authentications extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class Authentications extends \StripeSDK\Client
      *
      * <p>Returns a list of 3D Secure Authentications.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\ThreeDSecure\Authentications\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ThreeDSecure\Authentications\Get $query = null): \StripeSDK\Responses\V1\ThreeDSecure\Authentications\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\ThreeDSecure\Authentications\Get $query = null): \StripeSDK\Responses\V1\ThreeDSecure\Authentications\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\ThreeDSecure\Authentications\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class Authentications extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -121,9 +114,6 @@ final class Authentications extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -145,7 +135,6 @@ final class Authentications extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -153,10 +142,10 @@ final class Authentications extends \StripeSDK\Client
      *
      * <p>This endpoint retrieves a 3DS Authentication.</p>
      */
-    public function getByAuthentication(string $authentication, \StripeSDK\Bodies\Form\V1\ThreeDSecure\Authentications\ByAuthentication\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ThreeDSecure\Authentications\ByAuthentication\Get $query = null): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
+    public function getByAuthentication(string $authentication, ?\StripeSDK\Params\Query\V1\ThreeDSecure\Authentications\ByAuthentication\Get $query = null): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_AUTHENTICATION), path: ['authentication' => $authentication], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_AUTHENTICATION), path: ['authentication' => $authentication], query: $query);
         return $result;
     }
 }

@@ -4,27 +4,26 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Invoices\ByInvoice\Post;
 
-final class TransferDataDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * transfer_data_specs
+ *
+ * If specified, the funds from the invoice will be transferred to the destination and the ID of the resulting transfer will be found on the invoice's charge. This will be unset if you POST an empty value.
+ */
+final class TransferDataDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\TransferDataDTO2Variant1\DTO2Variant1DTO::class, \StripeSDK\Enums\TransferDataDTO2Variant2\DTO2Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'required' => [
-                'destination',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
+    public const array REQUIRED_FIELDS = [
+        'destination',
     ];
+
+    public int $amount;
+    public string $destination;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
+            'destination' => is_string($value) ? $this->destination = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

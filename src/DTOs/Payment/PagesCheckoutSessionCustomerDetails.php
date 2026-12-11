@@ -80,11 +80,11 @@ final class PagesCheckoutSessionCustomerDetails extends \SDKGenerator\Runtime\DT
     /**
      * The customer’s tax exempt status after a completed Checkout Session.
      */
-    public ?\StripeSDK\Enums\Payment\PagesCheckoutSessionCustomerDetails\TaxExemptEnum $tax_exempt;
+    public ?\StripeSDK\Enums\TaxExempt\CustomerEnum $tax_exempt;
     /**
      * The customer’s tax IDs after a completed Checkout Session.
      */
-    public ?\StripeSDK\Collections\Payment\PagesCheckoutSessionCustomerDetails\TaxIdsCollection $tax_ids;
+    public ?\StripeSDK\Collections\Payment\PagesCheckoutSessionTaxIdArray $tax_ids;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -95,8 +95,8 @@ final class PagesCheckoutSessionCustomerDetails extends \SDKGenerator\Runtime\DT
             'individual_name' => $value === null || is_string($value) ? $this->individual_name = $value : parent::assignMember($name, $value),
             'name' => $value === null || is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'phone' => $value === null || is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
-            'tax_exempt' => $value === null || is_string($value) ? $this->tax_exempt = $value === null ? null : \StripeSDK\Enums\Payment\PagesCheckoutSessionCustomerDetails\TaxExemptEnum::from($value) : parent::assignMember($name, $value),
-            'tax_ids' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->tax_ids = $value === null ? null : new \StripeSDK\Collections\Payment\PagesCheckoutSessionCustomerDetails\TaxIdsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\PagesCheckoutSessionTaxId::class)) : parent::assignMember($name, $value),
+            'tax_exempt' => $value === null || is_string($value) ? $this->tax_exempt = $value === null ? null : \StripeSDK\Enums\TaxExempt\CustomerEnum::from($value) : parent::assignMember($name, $value),
+            'tax_ids' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->tax_ids = $value === null ? null : new \StripeSDK\Collections\Payment\PagesCheckoutSessionTaxIdArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\PagesCheckoutSessionTaxId::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

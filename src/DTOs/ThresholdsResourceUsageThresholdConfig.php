@@ -20,7 +20,7 @@ final class ThresholdsResourceUsageThresholdConfig extends \SDKGenerator\Runtime
     /**
      * The filters allow limiting the scope of this usage alert. You can only specify up to one filter at this time.
      */
-    public ?\StripeSDK\Collections\ThresholdsResourceUsageThresholdConfig\FiltersCollection $filters;
+    public ?\StripeSDK\Collections\ThresholdsResourceUsageAlertFilterArray $filters;
     /**
      * The value at which this alert will trigger.
      */
@@ -32,14 +32,14 @@ final class ThresholdsResourceUsageThresholdConfig extends \SDKGenerator\Runtime
     /**
      * Defines how the alert will behave.
      */
-    public \StripeSDK\Enums\ThresholdsResourceUsageThresholdConfig\RecurrenceEnum $recurrence;
+    public \StripeSDK\Enums\RecurrenceEnum $recurrence;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'filters' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->filters = $value === null ? null : new \StripeSDK\Collections\ThresholdsResourceUsageThresholdConfig\FiltersCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\ThresholdsResourceUsageAlertFilter::class)) : parent::assignMember($name, $value),
+            'filters' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->filters = $value === null ? null : new \StripeSDK\Collections\ThresholdsResourceUsageAlertFilterArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\ThresholdsResourceUsageAlertFilter::class)) : parent::assignMember($name, $value),
             'gte' => is_int($value) ? $this->gte = $value : parent::assignMember($name, $value),
-            'recurrence' => is_string($value) ? $this->recurrence = \StripeSDK\Enums\ThresholdsResourceUsageThresholdConfig\RecurrenceEnum::from($value) : parent::assignMember($name, $value),
+            'recurrence' => is_string($value) ? $this->recurrence = \StripeSDK\Enums\RecurrenceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

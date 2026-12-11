@@ -9,5 +9,5 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\Persons\ByPerson\Post\Documents;
  */
 final class DocumentsPassportDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Collections\V1\Accounts\ByAccount\Persons\ByPerson\Post\Documents\Passport\PassportFilesCollection $files;
+    public \StripeSDK\Collections\V1\Accounts\ByAccount\Persons\ByPerson\Post\Documents\Passport\PassportFilesArray $files;
 }

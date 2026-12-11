@@ -33,6 +33,7 @@ final class Data extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Payment\Data\MetadataMap($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

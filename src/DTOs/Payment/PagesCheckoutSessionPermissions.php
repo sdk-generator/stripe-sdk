@@ -16,12 +16,12 @@ final class PagesCheckoutSessionPermissions extends \SDKGenerator\Runtime\DTO
      *
      * This parameter is only supported when `ui_mode=elements`.
      */
-    public ?\StripeSDK\Enums\Payment\PagesCheckoutSessionPermissions\ShippingDetailsEnum $update_shipping_details;
+    public ?\StripeSDK\Enums\UpdateShippingDetailsEnum $update_shipping_details;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'update_shipping_details' => $value === null || is_string($value) ? $this->update_shipping_details = $value === null ? null : \StripeSDK\Enums\Payment\PagesCheckoutSessionPermissions\ShippingDetailsEnum::from($value) : parent::assignMember($name, $value),
+            'update_shipping_details' => $value === null || is_string($value) ? $this->update_shipping_details = $value === null ? null : \StripeSDK\Enums\UpdateShippingDetailsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

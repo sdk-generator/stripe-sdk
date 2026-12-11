@@ -18,7 +18,7 @@ final class BalanceResourceCashBalanceTransactionResourceFundedTransactionResour
     /**
      * The banking network used for this funding.
      */
-    public \StripeSDK\Enums\Customer\BalanceResourceCashBalanceTransactionResourceFundedTransactionResourceBankTransferResourceUsBankTransfer\NetworkEnum $network;
+    public \StripeSDK\Enums\Network\BankTransferEnum $network;
     /**
      * The full name of the sender, as supplied by the sending bank.
      */
@@ -32,7 +32,7 @@ final class BalanceResourceCashBalanceTransactionResourceFundedTransactionResour
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Customer\BalanceResourceCashBalanceTransactionResourceFundedTransactionResourceBankTransferResourceUsBankTransfer\NetworkEnum::from($value) : parent::assignMember($name, $value),
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\BankTransferEnum::from($value) : parent::assignMember($name, $value),
             'sender_name' => $value === null || is_string($value) ? $this->sender_name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

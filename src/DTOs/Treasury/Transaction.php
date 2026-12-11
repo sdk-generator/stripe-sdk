@@ -21,16 +21,9 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
         'flow_type',
         'id',
         'livemode',
-        'object_',
+        'object',
         'status',
         'status_transitions',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -101,7 +94,7 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
     /**
      * Type of the flow that created the Transaction.
      */
-    public \StripeSDK\Enums\Treasury\Transaction\FlowTypeEnum $flow_type;
+    public \StripeSDK\Enums\FlowTypeEnum $flow_type;
     /**
      * Unique identifier for the object.
      */
@@ -118,11 +111,11 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Treasury\Transaction\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\TreasuryTransactionEnum $object;
     /**
      * Status of the Transaction.
      */
-    public \StripeSDK\Enums\Treasury\Transaction\StatusEnum $status;
+    public \StripeSDK\Enums\Status\TreasuryTransactionEnum $status;
     public \StripeSDK\DTOs\Treasury\TransactionsResourceAbstractTransactionResourceStatusTransitions $status_transitions;
 
     protected function assignMember(string $name, mixed $value): void
@@ -136,11 +129,11 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
             'financial_account' => is_string($value) ? $this->financial_account = $value : parent::assignMember($name, $value),
             'flow' => $value === null || is_string($value) ? $this->flow = $value : parent::assignMember($name, $value),
             'flow_details' => $value === null || $value instanceof \stdClass ? $this->flow_details = $value === null ? null : new \StripeSDK\DTOs\Treasury\TransactionsResourceFlowDetails($value) : parent::assignMember($name, $value),
-            'flow_type' => is_string($value) ? $this->flow_type = \StripeSDK\Enums\Treasury\Transaction\FlowTypeEnum::from($value) : parent::assignMember($name, $value),
+            'flow_type' => is_string($value) ? $this->flow_type = \StripeSDK\Enums\FlowTypeEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Treasury\Transaction\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Treasury\Transaction\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\TreasuryTransactionEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\TreasuryTransactionEnum::from($value) : parent::assignMember($name, $value),
             'status_transitions' => $value instanceof \stdClass ? $this->status_transitions = new \StripeSDK\DTOs\Treasury\TransactionsResourceAbstractTransactionResourceStatusTransitions($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -18,15 +18,8 @@ final class Token extends \SDKGenerator\Runtime\DTO
         'livemode',
         'network',
         'network_updated_at',
-        'object_',
+        'object',
         'status',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -84,7 +77,7 @@ final class Token extends \SDKGenerator\Runtime\DTO
     /**
      * The token service provider / card network associated with the token.
      */
-    public \StripeSDK\Enums\Issuing\Token\NetworkEnum $network;
+    public \StripeSDK\Enums\Network\IssuingTokenEnum $network;
     public \StripeSDK\DTOs\Issuing\NetworkTokenNetworkData $network_data;
     /**
      * Time at which the token was last updated by the card network. Measured in seconds since the Unix epoch.
@@ -94,15 +87,15 @@ final class Token extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Issuing\Token\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\IssuingTokenEnum $object;
     /**
      * The usage state of the token.
      */
-    public \StripeSDK\Enums\Issuing\Token\StatusEnum $status;
+    public \StripeSDK\Enums\Status\IssuingTokenEnum $status;
     /**
      * The digital wallet for this token, if one was used.
      */
-    public \StripeSDK\Enums\Issuing\Token\WalletProviderEnum $wallet_provider;
+    public \StripeSDK\Enums\WalletProviderEnum $wallet_provider;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -112,12 +105,12 @@ final class Token extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'last4' => is_string($value) ? $this->last4 = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Issuing\Token\NetworkEnum::from($value) : parent::assignMember($name, $value),
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\IssuingTokenEnum::from($value) : parent::assignMember($name, $value),
             'network_data' => $value instanceof \stdClass ? $this->network_data = new \StripeSDK\DTOs\Issuing\NetworkTokenNetworkData($value) : parent::assignMember($name, $value),
             'network_updated_at' => is_int($value) ? $this->network_updated_at = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Issuing\Token\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Issuing\Token\StatusEnum::from($value) : parent::assignMember($name, $value),
-            'wallet_provider' => is_string($value) ? $this->wallet_provider = \StripeSDK\Enums\Issuing\Token\WalletProviderEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\IssuingTokenEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\IssuingTokenEnum::from($value) : parent::assignMember($name, $value),
+            'wallet_provider' => is_string($value) ? $this->wallet_provider = \StripeSDK\Enums\WalletProviderEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

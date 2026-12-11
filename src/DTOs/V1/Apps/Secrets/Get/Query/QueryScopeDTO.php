@@ -19,7 +19,7 @@ final class QueryScopeDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Enums\V1\Apps\Secrets\Get\Query\Scope\ScopeTypeEnum $type;
+    public \StripeSDK\Enums\Type\ResourceScopeEnum $type;
     public string $user {
         set {
             $this->assigning('user', $value);
@@ -30,7 +30,7 @@ final class QueryScopeDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Apps\Secrets\Get\Query\Scope\ScopeTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ResourceScopeEnum::from($value) : parent::assignMember($name, $value),
             'user' => is_string($value) ? $this->user = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

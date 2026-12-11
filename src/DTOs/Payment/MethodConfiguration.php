@@ -30,16 +30,7 @@ final class MethodConfiguration extends \SDKGenerator\Runtime\DTO
         'is_default',
         'livemode',
         'name',
-        'object_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-        'parent' => 'parent_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
-        'parent_' => 'parent',
+        'object',
     ];
 
     protected const array VALIDATION = [
@@ -52,7 +43,7 @@ final class MethodConfiguration extends \SDKGenerator\Runtime\DTO
         'name' => [
             'maxLength' => 5000,
         ],
-        'parent_' => [
+        'parent' => [
             'maxLength' => 5000,
         ],
     ];
@@ -135,16 +126,16 @@ final class MethodConfiguration extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Payment\MethodConfiguration\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\MethodConfigurationEnum $object;
     public \StripeSDK\DTOs\Payment\MethodConfigResourcePaymentMethodProperties $oxxo;
     public \StripeSDK\DTOs\Payment\MethodConfigResourcePaymentMethodProperties $p24;
     /**
      * For child configs, the configuration's parent configuration.
      */
-    public ?string $parent_ {
+    public ?string $parent {
         set {
-            $this->assigning('parent_', $value);
-            $this->parent_ = $value;
+            $this->assigning('parent', $value);
+            $this->parent = $value;
         }
     }
     public \StripeSDK\DTOs\Payment\MethodConfigResourcePaymentMethodProperties $pay_by_bank;
@@ -215,10 +206,10 @@ final class MethodConfiguration extends \SDKGenerator\Runtime\DTO
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'naver_pay' => $value instanceof \stdClass ? $this->naver_pay = new \StripeSDK\DTOs\Payment\MethodConfigResourcePaymentMethodProperties($value) : parent::assignMember($name, $value),
             'nz_bank_account' => $value instanceof \stdClass ? $this->nz_bank_account = new \StripeSDK\DTOs\Payment\MethodConfigResourcePaymentMethodProperties($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Payment\MethodConfiguration\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\MethodConfigurationEnum::from($value) : parent::assignMember($name, $value),
             'oxxo' => $value instanceof \stdClass ? $this->oxxo = new \StripeSDK\DTOs\Payment\MethodConfigResourcePaymentMethodProperties($value) : parent::assignMember($name, $value),
             'p24' => $value instanceof \stdClass ? $this->p24 = new \StripeSDK\DTOs\Payment\MethodConfigResourcePaymentMethodProperties($value) : parent::assignMember($name, $value),
-            'parent' => $value === null || is_string($value) ? $this->parent_ = $value : parent::assignMember($name, $value),
+            'parent' => $value === null || is_string($value) ? $this->parent = $value : parent::assignMember($name, $value),
             'pay_by_bank' => $value instanceof \stdClass ? $this->pay_by_bank = new \StripeSDK\DTOs\Payment\MethodConfigResourcePaymentMethodProperties($value) : parent::assignMember($name, $value),
             'payco' => $value instanceof \stdClass ? $this->payco = new \StripeSDK\DTOs\Payment\MethodConfigResourcePaymentMethodProperties($value) : parent::assignMember($name, $value),
             'paynow' => $value instanceof \stdClass ? $this->paynow = new \StripeSDK\DTOs\Payment\MethodConfigResourcePaymentMethodProperties($value) : parent::assignMember($name, $value),

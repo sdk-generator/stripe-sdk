@@ -12,9 +12,9 @@ final class TransactionEntries extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a list of TransactionEntry objects.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Treasury\TransactionEntries\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\TransactionEntries\Get $query = null): \StripeSDK\Responses\V1\Treasury\TransactionEntries\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Treasury\TransactionEntries\Get $query = null): \StripeSDK\Responses\V1\Treasury\TransactionEntries\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\TransactionEntries::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\TransactionEntries::class)->get($query);
     }
 
     /** GET /v1/treasury/transaction_entries/{id} [operationId: GetTreasuryTransactionEntriesId] */
@@ -23,8 +23,8 @@ final class TransactionEntries extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a TransactionEntry object.</p>
      */
-    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\Treasury\TransactionEntries\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\TransactionEntries\ById\Get $query = null): \StripeSDK\DTOs\Treasury\TransactionEntry|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, ?\StripeSDK\Params\Query\V1\Treasury\TransactionEntries\ById\Get $query = null): \StripeSDK\DTOs\Treasury\TransactionEntry|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\TransactionEntries::class)->getById($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\TransactionEntries::class)->getById($id, $query);
     }
 }

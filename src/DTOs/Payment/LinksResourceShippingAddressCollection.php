@@ -16,5 +16,5 @@ final class LinksResourceShippingAddressCollection extends \SDKGenerator\Runtime
     /**
      * An array of two-letter ISO country codes representing which countries Checkout should provide as options for shipping locations. Unsupported country codes: `AS, CX, CC, CU, HM, IR, KP, MH, FM, NF, MP, PW, SD, SY, UM, VI`.
      */
-    public \StripeSDK\Collections\Payment\LinksResourceShippingAddressCollection\AllowedCountriesCollection $allowed_countries;
+    public \StripeSDK\Collections\AllowedCountriesEnumArray $allowed_countries;
 }

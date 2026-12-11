@@ -9,12 +9,12 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Documents;
  */
 final class RegistrationVerificationDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Collections\BankAccountDTO4Variant1\Documents\BankAccountOwnershipVerification\VerificationFilesCollection $files;
+    public \StripeSDK\Collections\StringMaxLength500Array $files;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'files' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->files = new \StripeSDK\Collections\BankAccountDTO4Variant1\Documents\BankAccountOwnershipVerification\VerificationFilesCollection($value) : parent::assignMember($name, $value),
+            'files' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength500Array::class, 'string')) !== null ? $this->files = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

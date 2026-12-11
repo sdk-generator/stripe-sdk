@@ -31,13 +31,13 @@ final class LinksResourceCustomFieldsDropdown extends \SDKGenerator\Runtime\DTO
     /**
      * The options available for the customer to select. Up to 200 options allowed.
      */
-    public \StripeSDK\Collections\Payment\LinksResourceCustomFieldsDropdown\OptionsCollection $options;
+    public \StripeSDK\Collections\Payment\LinksResourceCustomFieldsDropdownOptionArray $options;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'default_value' => $value === null || is_string($value) ? $this->default_value = $value : parent::assignMember($name, $value),
-            'options' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->options = new \StripeSDK\Collections\Payment\LinksResourceCustomFieldsDropdown\OptionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\LinksResourceCustomFieldsDropdownOption::class)) : parent::assignMember($name, $value),
+            'options' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->options = new \StripeSDK\Collections\Payment\LinksResourceCustomFieldsDropdownOptionArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\LinksResourceCustomFieldsDropdownOption::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

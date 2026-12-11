@@ -32,6 +32,7 @@ final class SubscriptionDataDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\PaymentLinks\Post\SubscriptionData\DataMetadataMap($value) : parent::assignMember($name, $value),
             'trial_period_days' => is_int($value) ? $this->trial_period_days = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

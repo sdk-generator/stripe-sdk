@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\Persons\ByPerson\Post\Documents\P
 
 final class PassportFilesDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = ['string', \StripeSDK\Enums\PassportFilesDTO4Variant2\DTO4Variant2Enum::class];
+    protected const array TYPES = ['string', \StripeSDK\Enums\AuthorizationFilesDTOVariant2Enum::class];
     protected const array SELECTOR = [
         [
             'json' => [

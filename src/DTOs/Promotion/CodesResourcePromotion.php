@@ -20,12 +20,12 @@ final class CodesResourcePromotion extends \SDKGenerator\Runtime\DTO
     /**
      * The type of promotion.
      */
-    public \StripeSDK\Enums\Promotion\CodesResourcePromotion\TypeEnum $type;
+    public \StripeSDK\Enums\Object\CouponEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Promotion\CodesResourcePromotion\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Object\CouponEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

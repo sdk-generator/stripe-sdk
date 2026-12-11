@@ -9,6 +9,6 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\UsBankAc
  */
 final class FinancialConnectionsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\PaymentMethodOptions\UsBankAccount\FinancialConnections\ConnectionsPermissionsCollection $permissions;
-    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\PaymentMethodOptions\UsBankAccount\FinancialConnections\ConnectionsPrefetchCollection $prefetch;
+    public \StripeSDK\Collections\PermissionsEnumArray $permissions;
+    public \StripeSDK\Collections\PrefetchEnumArray $prefetch;
 }

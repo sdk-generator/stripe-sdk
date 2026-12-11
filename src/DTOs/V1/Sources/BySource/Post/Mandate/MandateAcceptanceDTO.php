@@ -32,13 +32,13 @@ final class MandateAcceptanceDTO extends \SDKGenerator\Runtime\DTO
     public string $ip;
     public \StripeSDK\DTOs\V1\Sources\BySource\Post\Mandate\Acceptance\AcceptanceOfflineDTO $offline;
     public \StripeSDK\DTOs\V1\Sources\BySource\Post\Mandate\Acceptance\AcceptanceOnlineDTO $online;
-    public \StripeSDK\Enums\V1\Sources\BySource\Post\Mandate\Acceptance\AcceptanceStatusEnum $status {
+    public \StripeSDK\Enums\NetworkStatusEnum $status {
         set {
             $this->assigning('status', $value);
             $this->status = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Sources\BySource\Post\Mandate\Acceptance\AcceptanceTypeEnum $type {
+    public \StripeSDK\Enums\Type\CustomerAcceptanceEnum $type {
         set {
             $this->assigning('type', $value);
             $this->type = $value;
@@ -56,8 +56,8 @@ final class MandateAcceptanceDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'date' => is_int($value) ? $this->date = $value : parent::assignMember($name, $value),
             'ip' => is_string($value) ? $this->ip = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\V1\Sources\BySource\Post\Mandate\Acceptance\AcceptanceStatusEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Sources\BySource\Post\Mandate\Acceptance\AcceptanceTypeEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\NetworkStatusEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\CustomerAcceptanceEnum::from($value) : parent::assignMember($name, $value),
             'user_agent' => is_string($value) ? $this->user_agent = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

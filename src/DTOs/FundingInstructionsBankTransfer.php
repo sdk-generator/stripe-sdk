@@ -33,18 +33,18 @@ final class FundingInstructionsBankTransfer extends \SDKGenerator\Runtime\DTO
     /**
      * A list of financial addresses that can be used to fund a particular balance
      */
-    public \StripeSDK\Collections\FundingInstructionsBankTransfer\FinancialAddressesCollection $financial_addresses;
+    public \StripeSDK\Collections\FundingInstructionsBankTransfer\FinancialAddressArray $financial_addresses;
     /**
      * The bank_transfer type
      */
-    public \StripeSDK\Enums\FundingInstructionsBankTransfer\TypeEnum $type;
+    public \StripeSDK\Enums\Type\BankTransferEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
-            'financial_addresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->financial_addresses = new \StripeSDK\Collections\FundingInstructionsBankTransfer\FinancialAddressesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\FundingInstructionsBankTransfer\FinancialAddress::class)) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\FundingInstructionsBankTransfer\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'financial_addresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->financial_addresses = new \StripeSDK\Collections\FundingInstructionsBankTransfer\FinancialAddressArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\FundingInstructionsBankTransfer\FinancialAddress::class)) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\BankTransferEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

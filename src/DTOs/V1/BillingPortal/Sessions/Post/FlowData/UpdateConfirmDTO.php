@@ -20,8 +20,8 @@ final class UpdateConfirmDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Collections\V1\BillingPortal\Sessions\Post\FlowData\SubscriptionUpdateConfirm\ConfirmDiscountsCollection $discounts;
-    public \StripeSDK\Collections\V1\BillingPortal\Sessions\Post\FlowData\SubscriptionUpdateConfirm\ConfirmItemsCollection $items;
+    public \StripeSDK\Collections\V1\BillingPortal\Sessions\Post\FlowData\SubscriptionUpdateConfirm\ConfirmDiscountsArray $discounts;
+    public \StripeSDK\Collections\V1\BillingPortal\Sessions\Post\FlowData\SubscriptionUpdateConfirm\ConfirmItemsArray $items;
     public string $subscription {
         set {
             $this->assigning('subscription', $value);

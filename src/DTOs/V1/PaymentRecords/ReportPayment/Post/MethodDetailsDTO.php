@@ -25,13 +25,13 @@ final class MethodDetailsDTO extends \SDKGenerator\Runtime\DTO
             $this->payment_method = $value;
         }
     }
-    public \StripeSDK\Enums\V1\PaymentRecords\ReportPayment\Post\PaymentMethodDetails\DetailsTypeEnum $type;
+    public \StripeSDK\Enums\Type\FieldsLabelEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'payment_method' => is_string($value) ? $this->payment_method = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\PaymentRecords\ReportPayment\Post\PaymentMethodDetails\DetailsTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\FieldsLabelEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

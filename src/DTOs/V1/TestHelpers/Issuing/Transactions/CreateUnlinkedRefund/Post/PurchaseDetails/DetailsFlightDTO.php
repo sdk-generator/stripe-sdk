@@ -29,7 +29,7 @@ final class DetailsFlightDTO extends \SDKGenerator\Runtime\DTO
         }
     }
     public bool $refundable;
-    public \StripeSDK\Collections\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefund\Post\PurchaseDetails\Flight\FlightSegmentsCollection $segments;
+    public \StripeSDK\Collections\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefund\Post\PurchaseDetails\Flight\FlightSegmentsArray $segments;
     public string $travel_agency {
         set {
             $this->assigning('travel_agency', $value);

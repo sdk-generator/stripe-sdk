@@ -12,9 +12,9 @@ final class Invoices extends \StripeSDK\StripeAPISDK
      *
      * <p>You can list all invoices, or list the invoices for a specific customer. The invoices are returned sorted by creation date, with the most recently created invoices appearing first.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Invoices\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Invoices\Get $query = null): \StripeSDK\Responses\V1\Invoices\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Invoices\Get $query = null): \StripeSDK\Responses\V1\Invoices\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoices::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoices::class)->get($query);
     }
 
     /** POST /v1/invoices [operationId: PostInvoices] */
@@ -34,9 +34,9 @@ final class Invoices extends \StripeSDK\StripeAPISDK
      *
      * <p>Permanently deletes a one-off invoice draft. This cannot be undone. Attempts to delete invoices that are no longer in a draft state will fail; once an invoice has been finalized or if an invoice is for a subscription, it must be <a href="/api/invoices/void">voided</a>.</p>
      */
-    public static function deleteByInvoice(string $invoice, \StripeSDK\Bodies\Form\V1\Invoices\ByInvoice\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Invoice|\StripeSDK\DTOs\Error|null
+    public static function deleteByInvoice(string $invoice): \StripeSDK\DTOs\Deleted\Invoice|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoices::class)->deleteByInvoice($invoice, $body);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoices::class)->deleteByInvoice($invoice);
     }
 
     /** GET /v1/invoices/{invoice} [operationId: GetInvoicesInvoice] */
@@ -45,9 +45,9 @@ final class Invoices extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the invoice with the given ID.</p>
      */
-    public static function getByInvoice(string $invoice, \StripeSDK\Bodies\Form\V1\Invoices\ByInvoice\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Invoices\ByInvoice\Get $query = null): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
+    public static function getByInvoice(string $invoice, ?\StripeSDK\Params\Query\V1\Invoices\ByInvoice\Get $query = null): \StripeSDK\DTOs\Invoice|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoices::class)->getByInvoice($invoice, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoices::class)->getByInvoice($invoice, $query);
     }
 
     /** POST /v1/invoices/{invoice} [operationId: PostInvoicesInvoice] */

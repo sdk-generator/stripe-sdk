@@ -16,13 +16,13 @@ final class MethodDataDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public string $financial_account;
-    public \StripeSDK\Enums\V1\Treasury\OutboundTransfers\Post\DestinationPaymentMethodData\DataTypeEnum $type;
+    public \StripeSDK\Enums\Type\DestinationPaymentMethodDataEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'financial_account' => is_string($value) ? $this->financial_account = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Treasury\OutboundTransfers\Post\DestinationPaymentMethodData\DataTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\DestinationPaymentMethodDataEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

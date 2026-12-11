@@ -11,12 +11,12 @@ namespace StripeSDK\DTOs\V1\PaymentMethods\Post;
  */
 final class PaymentMethodsP24DTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\PaymentMethods\Post\P24\P24BankEnum $bank;
+    public \StripeSDK\Enums\Bank\DetailsP24Enum $bank;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'bank' => is_string($value) ? $this->bank = \StripeSDK\Enums\V1\PaymentMethods\Post\P24\P24BankEnum::from($value) : parent::assignMember($name, $value),
+            'bank' => is_string($value) ? $this->bank = \StripeSDK\Enums\Bank\DetailsP24Enum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

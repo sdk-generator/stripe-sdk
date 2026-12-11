@@ -12,9 +12,9 @@ final class SetupIntents extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of SetupIntents.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\SetupIntents\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SetupIntents\Get $query = null): \StripeSDK\Responses\V1\SetupIntents\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\SetupIntents\Get $query = null): \StripeSDK\Responses\V1\SetupIntents\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents::class)->get($query);
     }
 
     /** POST /v1/setup_intents [operationId: PostSetupIntents] */
@@ -41,9 +41,9 @@ final class SetupIntents extends \StripeSDK\StripeAPISDK
      *
      * <p>When retrieved with a publishable key, only a subset of properties will be returned. Please refer to the <a href="#setup_intent_object">SetupIntent</a> object reference for more details.</p>
      */
-    public static function getByIntent(string $intent, \StripeSDK\Bodies\Form\V1\SetupIntents\ByIntent\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SetupIntents\ByIntent\Get $query = null): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
+    public static function getByIntent(string $intent, ?\StripeSDK\Params\Query\V1\SetupIntents\ByIntent\Get $query = null): \StripeSDK\DTOs\Setup\Intent|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents::class)->getByIntent($intent, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\SetupIntents::class)->getByIntent($intent, $query);
     }
 
     /** POST /v1/setup_intents/{intent} [operationId: PostSetupIntentsIntent] */

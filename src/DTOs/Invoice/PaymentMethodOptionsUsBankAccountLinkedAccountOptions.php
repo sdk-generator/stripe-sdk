@@ -13,11 +13,11 @@ final class PaymentMethodOptionsUsBankAccountLinkedAccountOptions extends \SDKGe
     /**
      * The list of permissions to request. The `payment_method` permission must be included.
      */
-    public \StripeSDK\Collections\Invoice\PaymentMethodOptionsUsBankAccountLinkedAccountOptions\PermissionsCollection $permissions;
+    public \StripeSDK\Collections\PermissionsEnumArray $permissions;
     /**
      * Data features requested to be retrieved upon account creation.
      */
-    public ?\StripeSDK\Collections\Invoice\PaymentMethodOptionsUsBankAccountLinkedAccountOptions\PrefetchCollection $prefetch;
+    public ?\StripeSDK\Collections\PrefetchEnumArray $prefetch;
 
     protected function assignMember(string $name, mixed $value): void
     {

@@ -22,14 +22,7 @@ final class Card extends \SDKGenerator\Runtime\DTO
         'funding',
         'id',
         'last4',
-        'object_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
+        'object',
     ];
 
     protected const array VALIDATION = [
@@ -168,11 +161,11 @@ final class Card extends \SDKGenerator\Runtime\DTO
     /**
      * This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.
      */
-    public ?\StripeSDK\Enums\Card\AllowRedisplayEnum $allow_redisplay;
+    public ?\StripeSDK\Enums\AllowRedisplayEnum $allow_redisplay;
     /**
      * A set of available payout methods for this card. Only values from this set should be passed as the `method` when creating a payout.
      */
-    public ?\StripeSDK\Collections\Card\PayoutMethodsCollection $available_payout_methods;
+    public ?\StripeSDK\Collections\MethodEnumArray $available_payout_methods;
     /**
      * Card brand. Can be `American Express`, `Cartes Bancaires`, `Diners Club`, `Discover`, `Eftpos Australia`, `Girocard`, `JCB`, `MasterCard`, `UnionPay`, `Visa`, or `Unknown`.
      */
@@ -285,11 +278,11 @@ final class Card extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Card\ObjectEnum $object_;
+    public \StripeSDK\Enums\Type\FundingDetailsEnum $object;
     /**
      * Status of a card based on the card issuer.
      */
-    public ?\StripeSDK\Enums\Card\RegulatedStatusEnum $regulated_status;
+    public ?\StripeSDK\Enums\RegulatedStatusEnum $regulated_status;
     /**
      * For external accounts that are cards, possible values are `new` and `errored`. If a payout fails, the status is set to `errored` and [scheduled payouts](https://stripe.com/docs/payouts#payout-schedule) are stopped until account details are updated.
      */
@@ -320,7 +313,7 @@ final class Card extends \SDKGenerator\Runtime\DTO
             'address_state' => $value === null || is_string($value) ? $this->address_state = $value : parent::assignMember($name, $value),
             'address_zip' => $value === null || is_string($value) ? $this->address_zip = $value : parent::assignMember($name, $value),
             'address_zip_check' => $value === null || is_string($value) ? $this->address_zip_check = $value : parent::assignMember($name, $value),
-            'allow_redisplay' => $value === null || is_string($value) ? $this->allow_redisplay = $value === null ? null : \StripeSDK\Enums\Card\AllowRedisplayEnum::from($value) : parent::assignMember($name, $value),
+            'allow_redisplay' => $value === null || is_string($value) ? $this->allow_redisplay = $value === null ? null : \StripeSDK\Enums\AllowRedisplayEnum::from($value) : parent::assignMember($name, $value),
             'brand' => is_string($value) ? $this->brand = $value : parent::assignMember($name, $value),
             'country' => $value === null || is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
             'currency' => $value === null || is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
@@ -333,10 +326,11 @@ final class Card extends \SDKGenerator\Runtime\DTO
             'funding' => is_string($value) ? $this->funding = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'last4' => is_string($value) ? $this->last4 = $value : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Card\MetadataMap($value) : parent::assignMember($name, $value),
             'name' => $value === null || is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'networks' => $value instanceof \stdClass ? $this->networks = new \StripeSDK\DTOs\TokenCardNetworks($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Card\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'regulated_status' => $value === null || is_string($value) ? $this->regulated_status = $value === null ? null : \StripeSDK\Enums\Card\RegulatedStatusEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Type\FundingDetailsEnum::from($value) : parent::assignMember($name, $value),
+            'regulated_status' => $value === null || is_string($value) ? $this->regulated_status = $value === null ? null : \StripeSDK\Enums\RegulatedStatusEnum::from($value) : parent::assignMember($name, $value),
             'status' => $value === null || is_string($value) ? $this->status = $value : parent::assignMember($name, $value),
             'tokenization_method' => $value === null || is_string($value) ? $this->tokenization_method = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

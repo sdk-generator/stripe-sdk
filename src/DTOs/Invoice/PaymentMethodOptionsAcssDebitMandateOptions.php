@@ -12,12 +12,12 @@ final class PaymentMethodOptionsAcssDebitMandateOptions extends \SDKGenerator\Ru
     /**
      * Transaction type of the mandate.
      */
-    public ?\StripeSDK\Enums\Invoice\PaymentMethodOptionsAcssDebitMandateOptions\TransactionTypeEnum $transaction_type;
+    public ?\StripeSDK\Enums\TransactionTypeEnum $transaction_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'transaction_type' => $value === null || is_string($value) ? $this->transaction_type = $value === null ? null : \StripeSDK\Enums\Invoice\PaymentMethodOptionsAcssDebitMandateOptions\TransactionTypeEnum::from($value) : parent::assignMember($name, $value),
+            'transaction_type' => $value === null || is_string($value) ? $this->transaction_type = $value === null ? null : \StripeSDK\Enums\TransactionTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

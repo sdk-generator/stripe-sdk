@@ -22,15 +22,8 @@ final class CashBalanceTransaction extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'net_amount',
-        'object_',
+        'object',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -99,13 +92,13 @@ final class CashBalanceTransaction extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Customer\CashBalanceTransaction\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\CashBalanceTransactionEnum $object;
     public \StripeSDK\DTOs\Customer\BalanceResourceCashBalanceTransactionResourceRefundedFromPaymentTransaction $refunded_from_payment;
     public \StripeSDK\DTOs\Customer\BalanceResourceCashBalanceTransactionResourceTransferredToBalance $transferred_to_balance;
     /**
      * The type of the cash balance transaction. New types may be added in future. See [Customer Balance](https://docs.stripe.com/payments/customer-balance#types) to learn more about these types.
      */
-    public \StripeSDK\Enums\Customer\CashBalanceTransaction\TypeEnum $type;
+    public \StripeSDK\Enums\Type\CashBalanceTransactionEnum $type;
     public \StripeSDK\DTOs\Customer\BalanceResourceCashBalanceTransactionResourceUnappliedFromPaymentTransaction $unapplied_from_payment;
 
     protected function assignMember(string $name, mixed $value): void
@@ -121,10 +114,10 @@ final class CashBalanceTransaction extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'net_amount' => is_int($value) ? $this->net_amount = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Customer\CashBalanceTransaction\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\CashBalanceTransactionEnum::from($value) : parent::assignMember($name, $value),
             'refunded_from_payment' => $value instanceof \stdClass ? $this->refunded_from_payment = new \StripeSDK\DTOs\Customer\BalanceResourceCashBalanceTransactionResourceRefundedFromPaymentTransaction($value) : parent::assignMember($name, $value),
             'transferred_to_balance' => $value instanceof \stdClass ? $this->transferred_to_balance = new \StripeSDK\DTOs\Customer\BalanceResourceCashBalanceTransactionResourceTransferredToBalance($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Customer\CashBalanceTransaction\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\CashBalanceTransactionEnum::from($value) : parent::assignMember($name, $value),
             'unapplied_from_payment' => $value instanceof \stdClass ? $this->unapplied_from_payment = new \StripeSDK\DTOs\Customer\BalanceResourceCashBalanceTransactionResourceUnappliedFromPaymentTransaction($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -12,15 +12,15 @@ namespace StripeSDK\DTOs\V1\Invoices\CreatePreview\Post;
 final class ScheduleDetailsDTO extends \SDKGenerator\Runtime\DTO
 {
     public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\ScheduleDetails\BillingModeDTO $billing_mode;
-    public \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\ScheduleDetails\EndBehaviorEnum $end_behavior;
-    public \StripeSDK\Collections\V1\Invoices\CreatePreview\Post\ScheduleDetails\DetailsPhasesCollection $phases;
-    public \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\ScheduleDetails\ProrationBehaviorEnum $proration_behavior;
+    public \StripeSDK\Enums\EndBehavior\ScheduleDetailsEnum $end_behavior;
+    public \StripeSDK\Collections\V1\Invoices\CreatePreview\Post\ScheduleDetails\DetailsPhasesArray $phases;
+    public \StripeSDK\Enums\ProrationBehavior\SubscriptionCancelEnum $proration_behavior;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'end_behavior' => is_string($value) ? $this->end_behavior = \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\ScheduleDetails\EndBehaviorEnum::from($value) : parent::assignMember($name, $value),
-            'proration_behavior' => is_string($value) ? $this->proration_behavior = \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\ScheduleDetails\ProrationBehaviorEnum::from($value) : parent::assignMember($name, $value),
+            'end_behavior' => is_string($value) ? $this->end_behavior = \StripeSDK\Enums\EndBehavior\ScheduleDetailsEnum::from($value) : parent::assignMember($name, $value),
+            'proration_behavior' => is_string($value) ? $this->proration_behavior = \StripeSDK\Enums\ProrationBehavior\SubscriptionCancelEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -27,7 +27,7 @@ final class FinancialReportingFinanceReportRunRunParameters extends \SDKGenerato
     /**
      * The set of output columns requested for inclusion in the report run.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $columns;
+    public \StripeSDK\Collections\StringMaxLength5000Array $columns;
     /**
      * Connected account ID by which to filter the report run.
      */
@@ -83,7 +83,7 @@ final class FinancialReportingFinanceReportRunRunParameters extends \SDKGenerato
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'columns' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->columns = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'columns' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->columns = $list : parent::assignMember($name, $value),
             'connected_account' => is_string($value) ? $this->connected_account = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'interval_end' => is_int($value) ? $this->interval_end = $value : parent::assignMember($name, $value),

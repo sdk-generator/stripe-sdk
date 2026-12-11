@@ -29,7 +29,7 @@ final class SelectionChoicesDTO extends \SDKGenerator\Runtime\DTO
             $this->id = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Terminal\Readers\ByReader\CollectInputs\Post\InputsItem\Selection\ChoicesItem\ChoicesItemStyleEnum $style;
+    public \StripeSDK\Enums\StyleEnum $style;
     public string $text {
         set {
             $this->assigning('text', $value);
@@ -41,7 +41,7 @@ final class SelectionChoicesDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'style' => is_string($value) ? $this->style = \StripeSDK\Enums\V1\Terminal\Readers\ByReader\CollectInputs\Post\InputsItem\Selection\ChoicesItem\ChoicesItemStyleEnum::from($value) : parent::assignMember($name, $value),
+            'style' => is_string($value) ? $this->style = \StripeSDK\Enums\StyleEnum::from($value) : parent::assignMember($name, $value),
             'text' => is_string($value) ? $this->text = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

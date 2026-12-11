@@ -29,14 +29,14 @@ final class Refunded extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates the reason for the refund.
      */
-    public \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\Refunded\ReasonEnum $reason;
+    public \StripeSDK\Enums\Reason\EvaluationRefundedEnum $reason;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'reason' => is_string($value) ? $this->reason = \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\Refunded\ReasonEnum::from($value) : parent::assignMember($name, $value),
+            'reason' => is_string($value) ? $this->reason = \StripeSDK\Enums\Reason\EvaluationRefundedEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

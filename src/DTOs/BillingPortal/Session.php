@@ -30,15 +30,8 @@ final class Session extends \SDKGenerator\Runtime\DTO
         'customer',
         'id',
         'livemode',
-        'object_',
+        'object',
         'url',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -109,11 +102,11 @@ final class Session extends \SDKGenerator\Runtime\DTO
     /**
      * The IETF language tag of the locale Customer Portal is displayed in. If blank or auto, the customer’s `preferred_locales` or browser’s locale is used.
      */
-    public ?\StripeSDK\Enums\BillingPortal\Session\LocaleEnum $locale;
+    public ?\StripeSDK\Enums\Locale\PortalSessionEnum $locale;
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\BillingPortal\Session\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\PortalSessionEnum $object;
     /**
      * The account for which the session was created on behalf of. When specified, only subscriptions and invoices with this `on_behalf_of` account appear in the portal. For more information, see the [docs](https://docs.stripe.com/connect/separate-charges-and-transfers#settlement-merchant). Use the [Accounts API](https://docs.stripe.com/api/accounts/object#account_object-settings-branding) to modify the `on_behalf_of` account's branding settings, which the portal displays.
      */
@@ -151,8 +144,8 @@ final class Session extends \SDKGenerator\Runtime\DTO
             'flow' => $value === null || $value instanceof \stdClass ? $this->flow = $value === null ? null : new \StripeSDK\DTOs\Portal\FlowsFlow($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'locale' => $value === null || is_string($value) ? $this->locale = $value === null ? null : \StripeSDK\Enums\BillingPortal\Session\LocaleEnum::from($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\BillingPortal\Session\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'locale' => $value === null || is_string($value) ? $this->locale = $value === null ? null : \StripeSDK\Enums\Locale\PortalSessionEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\PortalSessionEnum::from($value) : parent::assignMember($name, $value),
             'on_behalf_of' => $value === null || is_string($value) ? $this->on_behalf_of = $value : parent::assignMember($name, $value),
             'return_url' => $value === null || is_string($value) ? $this->return_url = $value : parent::assignMember($name, $value),
             'url' => is_string($value) ? $this->url = $value : parent::assignMember($name, $value),

@@ -24,7 +24,7 @@ final class ShippingCostDTO extends \SDKGenerator\Runtime\DTO
             $this->shipping_rate = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Tax\Calculations\Post\ShippingCost\TaxBehaviorEnum $tax_behavior;
+    public \StripeSDK\Enums\TaxBehavior\TaxesTaxEnum $tax_behavior;
     public string $tax_code;
 
     protected function assignMember(string $name, mixed $value): void
@@ -32,7 +32,7 @@ final class ShippingCostDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'shipping_rate' => is_string($value) ? $this->shipping_rate = $value : parent::assignMember($name, $value),
-            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\V1\Tax\Calculations\Post\ShippingCost\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
+            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\TaxBehavior\TaxesTaxEnum::from($value) : parent::assignMember($name, $value),
             'tax_code' => is_string($value) ? $this->tax_code = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

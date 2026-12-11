@@ -18,7 +18,7 @@ final class EthnicityDetails extends \SDKGenerator\Runtime\DTO
     /**
      * The persons ethnicity
      */
-    public ?\StripeSDK\Collections\Person\EthnicityDetails\EthnicityCollection $ethnicity;
+    public ?\StripeSDK\Collections\EthnicityEnumArray $ethnicity;
     /**
      * Please specify your origin, when other is selected.
      */

@@ -16,16 +16,9 @@ final class PhysicalBundle extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'name',
-        'object_',
+        'object',
         'status',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -63,15 +56,15 @@ final class PhysicalBundle extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Issuing\PhysicalBundle\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\PhysicalBundleEnum $object;
     /**
      * Whether this physical bundle can be used to create cards.
      */
-    public \StripeSDK\Enums\Issuing\PhysicalBundle\StatusEnum $status;
+    public \StripeSDK\Enums\Status\PhysicalBundleEnum $status;
     /**
      * Whether this physical bundle is a standard Stripe offering or custom-made for you.
      */
-    public \StripeSDK\Enums\Issuing\PhysicalBundle\TypeEnum $type;
+    public \StripeSDK\Enums\Type\PhysicalBundleEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -80,9 +73,9 @@ final class PhysicalBundle extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Issuing\PhysicalBundle\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Issuing\PhysicalBundle\StatusEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Issuing\PhysicalBundle\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\PhysicalBundleEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\PhysicalBundleEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\PhysicalBundleEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

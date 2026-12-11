@@ -13,12 +13,12 @@ final class ReuseAgreementDTO extends \SDKGenerator\Runtime\DTO
         'position',
     ];
 
-    public \StripeSDK\Enums\V1\PaymentLinks\ByPaymentLink\Post\ConsentCollection\PaymentMethodReuseAgreement\AgreementPositionEnum $position;
+    public \StripeSDK\Enums\PositionEnum $position;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'position' => is_string($value) ? $this->position = \StripeSDK\Enums\V1\PaymentLinks\ByPaymentLink\Post\ConsentCollection\PaymentMethodReuseAgreement\AgreementPositionEnum::from($value) : parent::assignMember($name, $value),
+            'position' => is_string($value) ? $this->position = \StripeSDK\Enums\PositionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

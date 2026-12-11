@@ -17,7 +17,7 @@ final class PaymentMethodsEpsDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Enums\V1\PaymentMethods\Post\Eps\EpsBankEnum $bank {
+    public \StripeSDK\Enums\Bank\DetailsEpsEnum $bank {
         set {
             $this->assigning('bank', $value);
             $this->bank = $value;
@@ -27,7 +27,7 @@ final class PaymentMethodsEpsDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'bank' => is_string($value) ? $this->bank = \StripeSDK\Enums\V1\PaymentMethods\Post\Eps\EpsBankEnum::from($value) : parent::assignMember($name, $value),
+            'bank' => is_string($value) ? $this->bank = \StripeSDK\Enums\Bank\DetailsEpsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

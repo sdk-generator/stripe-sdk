@@ -33,6 +33,7 @@ final class FixedAmount extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
+            'currency_options' => $value instanceof \stdClass ? $this->currency_options = new \StripeSDK\DTOs\ShippingRate\FixedAmount\CurrencyOptionsMap($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

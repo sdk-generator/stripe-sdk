@@ -4,42 +4,50 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\SetupIntents\Post\PaymentMethodOptions\Klarna;
 
-final class KlarnaSubscriptionsDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * setup_intent_subscription_param
+ */
+final class KlarnaSubscriptionsDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\Collections\KlarnaSubscriptionsDTO2Variant1Array\DTO2Variant1Collection::class, \StripeSDK\Enums\KlarnaSubscriptionsDTO2Variant2\DTO2Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'array',
-            ],
-            'items' => [
-                'json' => [
-                    'object',
-                ],
-                'required' => [
-                    'interval',
-                    'next_billing',
-                    'reference',
-                ],
-                'enum' => [
-                    'interval' => [
-                        'day',
-                        'month',
-                        'week',
-                        'year',
-                    ],
-                ],
-            ],
+    public const array REQUIRED_FIELDS = [
+        'interval',
+        'next_billing',
+        'reference',
+    ];
+
+    protected const array VALIDATION = [
+        'name' => [
+            'maxLength' => 255,
         ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
+        'reference' => [
+            'maxLength' => 255,
         ],
     ];
+
+    public \StripeSDK\Enums\Interval\PlanEnum $interval;
+    public int $interval_count;
+    public string $name {
+        set {
+            $this->assigning('name', $value);
+            $this->name = $value;
+        }
+    }
+    public \StripeSDK\DTOs\V1\SetupIntents\Post\PaymentMethodOptions\Klarna\SubscriptionsItem\NextBillingDTO $next_billing;
+    public string $reference {
+        set {
+            $this->assigning('reference', $value);
+            $this->reference = $value;
+        }
+    }
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\Interval\PlanEnum::from($value) : parent::assignMember($name, $value),
+            'interval_count' => is_int($value) ? $this->interval_count = $value : parent::assignMember($name, $value),
+            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
+            'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

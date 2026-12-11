@@ -31,13 +31,13 @@ final class PagesCheckoutSessionCustomFieldsLabel extends \SDKGenerator\Runtime\
     /**
      * The type of the label.
      */
-    public \StripeSDK\Enums\Payment\PagesCheckoutSessionCustomFieldsLabel\TypeEnum $type;
+    public \StripeSDK\Enums\Type\FieldsLabelEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'custom' => $value === null || is_string($value) ? $this->custom = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Payment\PagesCheckoutSessionCustomFieldsLabel\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\FieldsLabelEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

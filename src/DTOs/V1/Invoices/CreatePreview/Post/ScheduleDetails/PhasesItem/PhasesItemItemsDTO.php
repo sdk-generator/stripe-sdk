@@ -15,8 +15,8 @@ final class PhasesItemItemsDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\ScheduleDetails\PhasesItem\ItemsItem\BillingThresholdsDTO $billing_thresholds;
-    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\ScheduleDetails\PhasesItem\ItemsItem\ItemsItemDiscountsDTO $discounts;
+    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\ScheduleDetails\PhasesItem\ItemsItem\BillingThresholdsDTO|\SDKGenerator\Runtime\Clear $billing_thresholds;
+    public \StripeSDK\Collections\V1\Invoices\CreatePreview\Post\ScheduleDetails\PhasesItem\ItemsItem\ItemsItemDiscountsArray|\SDKGenerator\Runtime\Clear $discounts;
     public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\ScheduleDetails\PhasesItem\ItemsItem\ItemsItemMetadataMap $metadata;
     public string $price {
         set {
@@ -26,13 +26,15 @@ final class PhasesItemItemsDTO extends \SDKGenerator\Runtime\DTO
     }
     public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\ScheduleDetails\PhasesItem\ItemsItem\PriceDataDTO $price_data;
     public int $quantity;
-    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\ScheduleDetails\PhasesItem\ItemsItem\TaxRatesDTO $tax_rates;
+    public \StripeSDK\Collections\StringMaxLength5000Array|\SDKGenerator\Runtime\Clear $tax_rates;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\ScheduleDetails\PhasesItem\ItemsItem\ItemsItemMetadataMap($value) : parent::assignMember($name, $value),
             'price' => is_string($value) ? $this->price = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
+            'tax_rates' => $value === '' ? $this->tax_rates = \SDKGenerator\Runtime\Clear::Value : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->tax_rates = $list : parent::assignMember($name, $value)),
             default => parent::assignMember($name, $value),
         };
     }

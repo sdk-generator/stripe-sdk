@@ -13,6 +13,12 @@ final class CardPaymentsDTO extends \SDKGenerator\Runtime\DTO
         'statement_descriptor_prefix' => [
             'maxLength' => 10,
         ],
+        'statement_descriptor_prefix_kana' => [
+            'maxLength' => 10,
+        ],
+        'statement_descriptor_prefix_kanji' => [
+            'maxLength' => 10,
+        ],
     ];
 
     public \StripeSDK\DTOs\V1\Accounts\Post\Settings\CardPayments\DeclineOnDTO $decline_on;
@@ -22,13 +28,25 @@ final class CardPaymentsDTO extends \SDKGenerator\Runtime\DTO
             $this->statement_descriptor_prefix = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\Accounts\Post\Settings\CardPayments\PrefixKanaDTO $statement_descriptor_prefix_kana;
-    public \StripeSDK\DTOs\V1\Accounts\Post\Settings\CardPayments\PrefixKanjiDTO $statement_descriptor_prefix_kanji;
+    public string|\SDKGenerator\Runtime\Clear $statement_descriptor_prefix_kana {
+        set {
+            $this->assigning('statement_descriptor_prefix_kana', $value);
+            $this->statement_descriptor_prefix_kana = $value;
+        }
+    }
+    public string|\SDKGenerator\Runtime\Clear $statement_descriptor_prefix_kanji {
+        set {
+            $this->assigning('statement_descriptor_prefix_kanji', $value);
+            $this->statement_descriptor_prefix_kanji = $value;
+        }
+    }
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'statement_descriptor_prefix' => is_string($value) ? $this->statement_descriptor_prefix = $value : parent::assignMember($name, $value),
+            'statement_descriptor_prefix_kana' => $value === '' ? $this->statement_descriptor_prefix_kana = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->statement_descriptor_prefix_kana = $value : parent::assignMember($name, $value)),
+            'statement_descriptor_prefix_kanji' => $value === '' ? $this->statement_descriptor_prefix_kanji = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->statement_descriptor_prefix_kanji = $value : parent::assignMember($name, $value)),
             default => parent::assignMember($name, $value),
         };
     }

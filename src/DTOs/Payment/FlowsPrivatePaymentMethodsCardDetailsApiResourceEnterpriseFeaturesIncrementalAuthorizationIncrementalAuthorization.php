@@ -16,12 +16,12 @@ final class FlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesIn
     /**
      * Indicates whether or not the incremental authorization feature is supported.
      */
-    public \StripeSDK\Enums\Payment\FlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesIncrementalAuthorizationIncrementalAuthorization\StatusEnum $status;
+    public \StripeSDK\Enums\Status\IncrementalAuthorizationEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Payment\FlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesIncrementalAuthorizationIncrementalAuthorization\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\IncrementalAuthorizationEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -35,7 +35,7 @@ final class ForwardedResponseDetails extends \SDKGenerator\Runtime\DTO
     /**
      * HTTP headers that the destination endpoint returned.
      */
-    public \StripeSDK\Collections\ForwardedRequest\Details\HeadersCollection $headers;
+    public \StripeSDK\Collections\ForwardedRequest\HeaderArray $headers;
     /**
      * The HTTP status code that the destination endpoint returned.
      */
@@ -45,7 +45,7 @@ final class ForwardedResponseDetails extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'body' => is_string($value) ? $this->body = $value : parent::assignMember($name, $value),
-            'headers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->headers = new \StripeSDK\Collections\ForwardedRequest\Details\HeadersCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\ForwardedRequest\Header::class)) : parent::assignMember($name, $value),
+            'headers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->headers = new \StripeSDK\Collections\ForwardedRequest\HeaderArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\ForwardedRequest\Header::class)) : parent::assignMember($name, $value),
             'status' => is_int($value) ? $this->status = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -25,17 +25,10 @@ final class Charge extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'paid',
         'refunded',
         'status',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -192,7 +185,7 @@ final class Charge extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Charge\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ChargeEnum $object;
     /**
      * The account (if any) the charge was made on behalf of without triggering an automatic transfer. See the [Connect documentation](https://docs.stripe.com/connect/separate-charges-and-transfers) for details.
      */
@@ -294,7 +287,7 @@ final class Charge extends \SDKGenerator\Runtime\DTO
     /**
      * The status of the payment is either `succeeded`, `pending`, or `failed`.
      */
-    public \StripeSDK\Enums\Charge\StatusEnum $status;
+    public \StripeSDK\Enums\Status\BalanceRefreshEnum $status;
     /**
      * ID of the transfer to the `destination` account (only applicable if the charge was created using the `destination` parameter).
      */
@@ -332,7 +325,8 @@ final class Charge extends \SDKGenerator\Runtime\DTO
             'fraud_details' => $value === null || $value instanceof \stdClass ? $this->fraud_details = $value === null ? null : new \StripeSDK\DTOs\Charge\FraudDetails($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Charge\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Charge\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ChargeEnum::from($value) : parent::assignMember($name, $value),
             'outcome' => $value === null || $value instanceof \stdClass ? $this->outcome = $value === null ? null : new \StripeSDK\DTOs\Charge\Outcome($value) : parent::assignMember($name, $value),
             'paid' => is_bool($value) ? $this->paid = $value : parent::assignMember($name, $value),
             'payment_method' => $value === null || is_string($value) ? $this->payment_method = $value : parent::assignMember($name, $value),
@@ -346,7 +340,7 @@ final class Charge extends \SDKGenerator\Runtime\DTO
             'shipping' => $value === null || $value instanceof \stdClass ? $this->shipping = $value === null ? null : new \StripeSDK\DTOs\Shipping($value) : parent::assignMember($name, $value),
             'statement_descriptor' => $value === null || is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
             'statement_descriptor_suffix' => $value === null || is_string($value) ? $this->statement_descriptor_suffix = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Charge\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\BalanceRefreshEnum::from($value) : parent::assignMember($name, $value),
             'transfer_data' => $value === null || $value instanceof \stdClass ? $this->transfer_data = $value === null ? null : new \StripeSDK\DTOs\Charge\TransferData($value) : parent::assignMember($name, $value),
             'transfer_group' => $value === null || is_string($value) ? $this->transfer_group = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

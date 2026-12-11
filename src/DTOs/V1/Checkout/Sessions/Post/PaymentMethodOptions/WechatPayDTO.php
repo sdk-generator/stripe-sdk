@@ -25,15 +25,15 @@ final class WechatPayDTO extends \SDKGenerator\Runtime\DTO
             $this->app_id = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\WechatPay\PayClientEnum $client;
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\WechatPay\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\ClientEnum $client;
+    public \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum $setup_future_usage;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'app_id' => is_string($value) ? $this->app_id = $value : parent::assignMember($name, $value),
-            'client' => is_string($value) ? $this->client = \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\WechatPay\PayClientEnum::from($value) : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\WechatPay\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'client' => is_string($value) ? $this->client = \StripeSDK\Enums\ClientEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

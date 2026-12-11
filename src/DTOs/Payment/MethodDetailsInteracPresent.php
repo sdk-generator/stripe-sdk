@@ -189,11 +189,11 @@ final class MethodDetailsInteracPresent extends \SDKGenerator\Runtime\DTO
     /**
      * The languages that the issuing bank recommends using for localizing any customer-facing text, as read from the card. Referenced from EMV tag 5F2D, data encoded on the card's chip.
      */
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $preferred_locales;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $preferred_locales;
     /**
      * How card details were read in this transaction.
      */
-    public ?\StripeSDK\Enums\Payment\MethodDetailsInteracPresent\ReadMethodEnum $read_method;
+    public ?\StripeSDK\Enums\ReadMethodEnum $read_method;
     /**
      * ID of the [reader](https://docs.stripe.com/api/terminal/readers) this transaction was made on.
      */
@@ -226,8 +226,8 @@ final class MethodDetailsInteracPresent extends \SDKGenerator\Runtime\DTO
             'location' => is_string($value) ? $this->location = $value : parent::assignMember($name, $value),
             'network' => $value === null || is_string($value) ? $this->network = $value : parent::assignMember($name, $value),
             'network_transaction_id' => $value === null || is_string($value) ? $this->network_transaction_id = $value : parent::assignMember($name, $value),
-            'preferred_locales' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item))) ? $this->preferred_locales = $value === null ? null : new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'read_method' => $value === null || is_string($value) ? $this->read_method = $value === null ? null : \StripeSDK\Enums\Payment\MethodDetailsInteracPresent\ReadMethodEnum::from($value) : parent::assignMember($name, $value),
+            'preferred_locales' => $value === null ? $this->preferred_locales = null : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->preferred_locales = $list : parent::assignMember($name, $value)),
+            'read_method' => $value === null || is_string($value) ? $this->read_method = $value === null ? null : \StripeSDK\Enums\ReadMethodEnum::from($value) : parent::assignMember($name, $value),
             'reader' => is_string($value) ? $this->reader = $value : parent::assignMember($name, $value),
             'receipt' => $value === null || $value instanceof \stdClass ? $this->receipt = $value === null ? null : new \StripeSDK\DTOs\Payment\MethodDetailsInteracPresentReceipt($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

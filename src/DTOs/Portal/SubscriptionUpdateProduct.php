@@ -25,7 +25,7 @@ final class SubscriptionUpdateProduct extends \SDKGenerator\Runtime\DTO
     /**
      * The list of price IDs which, when subscribed to, a subscription can be updated.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $prices;
+    public \StripeSDK\Collections\StringMaxLength5000Array $prices;
     /**
      * The product ID.
      */
@@ -40,7 +40,7 @@ final class SubscriptionUpdateProduct extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'adjustable_quantity' => $value instanceof \stdClass ? $this->adjustable_quantity = new \StripeSDK\DTOs\Portal\SubscriptionUpdateProductAdjustableQuantity($value) : parent::assignMember($name, $value),
-            'prices' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->prices = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'prices' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->prices = $list : parent::assignMember($name, $value),
             'product' => is_string($value) ? $this->product = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -32,7 +32,7 @@ final class PendingUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * The discounts that will be applied to the subscription when the pending update is applied. Use `expand[]=discounts` to expand each discount.
      */
-    public ?\StripeSDK\Collections\SubscriptionsResource\PendingUpdate\DiscountsCollection $discounts;
+    public ?\StripeSDK\Collections\SubscriptionsResource\PendingUpdate\DiscountsArray $discounts;
     /**
      * The point after which the changes reflected by this update will be discarded and no longer applied.
      * Format: unix-time
@@ -45,7 +45,7 @@ final class PendingUpdate extends \SDKGenerator\Runtime\DTO
     /**
      * List of subscription items, each with an attached plan, that will be set if the update is applied.
      */
-    public ?\StripeSDK\Collections\Subscription\Items\DataCollection $subscription_items;
+    public ?\StripeSDK\Collections\Subscription\ItemArray $subscription_items;
     /**
      * Unix timestamp representing the end of the trial period the customer will get before being charged for the first time, if the update is applied.
      * Format: unix-time
@@ -63,7 +63,8 @@ final class PendingUpdate extends \SDKGenerator\Runtime\DTO
             'cancel_at_period_end' => $value === null || is_bool($value) ? $this->cancel_at_period_end = $value : parent::assignMember($name, $value),
             'discount' => $value === null || $value instanceof \stdClass ? $this->discount = $value === null ? null : new \StripeSDK\DTOs\Discount($value) : parent::assignMember($name, $value),
             'expires_at' => is_int($value) ? $this->expires_at = $value : parent::assignMember($name, $value),
-            'subscription_items' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->subscription_items = $value === null ? null : new \StripeSDK\Collections\Subscription\Items\DataCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Subscription\Item::class)) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\SubscriptionsResource\PendingUpdate\MetadataMap($value) : parent::assignMember($name, $value),
+            'subscription_items' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->subscription_items = $value === null ? null : new \StripeSDK\Collections\Subscription\ItemArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Subscription\Item::class)) : parent::assignMember($name, $value),
             'trial_end' => $value === null || is_int($value) ? $this->trial_end = $value : parent::assignMember($name, $value),
             'trial_from_plan' => $value === null || is_bool($value) ? $this->trial_from_plan = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

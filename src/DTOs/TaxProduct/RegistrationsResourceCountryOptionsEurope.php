@@ -17,13 +17,13 @@ final class RegistrationsResourceCountryOptionsEurope extends \SDKGenerator\Runt
     /**
      * Type of registration in an EU country.
      */
-    public \StripeSDK\Enums\TaxProduct\RegistrationsResourceCountryOptionsEurope\TypeEnum $type;
+    public \StripeSDK\Enums\Type\OptionsEuropeEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'standard' => $value instanceof \stdClass ? $this->standard = new \StripeSDK\DTOs\TaxProduct\RegistrationsResourceCountryOptionsEuStandard($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\TaxProduct\RegistrationsResourceCountryOptionsEurope\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\OptionsEuropeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

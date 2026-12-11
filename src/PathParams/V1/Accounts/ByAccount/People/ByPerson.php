@@ -4,19 +4,11 @@ declare(strict_types=1);
 
 namespace StripeSDK\PathParams\V1\Accounts\ByAccount\People;
 
-final class ByPerson extends \SDKGenerator\Runtime\DTO
+final class ByPerson extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'account',
         'person',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'account' => 'account',
-            'person' => 'person',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -39,5 +31,12 @@ final class ByPerson extends \SDKGenerator\Runtime\DTO
             $this->assigning('person', $value);
             $this->person = $value;
         }
+    }
+
+    public function __construct(string $account, string $person)
+    {
+        $this->account = $account;
+        $this->person = $person;
+        $this->validateLevel('request');
     }
 }

@@ -22,7 +22,7 @@ final class IntentPaymentMethodOptionsMandateOptionsPayto extends \SDKGenerator\
     /**
      * The type of amount that will be collected. The amount charged must be exact or up to the value of `amount` param for `fixed` or `maximum` type respectively. Defaults to `maximum`.
      */
-    public ?\StripeSDK\Enums\Payment\IntentPaymentMethodOptionsMandateOptionsPayto\AmountTypeEnum $amount_type;
+    public ?\StripeSDK\Enums\AmountType\OptionsCardEnum $amount_type;
     /**
      * Date, in YYYY-MM-DD format, after which payments will not be collected. Defaults to no end date.
      */
@@ -35,7 +35,7 @@ final class IntentPaymentMethodOptionsMandateOptionsPayto extends \SDKGenerator\
     /**
      * The periodicity at which payments will be collected. Defaults to `adhoc`.
      */
-    public ?\StripeSDK\Enums\Payment\IntentPaymentMethodOptionsMandateOptionsPayto\PaymentScheduleEnum $payment_schedule;
+    public ?\StripeSDK\Enums\PaymentSchedule\OptionsPaytoEnum $payment_schedule;
     /**
      * The number of payments that will be made during a payment period. Defaults to 1 except for when `payment_schedule` is `adhoc`. In that case, it defaults to no limit.
      */
@@ -43,17 +43,17 @@ final class IntentPaymentMethodOptionsMandateOptionsPayto extends \SDKGenerator\
     /**
      * The purpose for which payments are made. Has a default value based on your merchant category code.
      */
-    public ?\StripeSDK\Enums\Payment\IntentPaymentMethodOptionsMandateOptionsPayto\PurposeEnum $purpose;
+    public ?\StripeSDK\Enums\Purpose\OptionsPaytoEnum $purpose;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => $value === null || is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'amount_type' => $value === null || is_string($value) ? $this->amount_type = $value === null ? null : \StripeSDK\Enums\Payment\IntentPaymentMethodOptionsMandateOptionsPayto\AmountTypeEnum::from($value) : parent::assignMember($name, $value),
+            'amount_type' => $value === null || is_string($value) ? $this->amount_type = $value === null ? null : \StripeSDK\Enums\AmountType\OptionsCardEnum::from($value) : parent::assignMember($name, $value),
             'end_date' => $value === null || is_string($value) ? $this->end_date = $value : parent::assignMember($name, $value),
-            'payment_schedule' => $value === null || is_string($value) ? $this->payment_schedule = $value === null ? null : \StripeSDK\Enums\Payment\IntentPaymentMethodOptionsMandateOptionsPayto\PaymentScheduleEnum::from($value) : parent::assignMember($name, $value),
+            'payment_schedule' => $value === null || is_string($value) ? $this->payment_schedule = $value === null ? null : \StripeSDK\Enums\PaymentSchedule\OptionsPaytoEnum::from($value) : parent::assignMember($name, $value),
             'payments_per_period' => $value === null || is_int($value) ? $this->payments_per_period = $value : parent::assignMember($name, $value),
-            'purpose' => $value === null || is_string($value) ? $this->purpose = $value === null ? null : \StripeSDK\Enums\Payment\IntentPaymentMethodOptionsMandateOptionsPayto\PurposeEnum::from($value) : parent::assignMember($name, $value),
+            'purpose' => $value === null || is_string($value) ? $this->purpose = $value === null ? null : \StripeSDK\Enums\Purpose\OptionsPaytoEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

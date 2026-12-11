@@ -16,12 +16,12 @@ final class VerificationSessionRedaction extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates whether this object and its related objects have been redacted or not.
      */
-    public \StripeSDK\Enums\VerificationSessionRedaction\StatusEnum $status;
+    public \StripeSDK\Enums\Status\SessionRedactionEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\VerificationSessionRedaction\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\SessionRedactionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

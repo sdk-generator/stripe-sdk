@@ -16,12 +16,12 @@ final class SchedulesResourcePauseScheduleUnusedTimeFrom extends \SDKGenerator\R
     /**
      * The type of unused time credit behavior.
      */
-    public \StripeSDK\Enums\Subscription\SchedulesResourcePauseScheduleUnusedTimeFrom\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ScheduleUnusedTimeFromEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Subscription\SchedulesResourcePauseScheduleUnusedTimeFrom\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ScheduleUnusedTimeFromEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

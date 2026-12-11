@@ -13,12 +13,12 @@ final class DSecureDTO extends \SDKGenerator\Runtime\DTO
         'result',
     ];
 
-    public \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\VerificationData\ThreeDSecure\SecureResultEnum $result;
+    public \StripeSDK\Enums\Result\AuthorizationThreeDSecureEnum $result;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'result' => is_string($value) ? $this->result = \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\VerificationData\ThreeDSecure\SecureResultEnum::from($value) : parent::assignMember($name, $value),
+            'result' => is_string($value) ? $this->result = \StripeSDK\Enums\Result\AuthorizationThreeDSecureEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

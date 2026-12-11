@@ -21,7 +21,7 @@ final class FlowPreference extends \SDKGenerator\Runtime\DTO
     /**
      * Type of flow you requested for this 3DS Authentication.
      */
-    public \StripeSDK\Enums\ThreeDSecureStandaloneResource\FlowPreference\TypeEnum $type;
+    public \StripeSDK\Enums\Type\FlowPreferenceEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -29,7 +29,7 @@ final class FlowPreference extends \SDKGenerator\Runtime\DTO
             'challenge' => $value instanceof \stdClass ? $this->challenge = new \StripeSDK\DTOs\ThreeDSecureStandaloneResource\ChallengeDetails($value) : parent::assignMember($name, $value),
             'data_share' => $value instanceof \stdClass ? $this->data_share = new \StripeSDK\DTOs\ThreeDSecureStandaloneResource\DataShareDetails($value) : parent::assignMember($name, $value),
             'frictionless' => $value instanceof \stdClass ? $this->frictionless = new \StripeSDK\DTOs\ThreeDSecureStandaloneResource\FrictionlessDetails($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\ThreeDSecureStandaloneResource\FlowPreference\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\FlowPreferenceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

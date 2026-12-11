@@ -32,13 +32,13 @@ final class BillResourceInvoicingLinesCommonCreditedItems extends \SDKGenerator\
     /**
      * Credited invoice line items
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $invoice_line_items;
+    public \StripeSDK\Collections\StringMaxLength5000Array $invoice_line_items;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'invoice' => is_string($value) ? $this->invoice = $value : parent::assignMember($name, $value),
-            'invoice_line_items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->invoice_line_items = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'invoice_line_items' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->invoice_line_items = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

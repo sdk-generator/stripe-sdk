@@ -11,9 +11,38 @@ namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExp
  */
 final class InvoiceSettingsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\InvoiceSettings\TaxIdsDTO $account_tax_ids;
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\InvoiceSettings\CustomFieldsDTO $custom_fields;
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\InvoiceSettings\SettingsDescriptionDTO $description;
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\InvoiceSettings\SettingsFooterDTO $footer;
+    protected const array VALIDATION = [
+        'description' => [
+            'maxLength' => 1500,
+        ],
+        'footer' => [
+            'maxLength' => 5000,
+        ],
+    ];
+
+    public \StripeSDK\Collections\StringMaxLength5000Array|\SDKGenerator\Runtime\Clear $account_tax_ids;
+    public \StripeSDK\Collections\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\InvoiceSettings\CustomFieldsArray|\SDKGenerator\Runtime\Clear $custom_fields;
+    public string|\SDKGenerator\Runtime\Clear $description {
+        set {
+            $this->assigning('description', $value);
+            $this->description = $value;
+        }
+    }
+    public string|\SDKGenerator\Runtime\Clear $footer {
+        set {
+            $this->assigning('footer', $value);
+            $this->footer = $value;
+        }
+    }
     public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\InvoiceSettings\SettingsIssuerDTO $issuer;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'account_tax_ids' => $value === '' ? $this->account_tax_ids = \SDKGenerator\Runtime\Clear::Value : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->account_tax_ids = $list : parent::assignMember($name, $value)),
+            'description' => $value === '' ? $this->description = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->description = $value : parent::assignMember($name, $value)),
+            'footer' => $value === '' ? $this->footer = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->footer = $value : parent::assignMember($name, $value)),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

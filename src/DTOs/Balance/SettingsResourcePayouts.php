@@ -43,14 +43,16 @@ final class SettingsResourcePayouts extends \SDKGenerator\Runtime\DTO
     /**
      * Whether the funds in this account can be paid out.
      */
-    public \StripeSDK\Enums\Balance\SettingsResourcePayouts\StatusEnum $status;
+    public \StripeSDK\Enums\Status\ResourcePayoutsEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
+            'automatic_transfer_rules_by_currency' => $value === null || $value instanceof \stdClass ? $this->automatic_transfer_rules_by_currency = $value === null ? null : new \StripeSDK\DTOs\Balance\SettingsResourcePayouts\ByCurrencyMap($value) : parent::assignMember($name, $value),
+            'minimum_balance_by_currency' => $value === null || $value instanceof \stdClass ? $this->minimum_balance_by_currency = $value === null ? null : new \StripeSDK\DTOs\Balance\SettingsResourcePayouts\MinimumBalanceByCurrencyMap\ByCurrencyMap($value) : parent::assignMember($name, $value),
             'schedule' => $value === null || $value instanceof \stdClass ? $this->schedule = $value === null ? null : new \StripeSDK\DTOs\Balance\SettingsResourcePayoutSchedule($value) : parent::assignMember($name, $value),
             'statement_descriptor' => $value === null || is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Balance\SettingsResourcePayouts\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\ResourcePayoutsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

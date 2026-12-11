@@ -4,27 +4,24 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post;
 
-final class ByConfigurationCellularDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * cellular
+ *
+ * Configuration for cellular connectivity.
+ */
+final class ByConfigurationCellularDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\ByConfigurationCellularDTOVariant1\CellularDTOVariant1DTO::class, \StripeSDK\Enums\ByConfigurationCellularDTOVariant2\CellularDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'required' => [
-                'enabled',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
+    public const array REQUIRED_FIELDS = [
+        'enabled',
     ];
+
+    public bool $enabled;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'enabled' => is_bool($value) ? $this->enabled = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

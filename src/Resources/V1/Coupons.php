@@ -21,9 +21,6 @@ final class Coupons extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Coupons extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class Coupons extends \StripeSDK\Client
      *
      * <p>Returns a list of your coupons.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Coupons\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Coupons\Get $query = null): \StripeSDK\Responses\V1\Coupons\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Coupons\Get $query = null): \StripeSDK\Responses\V1\Coupons\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Coupons\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class Coupons extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -121,9 +114,6 @@ final class Coupons extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -145,7 +135,6 @@ final class Coupons extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -153,10 +142,10 @@ final class Coupons extends \StripeSDK\Client
      *
      * <p>You can delete coupons via the <a href="https://dashboard.stripe.com/coupons">coupon management</a> page of the Stripe dashboard. However, deleting a coupon does not affect any customers who have already applied the coupon; it means that new customers can’t redeem the coupon. You can also delete coupons via the API.</p>
      */
-    public function deleteByCoupon(string $coupon, \StripeSDK\Bodies\Form\V1\Coupons\ByCoupon\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Coupon|\StripeSDK\DTOs\Error|null
+    public function deleteByCoupon(string $coupon): \StripeSDK\DTOs\Deleted\Coupon|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\Coupon|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE_BY_COUPON), path: ['coupon' => $coupon], body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_COUPON), path: ['coupon' => $coupon]);
         return $result;
     }
 
@@ -174,9 +163,6 @@ final class Coupons extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -199,7 +185,6 @@ final class Coupons extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -207,10 +192,10 @@ final class Coupons extends \StripeSDK\Client
      *
      * <p>Retrieves the coupon with the given ID.</p>
      */
-    public function getByCoupon(string $coupon, \StripeSDK\Bodies\Form\V1\Coupons\ByCoupon\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Coupons\ByCoupon\Get $query = null): \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null
+    public function getByCoupon(string $coupon, ?\StripeSDK\Params\Query\V1\Coupons\ByCoupon\Get $query = null): \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_COUPON), path: ['coupon' => $coupon], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_COUPON), path: ['coupon' => $coupon], query: $query);
         return $result;
     }
 
@@ -228,9 +213,6 @@ final class Coupons extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

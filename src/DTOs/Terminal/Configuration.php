@@ -15,14 +15,7 @@ final class Configuration extends \SDKGenerator\Runtime\DTO
     public const array REQUIRED_FIELDS = [
         'id',
         'livemode',
-        'object_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
+        'object',
     ];
 
     protected const array VALIDATION = [
@@ -66,7 +59,7 @@ final class Configuration extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Terminal\Configuration\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\TerminalConfigurationEnum $object;
     public \StripeSDK\DTOs\TerminalConfigurationConfigurationResourceOfflineConfig $offline;
     public \StripeSDK\DTOs\TerminalConfigurationConfigurationResourceRebootWindow $reboot_window;
     public \StripeSDK\DTOs\TerminalConfigurationConfigurationResourceDeviceTypeSpecificConfig $stripe_s700;
@@ -89,7 +82,7 @@ final class Configuration extends \SDKGenerator\Runtime\DTO
             'is_account_default' => $value === null || is_bool($value) ? $this->is_account_default = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'name' => $value === null || is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Terminal\Configuration\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\TerminalConfigurationEnum::from($value) : parent::assignMember($name, $value),
             'offline' => $value instanceof \stdClass ? $this->offline = new \StripeSDK\DTOs\TerminalConfigurationConfigurationResourceOfflineConfig($value) : parent::assignMember($name, $value),
             'reboot_window' => $value instanceof \stdClass ? $this->reboot_window = new \StripeSDK\DTOs\TerminalConfigurationConfigurationResourceRebootWindow($value) : parent::assignMember($name, $value),
             'stripe_s700' => $value instanceof \stdClass ? $this->stripe_s700 = new \StripeSDK\DTOs\TerminalConfigurationConfigurationResourceDeviceTypeSpecificConfig($value) : parent::assignMember($name, $value),

@@ -47,7 +47,7 @@ final class CardDetails extends \SDKGenerator\Runtime\DTO
     /**
      * Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
      */
-    public ?\StripeSDK\Enums\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetails\BrandEnum $brand;
+    public ?\StripeSDK\Enums\Brand\CardDetailsEnum $brand;
     /**
      * When using manual capture, a future timestamp at which the charge will be automatically refunded if uncaptured.
      * Format: unix-time
@@ -88,7 +88,7 @@ final class CardDetails extends \SDKGenerator\Runtime\DTO
     /**
      * Card funding type. Can be `credit`, `debit`, `prepaid`, or `unknown`.
      */
-    public ?\StripeSDK\Enums\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetails\FundingEnum $funding;
+    public ?\StripeSDK\Enums\Funding\CardDetailsEnum $funding;
     /**
      * Installment details for this payment.
      */
@@ -105,7 +105,7 @@ final class CardDetails extends \SDKGenerator\Runtime\DTO
     /**
      * Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
      */
-    public ?\StripeSDK\Enums\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetails\NetworkEnum $network;
+    public ?\StripeSDK\Enums\Brand\CardDetailsEnum $network;
     /**
      * Advice code from the card network for the failed payment.
      */
@@ -150,17 +150,17 @@ final class CardDetails extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'authorization_code' => $value === null || is_string($value) ? $this->authorization_code = $value : parent::assignMember($name, $value),
-            'brand' => $value === null || is_string($value) ? $this->brand = $value === null ? null : \StripeSDK\Enums\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetails\BrandEnum::from($value) : parent::assignMember($name, $value),
+            'brand' => $value === null || is_string($value) ? $this->brand = $value === null ? null : \StripeSDK\Enums\Brand\CardDetailsEnum::from($value) : parent::assignMember($name, $value),
             'capture_before' => is_int($value) ? $this->capture_before = $value : parent::assignMember($name, $value),
             'checks' => $value === null || $value instanceof \stdClass ? $this->checks = $value === null ? null : new \StripeSDK\DTOs\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetailsResourceChecks($value) : parent::assignMember($name, $value),
             'country' => $value === null || is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
             'exp_month' => $value === null || is_int($value) ? $this->exp_month = $value : parent::assignMember($name, $value),
             'exp_year' => $value === null || is_int($value) ? $this->exp_year = $value : parent::assignMember($name, $value),
             'fingerprint' => $value === null || is_string($value) ? $this->fingerprint = $value : parent::assignMember($name, $value),
-            'funding' => $value === null || is_string($value) ? $this->funding = $value === null ? null : \StripeSDK\Enums\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetails\FundingEnum::from($value) : parent::assignMember($name, $value),
+            'funding' => $value === null || is_string($value) ? $this->funding = $value === null ? null : \StripeSDK\Enums\Funding\CardDetailsEnum::from($value) : parent::assignMember($name, $value),
             'installments' => $value === null || $value instanceof \stdClass ? $this->installments = $value === null ? null : new \StripeSDK\DTOs\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetailsResourceInstallments($value) : parent::assignMember($name, $value),
             'last4' => $value === null || is_string($value) ? $this->last4 = $value : parent::assignMember($name, $value),
-            'network' => $value === null || is_string($value) ? $this->network = $value === null ? null : \StripeSDK\Enums\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetails\NetworkEnum::from($value) : parent::assignMember($name, $value),
+            'network' => $value === null || is_string($value) ? $this->network = $value === null ? null : \StripeSDK\Enums\Brand\CardDetailsEnum::from($value) : parent::assignMember($name, $value),
             'network_advice_code' => $value === null || is_string($value) ? $this->network_advice_code = $value : parent::assignMember($name, $value),
             'network_decline_code' => $value === null || is_string($value) ? $this->network_decline_code = $value : parent::assignMember($name, $value),
             'network_token' => $value === null || $value instanceof \stdClass ? $this->network_token = $value === null ? null : new \StripeSDK\DTOs\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetailsResourceNetworkToken($value) : parent::assignMember($name, $value),

@@ -15,15 +15,8 @@ final class Location extends \SDKGenerator\Runtime\DTO
         'address',
         'id',
         'livemode',
-        'object_',
+        'object',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -61,11 +54,11 @@ final class Location extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Tax\Location\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\TaxLocationEnum $object;
     /**
      * The type of tax location to be defined. Currently the only option is `performance`.
      */
-    public \StripeSDK\Enums\Tax\Location\TypeEnum $type;
+    public \StripeSDK\Enums\Type\TaxLocationEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -74,8 +67,8 @@ final class Location extends \SDKGenerator\Runtime\DTO
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Tax\Location\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Tax\Location\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\TaxLocationEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\TaxLocationEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

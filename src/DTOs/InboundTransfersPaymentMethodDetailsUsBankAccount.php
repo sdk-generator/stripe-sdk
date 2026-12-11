@@ -31,11 +31,11 @@ final class InboundTransfersPaymentMethodDetailsUsBankAccount extends \SDKGenera
     /**
      * Account holder type: individual or company.
      */
-    public ?\StripeSDK\Enums\InboundTransfersPaymentMethodDetailsUsBankAccount\HolderTypeEnum $account_holder_type;
+    public ?\StripeSDK\Enums\AccountHolderType\BankAccountEnum $account_holder_type;
     /**
      * Account type: checkings or savings. Defaults to checking if omitted.
      */
-    public ?\StripeSDK\Enums\InboundTransfersPaymentMethodDetailsUsBankAccount\AccountTypeEnum $account_type;
+    public ?\StripeSDK\Enums\AccountType\BankAccountEnum $account_type;
     /**
      * Name of the bank associated with the bank account.
      */
@@ -70,7 +70,7 @@ final class InboundTransfersPaymentMethodDetailsUsBankAccount extends \SDKGenera
     /**
      * The network rails used. See the [docs](https://docs.stripe.com/treasury/money-movement/timelines) to learn more about money movement timelines for each network type.
      */
-    public \StripeSDK\Enums\InboundTransfersPaymentMethodDetailsUsBankAccount\NetworkEnum $network;
+    public \StripeSDK\Enums\Network\TransfersPaymentMethodDetailsUsBankAccountEnum $network;
     /**
      * Routing number of the bank account.
      */
@@ -84,12 +84,12 @@ final class InboundTransfersPaymentMethodDetailsUsBankAccount extends \SDKGenera
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'account_holder_type' => $value === null || is_string($value) ? $this->account_holder_type = $value === null ? null : \StripeSDK\Enums\InboundTransfersPaymentMethodDetailsUsBankAccount\HolderTypeEnum::from($value) : parent::assignMember($name, $value),
-            'account_type' => $value === null || is_string($value) ? $this->account_type = $value === null ? null : \StripeSDK\Enums\InboundTransfersPaymentMethodDetailsUsBankAccount\AccountTypeEnum::from($value) : parent::assignMember($name, $value),
+            'account_holder_type' => $value === null || is_string($value) ? $this->account_holder_type = $value === null ? null : \StripeSDK\Enums\AccountHolderType\BankAccountEnum::from($value) : parent::assignMember($name, $value),
+            'account_type' => $value === null || is_string($value) ? $this->account_type = $value === null ? null : \StripeSDK\Enums\AccountType\BankAccountEnum::from($value) : parent::assignMember($name, $value),
             'bank_name' => $value === null || is_string($value) ? $this->bank_name = $value : parent::assignMember($name, $value),
             'fingerprint' => $value === null || is_string($value) ? $this->fingerprint = $value : parent::assignMember($name, $value),
             'last4' => $value === null || is_string($value) ? $this->last4 = $value : parent::assignMember($name, $value),
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\InboundTransfersPaymentMethodDetailsUsBankAccount\NetworkEnum::from($value) : parent::assignMember($name, $value),
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\TransfersPaymentMethodDetailsUsBankAccountEnum::from($value) : parent::assignMember($name, $value),
             'routing_number' => $value === null || is_string($value) ? $this->routing_number = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

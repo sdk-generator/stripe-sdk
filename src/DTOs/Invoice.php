@@ -63,7 +63,7 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
         'issuer',
         'lines',
         'livemode',
-        'object_',
+        'object',
         'payment_settings',
         'period_end',
         'period_start',
@@ -73,15 +73,6 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
         'status_transitions',
         'subtotal',
         'total',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-        'parent' => 'parent_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
-        'parent_' => 'parent',
     ];
 
     protected const array VALIDATION = [
@@ -150,7 +141,7 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
     /**
      * The account tax IDs associated with the invoice. Only editable when the invoice is a draft.
      */
-    public ?\StripeSDK\Collections\Invoice\TaxIdsCollection $account_tax_ids;
+    public ?\StripeSDK\Collections\Invoice\TaxIdsArray $account_tax_ids;
     /**
      * Final amount due at this time for this invoice. If the invoice's total is smaller than the minimum charge amount, for example, or if there is account credit that can be applied to the invoice, the `amount_due` may be 0. If there is a positive `starting_balance` for the invoice (the customer owes money), the `amount_due` will also take that into account. The charge that gets generated for the invoice will be for the amount specified in `amount_due`.
      */
@@ -208,11 +199,11 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
      * * `subscription_update`: A subscription was updated.
      * * `upcoming`: Reserved for upcoming invoices created through the Create Preview Invoice API or when an `invoice.upcoming` event is generated for an upcoming invoice on a subscription.
      */
-    public ?\StripeSDK\Enums\Invoice\BillingReasonEnum $billing_reason;
+    public ?\StripeSDK\Enums\BillingReasonEnum $billing_reason;
     /**
      * Either `charge_automatically`, or `send_invoice`. When charging automatically, Stripe will attempt to pay this invoice using the default source attached to the customer. When sending an invoice, Stripe will email this invoice to the customer with payment instructions.
      */
-    public \StripeSDK\Enums\Invoice\CollectionMethodEnum $collection_method;
+    public \StripeSDK\Enums\CollectionMethod\InvoiceEnum $collection_method;
     /**
      * The confirmation secret associated with this invoice. Currently, this contains the client_secret of the PaymentIntent that Stripe creates during invoice finalization.
      */
@@ -230,7 +221,7 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
     /**
      * Custom fields displayed on the invoice.
      */
-    public ?\StripeSDK\Collections\Invoice\CustomFieldsCollection $custom_fields;
+    public ?\StripeSDK\Collections\Invoice\SettingCustomFieldArray $custom_fields;
     /**
      * The ID of the customer to bill.
      */
@@ -282,11 +273,11 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
     /**
      * The customer's tax exempt status. Until the invoice is finalized, this field will equal `customer.tax_exempt`. Once the invoice is finalized, this field will no longer be updated.
      */
-    public ?\StripeSDK\Enums\Invoice\TaxExemptEnum $customer_tax_exempt;
+    public ?\StripeSDK\Enums\TaxExempt\CustomerEnum $customer_tax_exempt;
     /**
      * The customer's tax IDs. Until the invoice is finalized, this field will contain the same tax IDs as `customer.tax_ids`. Once the invoice is finalized, this field will no longer be updated.
      */
-    public ?\StripeSDK\Collections\Invoice\CustomerTaxIdsArray\TaxIdsCollection $customer_tax_ids;
+    public ?\StripeSDK\Collections\InvoicesResource\InvoiceTaxIdArray $customer_tax_ids;
     /**
      * ID of the default payment method for the invoice. It must belong to the customer associated with the invoice. If not set, defaults to the subscription's default payment method, if any, or to the default payment method in the customer's invoice settings.
      */
@@ -298,7 +289,7 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
     /**
      * The tax rates applied to this invoice, if any.
      */
-    public \StripeSDK\Collections\Credit\NoteLineItem\TaxRatesCollection $default_tax_rates;
+    public \StripeSDK\Collections\TaxRateArray $default_tax_rates;
     /**
      * An arbitrary string attached to the object. Often useful for displaying to users. Referenced as 'memo' in the Dashboard.
      */
@@ -311,7 +302,7 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
     /**
      * The discounts applied to the invoice. Line item discounts are applied before invoice discounts. Use `expand[]=discounts` to expand each discount.
      */
-    public \StripeSDK\Collections\Invoice\DiscountsCollection $discounts;
+    public \StripeSDK\Collections\Invoice\DiscountsArray $discounts;
     /**
      * The date on which payment for this invoice is due. This value will be `null` for invoices where `collection_method=charge_automatically`.
      * Format: unix-time
@@ -404,7 +395,7 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Invoice\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\DeletedInvoiceEnum $object;
     /**
      * The account (if any) for which the funds of the invoice payment are intended. If set, the invoice will be presented with the branding and support information of the specified account. See the [Invoices with Connect](https://docs.stripe.com/billing/invoices/connect) documentation for details.
      */
@@ -412,7 +403,7 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
     /**
      * The parent that generated this invoice
      */
-    public ?\StripeSDK\DTOs\Billing\BillResourceInvoicingParentsInvoiceParent $parent_;
+    public ?\StripeSDK\DTOs\Billing\BillResourceInvoicingParentsInvoiceParent $parent;
     public \StripeSDK\DTOs\InvoicesPaymentSettings $payment_settings;
     /**
      * Payments for this invoice. Use [invoice payment](/api/invoice-payment) to get more details.
@@ -473,7 +464,7 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
     /**
      * The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview)
      */
-    public ?\StripeSDK\Enums\Invoice\StatusEnum $status;
+    public ?\StripeSDK\Enums\Status\InvoiceEnum $status;
     public \StripeSDK\DTOs\InvoicesResource\StatusDetails $status_details;
     public \StripeSDK\DTOs\InvoicesResource\StatusTransitions $status_transitions;
     /**
@@ -496,7 +487,7 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
     /**
      * The aggregate amounts calculated per discount across all line items.
      */
-    public ?\StripeSDK\Collections\Credit\Note\DiscountAmountsCollection $total_discount_amounts;
+    public ?\StripeSDK\Collections\DiscountsResourceDiscountAmountArray $total_discount_amounts;
     /**
      * The integer amount in cents (or local equivalent) representing the total amount of the invoice including all discounts but excluding all tax.
      */
@@ -504,11 +495,11 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
     /**
      * Contains pretax credit amounts (ex: discount, credit grants, etc) that apply to this invoice. This is a combined list of total_pretax_credit_amounts across all invoice line items.
      */
-    public ?\StripeSDK\Collections\Invoice\CreditAmountsCollection $total_pretax_credit_amounts;
+    public ?\StripeSDK\Collections\InvoicesResource\PretaxCreditAmountArray $total_pretax_credit_amounts;
     /**
      * The aggregate tax information of all line items.
      */
-    public ?\StripeSDK\Collections\Credit\Note\TotalTaxesCollection $total_taxes;
+    public ?\StripeSDK\Collections\Billing\BillResourceInvoicingTaxesTaxArray $total_taxes;
     /**
      * Invoices are automatically paid or sent 1 hour after webhooks are delivered, or until all webhook delivery attempts have [been exhausted](https://docs.stripe.com/billing/webhooks#understand). This field tracks the time when webhooks for this invoice were successfully delivered. If the invoice had no webhooks to deliver, this will be set while the invoice is being created.
      * Format: unix-time
@@ -531,21 +522,21 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
             'auto_advance' => is_bool($value) ? $this->auto_advance = $value : parent::assignMember($name, $value),
             'automatic_tax' => $value instanceof \stdClass ? $this->automatic_tax = new \StripeSDK\DTOs\AutomaticTax($value) : parent::assignMember($name, $value),
             'automatically_finalizes_at' => $value === null || is_int($value) ? $this->automatically_finalizes_at = $value : parent::assignMember($name, $value),
-            'billing_reason' => $value === null || is_string($value) ? $this->billing_reason = $value === null ? null : \StripeSDK\Enums\Invoice\BillingReasonEnum::from($value) : parent::assignMember($name, $value),
-            'collection_method' => is_string($value) ? $this->collection_method = \StripeSDK\Enums\Invoice\CollectionMethodEnum::from($value) : parent::assignMember($name, $value),
+            'billing_reason' => $value === null || is_string($value) ? $this->billing_reason = $value === null ? null : \StripeSDK\Enums\BillingReasonEnum::from($value) : parent::assignMember($name, $value),
+            'collection_method' => is_string($value) ? $this->collection_method = \StripeSDK\Enums\CollectionMethod\InvoiceEnum::from($value) : parent::assignMember($name, $value),
             'confirmation_secret' => $value === null || $value instanceof \stdClass ? $this->confirmation_secret = $value === null ? null : new \StripeSDK\DTOs\InvoicesResource\ConfirmationSecret($value) : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'custom_fields' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->custom_fields = $value === null ? null : new \StripeSDK\Collections\Invoice\CustomFieldsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Invoice\SettingCustomField::class)) : parent::assignMember($name, $value),
+            'custom_fields' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->custom_fields = $value === null ? null : new \StripeSDK\Collections\Invoice\SettingCustomFieldArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Invoice\SettingCustomField::class)) : parent::assignMember($name, $value),
             'customer_account' => $value === null || is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
             'customer_address' => $value === null || $value instanceof \stdClass ? $this->customer_address = $value === null ? null : new \StripeSDK\DTOs\Address($value) : parent::assignMember($name, $value),
             'customer_email' => $value === null || is_string($value) ? $this->customer_email = $value : parent::assignMember($name, $value),
             'customer_name' => $value === null || is_string($value) ? $this->customer_name = $value : parent::assignMember($name, $value),
             'customer_phone' => $value === null || is_string($value) ? $this->customer_phone = $value : parent::assignMember($name, $value),
             'customer_shipping' => $value === null || $value instanceof \stdClass ? $this->customer_shipping = $value === null ? null : new \StripeSDK\DTOs\Shipping($value) : parent::assignMember($name, $value),
-            'customer_tax_exempt' => $value === null || is_string($value) ? $this->customer_tax_exempt = $value === null ? null : \StripeSDK\Enums\Invoice\TaxExemptEnum::from($value) : parent::assignMember($name, $value),
-            'customer_tax_ids' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->customer_tax_ids = $value === null ? null : new \StripeSDK\Collections\Invoice\CustomerTaxIdsArray\TaxIdsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\InvoicesResource\InvoiceTaxId::class)) : parent::assignMember($name, $value),
-            'default_tax_rates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->default_tax_rates = new \StripeSDK\Collections\Credit\NoteLineItem\TaxRatesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxRate::class)) : parent::assignMember($name, $value),
+            'customer_tax_exempt' => $value === null || is_string($value) ? $this->customer_tax_exempt = $value === null ? null : \StripeSDK\Enums\TaxExempt\CustomerEnum::from($value) : parent::assignMember($name, $value),
+            'customer_tax_ids' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->customer_tax_ids = $value === null ? null : new \StripeSDK\Collections\InvoicesResource\InvoiceTaxIdArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\InvoicesResource\InvoiceTaxId::class)) : parent::assignMember($name, $value),
+            'default_tax_rates' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->default_tax_rates = new \StripeSDK\Collections\TaxRateArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxRate::class)) : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'due_date' => $value === null || is_int($value) ? $this->due_date = $value : parent::assignMember($name, $value),
             'effective_at' => $value === null || is_int($value) ? $this->effective_at = $value : parent::assignMember($name, $value),
@@ -558,10 +549,11 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
             'issuer' => $value instanceof \stdClass ? $this->issuer = new \StripeSDK\DTOs\ConnectAccountReference($value) : parent::assignMember($name, $value),
             'last_finalization_error' => $value === null || $value instanceof \stdClass ? $this->last_finalization_error = $value === null ? null : new \StripeSDK\DTOs\ApiErrors($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Invoice\MetadataMap($value) : parent::assignMember($name, $value),
             'next_payment_attempt' => $value === null || is_int($value) ? $this->next_payment_attempt = $value : parent::assignMember($name, $value),
             'number' => $value === null || is_string($value) ? $this->number = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Invoice\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'parent' => $value === null || $value instanceof \stdClass ? $this->parent_ = $value === null ? null : new \StripeSDK\DTOs\Billing\BillResourceInvoicingParentsInvoiceParent($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\DeletedInvoiceEnum::from($value) : parent::assignMember($name, $value),
+            'parent' => $value === null || $value instanceof \stdClass ? $this->parent = $value === null ? null : new \StripeSDK\DTOs\Billing\BillResourceInvoicingParentsInvoiceParent($value) : parent::assignMember($name, $value),
             'payment_settings' => $value instanceof \stdClass ? $this->payment_settings = new \StripeSDK\DTOs\InvoicesPaymentSettings($value) : parent::assignMember($name, $value),
             'period_end' => is_int($value) ? $this->period_end = $value : parent::assignMember($name, $value),
             'period_start' => is_int($value) ? $this->period_start = $value : parent::assignMember($name, $value),
@@ -573,17 +565,17 @@ final class Invoice extends \SDKGenerator\Runtime\DTO
             'shipping_details' => $value === null || $value instanceof \stdClass ? $this->shipping_details = $value === null ? null : new \StripeSDK\DTOs\Shipping($value) : parent::assignMember($name, $value),
             'starting_balance' => is_int($value) ? $this->starting_balance = $value : parent::assignMember($name, $value),
             'statement_descriptor' => $value === null || is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
-            'status' => $value === null || is_string($value) ? $this->status = $value === null ? null : \StripeSDK\Enums\Invoice\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => $value === null || is_string($value) ? $this->status = $value === null ? null : \StripeSDK\Enums\Status\InvoiceEnum::from($value) : parent::assignMember($name, $value),
             'status_details' => $value instanceof \stdClass ? $this->status_details = new \StripeSDK\DTOs\InvoicesResource\StatusDetails($value) : parent::assignMember($name, $value),
             'status_transitions' => $value instanceof \stdClass ? $this->status_transitions = new \StripeSDK\DTOs\InvoicesResource\StatusTransitions($value) : parent::assignMember($name, $value),
             'subtotal' => is_int($value) ? $this->subtotal = $value : parent::assignMember($name, $value),
             'subtotal_excluding_tax' => $value === null || is_int($value) ? $this->subtotal_excluding_tax = $value : parent::assignMember($name, $value),
             'threshold_reason' => $value instanceof \stdClass ? $this->threshold_reason = new \StripeSDK\DTOs\Invoice\ThresholdReason($value) : parent::assignMember($name, $value),
             'total' => is_int($value) ? $this->total = $value : parent::assignMember($name, $value),
-            'total_discount_amounts' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->total_discount_amounts = $value === null ? null : new \StripeSDK\Collections\Credit\Note\DiscountAmountsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\DiscountsResourceDiscountAmount::class)) : parent::assignMember($name, $value),
+            'total_discount_amounts' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->total_discount_amounts = $value === null ? null : new \StripeSDK\Collections\DiscountsResourceDiscountAmountArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\DiscountsResourceDiscountAmount::class)) : parent::assignMember($name, $value),
             'total_excluding_tax' => $value === null || is_int($value) ? $this->total_excluding_tax = $value : parent::assignMember($name, $value),
-            'total_pretax_credit_amounts' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->total_pretax_credit_amounts = $value === null ? null : new \StripeSDK\Collections\Invoice\CreditAmountsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\InvoicesResource\PretaxCreditAmount::class)) : parent::assignMember($name, $value),
-            'total_taxes' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->total_taxes = $value === null ? null : new \StripeSDK\Collections\Credit\Note\TotalTaxesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Billing\BillResourceInvoicingTaxesTax::class)) : parent::assignMember($name, $value),
+            'total_pretax_credit_amounts' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->total_pretax_credit_amounts = $value === null ? null : new \StripeSDK\Collections\InvoicesResource\PretaxCreditAmountArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\InvoicesResource\PretaxCreditAmount::class)) : parent::assignMember($name, $value),
+            'total_taxes' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->total_taxes = $value === null ? null : new \StripeSDK\Collections\Billing\BillResourceInvoicingTaxesTaxArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Billing\BillResourceInvoicingTaxesTax::class)) : parent::assignMember($name, $value),
             'webhooks_delivered_at' => $value === null || is_int($value) ? $this->webhooks_delivered_at = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

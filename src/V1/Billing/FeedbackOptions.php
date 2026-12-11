@@ -12,9 +12,9 @@ final class FeedbackOptions extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your feedback options.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Billing\FeedbackOptions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\FeedbackOptions\Get $query = null): \StripeSDK\Responses\V1\Billing\FeedbackOptions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Billing\FeedbackOptions\Get $query = null): \StripeSDK\Responses\V1\Billing\FeedbackOptions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Billing\FeedbackOptions::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Billing\FeedbackOptions::class)->get($query);
     }
 
     /** POST /v1/billing/feedback_options [operationId: PostBillingFeedbackOptions] */
@@ -34,9 +34,9 @@ final class FeedbackOptions extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a feedback option object given an ID.</p>
      */
-    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\Billing\FeedbackOptions\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Billing\FeedbackOptions\ById\Get $query = null): \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, ?\StripeSDK\Params\Query\V1\Billing\FeedbackOptions\ById\Get $query = null): \StripeSDK\DTOs\Billing\FeedbackOption|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Billing\FeedbackOptions::class)->getById($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Billing\FeedbackOptions::class)->getById($id, $query);
     }
 
     /** POST /v1/billing/feedback_options/{id} [operationId: PostBillingFeedbackOptionsId] */

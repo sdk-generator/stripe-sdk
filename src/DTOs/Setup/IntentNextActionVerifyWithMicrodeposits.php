@@ -37,14 +37,14 @@ final class IntentNextActionVerifyWithMicrodeposits extends \SDKGenerator\Runtim
     /**
      * The type of the microdeposit sent to the customer. Used to distinguish between different verification methods.
      */
-    public ?\StripeSDK\Enums\Setup\IntentNextActionVerifyWithMicrodeposits\MicrodepositTypeEnum $microdeposit_type;
+    public ?\StripeSDK\Enums\MicrodepositTypeEnum $microdeposit_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'arrival_date' => is_int($value) ? $this->arrival_date = $value : parent::assignMember($name, $value),
             'hosted_verification_url' => is_string($value) ? $this->hosted_verification_url = $value : parent::assignMember($name, $value),
-            'microdeposit_type' => $value === null || is_string($value) ? $this->microdeposit_type = $value === null ? null : \StripeSDK\Enums\Setup\IntentNextActionVerifyWithMicrodeposits\MicrodepositTypeEnum::from($value) : parent::assignMember($name, $value),
+            'microdeposit_type' => $value === null || is_string($value) ? $this->microdeposit_type = $value === null ? null : \StripeSDK\Enums\MicrodepositTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

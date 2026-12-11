@@ -30,11 +30,11 @@ final class MethodUsBankAccount extends \SDKGenerator\Runtime\DTO
     /**
      * Account holder type: individual or company.
      */
-    public ?\StripeSDK\Enums\Payment\MethodUsBankAccount\HolderTypeEnum $account_holder_type;
+    public ?\StripeSDK\Enums\AccountHolderType\BankAccountEnum $account_holder_type;
     /**
      * Account type: checkings or savings. Defaults to checking if omitted.
      */
-    public ?\StripeSDK\Enums\Payment\MethodUsBankAccount\AccountTypeEnum $account_type;
+    public ?\StripeSDK\Enums\AccountType\BankAccountEnum $account_type;
     /**
      * The name of the bank.
      */
@@ -92,8 +92,8 @@ final class MethodUsBankAccount extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'account_holder_type' => $value === null || is_string($value) ? $this->account_holder_type = $value === null ? null : \StripeSDK\Enums\Payment\MethodUsBankAccount\HolderTypeEnum::from($value) : parent::assignMember($name, $value),
-            'account_type' => $value === null || is_string($value) ? $this->account_type = $value === null ? null : \StripeSDK\Enums\Payment\MethodUsBankAccount\AccountTypeEnum::from($value) : parent::assignMember($name, $value),
+            'account_holder_type' => $value === null || is_string($value) ? $this->account_holder_type = $value === null ? null : \StripeSDK\Enums\AccountHolderType\BankAccountEnum::from($value) : parent::assignMember($name, $value),
+            'account_type' => $value === null || is_string($value) ? $this->account_type = $value === null ? null : \StripeSDK\Enums\AccountType\BankAccountEnum::from($value) : parent::assignMember($name, $value),
             'bank_name' => $value === null || is_string($value) ? $this->bank_name = $value : parent::assignMember($name, $value),
             'financial_connections_account' => $value === null || is_string($value) ? $this->financial_connections_account = $value : parent::assignMember($name, $value),
             'fingerprint' => $value === null || is_string($value) ? $this->fingerprint = $value : parent::assignMember($name, $value),

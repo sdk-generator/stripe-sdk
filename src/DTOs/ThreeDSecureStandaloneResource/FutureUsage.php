@@ -20,14 +20,14 @@ final class FutureUsage extends \SDKGenerator\Runtime\DTO
     /**
      * The type of future usage declared for this 3DS Authentication.
      */
-    public \StripeSDK\Enums\ThreeDSecureStandaloneResource\FutureUsage\TypeEnum $type;
+    public \StripeSDK\Enums\Type\FutureUsageEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'installment' => $value instanceof \stdClass ? $this->installment = new \StripeSDK\DTOs\ThreeDSecureStandaloneResource\Installment($value) : parent::assignMember($name, $value),
             'recurring' => $value instanceof \stdClass ? $this->recurring = new \StripeSDK\DTOs\ThreeDSecureStandaloneResource\Recurring($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\ThreeDSecureStandaloneResource\FutureUsage\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

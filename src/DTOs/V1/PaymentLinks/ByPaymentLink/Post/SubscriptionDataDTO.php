@@ -12,7 +12,16 @@ namespace StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post;
 final class SubscriptionDataDTO extends \SDKGenerator\Runtime\DTO
 {
     public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\SubscriptionData\InvoiceSettingsDTO $invoice_settings;
-    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\SubscriptionData\DataMetadataDTO $metadata;
-    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\SubscriptionData\PeriodDaysDTO $trial_period_days;
-    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\SubscriptionData\TrialSettingsDTO $trial_settings;
+    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\SubscriptionData\DataMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
+    public int|\SDKGenerator\Runtime\Clear $trial_period_days;
+    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\SubscriptionData\TrialSettingsDTO|\SDKGenerator\Runtime\Clear $trial_settings;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'metadata' => $value === '' ? $this->metadata = \SDKGenerator\Runtime\Clear::Value : ($value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\SubscriptionData\DataMetadataMap($value) : parent::assignMember($name, $value)),
+            'trial_period_days' => $value === '' ? $this->trial_period_days = \SDKGenerator\Runtime\Clear::Value : (is_int($value) ? $this->trial_period_days = $value : parent::assignMember($name, $value)),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

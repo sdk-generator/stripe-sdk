@@ -12,9 +12,9 @@ final class Disputes extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of Issuing <code>Dispute</code> objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Issuing\Disputes\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Disputes\Get $query = null): \StripeSDK\Responses\V1\Issuing\Disputes\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Issuing\Disputes\Get $query = null): \StripeSDK\Responses\V1\Issuing\Disputes\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Disputes::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Disputes::class)->get($query);
     }
 
     /** POST /v1/issuing/disputes [operationId: PostIssuingDisputes] */
@@ -34,9 +34,9 @@ final class Disputes extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves an Issuing <code>Dispute</code> object.</p>
      */
-    public static function getByDispute(string $dispute, \StripeSDK\Bodies\Form\V1\Issuing\Disputes\ByDispute\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Disputes\ByDispute\Get $query = null): \StripeSDK\DTOs\Issuing\Dispute|\StripeSDK\DTOs\Error|null
+    public static function getByDispute(string $dispute, ?\StripeSDK\Params\Query\V1\Issuing\Disputes\ByDispute\Get $query = null): \StripeSDK\DTOs\Issuing\Dispute|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Disputes::class)->getByDispute($dispute, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Disputes::class)->getByDispute($dispute, $query);
     }
 
     /** POST /v1/issuing/disputes/{dispute} [operationId: PostIssuingDisputesDispute] */

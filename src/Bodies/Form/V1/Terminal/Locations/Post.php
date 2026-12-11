@@ -80,26 +80,13 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Locations\Post\LocationsMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Terminal\Locations\Post\LocationsMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * The phone number for the location.
      */
     public string $phone;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'configuration_overrides' => is_string($value) ? $this->configuration_overrides = $value : parent::assignMember($name, $value),
-            'display_name' => is_string($value) ? $this->display_name = $value : parent::assignMember($name, $value),
-            'display_name_kana' => is_string($value) ? $this->display_name_kana = $value : parent::assignMember($name, $value),
-            'display_name_kanji' => is_string($value) ? $this->display_name_kanji = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'phone' => is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

@@ -18,7 +18,7 @@ final class MethodOptionsAffirm extends \SDKGenerator\Runtime\DTO
     /**
      * Controls when the funds will be captured from the customer's account.
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsAffirm\CaptureMethodEnum $capture_method;
+    public \StripeSDK\Enums\CaptureMethod\MethodOptionsEnum $capture_method;
     /**
      * Preferred language of the Affirm authorization page that the customer is redirected to.
      */
@@ -37,14 +37,14 @@ final class MethodOptionsAffirm extends \SDKGenerator\Runtime\DTO
      *
      * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsAffirm\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum $setup_future_usage;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\Payment\MethodOptionsAffirm\CaptureMethodEnum::from($value) : parent::assignMember($name, $value),
+            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\CaptureMethod\MethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             'preferred_locale' => is_string($value) ? $this->preferred_locale = $value : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\Payment\MethodOptionsAffirm\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

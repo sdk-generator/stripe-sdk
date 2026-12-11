@@ -27,7 +27,7 @@ final class MethodOptionsWechatPay extends \SDKGenerator\Runtime\DTO
     /**
      * The client type that the end customer will pay from
      */
-    public ?\StripeSDK\Enums\Payment\MethodOptionsWechatPay\ClientEnum $client;
+    public ?\StripeSDK\Enums\ClientEnum $client;
     /**
      * Indicates that you intend to make future payments with this PaymentIntent's payment method.
      *
@@ -37,14 +37,14 @@ final class MethodOptionsWechatPay extends \SDKGenerator\Runtime\DTO
      *
      * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsWechatPay\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum $setup_future_usage;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'app_id' => $value === null || is_string($value) ? $this->app_id = $value : parent::assignMember($name, $value),
-            'client' => $value === null || is_string($value) ? $this->client = $value === null ? null : \StripeSDK\Enums\Payment\MethodOptionsWechatPay\ClientEnum::from($value) : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\Payment\MethodOptionsWechatPay\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'client' => $value === null || is_string($value) ? $this->client = $value === null ? null : \StripeSDK\Enums\ClientEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

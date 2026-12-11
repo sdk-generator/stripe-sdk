@@ -12,9 +12,9 @@ final class Registrations extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of Tax <code>Registration</code> objects.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Tax\Registrations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Registrations\Get $query = null): \StripeSDK\Responses\V1\Tax\Registrations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Tax\Registrations\Get $query = null): \StripeSDK\Responses\V1\Tax\Registrations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Registrations::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Registrations::class)->get($query);
     }
 
     /** POST /v1/tax/registrations [operationId: PostTaxRegistrations] */
@@ -34,9 +34,9 @@ final class Registrations extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a Tax <code>Registration</code> object.</p>
      */
-    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\Tax\Registrations\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Registrations\ById\Get $query = null): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, ?\StripeSDK\Params\Query\V1\Tax\Registrations\ById\Get $query = null): \StripeSDK\DTOs\Tax\Registration|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Registrations::class)->getById($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Registrations::class)->getById($id, $query);
     }
 
     /** POST /v1/tax/registrations/{id} [operationId: PostTaxRegistrationsId] */

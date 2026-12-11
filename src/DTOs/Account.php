@@ -26,14 +26,7 @@ final class Account extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',
-        'object_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
+        'object',
     ];
 
     protected const array VALIDATION = [
@@ -58,7 +51,7 @@ final class Account extends \SDKGenerator\Runtime\DTO
     /**
      * The business type.
      */
-    public ?\StripeSDK\Enums\Account\BusinessTypeEnum $business_type;
+    public ?\StripeSDK\Enums\BusinessTypeEnum $business_type;
     public \StripeSDK\DTOs\Account\Capabilities $capabilities;
     /**
      * Whether the account can process charges.
@@ -128,7 +121,7 @@ final class Account extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Account\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\AccountEnum $object;
     /**
      * Whether the funds in this account can be paid out.
      */
@@ -142,13 +135,13 @@ final class Account extends \SDKGenerator\Runtime\DTO
     /**
      * The Stripe account type. Can be `standard`, `express`, `custom`, or `none`.
      */
-    public \StripeSDK\Enums\Account\TypeEnum $type;
+    public \StripeSDK\Enums\Type\AccountEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'business_profile' => $value === null || $value instanceof \stdClass ? $this->business_profile = $value === null ? null : new \StripeSDK\DTOs\Account\BusinessProfile($value) : parent::assignMember($name, $value),
-            'business_type' => $value === null || is_string($value) ? $this->business_type = $value === null ? null : \StripeSDK\Enums\Account\BusinessTypeEnum::from($value) : parent::assignMember($name, $value),
+            'business_type' => $value === null || is_string($value) ? $this->business_type = $value === null ? null : \StripeSDK\Enums\BusinessTypeEnum::from($value) : parent::assignMember($name, $value),
             'capabilities' => $value instanceof \stdClass ? $this->capabilities = new \StripeSDK\DTOs\Account\Capabilities($value) : parent::assignMember($name, $value),
             'charges_enabled' => is_bool($value) ? $this->charges_enabled = $value : parent::assignMember($name, $value),
             'company' => $value instanceof \stdClass ? $this->company = new \StripeSDK\DTOs\LegalEntity\Company($value) : parent::assignMember($name, $value),
@@ -162,12 +155,13 @@ final class Account extends \SDKGenerator\Runtime\DTO
             'groups' => $value === null || $value instanceof \stdClass ? $this->groups = $value === null ? null : new \StripeSDK\DTOs\Account\GroupMembership($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'individual' => $value instanceof \stdClass ? $this->individual = new \StripeSDK\DTOs\Person($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Account\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Account\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\AccountEnum::from($value) : parent::assignMember($name, $value),
             'payouts_enabled' => is_bool($value) ? $this->payouts_enabled = $value : parent::assignMember($name, $value),
             'requirements' => $value instanceof \stdClass ? $this->requirements = new \StripeSDK\DTOs\Account\Requirements($value) : parent::assignMember($name, $value),
             'settings' => $value === null || $value instanceof \stdClass ? $this->settings = $value === null ? null : new \StripeSDK\DTOs\Account\Settings($value) : parent::assignMember($name, $value),
             'tos_acceptance' => $value instanceof \stdClass ? $this->tos_acceptance = new \StripeSDK\DTOs\Account\TosAcceptance($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Account\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\AccountEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

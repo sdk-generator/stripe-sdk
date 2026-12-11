@@ -4,27 +4,33 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\CustomText;
 
-final class AfterSubmitDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * custom_text_position_param
+ */
+final class AfterSubmitDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\SubmitDTOVariant1DTO::class, \StripeSDK\Enums\SubmitDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'required' => [
-                'message',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
+    public const array REQUIRED_FIELDS = [
+        'message',
+    ];
+
+    protected const array VALIDATION = [
+        'message' => [
+            'maxLength' => 1200,
         ],
     ];
+
+    public string $message {
+        set {
+            $this->assigning('message', $value);
+            $this->message = $value;
+        }
+    }
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'message' => is_string($value) ? $this->message = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

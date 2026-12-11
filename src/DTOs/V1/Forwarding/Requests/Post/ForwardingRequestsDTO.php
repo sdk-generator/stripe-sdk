@@ -23,7 +23,7 @@ final class ForwardingRequestsDTO extends \SDKGenerator\Runtime\DTO
             $this->body = $value;
         }
     }
-    public \StripeSDK\Collections\V1\Forwarding\Requests\Post\Request\RequestsHeadersCollection $headers;
+    public \StripeSDK\Collections\V1\Forwarding\Requests\Post\Request\RequestsHeadersArray $headers;
 
     protected function assignMember(string $name, mixed $value): void
     {

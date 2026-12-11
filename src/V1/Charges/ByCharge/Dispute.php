@@ -10,9 +10,9 @@ final class Dispute extends \StripeSDK\StripeAPISDK
     /**
      * <p>Retrieve a dispute for a specified charge.</p>
      */
-    public static function get(string $charge, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Dispute\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Charges\ByCharge\Dispute\Get $query = null): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
+    public static function get(string $charge, ?\StripeSDK\Params\Query\V1\Charges\ByCharge\Dispute\Get $query = null): \StripeSDK\DTOs\Dispute|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Dispute::class)->get($charge, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Charges\ByCharge\Dispute::class)->get($charge, $query);
     }
 
     /** POST /v1/charges/{charge}/dispute [operationId: PostChargesChargeDispute] */

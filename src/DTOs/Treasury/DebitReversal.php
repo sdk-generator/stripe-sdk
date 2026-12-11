@@ -19,17 +19,10 @@ final class DebitReversal extends \SDKGenerator\Runtime\DTO
         'livemode',
         'metadata',
         'network',
-        'object_',
+        'object',
         'received_debit',
         'status',
         'status_transitions',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -103,11 +96,11 @@ final class DebitReversal extends \SDKGenerator\Runtime\DTO
     /**
      * The rails used to reverse the funds.
      */
-    public \StripeSDK\Enums\Treasury\DebitReversal\NetworkEnum $network;
+    public \StripeSDK\Enums\Network\DebitReversalEnum $network;
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Treasury\DebitReversal\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\DebitReversalEnum $object;
     /**
      * The ReceivedDebit being reversed.
      */
@@ -120,7 +113,7 @@ final class DebitReversal extends \SDKGenerator\Runtime\DTO
     /**
      * Status of the DebitReversal
      */
-    public \StripeSDK\Enums\Treasury\DebitReversal\StatusEnum $status;
+    public \StripeSDK\Enums\Status\DebitReversalEnum $status;
     public \StripeSDK\DTOs\Treasury\ReceivedDebitsResourceStatusTransitions $status_transitions;
     /**
      * The Transaction associated with this object.
@@ -138,10 +131,11 @@ final class DebitReversal extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'linked_flows' => $value === null || $value instanceof \stdClass ? $this->linked_flows = $value === null ? null : new \StripeSDK\DTOs\Treasury\ReceivedDebitsResourceDebitReversalLinkedFlows($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Treasury\DebitReversal\NetworkEnum::from($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Treasury\DebitReversal\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Treasury\DebitReversal\MetadataMap($value) : parent::assignMember($name, $value),
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\DebitReversalEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\DebitReversalEnum::from($value) : parent::assignMember($name, $value),
             'received_debit' => is_string($value) ? $this->received_debit = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Treasury\DebitReversal\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\DebitReversalEnum::from($value) : parent::assignMember($name, $value),
             'status_transitions' => $value instanceof \stdClass ? $this->status_transitions = new \StripeSDK\DTOs\Treasury\ReceivedDebitsResourceStatusTransitions($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

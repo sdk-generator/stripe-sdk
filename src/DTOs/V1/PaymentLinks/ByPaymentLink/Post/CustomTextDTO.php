@@ -11,8 +11,8 @@ namespace StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post;
  */
 final class CustomTextDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\CustomText\AfterSubmitDTO $after_submit;
-    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\CustomText\ShippingAddressDTO $shipping_address;
-    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\CustomText\TextSubmitDTO $submit;
-    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\CustomText\ServiceAcceptanceDTO $terms_of_service_acceptance;
+    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\CustomText\AfterSubmitDTO|\SDKGenerator\Runtime\Clear $after_submit;
+    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\CustomText\ShippingAddressDTO|\SDKGenerator\Runtime\Clear $shipping_address;
+    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\CustomText\TextSubmitDTO|\SDKGenerator\Runtime\Clear $submit;
+    public \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\CustomText\ServiceAcceptanceDTO|\SDKGenerator\Runtime\Clear $terms_of_service_acceptance;
 }
