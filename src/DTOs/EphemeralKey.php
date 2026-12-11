@@ -19,14 +19,7 @@ final class EphemeralKey extends \SDKGenerator\Runtime\DTO
         'expires',
         'id',
         'livemode',
-        'object_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
+        'object',
     ];
 
     protected const array VALIDATION = [
@@ -64,7 +57,7 @@ final class EphemeralKey extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\EphemeralKey\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\EphemeralKeyEnum $object;
     /**
      * The key's secret. You can use this value to make authorized requests to the Stripe API.
      */
@@ -82,7 +75,7 @@ final class EphemeralKey extends \SDKGenerator\Runtime\DTO
             'expires' => is_int($value) ? $this->expires = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\EphemeralKey\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\EphemeralKeyEnum::from($value) : parent::assignMember($name, $value),
             'secret' => is_string($value) ? $this->secret = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

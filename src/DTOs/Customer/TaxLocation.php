@@ -35,7 +35,7 @@ final class TaxLocation extends \SDKGenerator\Runtime\DTO
     /**
      * The data source used to infer the customer's location.
      */
-    public \StripeSDK\Enums\Customer\TaxLocation\SourceEnum $source;
+    public \StripeSDK\Enums\SourceEnum $source;
     /**
      * The identified tax state, county, province, or region of the customer.
      */
@@ -50,7 +50,7 @@ final class TaxLocation extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
-            'source' => is_string($value) ? $this->source = \StripeSDK\Enums\Customer\TaxLocation\SourceEnum::from($value) : parent::assignMember($name, $value),
+            'source' => is_string($value) ? $this->source = \StripeSDK\Enums\SourceEnum::from($value) : parent::assignMember($name, $value),
             'state' => $value === null || is_string($value) ? $this->state = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

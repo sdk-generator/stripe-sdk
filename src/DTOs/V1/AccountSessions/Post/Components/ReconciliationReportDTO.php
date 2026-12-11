@@ -14,7 +14,7 @@ final class ReconciliationReportDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public bool $enabled;
-    public \StripeSDK\DTOs\V1\AccountSessions\Post\Components\PayoutReconciliationReport\ReportFeaturesDTO $features;
+    public \stdClass $features;
 
     protected function assignMember(string $name, mixed $value): void
     {

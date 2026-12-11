@@ -27,13 +27,13 @@ final class PromotionCodesPromotionDTO extends \SDKGenerator\Runtime\DTO
             $this->coupon = $value;
         }
     }
-    public \StripeSDK\Enums\V1\PromotionCodes\Post\Promotion\PromotionTypeEnum $type;
+    public \StripeSDK\Enums\Object\CouponEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'coupon' => is_string($value) ? $this->coupon = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\PromotionCodes\Post\Promotion\PromotionTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Object\CouponEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

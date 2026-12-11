@@ -4,66 +4,31 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post;
 
-final class PauseSchedulesDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * pause_schedules_update_params
+ */
+final class PauseSchedulesDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\Collections\PauseSchedulesDTOVariant1Array\SchedulesDTOVariant1Collection::class, \StripeSDK\Enums\PauseSchedulesDTOVariant2\SchedulesDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'array',
-            ],
-            'items' => [
-                'json' => [
-                    'object',
-                ],
-                'deep' => [
-                    'pause' => [
-                        'json' => [
-                            'object',
-                        ],
-                        'deep' => [
-                            'pause_at' => [
-                                'json' => [
-                                    'object',
-                                ],
-                                'required' => [
-                                    'type',
-                                ],
-                                'enum' => [
-                                    'type' => [
-                                        'now',
-                                        'timestamp',
-                                    ],
-                                ],
-                            ],
-                            'settings' => [
-                                'json' => [
-                                    'object',
-                                ],
-                                'enum' => [
-                                    'invoicing_behavior' => [
-                                        'invoice',
-                                        'pending_invoice_item',
-                                    ],
-                                    'type' => [
-                                        'subscription',
-                                    ],
-                                ],
-                            ],
-                        ],
-                    ],
-                ],
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
+    protected const array VALIDATION = [
+        'key' => [
+            'maxLength' => 40,
         ],
     ];
+
+    public string $key {
+        set {
+            $this->assigning('key', $value);
+            $this->key = $value;
+        }
+    }
+    public \StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\PauseSchedulesItem\SchedulesItemPauseDTO $pause;
+    public \StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\PauseSchedulesItem\SchedulesItemResumeDTO|\SDKGenerator\Runtime\Clear $resume;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

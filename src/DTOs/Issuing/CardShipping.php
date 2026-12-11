@@ -51,7 +51,7 @@ final class CardShipping extends \SDKGenerator\Runtime\DTO
     /**
      * The delivery company that shipped a card.
      */
-    public ?\StripeSDK\Enums\Issuing\CardShipping\CarrierEnum $carrier;
+    public ?\StripeSDK\Enums\CarrierEnum $carrier;
     /**
      * Additional information that may be required for clearing customs.
      */
@@ -86,11 +86,11 @@ final class CardShipping extends \SDKGenerator\Runtime\DTO
     /**
      * Shipment service, such as `standard` or `express`.
      */
-    public \StripeSDK\Enums\Issuing\CardShipping\ServiceEnum $service;
+    public \StripeSDK\Enums\ServiceEnum $service;
     /**
      * The delivery status of the card.
      */
-    public ?\StripeSDK\Enums\Issuing\CardShipping\StatusEnum $status;
+    public ?\StripeSDK\Enums\Status\CardShippingEnum $status;
     /**
      * A tracking number for a card shipment.
      */
@@ -112,7 +112,7 @@ final class CardShipping extends \SDKGenerator\Runtime\DTO
     /**
      * Packaging options.
      */
-    public \StripeSDK\Enums\Issuing\CardShipping\TypeEnum $type;
+    public \StripeSDK\Enums\Type\CardShippingEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -120,17 +120,17 @@ final class CardShipping extends \SDKGenerator\Runtime\DTO
             'address' => $value instanceof \stdClass ? $this->address = new \StripeSDK\DTOs\Address($value) : parent::assignMember($name, $value),
             'address_validation' => $value === null || $value instanceof \stdClass ? $this->address_validation = $value === null ? null : new \StripeSDK\DTOs\Issuing\CardShippingAddressValidation($value) : parent::assignMember($name, $value),
             'business_name' => $value === null || is_string($value) ? $this->business_name = $value : parent::assignMember($name, $value),
-            'carrier' => $value === null || is_string($value) ? $this->carrier = $value === null ? null : \StripeSDK\Enums\Issuing\CardShipping\CarrierEnum::from($value) : parent::assignMember($name, $value),
+            'carrier' => $value === null || is_string($value) ? $this->carrier = $value === null ? null : \StripeSDK\Enums\CarrierEnum::from($value) : parent::assignMember($name, $value),
             'customs' => $value === null || $value instanceof \stdClass ? $this->customs = $value === null ? null : new \StripeSDK\DTOs\Issuing\CardShippingCustoms($value) : parent::assignMember($name, $value),
             'eta' => $value === null || is_int($value) ? $this->eta = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'phone_number' => $value === null || is_string($value) ? $this->phone_number = $value : parent::assignMember($name, $value),
             'require_signature' => $value === null || is_bool($value) ? $this->require_signature = $value : parent::assignMember($name, $value),
-            'service' => is_string($value) ? $this->service = \StripeSDK\Enums\Issuing\CardShipping\ServiceEnum::from($value) : parent::assignMember($name, $value),
-            'status' => $value === null || is_string($value) ? $this->status = $value === null ? null : \StripeSDK\Enums\Issuing\CardShipping\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'service' => is_string($value) ? $this->service = \StripeSDK\Enums\ServiceEnum::from($value) : parent::assignMember($name, $value),
+            'status' => $value === null || is_string($value) ? $this->status = $value === null ? null : \StripeSDK\Enums\Status\CardShippingEnum::from($value) : parent::assignMember($name, $value),
             'tracking_number' => $value === null || is_string($value) ? $this->tracking_number = $value : parent::assignMember($name, $value),
             'tracking_url' => $value === null || is_string($value) ? $this->tracking_url = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Issuing\CardShipping\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\CardShippingEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

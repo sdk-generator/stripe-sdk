@@ -27,7 +27,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The value of the item (whose type must match the type of the parent value list).
      */
@@ -45,15 +45,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
             $this->assigning('value_list', $value);
             $this->value_list = $value;
         }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'value' => is_string($value) ? $this->value = $value : parent::assignMember($name, $value),
-            'value_list' => is_string($value) ? $this->value_list = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
     }
 }

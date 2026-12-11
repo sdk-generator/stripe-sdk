@@ -27,15 +27,8 @@ final class Plan extends \SDKGenerator\Runtime\DTO
         'interval',
         'interval_count',
         'livemode',
-        'object_',
+        'object',
         'usage_type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -66,7 +59,7 @@ final class Plan extends \SDKGenerator\Runtime\DTO
     /**
      * Describes how to compute the price per period. Either `per_unit` or `tiered`. `per_unit` indicates that the fixed amount (specified in `amount`) will be charged per unit in `quantity` (for plans with `usage_type=licensed`), or per unit of total usage (for plans with `usage_type=metered`). `tiered` indicates that the unit pricing will be computed using a tiering strategy as defined using the `tiers` and `tiers_mode` attributes.
      */
-    public \StripeSDK\Enums\Plan\BillingSchemeEnum $billing_scheme;
+    public \StripeSDK\Enums\BillingSchemeEnum $billing_scheme;
     /**
      * Time at which the object was created. Measured in seconds since the Unix epoch.
      * Format: unix-time
@@ -89,7 +82,7 @@ final class Plan extends \SDKGenerator\Runtime\DTO
     /**
      * The frequency at which a subscription is billed. One of `day`, `week`, `month` or `year`.
      */
-    public \StripeSDK\Enums\Plan\IntervalEnum $interval;
+    public \StripeSDK\Enums\Interval\PlanEnum $interval;
     /**
      * The number of intervals (specified in the `interval` attribute) between subscription billings. For example, `interval=month` and `interval_count=3` bills every 3 months.
      */
@@ -123,7 +116,7 @@ final class Plan extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Plan\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\DeletedPlanEnum $object;
     /**
      * The product whose pricing this plan determines.
      */
@@ -131,11 +124,11 @@ final class Plan extends \SDKGenerator\Runtime\DTO
     /**
      * Each element represents a pricing tier. This parameter requires `billing_scheme` to be set to `tiered`. See also the documentation for `billing_scheme`.
      */
-    public \StripeSDK\Collections\Plan\TiersCollection $tiers;
+    public \StripeSDK\Collections\PlanTierArray $tiers;
     /**
      * Defines if the tiering price should be `graduated` or `volume` based. In `volume`-based tiering, the maximum quantity within a period determines the per unit price. In `graduated` tiering, pricing can change as the quantity grows.
      */
-    public ?\StripeSDK\Enums\Plan\TiersModeEnum $tiers_mode;
+    public ?\StripeSDK\Enums\TiersModeEnum $tiers_mode;
     /**
      * Apply a transformation to the reported usage or set quantity before computing the amount billed. Cannot be combined with `tiers`.
      */
@@ -147,7 +140,7 @@ final class Plan extends \SDKGenerator\Runtime\DTO
     /**
      * Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` aggregates the total usage based on usage records. Defaults to `licensed`.
      */
-    public \StripeSDK\Enums\Plan\UsageTypeEnum $usage_type;
+    public \StripeSDK\Enums\UsageTypeEnum $usage_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -155,21 +148,22 @@ final class Plan extends \SDKGenerator\Runtime\DTO
             'active' => is_bool($value) ? $this->active = $value : parent::assignMember($name, $value),
             'amount' => $value === null || is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'amount_decimal' => $value === null || is_string($value) ? $this->amount_decimal = $value : parent::assignMember($name, $value),
-            'billing_scheme' => is_string($value) ? $this->billing_scheme = \StripeSDK\Enums\Plan\BillingSchemeEnum::from($value) : parent::assignMember($name, $value),
+            'billing_scheme' => is_string($value) ? $this->billing_scheme = \StripeSDK\Enums\BillingSchemeEnum::from($value) : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\Plan\IntervalEnum::from($value) : parent::assignMember($name, $value),
+            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\Interval\PlanEnum::from($value) : parent::assignMember($name, $value),
             'interval_count' => is_int($value) ? $this->interval_count = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Plan\MetadataMap($value) : parent::assignMember($name, $value),
             'meter' => $value === null || is_string($value) ? $this->meter = $value : parent::assignMember($name, $value),
             'nickname' => $value === null || is_string($value) ? $this->nickname = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Plan\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'tiers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tiers = new \StripeSDK\Collections\Plan\TiersCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\PlanTier::class)) : parent::assignMember($name, $value),
-            'tiers_mode' => $value === null || is_string($value) ? $this->tiers_mode = $value === null ? null : \StripeSDK\Enums\Plan\TiersModeEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\DeletedPlanEnum::from($value) : parent::assignMember($name, $value),
+            'tiers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tiers = new \StripeSDK\Collections\PlanTierArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\PlanTier::class)) : parent::assignMember($name, $value),
+            'tiers_mode' => $value === null || is_string($value) ? $this->tiers_mode = $value === null ? null : \StripeSDK\Enums\TiersModeEnum::from($value) : parent::assignMember($name, $value),
             'transform_usage' => $value === null || $value instanceof \stdClass ? $this->transform_usage = $value === null ? null : new \StripeSDK\DTOs\TransformUsage($value) : parent::assignMember($name, $value),
             'trial_period_days' => $value === null || is_int($value) ? $this->trial_period_days = $value : parent::assignMember($name, $value),
-            'usage_type' => is_string($value) ? $this->usage_type = \StripeSDK\Enums\Plan\UsageTypeEnum::from($value) : parent::assignMember($name, $value),
+            'usage_type' => is_string($value) ? $this->usage_type = \StripeSDK\Enums\UsageTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

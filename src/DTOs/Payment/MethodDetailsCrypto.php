@@ -30,11 +30,11 @@ final class MethodDetailsCrypto extends \SDKGenerator\Runtime\DTO
     /**
      * The blockchain network that the transaction was sent on.
      */
-    public \StripeSDK\Enums\Payment\MethodDetailsCrypto\NetworkEnum $network;
+    public \StripeSDK\Enums\Network\DetailsCryptoEnum $network;
     /**
      * The token currency that the transaction was sent with.
      */
-    public \StripeSDK\Enums\Payment\MethodDetailsCrypto\TokenCurrencyEnum $token_currency;
+    public \StripeSDK\Enums\TokenCurrencyEnum $token_currency;
     /**
      * The blockchain transaction hash of the crypto payment.
      */
@@ -49,8 +49,8 @@ final class MethodDetailsCrypto extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'buyer_address' => is_string($value) ? $this->buyer_address = $value : parent::assignMember($name, $value),
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Payment\MethodDetailsCrypto\NetworkEnum::from($value) : parent::assignMember($name, $value),
-            'token_currency' => is_string($value) ? $this->token_currency = \StripeSDK\Enums\Payment\MethodDetailsCrypto\TokenCurrencyEnum::from($value) : parent::assignMember($name, $value),
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\DetailsCryptoEnum::from($value) : parent::assignMember($name, $value),
+            'token_currency' => is_string($value) ? $this->token_currency = \StripeSDK\Enums\TokenCurrencyEnum::from($value) : parent::assignMember($name, $value),
             'transaction_hash' => is_string($value) ? $this->transaction_hash = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

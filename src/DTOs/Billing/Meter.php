@@ -21,18 +21,11 @@ final class Meter extends \SDKGenerator\Runtime\DTO
         'event_name',
         'id',
         'livemode',
-        'object_',
+        'object',
         'status',
         'status_transitions',
         'updated',
         'value_settings',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -75,7 +68,7 @@ final class Meter extends \SDKGenerator\Runtime\DTO
     /**
      * The time window which meter events have been pre-aggregated for, if any.
      */
-    public ?\StripeSDK\Enums\Billing\Meter\TimeWindowEnum $event_time_window;
+    public ?\StripeSDK\Enums\EventTimeWindowEnum $event_time_window;
     /**
      * Unique identifier for the object.
      */
@@ -92,11 +85,11 @@ final class Meter extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Billing\Meter\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\BillingMeterEnum $object;
     /**
      * The meter's status.
      */
-    public \StripeSDK\Enums\Billing\Meter\StatusEnum $status;
+    public \StripeSDK\Enums\Status\FeedbackOptionEnum $status;
     public \StripeSDK\DTOs\Billing\MeterResourceBillingMeterStatusTransitions $status_transitions;
     /**
      * Time at which the object was last updated. Measured in seconds since the Unix epoch.
@@ -113,11 +106,11 @@ final class Meter extends \SDKGenerator\Runtime\DTO
             'default_aggregation' => $value instanceof \stdClass ? $this->default_aggregation = new \StripeSDK\DTOs\Billing\MeterResourceAggregationSettings($value) : parent::assignMember($name, $value),
             'display_name' => is_string($value) ? $this->display_name = $value : parent::assignMember($name, $value),
             'event_name' => is_string($value) ? $this->event_name = $value : parent::assignMember($name, $value),
-            'event_time_window' => $value === null || is_string($value) ? $this->event_time_window = $value === null ? null : \StripeSDK\Enums\Billing\Meter\TimeWindowEnum::from($value) : parent::assignMember($name, $value),
+            'event_time_window' => $value === null || is_string($value) ? $this->event_time_window = $value === null ? null : \StripeSDK\Enums\EventTimeWindowEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Billing\Meter\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Billing\Meter\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\BillingMeterEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\FeedbackOptionEnum::from($value) : parent::assignMember($name, $value),
             'status_transitions' => $value instanceof \stdClass ? $this->status_transitions = new \StripeSDK\DTOs\Billing\MeterResourceBillingMeterStatusTransitions($value) : parent::assignMember($name, $value),
             'updated' => is_int($value) ? $this->updated = $value : parent::assignMember($name, $value),
             'value_settings' => $value instanceof \stdClass ? $this->value_settings = new \StripeSDK\DTOs\Billing\MeterResourceBillingMeterValue($value) : parent::assignMember($name, $value),

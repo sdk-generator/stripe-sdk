@@ -9,12 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'payment_intent',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'expand' => 'expand',
-            'payment_intent' => 'payment_intent',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'nested',
@@ -26,7 +22,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         ],
     ];
 
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public string $payment_intent {
         set {
             $this->assigning('payment_intent', $value);
@@ -34,7 +30,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         }
     }
 
-    public function __construct(string $payment_intent, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string $payment_intent, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($expand !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->expand = $expand;

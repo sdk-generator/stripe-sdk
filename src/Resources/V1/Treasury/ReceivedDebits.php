@@ -21,9 +21,6 @@ final class ReceivedDebits extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class ReceivedDebits extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,13 +44,13 @@ final class ReceivedDebits extends \StripeSDK\Client
      *
      * <p>Returns a list of ReceivedDebits.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Treasury\ReceivedDebits\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\ReceivedDebits\Get $query = null): \StripeSDK\Responses\V1\Treasury\ReceivedDebits\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Treasury\ReceivedDebits\Get $query = null): \StripeSDK\Responses\V1\Treasury\ReceivedDebits\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
         /** @var \StripeSDK\Responses\V1\Treasury\ReceivedDebits\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -72,9 +68,6 @@ final class ReceivedDebits extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -97,7 +90,6 @@ final class ReceivedDebits extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -105,10 +97,10 @@ final class ReceivedDebits extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an existing ReceivedDebit by passing the unique ReceivedDebit ID from the ReceivedDebit list</p>
      */
-    public function getById(string $id, \StripeSDK\Bodies\Form\V1\Treasury\ReceivedDebits\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\ReceivedDebits\ById\Get $query = null): \StripeSDK\DTOs\Treasury\ReceivedDebit|\StripeSDK\DTOs\Error|null
+    public function getById(string $id, ?\StripeSDK\Params\Query\V1\Treasury\ReceivedDebits\ById\Get $query = null): \StripeSDK\DTOs\Treasury\ReceivedDebit|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\ReceivedDebit|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], query: $query);
         return $result;
     }
 }

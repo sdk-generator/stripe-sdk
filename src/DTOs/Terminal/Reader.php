@@ -19,15 +19,8 @@ final class Reader extends \SDKGenerator\Runtime\DTO
         'label',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'serial_number',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -64,7 +57,7 @@ final class Reader extends \SDKGenerator\Runtime\DTO
     /**
      * Device type of the reader.
      */
-    public \StripeSDK\Enums\Terminal\Reader\DeviceTypeEnum $device_type;
+    public \StripeSDK\Enums\DeviceTypeEnum $device_type;
     /**
      * Unique identifier for the object.
      */
@@ -112,7 +105,7 @@ final class Reader extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Terminal\Reader\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\TerminalReaderEnum $object;
     /**
      * Serial number of the reader.
      */
@@ -125,22 +118,23 @@ final class Reader extends \SDKGenerator\Runtime\DTO
     /**
      * The networking status of the reader. This value is `null` for mobile readers. We do not recommend using this field in flows that may block taking payments.
      */
-    public ?\StripeSDK\Enums\Terminal\Reader\StatusEnum $status;
+    public ?\StripeSDK\Enums\Type\CustomerAcceptanceEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'action' => $value === null || $value instanceof \stdClass ? $this->action = $value === null ? null : new \StripeSDK\DTOs\TerminalReaderReaderResource\ReaderAction($value) : parent::assignMember($name, $value),
             'device_sw_version' => $value === null || is_string($value) ? $this->device_sw_version = $value : parent::assignMember($name, $value),
-            'device_type' => is_string($value) ? $this->device_type = \StripeSDK\Enums\Terminal\Reader\DeviceTypeEnum::from($value) : parent::assignMember($name, $value),
+            'device_type' => is_string($value) ? $this->device_type = \StripeSDK\Enums\DeviceTypeEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'ip_address' => $value === null || is_string($value) ? $this->ip_address = $value : parent::assignMember($name, $value),
             'label' => is_string($value) ? $this->label = $value : parent::assignMember($name, $value),
             'last_seen_at' => $value === null || is_int($value) ? $this->last_seen_at = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Terminal\Reader\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Terminal\Reader\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\TerminalReaderEnum::from($value) : parent::assignMember($name, $value),
             'serial_number' => is_string($value) ? $this->serial_number = $value : parent::assignMember($name, $value),
-            'status' => $value === null || is_string($value) ? $this->status = $value === null ? null : \StripeSDK\Enums\Terminal\Reader\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => $value === null || is_string($value) ? $this->status = $value === null ? null : \StripeSDK\Enums\Type\CustomerAcceptanceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

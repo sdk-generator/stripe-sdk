@@ -12,9 +12,9 @@ final class ExternalAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>List external accounts for an account.</p>
      */
-    public static function get(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\ExternalAccounts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\ExternalAccounts\Get $query = null): \StripeSDK\Responses\V1\Accounts\ByAccount\ExternalAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $account, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\ExternalAccounts\Get $query = null): \StripeSDK\Responses\V1\Accounts\ByAccount\ExternalAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\ExternalAccounts::class)->get($account, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\ExternalAccounts::class)->get($account, $query);
     }
 
     /** POST /v1/accounts/{account}/external_accounts [operationId: PostAccountsAccountExternalAccounts] */
@@ -34,9 +34,9 @@ final class ExternalAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Delete a specified external account for a given account.</p>
      */
-    public static function deleteById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\ExternalAccounts\ById\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public static function deleteById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier): \StripeSDK\DTOs\Deleted\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\ExternalAccounts::class)->deleteById($identifier, $body);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\ExternalAccounts::class)->deleteById($identifier);
     }
 
     /** GET /v1/accounts/{account}/external_accounts/{id} [operationId: GetAccountsAccountExternalAccountsId] */
@@ -45,9 +45,9 @@ final class ExternalAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieve a specified external account for a given account.</p>
      */
-    public static function getById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\ExternalAccounts\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\ExternalAccounts\ById\Get $query = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public static function getById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\ExternalAccounts\ById\Get $query = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\ExternalAccounts::class)->getById($identifier, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Accounts\ByAccount\ExternalAccounts::class)->getById($identifier, $query);
     }
 
     /** POST /v1/accounts/{account}/external_accounts/{id} [operationId: PostAccountsAccountExternalAccountsId] */

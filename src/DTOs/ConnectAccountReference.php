@@ -20,12 +20,12 @@ final class ConnectAccountReference extends \SDKGenerator\Runtime\DTO
     /**
      * Type of the account referenced.
      */
-    public \StripeSDK\Enums\ConnectAccountReference\TypeEnum $type;
+    public \StripeSDK\Enums\Type\AccountReferenceEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\ConnectAccountReference\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\AccountReferenceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

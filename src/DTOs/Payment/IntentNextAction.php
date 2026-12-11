@@ -20,7 +20,7 @@ final class IntentNextAction extends \SDKGenerator\Runtime\DTO
     ];
 
     public \StripeSDK\DTOs\Payment\IntentNextActionAlipayHandleRedirect $alipay_handle_redirect;
-    public \StripeSDK\DTOs\Payment\IntentNextActionBlikAuthorize $blik_authorize;
+    public \stdClass $blik_authorize;
     public \StripeSDK\DTOs\Payment\IntentNextActionBoleto $boleto_display_details;
     public \StripeSDK\DTOs\Payment\IntentNextActionCardAwaitNotification $card_await_notification;
     public \StripeSDK\DTOs\Payment\IntentNextActionCashappHandleRedirectOrDisplayQrCode $cashapp_handle_redirect_or_display_qr_code;
@@ -47,7 +47,7 @@ final class IntentNextAction extends \SDKGenerator\Runtime\DTO
     /**
      * When confirming a PaymentIntent with Stripe.js, Stripe.js depends on the contents of this dictionary to invoke authentication flows. The shape of the contents is subject to change and is only intended to be used by Stripe.js.
      */
-    public \StripeSDK\DTOs\Payment\IntentNextAction\StripeSdkMap $use_stripe_sdk;
+    public \stdClass $use_stripe_sdk;
     public \StripeSDK\DTOs\Payment\IntentNextActionVerifyWithMicrodeposits $verify_with_microdeposits;
     public \StripeSDK\DTOs\Payment\IntentNextActionWechatPayDisplayQrCode $wechat_pay_display_qr_code;
     public \StripeSDK\DTOs\Payment\IntentNextActionWechatPayRedirectToAndroidApp $wechat_pay_redirect_to_android_app;

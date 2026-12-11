@@ -4,32 +4,18 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions;
 
-final class OptionsBancontactDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * invoice_payment_method_options_param
+ */
+final class OptionsBancontactDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\OptionsBancontactDTO3Variant1\DTO3Variant1DTO::class, \StripeSDK\Enums\OptionsBancontactDTO3Variant2\DTO3Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'enum' => [
-                'preferred_language' => [
-                    'de',
-                    'en',
-                    'fr',
-                    'nl',
-                ],
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\Enums\PreferredLanguage\OptionsBancontactEnum $preferred_language;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'preferred_language' => is_string($value) ? $this->preferred_language = \StripeSDK\Enums\PreferredLanguage\OptionsBancontactEnum::from($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

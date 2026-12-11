@@ -21,11 +21,11 @@ final class PagesCheckoutSessionInvoiceSettings extends \SDKGenerator\Runtime\DT
     /**
      * The account tax IDs associated with the invoice.
      */
-    public ?\StripeSDK\Collections\Payment\PagesCheckoutSessionInvoiceSettings\TaxIdsCollection $account_tax_ids;
+    public ?\StripeSDK\Collections\Payment\PagesCheckoutSessionInvoiceSettings\TaxIdsArray $account_tax_ids;
     /**
      * Custom fields displayed on the invoice.
      */
-    public ?\StripeSDK\Collections\Invoice\CustomFieldsCollection $custom_fields;
+    public ?\StripeSDK\Collections\Invoice\SettingCustomFieldArray $custom_fields;
     /**
      * An arbitrary string attached to the object. Often useful for displaying to users.
      */
@@ -60,10 +60,11 @@ final class PagesCheckoutSessionInvoiceSettings extends \SDKGenerator\Runtime\DT
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'custom_fields' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->custom_fields = $value === null ? null : new \StripeSDK\Collections\Invoice\CustomFieldsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Invoice\SettingCustomField::class)) : parent::assignMember($name, $value),
+            'custom_fields' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->custom_fields = $value === null ? null : new \StripeSDK\Collections\Invoice\SettingCustomFieldArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Invoice\SettingCustomField::class)) : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'footer' => $value === null || is_string($value) ? $this->footer = $value : parent::assignMember($name, $value),
             'issuer' => $value === null || $value instanceof \stdClass ? $this->issuer = $value === null ? null : new \StripeSDK\DTOs\ConnectAccountReference($value) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Payment\PagesCheckoutSessionInvoiceSettings\MetadataMap($value) : parent::assignMember($name, $value),
             'rendering_options' => $value === null || $value instanceof \stdClass ? $this->rendering_options = $value === null ? null : new \StripeSDK\DTOs\Invoice\SettingCheckoutRenderingOptions($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -9,12 +9,12 @@ namespace StripeSDK\DTOs\V1\Accounts\Post\Settings;
  */
 final class SettingsInvoicesDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Accounts\Post\Settings\Invoices\MethodSaveEnum $hosted_payment_method_save;
+    public \StripeSDK\Enums\HostedPaymentMethodSaveEnum $hosted_payment_method_save;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'hosted_payment_method_save' => is_string($value) ? $this->hosted_payment_method_save = \StripeSDK\Enums\V1\Accounts\Post\Settings\Invoices\MethodSaveEnum::from($value) : parent::assignMember($name, $value),
+            'hosted_payment_method_save' => is_string($value) ? $this->hosted_payment_method_save = \StripeSDK\Enums\HostedPaymentMethodSaveEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

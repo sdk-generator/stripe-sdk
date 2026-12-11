@@ -16,16 +16,9 @@ final class Capability extends \SDKGenerator\Runtime\DTO
     public const array REQUIRED_FIELDS = [
         'account',
         'id',
-        'object_',
+        'object',
         'requested',
         'status',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -51,7 +44,7 @@ final class Capability extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Capability\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\CapabilityEnum $object;
     /**
      * Whether the capability has been requested.
      */
@@ -65,18 +58,18 @@ final class Capability extends \SDKGenerator\Runtime\DTO
     /**
      * The status of the capability.
      */
-    public \StripeSDK\Enums\Capability\StatusEnum $status;
+    public \StripeSDK\Enums\Status\CapabilityEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'future_requirements' => $value instanceof \stdClass ? $this->future_requirements = new \StripeSDK\DTOs\Account\CapabilityFutureRequirements($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Capability\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\CapabilityEnum::from($value) : parent::assignMember($name, $value),
             'requested' => is_bool($value) ? $this->requested = $value : parent::assignMember($name, $value),
             'requested_at' => $value === null || is_int($value) ? $this->requested_at = $value : parent::assignMember($name, $value),
             'requirements' => $value instanceof \stdClass ? $this->requirements = new \StripeSDK\DTOs\Account\CapabilityRequirements($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Capability\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\CapabilityEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

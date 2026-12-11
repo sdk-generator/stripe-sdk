@@ -4,24 +4,20 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post;
 
-final class WiseposEDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * bbpos_wise_pose
+ *
+ * An object containing device type specific settings for BBPOS WisePOS E readers.
+ */
+final class WiseposEDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\WiseposEDTOVariant1DTO::class, \StripeSDK\Enums\WiseposEDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public string|\SDKGenerator\Runtime\Clear $splashscreen;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'splashscreen' => $value === '' ? $this->splashscreen = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->splashscreen = $value : parent::assignMember($name, $value)),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

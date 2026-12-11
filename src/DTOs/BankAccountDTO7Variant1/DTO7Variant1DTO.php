@@ -14,13 +14,6 @@ final class DTO7Variant1DTO extends \SDKGenerator\Runtime\DTO
         'country',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
-    ];
-
     protected const array VALIDATION = [
         'account_holder_name' => [
             'maxLength' => 5000,
@@ -34,7 +27,7 @@ final class DTO7Variant1DTO extends \SDKGenerator\Runtime\DTO
         'country' => [
             'maxLength' => 5000,
         ],
-        'object_' => [
+        'object' => [
             'maxLength' => 5000,
         ],
         'routing_number' => [
@@ -48,7 +41,7 @@ final class DTO7Variant1DTO extends \SDKGenerator\Runtime\DTO
             $this->account_holder_name = $value;
         }
     }
-    public \StripeSDK\Enums\BankAccountDTO7Variant1\HolderTypeEnum $account_holder_type {
+    public \StripeSDK\Enums\AccountHolderType\BankAccountEnum $account_holder_type {
         set {
             $this->assigning('account_holder_type', $value);
             $this->account_holder_type = $value;
@@ -70,10 +63,10 @@ final class DTO7Variant1DTO extends \SDKGenerator\Runtime\DTO
      * Format: currency
      */
     public string $currency;
-    public \StripeSDK\Enums\BankAccountDTO7Variant1\BankAccountDTO7Variant1ObjectEnum $object_ {
+    public \StripeSDK\Enums\Object\BankAccountEnum $object {
         set {
-            $this->assigning('object_', $value);
-            $this->object_ = $value;
+            $this->assigning('object', $value);
+            $this->object = $value;
         }
     }
     public string $routing_number {
@@ -87,11 +80,11 @@ final class DTO7Variant1DTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'account_holder_name' => is_string($value) ? $this->account_holder_name = $value : parent::assignMember($name, $value),
-            'account_holder_type' => is_string($value) ? $this->account_holder_type = \StripeSDK\Enums\BankAccountDTO7Variant1\HolderTypeEnum::from($value) : parent::assignMember($name, $value),
+            'account_holder_type' => is_string($value) ? $this->account_holder_type = \StripeSDK\Enums\AccountHolderType\BankAccountEnum::from($value) : parent::assignMember($name, $value),
             'account_number' => is_string($value) ? $this->account_number = $value : parent::assignMember($name, $value),
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\BankAccountDTO7Variant1\BankAccountDTO7Variant1ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\BankAccountEnum::from($value) : parent::assignMember($name, $value),
             'routing_number' => is_string($value) ? $this->routing_number = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

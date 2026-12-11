@@ -21,9 +21,6 @@ final class PaymentAttemptRecords extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class PaymentAttemptRecords extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,13 +44,13 @@ final class PaymentAttemptRecords extends \StripeSDK\Client
      *
      * <p>List all the Payment Attempt Records attached to the specified Payment Record.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\PaymentAttemptRecords\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentAttemptRecords\Get $query = null): \StripeSDK\Responses\V1\PaymentAttemptRecords\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\PaymentAttemptRecords\Get $query = null): \StripeSDK\Responses\V1\PaymentAttemptRecords\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
         /** @var \StripeSDK\Responses\V1\PaymentAttemptRecords\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -72,9 +68,6 @@ final class PaymentAttemptRecords extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -97,7 +90,6 @@ final class PaymentAttemptRecords extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -105,10 +97,10 @@ final class PaymentAttemptRecords extends \StripeSDK\Client
      *
      * <p>Retrieves a Payment Attempt Record with the given ID</p>
      */
-    public function getById(string $id, \StripeSDK\Bodies\Form\V1\PaymentAttemptRecords\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentAttemptRecords\ById\Get $query = null): \StripeSDK\DTOs\Payment\AttemptRecord|\StripeSDK\DTOs\Error|null
+    public function getById(string $id, ?\StripeSDK\Params\Query\V1\PaymentAttemptRecords\ById\Get $query = null): \StripeSDK\DTOs\Payment\AttemptRecord|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\AttemptRecord|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], query: $query);
         return $result;
     }
 }

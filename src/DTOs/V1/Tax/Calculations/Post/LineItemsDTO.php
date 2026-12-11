@@ -46,18 +46,19 @@ final class LineItemsDTO extends \SDKGenerator\Runtime\DTO
             $this->reference = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Tax\Calculations\Post\LineItemsItem\TaxBehaviorEnum $tax_behavior;
+    public \StripeSDK\Enums\TaxBehavior\TaxesTaxEnum $tax_behavior;
     public string $tax_code;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\Tax\Calculations\Post\LineItemsItem\ItemsItemMetadataMap($value) : parent::assignMember($name, $value),
             'performance_location' => is_string($value) ? $this->performance_location = $value : parent::assignMember($name, $value),
             'product' => is_string($value) ? $this->product = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
-            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\V1\Tax\Calculations\Post\LineItemsItem\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
+            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\TaxBehavior\TaxesTaxEnum::from($value) : parent::assignMember($name, $value),
             'tax_code' => is_string($value) ? $this->tax_code = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

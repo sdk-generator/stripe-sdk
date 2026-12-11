@@ -35,7 +35,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The email address to send this charge's receipt to. This will override the previously-specified email address for this charge, if one was set. Receipts will not be sent in test mode.
      */
@@ -68,19 +68,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * A string that identifies this transaction as part of a group. `transfer_group` may only be provided if it has not been set. See the [Connect documentation](https://docs.stripe.com/connect/separate-charges-and-transfers#transfer-options) for details.
      */
     public string $transfer_group;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'application_fee' => is_int($value) ? $this->application_fee = $value : parent::assignMember($name, $value),
-            'application_fee_amount' => is_int($value) ? $this->application_fee_amount = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'receipt_email' => is_string($value) ? $this->receipt_email = $value : parent::assignMember($name, $value),
-            'statement_descriptor' => is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
-            'statement_descriptor_suffix' => is_string($value) ? $this->statement_descriptor_suffix = $value : parent::assignMember($name, $value),
-            'transfer_group' => is_string($value) ? $this->transfer_group = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

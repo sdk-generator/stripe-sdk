@@ -39,7 +39,7 @@ final class PagesCheckoutSessionAutomaticTax extends \SDKGenerator\Runtime\DTO
     /**
      * The status of the most recent automated tax calculation for this session.
      */
-    public ?\StripeSDK\Enums\Payment\PagesCheckoutSessionAutomaticTax\StatusEnum $status;
+    public ?\StripeSDK\Enums\Status\AutomaticTaxEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -47,7 +47,7 @@ final class PagesCheckoutSessionAutomaticTax extends \SDKGenerator\Runtime\DTO
             'enabled' => is_bool($value) ? $this->enabled = $value : parent::assignMember($name, $value),
             'liability' => $value === null || $value instanceof \stdClass ? $this->liability = $value === null ? null : new \StripeSDK\DTOs\ConnectAccountReference($value) : parent::assignMember($name, $value),
             'provider' => $value === null || is_string($value) ? $this->provider = $value : parent::assignMember($name, $value),
-            'status' => $value === null || is_string($value) ? $this->status = $value === null ? null : \StripeSDK\Enums\Payment\PagesCheckoutSessionAutomaticTax\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => $value === null || is_string($value) ? $this->status = $value === null ? null : \StripeSDK\Enums\Status\AutomaticTaxEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

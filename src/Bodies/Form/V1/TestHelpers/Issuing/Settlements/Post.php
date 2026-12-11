@@ -47,7 +47,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The total interchange received as reimbursement for the transactions.
      */
@@ -59,7 +59,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The card network for this settlement. One of ["visa", "maestro", "mastercard"]
      */
-    public \StripeSDK\Enums\V1\TestHelpers\Issuing\Settlements\Post\SettlementsNetworkEnum $network;
+    public \StripeSDK\Enums\Network\IssuingSettlementsEnum $network;
     /**
      * The Settlement Identification Number assigned by the network.
      */
@@ -77,21 +77,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * The total number of transactions reflected in this settlement.
      */
     public int $transaction_count;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'bin' => is_string($value) ? $this->bin = $value : parent::assignMember($name, $value),
-            'clearing_date' => is_int($value) ? $this->clearing_date = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'interchange_fees_amount' => is_int($value) ? $this->interchange_fees_amount = $value : parent::assignMember($name, $value),
-            'net_total_amount' => is_int($value) ? $this->net_total_amount = $value : parent::assignMember($name, $value),
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\V1\TestHelpers\Issuing\Settlements\Post\SettlementsNetworkEnum::from($value) : parent::assignMember($name, $value),
-            'network_settlement_identifier' => is_string($value) ? $this->network_settlement_identifier = $value : parent::assignMember($name, $value),
-            'transaction_amount' => is_int($value) ? $this->transaction_amount = $value : parent::assignMember($name, $value),
-            'transaction_count' => is_int($value) ? $this->transaction_count = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

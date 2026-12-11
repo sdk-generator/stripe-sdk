@@ -16,12 +16,12 @@ final class MethodOptionsCustomerBalanceEuBankAccount extends \SDKGenerator\Runt
     /**
      * The desired country code of the bank account information. Permitted values include: `DE`, `FR`, `IE`, or `NL`.
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsCustomerBalanceEuBankAccount\CountryEnum $country;
+    public \StripeSDK\Enums\Country\BankTransferEnum $country;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'country' => is_string($value) ? $this->country = \StripeSDK\Enums\Payment\MethodOptionsCustomerBalanceEuBankAccount\CountryEnum::from($value) : parent::assignMember($name, $value),
+            'country' => is_string($value) ? $this->country = \StripeSDK\Enums\Country\BankTransferEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

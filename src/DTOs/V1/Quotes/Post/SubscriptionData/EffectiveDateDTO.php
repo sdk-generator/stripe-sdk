@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Quotes\Post\SubscriptionData;
 
 final class EffectiveDateDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\Enums\DateDTOVariant1Enum::class, 'int', \StripeSDK\Enums\DateDTOVariant3Enum::class];
+    protected const array TYPES = [\StripeSDK\Enums\EffectiveDateDTOVariant1Enum::class, 'int'];
     protected const array SELECTOR = [
         [
             'json' => [
@@ -22,16 +22,6 @@ final class EffectiveDateDTO extends \SDKGenerator\Runtime\AnyOf
         [
             'json' => [
                 'integer',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
             ],
         ],
     ];

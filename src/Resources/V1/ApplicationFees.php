@@ -21,9 +21,6 @@ final class ApplicationFees extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class ApplicationFees extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class ApplicationFees extends \StripeSDK\Client
      *
      * <p>Returns a list of application fees you’ve previously collected. The application fees are returned in sorted order, with the most recent fees appearing first.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\ApplicationFees\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ApplicationFees\Get $query = null): \StripeSDK\Responses\V1\ApplicationFees\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\ApplicationFees\Get $query = null): \StripeSDK\Responses\V1\ApplicationFees\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\ApplicationFees\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class ApplicationFees extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -94,7 +87,6 @@ final class ApplicationFees extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -102,10 +94,10 @@ final class ApplicationFees extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an application fee that your account has collected. The same information is returned when refunding the application fee.</p>
      */
-    public function getById(string $id, \StripeSDK\Bodies\Form\V1\ApplicationFees\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ApplicationFees\ById\Get $query = null): \StripeSDK\DTOs\ApplicationFee|\StripeSDK\DTOs\Error|null
+    public function getById(string $id, ?\StripeSDK\Params\Query\V1\ApplicationFees\ById\Get $query = null): \StripeSDK\DTOs\ApplicationFee|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ApplicationFee|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], query: $query);
         return $result;
     }
 }

@@ -12,9 +12,9 @@ final class Transactions extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a list of Transaction objects.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Treasury\Transactions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\Transactions\Get $query = null): \StripeSDK\Responses\V1\Treasury\Transactions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Treasury\Transactions\Get $query = null): \StripeSDK\Responses\V1\Treasury\Transactions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\Transactions::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\Transactions::class)->get($query);
     }
 
     /** GET /v1/treasury/transactions/{id} [operationId: GetTreasuryTransactionsId] */
@@ -23,8 +23,8 @@ final class Transactions extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing Transaction.</p>
      */
-    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\Treasury\Transactions\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\Transactions\ById\Get $query = null): \StripeSDK\DTOs\Treasury\Transaction|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, ?\StripeSDK\Params\Query\V1\Treasury\Transactions\ById\Get $query = null): \StripeSDK\DTOs\Treasury\Transaction|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\Transactions::class)->getById($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\Transactions::class)->getById($id, $query);
     }
 }

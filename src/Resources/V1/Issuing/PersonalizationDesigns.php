@@ -21,9 +21,6 @@ final class PersonalizationDesigns extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class PersonalizationDesigns extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class PersonalizationDesigns extends \StripeSDK\Client
      *
      * <p>Returns a list of personalization design objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Issuing\PersonalizationDesigns\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\PersonalizationDesigns\Get $query = null): \StripeSDK\Responses\V1\Issuing\PersonalizationDesigns\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Issuing\PersonalizationDesigns\Get $query = null): \StripeSDK\Responses\V1\Issuing\PersonalizationDesigns\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Issuing\PersonalizationDesigns\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class PersonalizationDesigns extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class PersonalizationDesigns extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -143,7 +133,6 @@ final class PersonalizationDesigns extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -151,10 +140,10 @@ final class PersonalizationDesigns extends \StripeSDK\Client
      *
      * <p>Retrieves a personalization design object.</p>
      */
-    public function getByPersonalizationDesign(string $personalization_design, \StripeSDK\Bodies\Form\V1\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Get $query = null): \StripeSDK\DTOs\Issuing\PersonalizationDesign|\StripeSDK\DTOs\Error|null
+    public function getByPersonalizationDesign(string $personalization_design, ?\StripeSDK\Params\Query\V1\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Get $query = null): \StripeSDK\DTOs\Issuing\PersonalizationDesign|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\PersonalizationDesign|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_PERSONALIZATION_DESIGN), path: ['personalization_design' => $personalization_design], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PERSONALIZATION_DESIGN), path: ['personalization_design' => $personalization_design], query: $query);
         return $result;
     }
 
@@ -172,9 +161,6 @@ final class PersonalizationDesigns extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

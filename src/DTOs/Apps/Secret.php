@@ -24,15 +24,8 @@ final class Secret extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'name',
-        'object_',
+        'object',
         'scope',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -86,7 +79,7 @@ final class Secret extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Apps\Secret\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\AppsSecretEnum $object;
     /**
      * The plaintext secret value to be stored.
      */
@@ -107,7 +100,7 @@ final class Secret extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Apps\Secret\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\AppsSecretEnum::from($value) : parent::assignMember($name, $value),
             'payload' => $value === null || is_string($value) ? $this->payload = $value : parent::assignMember($name, $value),
             'scope' => $value instanceof \stdClass ? $this->scope = new \StripeSDK\DTOs\SecretServiceResourceScope($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

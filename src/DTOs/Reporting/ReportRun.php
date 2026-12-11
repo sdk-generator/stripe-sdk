@@ -22,17 +22,10 @@ final class ReportRun extends \SDKGenerator\Runtime\DTO
         'created',
         'id',
         'livemode',
-        'object_',
+        'object',
         'parameters',
         'report_type',
         'status',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -81,7 +74,7 @@ final class ReportRun extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Reporting\ReportRun\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ReportRunEnum $object;
     public \StripeSDK\DTOs\FinancialReportingFinanceReportRunRunParameters $parameters;
     /**
      * The ID of the [report type](https://docs.stripe.com/reports/report-types) to run, such as `"balance.summary.1"`.
@@ -122,7 +115,7 @@ final class ReportRun extends \SDKGenerator\Runtime\DTO
             'error' => $value === null || is_string($value) ? $this->error = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Reporting\ReportRun\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ReportRunEnum::from($value) : parent::assignMember($name, $value),
             'parameters' => $value instanceof \stdClass ? $this->parameters = new \StripeSDK\DTOs\FinancialReportingFinanceReportRunRunParameters($value) : parent::assignMember($name, $value),
             'report_type' => is_string($value) ? $this->report_type = $value : parent::assignMember($name, $value),
             'result' => $value === null || $value instanceof \stdClass ? $this->result = $value === null ? null : new \StripeSDK\DTOs\File($value) : parent::assignMember($name, $value),

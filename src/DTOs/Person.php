@@ -19,14 +19,7 @@ final class Person extends \SDKGenerator\Runtime\DTO
         'account',
         'created',
         'id',
-        'object_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
+        'object',
     ];
 
     protected const array VALIDATION = [
@@ -126,7 +119,7 @@ final class Person extends \SDKGenerator\Runtime\DTO
     /**
      * A list of alternate names or aliases that the person is known by. Also available for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `stripe`.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $full_name_aliases;
+    public \StripeSDK\Collections\StringMaxLength5000Array $full_name_aliases;
     public ?\StripeSDK\DTOs\Person\FutureRequirements $future_requirements;
     /**
      * The person's gender.
@@ -201,7 +194,7 @@ final class Person extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Person\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\DeletedPersonEnum $object;
     /**
      * The person's phone number.
      */
@@ -214,7 +207,7 @@ final class Person extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates if the person or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction.
      */
-    public \StripeSDK\Enums\Person\PoliticalExposureEnum $political_exposure;
+    public \StripeSDK\Enums\PoliticalExposureEnum $political_exposure;
     public \StripeSDK\DTOs\Address $registered_address;
     public \StripeSDK\DTOs\Person\Relationship $relationship;
     public ?\StripeSDK\DTOs\Person\Requirements $requirements;
@@ -242,7 +235,7 @@ final class Person extends \SDKGenerator\Runtime\DTO
             'first_name' => $value === null || is_string($value) ? $this->first_name = $value : parent::assignMember($name, $value),
             'first_name_kana' => $value === null || is_string($value) ? $this->first_name_kana = $value : parent::assignMember($name, $value),
             'first_name_kanji' => $value === null || is_string($value) ? $this->first_name_kanji = $value : parent::assignMember($name, $value),
-            'full_name_aliases' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->full_name_aliases = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'full_name_aliases' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->full_name_aliases = $list : parent::assignMember($name, $value),
             'future_requirements' => $value === null || $value instanceof \stdClass ? $this->future_requirements = $value === null ? null : new \StripeSDK\DTOs\Person\FutureRequirements($value) : parent::assignMember($name, $value),
             'gender' => $value === null || is_string($value) ? $this->gender = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
@@ -252,10 +245,11 @@ final class Person extends \SDKGenerator\Runtime\DTO
             'last_name_kana' => $value === null || is_string($value) ? $this->last_name_kana = $value : parent::assignMember($name, $value),
             'last_name_kanji' => $value === null || is_string($value) ? $this->last_name_kanji = $value : parent::assignMember($name, $value),
             'maiden_name' => $value === null || is_string($value) ? $this->maiden_name = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Person\MetadataMap($value) : parent::assignMember($name, $value),
             'nationality' => $value === null || is_string($value) ? $this->nationality = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Person\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\DeletedPersonEnum::from($value) : parent::assignMember($name, $value),
             'phone' => $value === null || is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
-            'political_exposure' => is_string($value) ? $this->political_exposure = \StripeSDK\Enums\Person\PoliticalExposureEnum::from($value) : parent::assignMember($name, $value),
+            'political_exposure' => is_string($value) ? $this->political_exposure = \StripeSDK\Enums\PoliticalExposureEnum::from($value) : parent::assignMember($name, $value),
             'registered_address' => $value instanceof \stdClass ? $this->registered_address = new \StripeSDK\DTOs\Address($value) : parent::assignMember($name, $value),
             'relationship' => $value instanceof \stdClass ? $this->relationship = new \StripeSDK\DTOs\Person\Relationship($value) : parent::assignMember($name, $value),
             'requirements' => $value === null || $value instanceof \stdClass ? $this->requirements = $value === null ? null : new \StripeSDK\DTOs\Person\Requirements($value) : parent::assignMember($name, $value),

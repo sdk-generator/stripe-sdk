@@ -17,13 +17,13 @@ final class RegistrationsResourceCountryOptionsCanada extends \SDKGenerator\Runt
     /**
      * Type of registration in Canada.
      */
-    public \StripeSDK\Enums\TaxProduct\RegistrationsResourceCountryOptionsCanada\TypeEnum $type;
+    public \StripeSDK\Enums\Type\OptionsCanadaEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'province_standard' => $value instanceof \stdClass ? $this->province_standard = new \StripeSDK\DTOs\TaxProduct\RegistrationsResourceCountryOptionsCaProvinceStandard($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\TaxProduct\RegistrationsResourceCountryOptionsCanada\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\OptionsCanadaEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

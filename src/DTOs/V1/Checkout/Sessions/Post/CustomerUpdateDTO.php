@@ -11,16 +11,16 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post;
  */
 final class CustomerUpdateDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\CustomerUpdate\UpdateAddressEnum $address;
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\CustomerUpdate\UpdateNameEnum $name;
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\CustomerUpdate\UpdateShippingEnum $shipping;
+    public \StripeSDK\Enums\DisplayEnum $address;
+    public \StripeSDK\Enums\DisplayEnum $name;
+    public \StripeSDK\Enums\DisplayEnum $shipping;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'address' => is_string($value) ? $this->address = \StripeSDK\Enums\V1\Checkout\Sessions\Post\CustomerUpdate\UpdateAddressEnum::from($value) : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = \StripeSDK\Enums\V1\Checkout\Sessions\Post\CustomerUpdate\UpdateNameEnum::from($value) : parent::assignMember($name, $value),
-            'shipping' => is_string($value) ? $this->shipping = \StripeSDK\Enums\V1\Checkout\Sessions\Post\CustomerUpdate\UpdateShippingEnum::from($value) : parent::assignMember($name, $value),
+            'address' => is_string($value) ? $this->address = \StripeSDK\Enums\DisplayEnum::from($value) : parent::assignMember($name, $value),
+            'name' => is_string($value) ? $this->name = \StripeSDK\Enums\DisplayEnum::from($value) : parent::assignMember($name, $value),
+            'shipping' => is_string($value) ? $this->shipping = \StripeSDK\Enums\DisplayEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

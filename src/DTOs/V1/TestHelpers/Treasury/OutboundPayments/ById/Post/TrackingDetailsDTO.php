@@ -16,13 +16,13 @@ final class TrackingDetailsDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public \StripeSDK\DTOs\V1\TestHelpers\Treasury\OutboundPayments\ById\Post\TrackingDetails\DetailsAchDTO $ach;
-    public \StripeSDK\Enums\V1\TestHelpers\Treasury\OutboundPayments\ById\Post\TrackingDetails\DetailsTypeEnum $type;
+    public \StripeSDK\Enums\Network\PaymentsPaymentMethodDetailsUsBankAccountEnum $type;
     public \StripeSDK\DTOs\V1\TestHelpers\Treasury\OutboundPayments\ById\Post\TrackingDetails\DomesticWireDTO $us_domestic_wire;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\TestHelpers\Treasury\OutboundPayments\ById\Post\TrackingDetails\DetailsTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Network\PaymentsPaymentMethodDetailsUsBankAccountEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

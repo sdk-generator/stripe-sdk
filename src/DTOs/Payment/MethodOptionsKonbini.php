@@ -54,7 +54,7 @@ final class MethodOptionsKonbini extends \SDKGenerator\Runtime\DTO
      *
      * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsKonbini\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum $setup_future_usage;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -63,7 +63,7 @@ final class MethodOptionsKonbini extends \SDKGenerator\Runtime\DTO
             'expires_after_days' => $value === null || is_int($value) ? $this->expires_after_days = $value : parent::assignMember($name, $value),
             'expires_at' => $value === null || is_int($value) ? $this->expires_at = $value : parent::assignMember($name, $value),
             'product_description' => $value === null || is_string($value) ? $this->product_description = $value : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\Payment\MethodOptionsKonbini\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

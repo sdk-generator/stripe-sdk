@@ -6,19 +6,15 @@ namespace StripeSDK\Params\Query\V1\TestHelpers\TestClocks\ByTestClock;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'expand' => 'expand',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'nested',
     ];
 
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
 
-    public function __construct(\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(\StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($expand !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->expand = $expand;

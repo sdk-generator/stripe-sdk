@@ -22,6 +22,7 @@ final class PromotionCodesRestrictionsDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
+            'currency_options' => $value instanceof \stdClass ? $this->currency_options = new \StripeSDK\DTOs\V1\PromotionCodes\Post\Restrictions\CurrencyOptionsMap($value) : parent::assignMember($name, $value),
             'first_time_transaction' => is_bool($value) ? $this->first_time_transaction = $value : parent::assignMember($name, $value),
             'minimum_amount' => is_int($value) ? $this->minimum_amount = $value : parent::assignMember($name, $value),
             'minimum_amount_currency' => is_string($value) ? $this->minimum_amount_currency = $value : parent::assignMember($name, $value),

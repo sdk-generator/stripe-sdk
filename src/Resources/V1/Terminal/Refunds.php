@@ -21,9 +21,6 @@ final class Refunds extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -32,7 +29,7 @@ final class Refunds extends \StripeSDK\Client
         ],
         'responseTypes' => [
             200 => [
-                'type' => '\\StripeSDK\\DTOs\\Terminal\\Refund',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
             'default' => [
@@ -50,9 +47,9 @@ final class Refunds extends \StripeSDK\Client
      *
      * <p>You can optionally refund only part of a charge.</p>
      */
-    public function post(\StripeSDK\Bodies\Form\V1\Terminal\Refunds\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Terminal\Refund|\StripeSDK\DTOs\Error|null
+    public function post(\StripeSDK\Bodies\Form\V1\Terminal\Refunds\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \stdClass|\StripeSDK\DTOs\Error|null
     {
-        /** @var \StripeSDK\DTOs\Terminal\Refund|\StripeSDK\DTOs\Error|null $result */
+        /** @var \stdClass|\StripeSDK\DTOs\Error|null $result */
         $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }

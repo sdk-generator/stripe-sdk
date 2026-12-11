@@ -21,9 +21,6 @@ final class BalanceSettings extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class BalanceSettings extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -49,10 +45,10 @@ final class BalanceSettings extends \StripeSDK\Client
      * <p>Retrieves balance settings for a given connected account.
      *  Related guide: <a href="/connect/authentication">Making API calls for connected accounts</a></p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\BalanceSettings\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\BalanceSettings\Get $query = null): \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\BalanceSettings\Get $query = null): \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -70,9 +66,6 @@ final class BalanceSettings extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

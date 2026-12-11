@@ -18,16 +18,9 @@ final class Coupon extends \SDKGenerator\Runtime\DTO
         'duration',
         'id',
         'livemode',
-        'object_',
+        'object',
         'times_redeemed',
         'valid',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -61,7 +54,7 @@ final class Coupon extends \SDKGenerator\Runtime\DTO
     /**
      * One of `forever`, `once`, or `repeating`. Describes how long a customer who applies this coupon will get the discount.
      */
-    public \StripeSDK\Enums\Coupon\DurationEnum $duration;
+    public \StripeSDK\Enums\DurationEnum $duration;
     /**
      * If `duration` is `repeating`, the number of months the coupon applies. Null if coupon `duration` is `forever` or `once`.
      */
@@ -99,7 +92,7 @@ final class Coupon extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Coupon\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\CouponEnum $object;
     /**
      * Percent that will be taken off the subtotal of any invoices for this customer for the duration of the coupon. For example, a coupon with percent_off of 50 will make a $ (or local equivalent)100 invoice $ (or local equivalent)50 instead.
      */
@@ -125,13 +118,15 @@ final class Coupon extends \SDKGenerator\Runtime\DTO
             'applies_to' => $value instanceof \stdClass ? $this->applies_to = new \StripeSDK\DTOs\CouponAppliesTo($value) : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => $value === null || is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'duration' => is_string($value) ? $this->duration = \StripeSDK\Enums\Coupon\DurationEnum::from($value) : parent::assignMember($name, $value),
+            'currency_options' => $value instanceof \stdClass ? $this->currency_options = new \StripeSDK\DTOs\Coupon\CurrencyOptionsMap($value) : parent::assignMember($name, $value),
+            'duration' => is_string($value) ? $this->duration = \StripeSDK\Enums\DurationEnum::from($value) : parent::assignMember($name, $value),
             'duration_in_months' => $value === null || is_int($value) ? $this->duration_in_months = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'max_redemptions' => $value === null || is_int($value) ? $this->max_redemptions = $value : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Coupon\MetadataMap($value) : parent::assignMember($name, $value),
             'name' => $value === null || is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Coupon\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\CouponEnum::from($value) : parent::assignMember($name, $value),
             'percent_off' => $value === null || is_float($value) ? $this->percent_off = $value : parent::assignMember($name, $value),
             'redeem_by' => $value === null || is_int($value) ? $this->redeem_by = $value : parent::assignMember($name, $value),
             'times_redeemed' => is_int($value) ? $this->times_redeemed = $value : parent::assignMember($name, $value),

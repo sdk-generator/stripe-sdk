@@ -15,5 +15,5 @@ final class AddressCollectionDTO extends \SDKGenerator\Runtime\DTO
         'allowed_countries',
     ];
 
-    public \StripeSDK\Collections\V1\PaymentLinks\Post\ShippingAddressCollection\AllowedCountriesCollection $allowed_countries;
+    public \StripeSDK\Collections\AllowedCountriesEnumArray $allowed_countries;
 }

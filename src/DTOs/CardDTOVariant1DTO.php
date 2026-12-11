@@ -15,13 +15,6 @@ final class CardDTOVariant1DTO extends \SDKGenerator\Runtime\DTO
         'number',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
-    ];
-
     protected const array VALIDATION = [
         'address_city' => [
             'maxLength' => 5000,
@@ -53,7 +46,7 @@ final class CardDTOVariant1DTO extends \SDKGenerator\Runtime\DTO
         'number' => [
             'maxLength' => 5000,
         ],
-        'object_' => [
+        'object' => [
             'maxLength' => 5000,
         ],
         'swipe_data' => [
@@ -125,10 +118,10 @@ final class CardDTOVariant1DTO extends \SDKGenerator\Runtime\DTO
             $this->number = $value;
         }
     }
-    public \StripeSDK\Enums\ChargesCardDTOVariant1\ChargesCardDTOVariant1ObjectEnum $object_ {
+    public \StripeSDK\Enums\Type\FundingDetailsEnum $object {
         set {
-            $this->assigning('object_', $value);
-            $this->object_ = $value;
+            $this->assigning('object', $value);
+            $this->object = $value;
         }
     }
     public string $swipe_data {
@@ -151,9 +144,10 @@ final class CardDTOVariant1DTO extends \SDKGenerator\Runtime\DTO
             'encrypted' => is_string($value) ? $this->encrypted = $value : parent::assignMember($name, $value),
             'exp_month' => is_int($value) ? $this->exp_month = $value : parent::assignMember($name, $value),
             'exp_year' => is_int($value) ? $this->exp_year = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\ChargesCardDTOVariant1\ChargesCardDTOVariant1MetadataMap($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'number' => is_string($value) ? $this->number = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\ChargesCardDTOVariant1\ChargesCardDTOVariant1ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Type\FundingDetailsEnum::from($value) : parent::assignMember($name, $value),
             'swipe_data' => is_string($value) ? $this->swipe_data = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

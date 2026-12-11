@@ -21,9 +21,6 @@ final class Lines extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class Lines extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -53,10 +49,10 @@ final class Lines extends \StripeSDK\Client
      *
      * <p>When retrieving an invoice, you’ll get a <strong>lines</strong> property containing the total count of line items and the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.</p>
      */
-    public function get(string $invoice, \StripeSDK\Bodies\Form\V1\Invoices\ByInvoice\Lines\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Invoices\ByInvoice\Lines\Get $query = null): \StripeSDK\Responses\V1\Invoices\ByInvoice\Lines\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $invoice, ?\StripeSDK\Params\Query\V1\Invoices\ByInvoice\Lines\Get $query = null): \StripeSDK\Responses\V1\Invoices\ByInvoice\Lines\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Invoices\ByInvoice\Lines\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['invoice' => $invoice], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['invoice' => $invoice], query: $query);
         return $result;
     }
 
@@ -74,9 +70,6 @@ final class Lines extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

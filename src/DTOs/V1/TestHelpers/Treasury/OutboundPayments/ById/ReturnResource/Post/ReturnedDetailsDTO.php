@@ -11,12 +11,12 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Treasury\OutboundPayments\ById\ReturnRes
  */
 final class ReturnedDetailsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\TestHelpers\Treasury\OutboundPayments\ById\ReturnResource\Post\ReturnedDetails\DetailsCodeEnum $code;
+    public \StripeSDK\Enums\Code\ReturnedStatusEnum $code;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'code' => is_string($value) ? $this->code = \StripeSDK\Enums\V1\TestHelpers\Treasury\OutboundPayments\ById\ReturnResource\Post\ReturnedDetails\DetailsCodeEnum::from($value) : parent::assignMember($name, $value),
+            'code' => is_string($value) ? $this->code = \StripeSDK\Enums\Code\ReturnedStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

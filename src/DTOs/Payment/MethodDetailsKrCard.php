@@ -24,7 +24,7 @@ final class MethodDetailsKrCard extends \SDKGenerator\Runtime\DTO
     /**
      * The local credit or debit card brand.
      */
-    public ?\StripeSDK\Enums\Payment\MethodDetailsKrCard\BrandEnum $brand;
+    public ?\StripeSDK\Enums\Brand\KrCardEnum $brand;
     /**
      * A unique identifier for the buyer as determined by the local payment processor.
      */
@@ -56,7 +56,7 @@ final class MethodDetailsKrCard extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'brand' => $value === null || is_string($value) ? $this->brand = $value === null ? null : \StripeSDK\Enums\Payment\MethodDetailsKrCard\BrandEnum::from($value) : parent::assignMember($name, $value),
+            'brand' => $value === null || is_string($value) ? $this->brand = $value === null ? null : \StripeSDK\Enums\Brand\KrCardEnum::from($value) : parent::assignMember($name, $value),
             'buyer_id' => $value === null || is_string($value) ? $this->buyer_id = $value : parent::assignMember($name, $value),
             'last4' => $value === null || is_string($value) ? $this->last4 = $value : parent::assignMember($name, $value),
             'transaction_id' => $value === null || is_string($value) ? $this->transaction_id = $value : parent::assignMember($name, $value),

@@ -19,17 +19,10 @@ final class FinancialAccount extends \SDKGenerator\Runtime\DTO
         'financial_addresses',
         'id',
         'livemode',
-        'object_',
+        'object',
         'status',
         'status_details',
         'supported_currencies',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -47,7 +40,7 @@ final class FinancialAccount extends \SDKGenerator\Runtime\DTO
     /**
      * The array of paths to active Features in the Features hash.
      */
-    public \StripeSDK\Collections\Treasury\FinancialAccount\ActiveFeaturesCollection $active_features;
+    public \StripeSDK\Collections\ActiveFeaturesEnumArray $active_features;
     public \StripeSDK\DTOs\Treasury\FinancialAccountsResourceBalance $balance;
     /**
      * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
@@ -67,7 +60,7 @@ final class FinancialAccount extends \SDKGenerator\Runtime\DTO
     /**
      * The set of credentials that resolve to a FinancialAccount.
      */
-    public \StripeSDK\Collections\Treasury\FinancialAccount\FinancialAddressesCollection $financial_addresses;
+    public \StripeSDK\Collections\Treasury\FinancialAccountsResourceFinancialAddressArray $financial_addresses;
     /**
      * Unique identifier for the object.
      */
@@ -98,11 +91,11 @@ final class FinancialAccount extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Treasury\FinancialAccount\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\FinancialAccountEnum $object;
     /**
      * The array of paths to pending Features in the Features hash.
      */
-    public \StripeSDK\Collections\Treasury\FinancialAccount\PendingFeaturesCollection $pending_features;
+    public \StripeSDK\Collections\ActiveFeaturesEnumArray $pending_features;
     /**
      * The set of functionalities that the platform can restrict on the FinancialAccount.
      */
@@ -110,16 +103,16 @@ final class FinancialAccount extends \SDKGenerator\Runtime\DTO
     /**
      * The array of paths to restricted Features in the Features hash.
      */
-    public \StripeSDK\Collections\Treasury\FinancialAccount\RestrictedFeaturesCollection $restricted_features;
+    public \StripeSDK\Collections\ActiveFeaturesEnumArray $restricted_features;
     /**
      * Status of this FinancialAccount.
      */
-    public \StripeSDK\Enums\Treasury\FinancialAccount\StatusEnum $status;
+    public \StripeSDK\Enums\Status\FinancialAccountEnum $status;
     public \StripeSDK\DTOs\Treasury\FinancialAccountsResourceStatusDetails $status_details;
     /**
      * The currencies the FinancialAccount can hold a balance in. Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase.
      */
-    public \StripeSDK\Collections\StringCollection $supported_currencies;
+    public \TypedArray\StringArray $supported_currencies;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -128,16 +121,17 @@ final class FinancialAccount extends \SDKGenerator\Runtime\DTO
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'features' => $value instanceof \stdClass ? $this->features = new \StripeSDK\DTOs\Treasury\FinancialAccountFeatures($value) : parent::assignMember($name, $value),
-            'financial_addresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->financial_addresses = new \StripeSDK\Collections\Treasury\FinancialAccount\FinancialAddressesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Treasury\FinancialAccountsResourceFinancialAddress::class)) : parent::assignMember($name, $value),
+            'financial_addresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->financial_addresses = new \StripeSDK\Collections\Treasury\FinancialAccountsResourceFinancialAddressArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Treasury\FinancialAccountsResourceFinancialAddress::class)) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'is_default' => is_bool($value) ? $this->is_default = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Treasury\FinancialAccount\MetadataMap($value) : parent::assignMember($name, $value),
             'nickname' => $value === null || is_string($value) ? $this->nickname = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Treasury\FinancialAccount\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\FinancialAccountEnum::from($value) : parent::assignMember($name, $value),
             'platform_restrictions' => $value === null || $value instanceof \stdClass ? $this->platform_restrictions = $value === null ? null : new \StripeSDK\DTOs\Treasury\FinancialAccountsResourcePlatformRestrictions($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Treasury\FinancialAccount\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\FinancialAccountEnum::from($value) : parent::assignMember($name, $value),
             'status_details' => $value instanceof \stdClass ? $this->status_details = new \StripeSDK\DTOs\Treasury\FinancialAccountsResourceStatusDetails($value) : parent::assignMember($name, $value),
-            'supported_currencies' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->supported_currencies = new \StripeSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'supported_currencies' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->supported_currencies = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

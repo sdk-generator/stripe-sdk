@@ -12,6 +12,9 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     ];
 
     protected const array VALIDATION = [
+        'mandate' => [
+            'maxLength' => 5000,
+        ],
         'payment_method' => [
             'maxLength' => 5000,
         ],
@@ -23,7 +26,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * In cases where the source used to pay the invoice has insufficient funds, passing `forgive=true` controls whether a charge should be attempted for the full amount available on the source, up to the amount to fully pay the invoice. This effectively forgives the difference between the amount available on the source and the amount due.
      *
@@ -33,7 +36,12 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * ID of the mandate to be used for this invoice. It must correspond to the payment method used to pay the invoice, including the payment_method param or the invoice's default_payment_method or default_source, if set.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Pay\Post\PayMandateDTO $mandate;
+    public string|\SDKGenerator\Runtime\Clear $mandate {
+        set {
+            $this->assigning('mandate', $value);
+            $this->mandate = $value;
+        }
+    }
     /**
      * Indicates if a customer is on or off-session while an invoice payment is attempted. Defaults to `true` (off-session).
      */
@@ -59,18 +67,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
             $this->assigning('source', $value);
             $this->source = $value;
         }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'forgive' => is_bool($value) ? $this->forgive = $value : parent::assignMember($name, $value),
-            'off_session' => is_bool($value) ? $this->off_session = $value : parent::assignMember($name, $value),
-            'paid_out_of_band' => is_bool($value) ? $this->paid_out_of_band = $value : parent::assignMember($name, $value),
-            'payment_method' => is_string($value) ? $this->payment_method = $value : parent::assignMember($name, $value),
-            'source' => is_string($value) ? $this->source = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
     }
 }

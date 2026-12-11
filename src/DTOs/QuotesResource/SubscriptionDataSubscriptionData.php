@@ -49,6 +49,7 @@ final class SubscriptionDataSubscriptionData extends \SDKGenerator\Runtime\DTO
             'billing_mode' => $value instanceof \stdClass ? $this->billing_mode = new \StripeSDK\DTOs\QuotesResource\SubscriptionDataBillingMode($value) : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'effective_date' => $value === null || is_int($value) ? $this->effective_date = $value : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\QuotesResource\SubscriptionDataSubscriptionData\MetadataMap($value) : parent::assignMember($name, $value),
             'trial_period_days' => $value === null || is_int($value) ? $this->trial_period_days = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

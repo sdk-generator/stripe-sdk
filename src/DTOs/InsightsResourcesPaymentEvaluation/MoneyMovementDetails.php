@@ -22,13 +22,13 @@ final class MoneyMovementDetails extends \SDKGenerator\Runtime\DTO
     /**
      * Describes the type of money movement.
      */
-    public \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\MoneyMovementDetails\MovementTypeEnum $money_movement_type;
+    public \StripeSDK\Enums\Type\FundingDetailsEnum $money_movement_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'card' => $value === null || $value instanceof \stdClass ? $this->card = $value === null ? null : new \StripeSDK\DTOs\InsightsResourcesPaymentEvaluation\MoneyMovementCard($value) : parent::assignMember($name, $value),
-            'money_movement_type' => is_string($value) ? $this->money_movement_type = \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\MoneyMovementDetails\MovementTypeEnum::from($value) : parent::assignMember($name, $value),
+            'money_movement_type' => is_string($value) ? $this->money_movement_type = \StripeSDK\Enums\Type\FundingDetailsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

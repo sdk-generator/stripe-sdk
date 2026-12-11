@@ -12,9 +12,9 @@ final class Prices extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your active prices, excluding <a href="/docs/products-prices/pricing-models#inline-pricing">inline prices</a>. For the list of inactive prices, set <code>active</code> to false.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Prices\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Prices\Get $query = null): \StripeSDK\Responses\V1\Prices\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Prices\Get $query = null): \StripeSDK\Responses\V1\Prices\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Prices::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Prices::class)->get($query);
     }
 
     /** POST /v1/prices [operationId: PostPrices] */
@@ -34,9 +34,9 @@ final class Prices extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the price with the given ID.</p>
      */
-    public static function getByPrice(string $price, \StripeSDK\Bodies\Form\V1\Prices\ByPrice\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Prices\ByPrice\Get $query = null): \StripeSDK\DTOs\Price|\StripeSDK\DTOs\Error|null
+    public static function getByPrice(string $price, ?\StripeSDK\Params\Query\V1\Prices\ByPrice\Get $query = null): \StripeSDK\DTOs\Price|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Prices::class)->getByPrice($price, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Prices::class)->getByPrice($price, $query);
     }
 
     /** POST /v1/prices/{price} [operationId: PostPricesPrice] */

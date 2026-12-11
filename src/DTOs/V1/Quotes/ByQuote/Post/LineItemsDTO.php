@@ -18,7 +18,7 @@ final class LineItemsDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\DTOs\V1\Quotes\ByQuote\Post\LineItemsItem\ItemsItemDiscountsDTO $discounts;
+    public \StripeSDK\Collections\V1\Quotes\ByQuote\Post\LineItemsItem\ItemsItemDiscountsArray|\SDKGenerator\Runtime\Clear $discounts;
     public string $id {
         set {
             $this->assigning('id', $value);
@@ -33,7 +33,7 @@ final class LineItemsDTO extends \SDKGenerator\Runtime\DTO
     }
     public \StripeSDK\DTOs\V1\Quotes\ByQuote\Post\LineItemsItem\PriceDataDTO $price_data;
     public int $quantity;
-    public \StripeSDK\DTOs\V1\Quotes\ByQuote\Post\LineItemsItem\TaxRatesDTO $tax_rates;
+    public \StripeSDK\Collections\StringMaxLength5000Array|\SDKGenerator\Runtime\Clear $tax_rates;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -41,6 +41,7 @@ final class LineItemsDTO extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'price' => is_string($value) ? $this->price = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
+            'tax_rates' => $value === '' ? $this->tax_rates = \SDKGenerator\Runtime\Clear::Value : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->tax_rates = $list : parent::assignMember($name, $value)),
             default => parent::assignMember($name, $value),
         };
     }

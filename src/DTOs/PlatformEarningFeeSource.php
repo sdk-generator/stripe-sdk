@@ -43,14 +43,14 @@ final class PlatformEarningFeeSource extends \SDKGenerator\Runtime\DTO
     /**
      * Type of object that created the application fee.
      */
-    public \StripeSDK\Enums\PlatformEarningFeeSource\TypeEnum $type;
+    public \StripeSDK\Enums\Type\FeeSourceEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'charge' => is_string($value) ? $this->charge = $value : parent::assignMember($name, $value),
             'payout' => is_string($value) ? $this->payout = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\PlatformEarningFeeSource\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\FeeSourceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

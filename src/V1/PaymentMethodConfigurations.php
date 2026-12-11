@@ -12,9 +12,9 @@ final class PaymentMethodConfigurations extends \StripeSDK\StripeAPISDK
      *
      * <p>List payment method configurations</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\PaymentMethodConfigurations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentMethodConfigurations\Get $query = null): \StripeSDK\Responses\V1\PaymentMethodConfigurations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\PaymentMethodConfigurations\Get $query = null): \StripeSDK\Responses\V1\PaymentMethodConfigurations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodConfigurations::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodConfigurations::class)->get($query);
     }
 
     /** POST /v1/payment_method_configurations [operationId: PostPaymentMethodConfigurations] */
@@ -34,9 +34,9 @@ final class PaymentMethodConfigurations extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieve payment method configuration</p>
      */
-    public static function getByConfiguration(string $configuration, \StripeSDK\Bodies\Form\V1\PaymentMethodConfigurations\ByConfiguration\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentMethodConfigurations\ByConfiguration\Get $query = null): \StripeSDK\DTOs\Payment\MethodConfiguration|\StripeSDK\DTOs\Error|null
+    public static function getByConfiguration(string $configuration, ?\StripeSDK\Params\Query\V1\PaymentMethodConfigurations\ByConfiguration\Get $query = null): \StripeSDK\DTOs\Payment\MethodConfiguration|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodConfigurations::class)->getByConfiguration($configuration, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentMethodConfigurations::class)->getByConfiguration($configuration, $query);
     }
 
     /** POST /v1/payment_method_configurations/{configuration} [operationId: PostPaymentMethodConfigurationsConfiguration] */

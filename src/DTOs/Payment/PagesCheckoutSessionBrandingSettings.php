@@ -44,7 +44,7 @@ final class PagesCheckoutSessionBrandingSettings extends \SDKGenerator\Runtime\D
     /**
      * The border style for the Checkout Session. Must be one of `rounded`, `rectangular`, or `pill`.
      */
-    public \StripeSDK\Enums\Payment\PagesCheckoutSessionBrandingSettings\BorderStyleEnum $border_style;
+    public \StripeSDK\Enums\BorderStyle\SessionBrandingSettingsEnum $border_style;
     /**
      * A hex color value starting with `#` representing the button color for the Checkout Session.
      */
@@ -85,7 +85,7 @@ final class PagesCheckoutSessionBrandingSettings extends \SDKGenerator\Runtime\D
     {
         match ($name) {
             'background_color' => is_string($value) ? $this->background_color = $value : parent::assignMember($name, $value),
-            'border_style' => is_string($value) ? $this->border_style = \StripeSDK\Enums\Payment\PagesCheckoutSessionBrandingSettings\BorderStyleEnum::from($value) : parent::assignMember($name, $value),
+            'border_style' => is_string($value) ? $this->border_style = \StripeSDK\Enums\BorderStyle\SessionBrandingSettingsEnum::from($value) : parent::assignMember($name, $value),
             'button_color' => is_string($value) ? $this->button_color = $value : parent::assignMember($name, $value),
             'display_name' => is_string($value) ? $this->display_name = $value : parent::assignMember($name, $value),
             'font_family' => is_string($value) ? $this->font_family = $value : parent::assignMember($name, $value),

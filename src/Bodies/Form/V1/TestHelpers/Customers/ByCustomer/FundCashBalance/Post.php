@@ -33,7 +33,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * A description of the test funding. This simulates free-text references supplied by customers when making bank transfers to their cash balance. You can use this to test how Stripe's [reconciliation algorithm](https://docs.stripe.com/payments/customer-balance/reconciliation) applies to different user inputs.
      */
@@ -42,16 +42,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
             $this->assigning('reference', $value);
             $this->reference = $value;
         }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
     }
 }

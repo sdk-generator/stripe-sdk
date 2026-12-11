@@ -16,18 +16,11 @@ final class PersonalizationDesign extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'physical_bundle',
         'preferences',
         'rejection_reasons',
         'status',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -93,7 +86,7 @@ final class PersonalizationDesign extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Issuing\PersonalizationDesign\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\PersonalizationDesignEnum $object;
     /**
      * The physical bundle object belonging to this personalization design.
      */
@@ -103,7 +96,7 @@ final class PersonalizationDesign extends \SDKGenerator\Runtime\DTO
     /**
      * Whether this personalization design can be used to create cards.
      */
-    public \StripeSDK\Enums\Issuing\PersonalizationDesign\StatusEnum $status;
+    public \StripeSDK\Enums\Status\PersonalizationDesignEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -113,11 +106,12 @@ final class PersonalizationDesign extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'lookup_key' => $value === null || is_string($value) ? $this->lookup_key = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Issuing\PersonalizationDesign\MetadataMap($value) : parent::assignMember($name, $value),
             'name' => $value === null || is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Issuing\PersonalizationDesign\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\PersonalizationDesignEnum::from($value) : parent::assignMember($name, $value),
             'preferences' => $value instanceof \stdClass ? $this->preferences = new \StripeSDK\DTOs\Issuing\PersonalizationDesignPreferences($value) : parent::assignMember($name, $value),
             'rejection_reasons' => $value instanceof \stdClass ? $this->rejection_reasons = new \StripeSDK\DTOs\Issuing\PersonalizationDesignRejectionReasons($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Issuing\PersonalizationDesign\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\PersonalizationDesignEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

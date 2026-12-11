@@ -19,7 +19,7 @@ final class BillingSchedulesDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Collections\V1\Subscriptions\Post\BillingSchedulesItem\AppliesToCollection $applies_to;
+    public \StripeSDK\Collections\V1\Subscriptions\Post\BillingSchedulesItem\AppliesToArray $applies_to;
     public \StripeSDK\DTOs\V1\Subscriptions\Post\BillingSchedulesItem\BillUntilDTO $bill_until;
     public string $key {
         set {

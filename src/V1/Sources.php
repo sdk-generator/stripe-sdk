@@ -23,9 +23,9 @@ final class Sources extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves an existing source object. Supply the unique source ID from a source creation request and Stripe will return the corresponding up-to-date source object information.</p>
      */
-    public static function getBySource(string $source, \StripeSDK\Bodies\Form\V1\Sources\BySource\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Sources\BySource\Get $query = null): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
+    public static function getBySource(string $source, ?\StripeSDK\Params\Query\V1\Sources\BySource\Get $query = null): \StripeSDK\DTOs\Source|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Sources::class)->getBySource($source, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Sources::class)->getBySource($source, $query);
     }
 
     /** POST /v1/sources/{source} [operationId: PostSourcesSource] */

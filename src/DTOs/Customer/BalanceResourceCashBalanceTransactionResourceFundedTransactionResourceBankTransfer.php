@@ -34,7 +34,7 @@ final class BalanceResourceCashBalanceTransactionResourceFundedTransactionResour
     /**
      * The funding method type used to fund the customer balance. Permitted values include: `eu_bank_transfer`, `gb_bank_transfer`, `jp_bank_transfer`, `mx_bank_transfer`, or `us_bank_transfer`.
      */
-    public \StripeSDK\Enums\Customer\BalanceResourceCashBalanceTransactionResourceFundedTransactionResourceBankTransfer\TypeEnum $type;
+    public \StripeSDK\Enums\Type\MethodOptionsEnum $type;
     public \StripeSDK\DTOs\Customer\BalanceResourceCashBalanceTransactionResourceFundedTransactionResourceBankTransferResourceUsBankTransfer $us_bank_transfer;
 
     protected function assignMember(string $name, mixed $value): void
@@ -44,7 +44,7 @@ final class BalanceResourceCashBalanceTransactionResourceFundedTransactionResour
             'gb_bank_transfer' => $value instanceof \stdClass ? $this->gb_bank_transfer = new \StripeSDK\DTOs\Customer\BalanceResourceCashBalanceTransactionResourceFundedTransactionResourceBankTransferResourceGbBankTransfer($value) : parent::assignMember($name, $value),
             'jp_bank_transfer' => $value instanceof \stdClass ? $this->jp_bank_transfer = new \StripeSDK\DTOs\Customer\BalanceResourceCashBalanceTransactionResourceFundedTransactionResourceBankTransferResourceJpBankTransfer($value) : parent::assignMember($name, $value),
             'reference' => $value === null || is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Customer\BalanceResourceCashBalanceTransactionResourceFundedTransactionResourceBankTransfer\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\MethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             'us_bank_transfer' => $value instanceof \stdClass ? $this->us_bank_transfer = new \StripeSDK\DTOs\Customer\BalanceResourceCashBalanceTransactionResourceFundedTransactionResourceBankTransferResourceUsBankTransfer($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

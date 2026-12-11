@@ -12,8 +12,8 @@ final class Pdf extends \StripeSDK\StripeAPISDK
      *
      * <p>Download the PDF for a finalized quote. Explanation for special handling can be found <a href="https://docs.stripe.com/quotes/overview#quote_pdf">here</a></p>
      */
-    public static function get(string $quote, \StripeSDK\Bodies\Form\V1\Quotes\ByQuote\Pdf\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Quotes\ByQuote\Pdf\Get $query = null): \Psr\Http\Message\ResponseInterface|\StripeSDK\DTOs\Error|null
+    public static function get(string $quote, ?\StripeSDK\Params\Query\V1\Quotes\ByQuote\Pdf\Get $query = null): \Psr\Http\Message\ResponseInterface|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Quotes\ByQuote\Pdf::class)->get($quote, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Quotes\ByQuote\Pdf::class)->get($quote, $query);
     }
 }

@@ -4,24 +4,20 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\DefaultSettings;
 
-final class BillingThresholdsDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * billing_thresholds_param
+ */
+final class BillingThresholdsDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\BillingThresholdsDTO13Variant1\DTO13Variant1DTO::class, \StripeSDK\Enums\BillingThresholdsDTO13Variant2\DTO13Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public int $amount_gte;
+    public bool $reset_billing_cycle_anchor;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'amount_gte' => is_int($value) ? $this->amount_gte = $value : parent::assignMember($name, $value),
+            'reset_billing_cycle_anchor' => is_bool($value) ? $this->reset_billing_cycle_anchor = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

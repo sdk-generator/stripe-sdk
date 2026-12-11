@@ -78,7 +78,7 @@ final class VisaCompellingEvidence3DisputedTransaction extends \SDKGenerator\Run
     /**
      * Categorization of disputed payment.
      */
-    public ?\StripeSDK\Enums\Dispute\VisaCompellingEvidence3DisputedTransaction\OrServicesEnum $merchandise_or_services;
+    public ?\StripeSDK\Enums\MerchandiseOrServicesEnum $merchandise_or_services;
     /**
      * A description of the product or service that was sold.
      */
@@ -101,7 +101,7 @@ final class VisaCompellingEvidence3DisputedTransaction extends \SDKGenerator\Run
             'customer_device_id' => $value === null || is_string($value) ? $this->customer_device_id = $value : parent::assignMember($name, $value),
             'customer_email_address' => $value === null || is_string($value) ? $this->customer_email_address = $value : parent::assignMember($name, $value),
             'customer_purchase_ip' => $value === null || is_string($value) ? $this->customer_purchase_ip = $value : parent::assignMember($name, $value),
-            'merchandise_or_services' => $value === null || is_string($value) ? $this->merchandise_or_services = $value === null ? null : \StripeSDK\Enums\Dispute\VisaCompellingEvidence3DisputedTransaction\OrServicesEnum::from($value) : parent::assignMember($name, $value),
+            'merchandise_or_services' => $value === null || is_string($value) ? $this->merchandise_or_services = $value === null ? null : \StripeSDK\Enums\MerchandiseOrServicesEnum::from($value) : parent::assignMember($name, $value),
             'product_description' => $value === null || is_string($value) ? $this->product_description = $value : parent::assignMember($name, $value),
             'shipping_address' => $value === null || $value instanceof \stdClass ? $this->shipping_address = $value === null ? null : new \StripeSDK\DTOs\Dispute\TransactionShippingAddress($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

@@ -55,7 +55,7 @@ final class Card extends \SDKGenerator\Runtime\DTO
     /**
      * The type of refund. This can be `refund`, `reversal`, or `pending`.
      */
-    public \StripeSDK\Enums\RefundDestinationDetails\Card\TypeEnum $type;
+    public \StripeSDK\Enums\Type\DetailsCardEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -63,7 +63,7 @@ final class Card extends \SDKGenerator\Runtime\DTO
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
             'reference_status' => is_string($value) ? $this->reference_status = $value : parent::assignMember($name, $value),
             'reference_type' => is_string($value) ? $this->reference_type = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\RefundDestinationDetails\Card\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\DetailsCardEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

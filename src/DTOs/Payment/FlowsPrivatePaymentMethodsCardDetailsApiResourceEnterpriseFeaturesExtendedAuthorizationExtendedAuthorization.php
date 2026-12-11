@@ -16,12 +16,12 @@ final class FlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesEx
     /**
      * Indicates whether or not the capture window is extended beyond the standard authorization.
      */
-    public \StripeSDK\Enums\Payment\FlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesExtendedAuthorizationExtendedAuthorization\StatusEnum $status;
+    public \StripeSDK\Enums\Status\ResourcePayoutsEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Payment\FlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesExtendedAuthorizationExtendedAuthorization\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\ResourcePayoutsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

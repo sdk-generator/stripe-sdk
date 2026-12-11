@@ -9,15 +9,15 @@ namespace StripeSDK\DTOs\V1\Accounts\Post\Settings;
  */
 final class PaypayPaymentsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $additional_files;
-    public \StripeSDK\Enums\V1\Accounts\Post\Settings\PaypayPayments\GoodsTypeEnum $goods_type;
+    public \StripeSDK\Collections\StringMaxLength5000Array $additional_files;
+    public \StripeSDK\Enums\GoodsTypeEnum $goods_type;
     public \StripeSDK\DTOs\V1\Accounts\Post\Settings\PaypayPayments\PaymentsSiteDTO $site;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'additional_files' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->additional_files = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'goods_type' => is_string($value) ? $this->goods_type = \StripeSDK\Enums\V1\Accounts\Post\Settings\PaypayPayments\GoodsTypeEnum::from($value) : parent::assignMember($name, $value),
+            'additional_files' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->additional_files = $list : parent::assignMember($name, $value),
+            'goods_type' => is_string($value) ? $this->goods_type = \StripeSDK\Enums\GoodsTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

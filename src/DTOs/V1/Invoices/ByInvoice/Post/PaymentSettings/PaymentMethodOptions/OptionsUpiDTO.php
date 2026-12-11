@@ -4,24 +4,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\PaymentSettings\PaymentMethodOptions;
 
-final class OptionsUpiDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * invoice_payment_method_options_param
+ */
+final class OptionsUpiDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\OptionsUpiDTO4Variant1\DTO4Variant1DTO::class, \StripeSDK\Enums\OptionsUpiDTO4Variant2\DTO4Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\PaymentSettings\PaymentMethodOptions\Upi\MandateOptionsDTO $mandate_options;
 }

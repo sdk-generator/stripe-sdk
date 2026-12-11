@@ -35,14 +35,14 @@ final class UserInterventionRaised extends \SDKGenerator\Runtime\DTO
     /**
      * Type of user intervention raised.
      */
-    public \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\UserInterventionRaised\TypeEnum $type;
+    public \StripeSDK\Enums\Type\InterventionRaisedEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'custom' => $value instanceof \stdClass ? $this->custom = new \StripeSDK\DTOs\InsightsResourcesPaymentEvaluation\UserInterventionRaisedCustom($value) : parent::assignMember($name, $value),
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\UserInterventionRaised\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\InterventionRaisedEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -17,13 +17,13 @@ final class MethodDetailsCardPresentOffline extends \SDKGenerator\Runtime\DTO
     /**
      * The method used to process this payment method offline. Only deferred is allowed.
      */
-    public ?\StripeSDK\Enums\Payment\MethodDetailsCardPresentOffline\TypeEnum $type;
+    public ?\StripeSDK\Enums\Type\PresentOfflineEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'stored_at' => $value === null || is_int($value) ? $this->stored_at = $value : parent::assignMember($name, $value),
-            'type' => $value === null || is_string($value) ? $this->type = $value === null ? null : \StripeSDK\Enums\Payment\MethodDetailsCardPresentOffline\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => $value === null || is_string($value) ? $this->type = $value === null ? null : \StripeSDK\Enums\Type\PresentOfflineEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

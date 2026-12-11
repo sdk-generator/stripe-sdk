@@ -43,13 +43,13 @@ final class TaxIDsOwner extends \SDKGenerator\Runtime\DTO
     /**
      * Type of owner referenced.
      */
-    public \StripeSDK\Enums\TaxIDsOwner\TypeEnum $type;
+    public \StripeSDK\Enums\Type\DsOwnerEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'customer_account' => $value === null || is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\TaxIDsOwner\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\DsOwnerEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

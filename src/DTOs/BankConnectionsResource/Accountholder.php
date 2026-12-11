@@ -36,13 +36,13 @@ final class Accountholder extends \SDKGenerator\Runtime\DTO
     /**
      * Type of account holder that this account belongs to.
      */
-    public \StripeSDK\Enums\BankConnectionsResource\Accountholder\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ResourceAccountholderEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'customer_account' => is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\BankConnectionsResource\Accountholder\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ResourceAccountholderEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

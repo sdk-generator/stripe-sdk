@@ -19,6 +19,21 @@ final class Post extends \SDKGenerator\Runtime\FormBody
         'phone' => 'nested',
     ];
 
+    protected const array VALIDATION = [
+        'configuration_overrides' => [
+            'maxLength' => 1000,
+        ],
+        'display_name' => [
+            'maxLength' => 1000,
+        ],
+        'display_name_kana' => [
+            'maxLength' => 1000,
+        ],
+        'display_name_kanji' => [
+            'maxLength' => 1000,
+        ],
+    ];
+
     /**
      * The full address of the location. You can't change the location's `country`. If you need to modify the `country` field, create a new `Location` object and re-register any existing readers to that location.
      */
@@ -34,37 +49,49 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The ID of a configuration that will be used to customize all readers in this location.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Locations\ByLocation\Post\ConfigurationOverridesDTO $configuration_overrides;
+    public string|\SDKGenerator\Runtime\Clear $configuration_overrides {
+        set {
+            $this->assigning('configuration_overrides', $value);
+            $this->configuration_overrides = $value;
+        }
+    }
     /**
      * A name for the location.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Locations\ByLocation\Post\DisplayNameDTO $display_name;
+    public string|\SDKGenerator\Runtime\Clear $display_name {
+        set {
+            $this->assigning('display_name', $value);
+            $this->display_name = $value;
+        }
+    }
     /**
      * The Kana variation of the name for the location (Japan only).
      */
-    public \StripeSDK\DTOs\V1\Terminal\Locations\ByLocation\Post\NameKanaDTO $display_name_kana;
+    public string|\SDKGenerator\Runtime\Clear $display_name_kana {
+        set {
+            $this->assigning('display_name_kana', $value);
+            $this->display_name_kana = $value;
+        }
+    }
     /**
      * The Kanji variation of the name for the location (Japan only).
      */
-    public \StripeSDK\DTOs\V1\Terminal\Locations\ByLocation\Post\NameKanjiDTO $display_name_kanji;
+    public string|\SDKGenerator\Runtime\Clear $display_name_kanji {
+        set {
+            $this->assigning('display_name_kanji', $value);
+            $this->display_name_kanji = $value;
+        }
+    }
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Locations\ByLocation\Post\ByLocationMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Terminal\Locations\ByLocation\Post\ByLocationMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * The phone number for the location.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Locations\ByLocation\Post\ByLocationPhoneDTO $phone;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public string|\SDKGenerator\Runtime\Clear $phone;
 }

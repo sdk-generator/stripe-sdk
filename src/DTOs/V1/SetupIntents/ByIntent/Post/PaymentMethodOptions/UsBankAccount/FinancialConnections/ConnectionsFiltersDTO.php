@@ -9,5 +9,5 @@ namespace StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\UsBa
  */
 final class ConnectionsFiltersDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Collections\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\FinancialConnections\Filters\AccountSubcategoriesCollection $account_subcategories;
+    public \StripeSDK\Collections\AccountType\BankAccountEnumArray $account_subcategories;
 }

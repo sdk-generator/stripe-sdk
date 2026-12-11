@@ -32,8 +32,8 @@ final class CardDetailsResourceWallet extends \SDKGenerator\Runtime\DTO
             $this->dynamic_last4 = $value;
         }
     }
-    public \StripeSDK\DTOs\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetailsResourceWalletResourceGooglePay $google_pay;
-    public \StripeSDK\DTOs\PaymentsPrimitivesPaymentRecordsResourcePaymentMethod\CardDetailsResourceWalletResourceLink $link;
+    public \stdClass $google_pay;
+    public \stdClass $link;
     /**
      * The type of the card wallet, one of `apple_pay`, `google_pay`, or `link`. An additional hash is included on the Wallet subhash with a name matching this value. It contains additional information specific to the card wallet type.
      */

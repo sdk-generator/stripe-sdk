@@ -21,9 +21,6 @@ final class OutboundTransfers extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class OutboundTransfers extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,13 +44,13 @@ final class OutboundTransfers extends \StripeSDK\Client
      *
      * <p>Returns a list of OutboundTransfers sent from the specified FinancialAccount.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Treasury\OutboundTransfers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\OutboundTransfers\Get $query = null): \StripeSDK\Responses\V1\Treasury\OutboundTransfers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Treasury\OutboundTransfers\Get $query = null): \StripeSDK\Responses\V1\Treasury\OutboundTransfers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
         /** @var \StripeSDK\Responses\V1\Treasury\OutboundTransfers\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -72,9 +68,6 @@ final class OutboundTransfers extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -122,9 +115,6 @@ final class OutboundTransfers extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -146,7 +136,6 @@ final class OutboundTransfers extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -154,10 +143,10 @@ final class OutboundTransfers extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundTransfer creation request or OutboundTransfer list.</p>
      */
-    public function getByOutboundTransfer(string $outbound_transfer, \StripeSDK\Bodies\Form\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Get $query = null): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
+    public function getByOutboundTransfer(string $outbound_transfer, ?\StripeSDK\Params\Query\V1\Treasury\OutboundTransfers\ByOutboundTransfer\Get $query = null): \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Treasury\OutboundTransfer|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_OUTBOUND_TRANSFER), path: ['outbound_transfer' => $outbound_transfer], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_OUTBOUND_TRANSFER), path: ['outbound_transfer' => $outbound_transfer], query: $query);
         return $result;
     }
 }

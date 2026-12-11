@@ -25,13 +25,13 @@ final class TaxElectionsDTO extends \SDKGenerator\Runtime\DTO
             $this->jurisdiction = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Tax\Registrations\Post\CountryOptions\Us\StateSalesTax\ElectionsItem\ElectionsItemTypeEnum $type;
+    public \StripeSDK\Enums\Type\TaxElectionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'jurisdiction' => is_string($value) ? $this->jurisdiction = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Tax\Registrations\Post\CountryOptions\Us\StateSalesTax\ElectionsItem\ElectionsItemTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\TaxElectionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -16,12 +16,12 @@ final class DataShareDetails extends \SDKGenerator\Runtime\DTO
     /**
      * Type of data share flow you requested for this 3DS Authentication.
      */
-    public \StripeSDK\Enums\ThreeDSecureStandaloneResource\DataShareDetails\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ShareDetailsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\ThreeDSecureStandaloneResource\DataShareDetails\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ShareDetailsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

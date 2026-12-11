@@ -42,8 +42,8 @@ final class ByCardShippingDTO extends \SDKGenerator\Runtime\DTO
     }
     public string $phone_number;
     public bool $require_signature;
-    public \StripeSDK\Enums\V1\Issuing\Cards\ByCard\Post\Shipping\ShippingServiceEnum $service;
-    public \StripeSDK\Enums\V1\Issuing\Cards\ByCard\Post\Shipping\ShippingTypeEnum $type;
+    public \StripeSDK\Enums\ServiceEnum $service;
+    public \StripeSDK\Enums\Type\CardShippingEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -52,8 +52,8 @@ final class ByCardShippingDTO extends \SDKGenerator\Runtime\DTO
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'phone_number' => is_string($value) ? $this->phone_number = $value : parent::assignMember($name, $value),
             'require_signature' => is_bool($value) ? $this->require_signature = $value : parent::assignMember($name, $value),
-            'service' => is_string($value) ? $this->service = \StripeSDK\Enums\V1\Issuing\Cards\ByCard\Post\Shipping\ShippingServiceEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Issuing\Cards\ByCard\Post\Shipping\ShippingTypeEnum::from($value) : parent::assignMember($name, $value),
+            'service' => is_string($value) ? $this->service = \StripeSDK\Enums\ServiceEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\CardShippingEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

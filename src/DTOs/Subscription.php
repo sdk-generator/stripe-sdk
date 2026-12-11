@@ -29,16 +29,9 @@ final class Subscription extends \SDKGenerator\Runtime\DTO
         'items',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'start_date',
         'status',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -75,7 +68,7 @@ final class Subscription extends \SDKGenerator\Runtime\DTO
     /**
      * Billing schedules for this subscription.
      */
-    public \StripeSDK\Collections\Subscription\BillingSchedulesCollection $billing_schedules;
+    public \StripeSDK\Collections\SubscriptionsResource\BillingSchedulesArray $billing_schedules;
     /**
      * Define thresholds at which an invoice will be sent, and the subscription advanced to a new billing period
      */
@@ -101,7 +94,7 @@ final class Subscription extends \SDKGenerator\Runtime\DTO
     /**
      * Either `charge_automatically`, or `send_invoice`. When charging automatically, Stripe will attempt to pay this subscription at the end of the cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as `active`.
      */
-    public \StripeSDK\Enums\Subscription\CollectionMethodEnum $collection_method;
+    public \StripeSDK\Enums\CollectionMethod\InvoiceEnum $collection_method;
     /**
      * Time at which the object was created. Measured in seconds since the Unix epoch.
      * Format: unix-time
@@ -140,7 +133,7 @@ final class Subscription extends \SDKGenerator\Runtime\DTO
     /**
      * The tax rates that will apply to any subscription item that does not have `tax_rates` set. Invoices created will have their `default_tax_rates` populated from the subscription.
      */
-    public ?\StripeSDK\Collections\Credit\NoteLineItem\TaxRatesCollection $default_tax_rates;
+    public ?\StripeSDK\Collections\TaxRateArray $default_tax_rates;
     /**
      * The subscription's description, meant to be displayable to the customer. Use this field to optionally store an explanation of the subscription for rendering in Stripe surfaces and certain local payment methods UIs.
      */
@@ -153,7 +146,7 @@ final class Subscription extends \SDKGenerator\Runtime\DTO
     /**
      * The discounts applied to the subscription. Subscription item discounts are applied before subscription discounts. Use `expand[]=discounts` to expand each discount.
      */
-    public \StripeSDK\Collections\Subscription\DiscountsCollection $discounts;
+    public \StripeSDK\Collections\Subscription\DiscountsArray $discounts;
     /**
      * If the subscription has ended, the date the subscription ended.
      * Format: unix-time
@@ -197,7 +190,7 @@ final class Subscription extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Subscription\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\SubscriptionEnum $object;
     /**
      * The account (if any) the charge was made on behalf of for charges associated with this subscription. See the [Connect documentation](https://docs.stripe.com/connect/subscriptions#on-behalf-of) for details.
      */
@@ -245,7 +238,7 @@ final class Subscription extends \SDKGenerator\Runtime\DTO
      *
      * If subscription `collection_method=send_invoice` it becomes `past_due` when its invoice is not paid by the due date, and `canceled` or `unpaid` if it is still not paid by an additional deadline after that. Note that when a subscription has a status of `unpaid`, no subsequent invoices will be attempted (invoices will be created, but then immediately automatically closed). After receiving updated payment information from a customer, you may choose to reopen and pay their closed invoices.
      */
-    public \StripeSDK\Enums\Subscription\StatusEnum $status;
+    public \StripeSDK\Enums\Status\SubscriptionEnum $status;
     public \StripeSDK\DTOs\SubscriptionsResource\StatusDetailsPublic $status_details;
     /**
      * ID of the test clock this subscription belongs to.
@@ -278,33 +271,34 @@ final class Subscription extends \SDKGenerator\Runtime\DTO
             'billing_cycle_anchor' => is_int($value) ? $this->billing_cycle_anchor = $value : parent::assignMember($name, $value),
             'billing_cycle_anchor_config' => $value === null || $value instanceof \stdClass ? $this->billing_cycle_anchor_config = $value === null ? null : new \StripeSDK\DTOs\SubscriptionsResource\BillingCycleAnchorConfig($value) : parent::assignMember($name, $value),
             'billing_mode' => $value instanceof \stdClass ? $this->billing_mode = new \StripeSDK\DTOs\SubscriptionsResource\BillingMode($value) : parent::assignMember($name, $value),
-            'billing_schedules' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->billing_schedules = new \StripeSDK\Collections\Subscription\BillingSchedulesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\SubscriptionsResource\BillingSchedules::class)) : parent::assignMember($name, $value),
+            'billing_schedules' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->billing_schedules = new \StripeSDK\Collections\SubscriptionsResource\BillingSchedulesArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\SubscriptionsResource\BillingSchedules::class)) : parent::assignMember($name, $value),
             'billing_thresholds' => $value === null || $value instanceof \stdClass ? $this->billing_thresholds = $value === null ? null : new \StripeSDK\DTOs\Subscription\BillingThresholds($value) : parent::assignMember($name, $value),
             'cancel_at' => $value === null || is_int($value) ? $this->cancel_at = $value : parent::assignMember($name, $value),
             'cancel_at_period_end' => is_bool($value) ? $this->cancel_at_period_end = $value : parent::assignMember($name, $value),
             'canceled_at' => $value === null || is_int($value) ? $this->canceled_at = $value : parent::assignMember($name, $value),
             'cancellation_details' => $value === null || $value instanceof \stdClass ? $this->cancellation_details = $value === null ? null : new \StripeSDK\DTOs\CancellationDetails($value) : parent::assignMember($name, $value),
-            'collection_method' => is_string($value) ? $this->collection_method = \StripeSDK\Enums\Subscription\CollectionMethodEnum::from($value) : parent::assignMember($name, $value),
+            'collection_method' => is_string($value) ? $this->collection_method = \StripeSDK\Enums\CollectionMethod\InvoiceEnum::from($value) : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'customer_account' => $value === null || is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
             'days_until_due' => $value === null || is_int($value) ? $this->days_until_due = $value : parent::assignMember($name, $value),
-            'default_tax_rates' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->default_tax_rates = $value === null ? null : new \StripeSDK\Collections\Credit\NoteLineItem\TaxRatesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxRate::class)) : parent::assignMember($name, $value),
+            'default_tax_rates' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->default_tax_rates = $value === null ? null : new \StripeSDK\Collections\TaxRateArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxRate::class)) : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'ended_at' => $value === null || is_int($value) ? $this->ended_at = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'invoice_settings' => $value instanceof \stdClass ? $this->invoice_settings = new \StripeSDK\DTOs\SubscriptionsResource\SubscriptionInvoiceSettings($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'managed_payments' => $value === null || $value instanceof \stdClass ? $this->managed_payments = $value === null ? null : new \StripeSDK\DTOs\SmorResourceManagedPayments($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Subscription\MetadataMap($value) : parent::assignMember($name, $value),
             'next_pending_invoice_item_invoice' => $value === null || is_int($value) ? $this->next_pending_invoice_item_invoice = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Subscription\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\SubscriptionEnum::from($value) : parent::assignMember($name, $value),
             'pause_collection' => $value === null || $value instanceof \stdClass ? $this->pause_collection = $value === null ? null : new \StripeSDK\DTOs\SubscriptionsResource\PauseCollection($value) : parent::assignMember($name, $value),
             'payment_settings' => $value === null || $value instanceof \stdClass ? $this->payment_settings = $value === null ? null : new \StripeSDK\DTOs\SubscriptionsResource\PaymentSettings($value) : parent::assignMember($name, $value),
             'pending_invoice_item_interval' => $value === null || $value instanceof \stdClass ? $this->pending_invoice_item_interval = $value === null ? null : new \StripeSDK\DTOs\Subscription\PendingInvoiceItemInterval($value) : parent::assignMember($name, $value),
             'pending_update' => $value === null || $value instanceof \stdClass ? $this->pending_update = $value === null ? null : new \StripeSDK\DTOs\SubscriptionsResource\PendingUpdate($value) : parent::assignMember($name, $value),
             'presentment_details' => $value instanceof \stdClass ? $this->presentment_details = new \StripeSDK\DTOs\SubscriptionsResource\SubscriptionPresentmentDetails($value) : parent::assignMember($name, $value),
             'start_date' => is_int($value) ? $this->start_date = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Subscription\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\SubscriptionEnum::from($value) : parent::assignMember($name, $value),
             'status_details' => $value instanceof \stdClass ? $this->status_details = new \StripeSDK\DTOs\SubscriptionsResource\StatusDetailsPublic($value) : parent::assignMember($name, $value),
             'transfer_data' => $value === null || $value instanceof \stdClass ? $this->transfer_data = $value === null ? null : new \StripeSDK\DTOs\Subscription\TransferData($value) : parent::assignMember($name, $value),
             'trial_end' => $value === null || is_int($value) ? $this->trial_end = $value : parent::assignMember($name, $value),

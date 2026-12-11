@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Payment\IntentPaymentMethodOptions;
 
 final class PaypayDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\DTOs\Payment\MethodOptionsPaypay::class, \StripeSDK\DTOs\Payment\IntentTypeSpecificPaymentMethodOptionsClient::class];
+    protected const array TYPES = [\stdClass::class, \StripeSDK\DTOs\Payment\IntentTypeSpecificPaymentMethodOptionsClient::class];
     protected const array SELECTOR = [
         [
             'json' => [

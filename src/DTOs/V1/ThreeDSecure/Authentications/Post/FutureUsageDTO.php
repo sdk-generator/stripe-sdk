@@ -17,12 +17,12 @@ final class FutureUsageDTO extends \SDKGenerator\Runtime\DTO
 
     public \StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\FutureUsage\UsageInstallmentDTO $installment;
     public \StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\FutureUsage\UsageRecurringDTO $recurring;
-    public \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\FutureUsage\UsageTypeEnum $type;
+    public \StripeSDK\Enums\Type\FutureUsageEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\FutureUsage\UsageTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

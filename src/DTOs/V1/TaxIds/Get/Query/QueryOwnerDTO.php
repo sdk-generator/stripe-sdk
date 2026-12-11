@@ -35,7 +35,7 @@ final class QueryOwnerDTO extends \SDKGenerator\Runtime\DTO
             $this->customer_account = $value;
         }
     }
-    public \StripeSDK\Enums\V1\TaxIds\Get\Query\Owner\OwnerTypeEnum $type;
+    public \StripeSDK\Enums\Type\DsOwnerEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -43,7 +43,7 @@ final class QueryOwnerDTO extends \SDKGenerator\Runtime\DTO
             'account' => is_string($value) ? $this->account = $value : parent::assignMember($name, $value),
             'customer' => is_string($value) ? $this->customer = $value : parent::assignMember($name, $value),
             'customer_account' => is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\TaxIds\Get\Query\Owner\OwnerTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\DsOwnerEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

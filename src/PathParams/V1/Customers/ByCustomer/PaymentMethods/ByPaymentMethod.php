@@ -4,19 +4,11 @@ declare(strict_types=1);
 
 namespace StripeSDK\PathParams\V1\Customers\ByCustomer\PaymentMethods;
 
-final class ByPaymentMethod extends \SDKGenerator\Runtime\DTO
+final class ByPaymentMethod extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'customer',
         'payment_method',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'customer' => 'customer',
-            'payment_method' => 'payment_method',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -39,5 +31,12 @@ final class ByPaymentMethod extends \SDKGenerator\Runtime\DTO
             $this->assigning('payment_method', $value);
             $this->payment_method = $value;
         }
+    }
+
+    public function __construct(string $customer, string $payment_method)
+    {
+        $this->customer = $customer;
+        $this->payment_method = $payment_method;
+        $this->validateLevel('request');
     }
 }

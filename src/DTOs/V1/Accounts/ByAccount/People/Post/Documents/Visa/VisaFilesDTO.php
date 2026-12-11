@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\People\Post\Documents\Visa;
 
 final class VisaFilesDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = ['string', \StripeSDK\Enums\VisaFilesDTOVariant2\FilesDTOVariant2Enum::class];
+    protected const array TYPES = ['string', \StripeSDK\Enums\AuthorizationFilesDTOVariant2Enum::class];
     protected const array SELECTOR = [
         [
             'json' => [

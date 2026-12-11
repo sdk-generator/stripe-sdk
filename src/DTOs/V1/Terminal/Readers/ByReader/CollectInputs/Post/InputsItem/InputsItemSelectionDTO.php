@@ -13,5 +13,5 @@ final class InputsItemSelectionDTO extends \SDKGenerator\Runtime\DTO
         'choices',
     ];
 
-    public \StripeSDK\Collections\V1\Terminal\Readers\ByReader\CollectInputs\Post\InputsItem\Selection\SelectionChoicesCollection $choices;
+    public \StripeSDK\Collections\V1\Terminal\Readers\ByReader\CollectInputs\Post\InputsItem\Selection\SelectionChoicesArray $choices;
 }

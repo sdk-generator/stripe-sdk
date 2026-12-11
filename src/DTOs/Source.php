@@ -26,16 +26,9 @@ final class Source extends \SDKGenerator\Runtime\DTO
         'flow',
         'id',
         'livemode',
-        'object_',
+        'object',
         'status',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -69,7 +62,7 @@ final class Source extends \SDKGenerator\Runtime\DTO
     /**
      * This field indicates whether this payment method can be shown again to its customer in a checkout flow. Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow. The field defaults to “unspecified”.
      */
-    public ?\StripeSDK\Enums\Source\AllowRedisplayEnum $allow_redisplay;
+    public ?\StripeSDK\Enums\AllowRedisplayEnum $allow_redisplay;
     /**
      * A positive integer in the smallest currency unit (that is, 100 cents for $1.00, or 1 for ¥1, Japanese Yen being a zero-decimal currency) representing the total amount associated with the source. This is the amount for which the source will be chargeable once ready. Required for `single_use` sources.
      */
@@ -141,7 +134,7 @@ final class Source extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Source\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\SourceEnum $object;
     /**
      * Information about the owner of the payment instrument that may be used or required by particular source types.
      */
@@ -174,7 +167,7 @@ final class Source extends \SDKGenerator\Runtime\DTO
     /**
      * The `type` of the source. The `type` is a payment method, one of `ach_credit_transfer`, `ach_debit`, `alipay`, `bancontact`, `card`, `card_present`, `eps`, `giropay`, `ideal`, `multibanco`, `klarna`, `p24`, `sepa_debit`, `sofort`, `three_d_secure`, or `wechat`. An additional hash is included on the source with a name matching this value. It contains additional information specific to the [payment method](https://docs.stripe.com/sources) used.
      */
-    public \StripeSDK\Enums\Source\TypeEnum $type;
+    public \StripeSDK\Enums\Type\SourceEnum $type;
     /**
      * Either `reusable` or `single_use`. Whether this source should be reusable or not. Some source types may or may not be reusable by construction, while others may leave the option at creation. If an incompatible value is passed, an error will be returned.
      */
@@ -193,7 +186,7 @@ final class Source extends \SDKGenerator\Runtime\DTO
             'ach_debit' => $value instanceof \stdClass ? $this->ach_debit = new \StripeSDK\DTOs\Source\TypeAchDebit($value) : parent::assignMember($name, $value),
             'acss_debit' => $value instanceof \stdClass ? $this->acss_debit = new \StripeSDK\DTOs\Source\TypeAcssDebit($value) : parent::assignMember($name, $value),
             'alipay' => $value instanceof \stdClass ? $this->alipay = new \StripeSDK\DTOs\Source\TypeAlipay($value) : parent::assignMember($name, $value),
-            'allow_redisplay' => $value === null || is_string($value) ? $this->allow_redisplay = $value === null ? null : \StripeSDK\Enums\Source\AllowRedisplayEnum::from($value) : parent::assignMember($name, $value),
+            'allow_redisplay' => $value === null || is_string($value) ? $this->allow_redisplay = $value === null ? null : \StripeSDK\Enums\AllowRedisplayEnum::from($value) : parent::assignMember($name, $value),
             'amount' => $value === null || is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'au_becs_debit' => $value instanceof \stdClass ? $this->au_becs_debit = new \StripeSDK\DTOs\Source\TypeAuBecsDebit($value) : parent::assignMember($name, $value),
             'bancontact' => $value instanceof \stdClass ? $this->bancontact = new \StripeSDK\DTOs\Source\TypeBancontact($value) : parent::assignMember($name, $value),
@@ -211,8 +204,9 @@ final class Source extends \SDKGenerator\Runtime\DTO
             'ideal' => $value instanceof \stdClass ? $this->ideal = new \StripeSDK\DTOs\Source\TypeIdeal($value) : parent::assignMember($name, $value),
             'klarna' => $value instanceof \stdClass ? $this->klarna = new \StripeSDK\DTOs\Source\TypeKlarna($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Source\MetadataMap($value) : parent::assignMember($name, $value),
             'multibanco' => $value instanceof \stdClass ? $this->multibanco = new \StripeSDK\DTOs\Source\TypeMultibanco($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Source\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\SourceEnum::from($value) : parent::assignMember($name, $value),
             'owner' => $value === null || $value instanceof \stdClass ? $this->owner = $value === null ? null : new \StripeSDK\DTOs\Source\Owner($value) : parent::assignMember($name, $value),
             'p24' => $value instanceof \stdClass ? $this->p24 = new \StripeSDK\DTOs\Source\TypeP24($value) : parent::assignMember($name, $value),
             'receiver' => $value instanceof \stdClass ? $this->receiver = new \StripeSDK\DTOs\Source\ReceiverFlow($value) : parent::assignMember($name, $value),
@@ -223,7 +217,7 @@ final class Source extends \SDKGenerator\Runtime\DTO
             'statement_descriptor' => $value === null || is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = $value : parent::assignMember($name, $value),
             'three_d_secure' => $value instanceof \stdClass ? $this->three_d_secure = new \StripeSDK\DTOs\Source\TypeThreeDSecure($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Source\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\SourceEnum::from($value) : parent::assignMember($name, $value),
             'usage' => $value === null || is_string($value) ? $this->usage = $value : parent::assignMember($name, $value),
             'wechat' => $value instanceof \stdClass ? $this->wechat = new \StripeSDK\DTOs\Source\TypeWechat($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

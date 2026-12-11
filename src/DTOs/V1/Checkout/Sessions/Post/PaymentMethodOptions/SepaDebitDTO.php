@@ -16,7 +16,7 @@ final class SepaDebitDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\SepaDebit\MandateOptionsDTO $mandate_options;
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\SepaDebit\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\DebitPaymentMethodOptionsEnum $setup_future_usage;
     public string $target_date {
         set {
             $this->assigning('target_date', $value);
@@ -27,7 +27,7 @@ final class SepaDebitDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\SepaDebit\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\DebitPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             'target_date' => is_string($value) ? $this->target_date = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

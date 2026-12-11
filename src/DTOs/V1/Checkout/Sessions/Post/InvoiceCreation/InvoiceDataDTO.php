@@ -18,8 +18,8 @@ final class InvoiceDataDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\InvoiceCreation\InvoiceData\TaxIdsDTO $account_tax_ids;
-    public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\InvoiceCreation\InvoiceData\CustomFieldsDTO $custom_fields;
+    public \StripeSDK\Collections\StringMaxLength5000Array|\SDKGenerator\Runtime\Clear $account_tax_ids;
+    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\InvoiceCreation\InvoiceData\CustomFieldsArray|\SDKGenerator\Runtime\Clear $custom_fields;
     public string $description {
         set {
             $this->assigning('description', $value);
@@ -34,13 +34,15 @@ final class InvoiceDataDTO extends \SDKGenerator\Runtime\DTO
     }
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\InvoiceCreation\InvoiceData\DataIssuerDTO $issuer;
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\InvoiceCreation\InvoiceData\DataMetadataMap $metadata;
-    public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\InvoiceCreation\InvoiceData\RenderingOptionsDTO $rendering_options;
+    public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\InvoiceCreation\InvoiceData\RenderingOptionsDTO|\SDKGenerator\Runtime\Clear $rendering_options;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
+            'account_tax_ids' => $value === '' ? $this->account_tax_ids = \SDKGenerator\Runtime\Clear::Value : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->account_tax_ids = $list : parent::assignMember($name, $value)),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'footer' => is_string($value) ? $this->footer = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\Checkout\Sessions\Post\InvoiceCreation\InvoiceData\DataMetadataMap($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

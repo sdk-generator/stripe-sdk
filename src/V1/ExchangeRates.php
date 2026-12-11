@@ -14,9 +14,9 @@ final class ExchangeRates extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of objects that contain the rates at which foreign currencies are converted to one another. Only shows the currencies for which Stripe supports.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\ExchangeRates\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ExchangeRates\Get $query = null): \StripeSDK\Responses\V1\ExchangeRates\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\ExchangeRates\Get $query = null): \StripeSDK\Responses\V1\ExchangeRates\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ExchangeRates::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\ExchangeRates::class)->get($query);
     }
 
     /** GET /v1/exchange_rates/{rate_id} [operationId: GetExchangeRatesRateId] */
@@ -27,8 +27,8 @@ final class ExchangeRates extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the exchange rates from the given currency to every supported currency.</p>
      */
-    public static function getByRateId(string $rate_id, \StripeSDK\Bodies\Form\V1\ExchangeRates\ByRateId\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ExchangeRates\ByRateId\Get $query = null): \StripeSDK\DTOs\ExchangeRate|\StripeSDK\DTOs\Error|null
+    public static function getByRateId(string $rate_id, ?\StripeSDK\Params\Query\V1\ExchangeRates\ByRateId\Get $query = null): \StripeSDK\DTOs\ExchangeRate|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ExchangeRates::class)->getByRateId($rate_id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\ExchangeRates::class)->getByRateId($rate_id, $query);
     }
 }

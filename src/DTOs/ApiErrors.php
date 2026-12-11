@@ -158,7 +158,7 @@ final class ApiErrors extends \SDKGenerator\Runtime\DTO
     /**
      * The type of error returned. One of `api_error`, `card_error`, `idempotency_error`, or `invalid_request_error`
      */
-    public \StripeSDK\Enums\ApiErrors\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ApiErrorsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -177,7 +177,7 @@ final class ApiErrors extends \SDKGenerator\Runtime\DTO
             'payment_method_type' => is_string($value) ? $this->payment_method_type = $value : parent::assignMember($name, $value),
             'request_log_url' => is_string($value) ? $this->request_log_url = $value : parent::assignMember($name, $value),
             'setup_intent' => $value instanceof \stdClass ? $this->setup_intent = new \StripeSDK\DTOs\Setup\Intent($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\ApiErrors\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ApiErrorsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

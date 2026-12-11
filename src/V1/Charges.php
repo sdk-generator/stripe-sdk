@@ -12,9 +12,9 @@ final class Charges extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of charges you’ve previously created. The charges are returned in sorted order, with the most recent charges appearing first.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Charges\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Charges\Get $query = null): \StripeSDK\Responses\V1\Charges\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Charges\Get $query = null): \StripeSDK\Responses\V1\Charges\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Charges::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Charges::class)->get($query);
     }
 
     /** POST /v1/charges [operationId: PostCharges] */
@@ -34,9 +34,9 @@ final class Charges extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of a charge that has previously been created. Supply the unique charge ID that was returned from your previous request, and Stripe will return the corresponding charge information. The same information is returned when creating or refunding the charge.</p>
      */
-    public static function getByCharge(string $charge, \StripeSDK\Bodies\Form\V1\Charges\ByCharge\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Charges\ByCharge\Get $query = null): \StripeSDK\DTOs\Charge|\StripeSDK\DTOs\Error|null
+    public static function getByCharge(string $charge, ?\StripeSDK\Params\Query\V1\Charges\ByCharge\Get $query = null): \StripeSDK\DTOs\Charge|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Charges::class)->getByCharge($charge, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Charges::class)->getByCharge($charge, $query);
     }
 
     /** POST /v1/charges/{charge} [operationId: PostChargesCharge] */

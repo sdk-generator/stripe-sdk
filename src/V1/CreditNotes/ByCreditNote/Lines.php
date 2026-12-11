@@ -12,8 +12,8 @@ final class Lines extends \StripeSDK\StripeAPISDK
      *
      * <p>When retrieving a credit note, you’ll get a <strong>lines</strong> property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.</p>
      */
-    public static function get(string $credit_note, \StripeSDK\Bodies\Form\V1\CreditNotes\ByCreditNote\Lines\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\CreditNotes\ByCreditNote\Lines\Get $query = null): \StripeSDK\Responses\V1\CreditNotes\ByCreditNote\Lines\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $credit_note, ?\StripeSDK\Params\Query\V1\CreditNotes\ByCreditNote\Lines\Get $query = null): \StripeSDK\Responses\V1\CreditNotes\ByCreditNote\Lines\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes\ByCreditNote\Lines::class)->get($credit_note, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\CreditNotes\ByCreditNote\Lines::class)->get($credit_note, $query);
     }
 }

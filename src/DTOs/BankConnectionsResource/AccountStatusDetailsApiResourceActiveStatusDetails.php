@@ -18,11 +18,11 @@ final class AccountStatusDetailsApiResourceActiveStatusDetails extends \SDKGener
     /**
      * The action (if any) to proactively relink the Account.
      */
-    public \StripeSDK\Enums\BankConnectionsResource\AccountStatusDetailsApiResourceActiveStatusDetails\ActionEnum $action;
+    public \StripeSDK\Enums\Action\StatusDetailsEnum $action;
     /**
      * The underlying cause of the Account becoming inactive.
      */
-    public \StripeSDK\Enums\BankConnectionsResource\AccountStatusDetailsApiResourceActiveStatusDetails\CauseEnum $cause;
+    public \StripeSDK\Enums\CauseEnum $cause;
     /**
      * When the Account is expected to become inactive, if applicable.
      * Format: unix-time
@@ -32,8 +32,8 @@ final class AccountStatusDetailsApiResourceActiveStatusDetails extends \SDKGener
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'action' => is_string($value) ? $this->action = \StripeSDK\Enums\BankConnectionsResource\AccountStatusDetailsApiResourceActiveStatusDetails\ActionEnum::from($value) : parent::assignMember($name, $value),
-            'cause' => is_string($value) ? $this->cause = \StripeSDK\Enums\BankConnectionsResource\AccountStatusDetailsApiResourceActiveStatusDetails\CauseEnum::from($value) : parent::assignMember($name, $value),
+            'action' => is_string($value) ? $this->action = \StripeSDK\Enums\Action\StatusDetailsEnum::from($value) : parent::assignMember($name, $value),
+            'cause' => is_string($value) ? $this->cause = \StripeSDK\Enums\CauseEnum::from($value) : parent::assignMember($name, $value),
             'expected_deactivation_date' => is_int($value) ? $this->expected_deactivation_date = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

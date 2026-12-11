@@ -21,9 +21,6 @@ final class TaxIds extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class TaxIds extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class TaxIds extends \StripeSDK\Client
      *
      * <p>Returns a list of tax IDs.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\TaxIds\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TaxIds\Get $query = null): \StripeSDK\Responses\V1\TaxIds\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\TaxIds\Get $query = null): \StripeSDK\Responses\V1\TaxIds\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\TaxIds\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class TaxIds extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class TaxIds extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -143,7 +133,6 @@ final class TaxIds extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -151,10 +140,10 @@ final class TaxIds extends \StripeSDK\Client
      *
      * <p>Deletes an existing account or customer <code>tax_id</code> object.</p>
      */
-    public function deleteById(string $id, \StripeSDK\Bodies\Form\V1\TaxIds\ById\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\TaxId|\StripeSDK\DTOs\Error|null
+    public function deleteById(string $id): \StripeSDK\DTOs\Deleted\TaxId|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\TaxId|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: ['id' => $id], body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: ['id' => $id]);
         return $result;
     }
 
@@ -172,9 +161,6 @@ final class TaxIds extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -197,7 +183,6 @@ final class TaxIds extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -205,10 +190,10 @@ final class TaxIds extends \StripeSDK\Client
      *
      * <p>Retrieves an account or customer <code>tax_id</code> object.</p>
      */
-    public function getById(string $id, \StripeSDK\Bodies\Form\V1\TaxIds\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TaxIds\ById\Get $query = null): \StripeSDK\DTOs\TaxId|\StripeSDK\DTOs\Error|null
+    public function getById(string $id, ?\StripeSDK\Params\Query\V1\TaxIds\ById\Get $query = null): \StripeSDK\DTOs\TaxId|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\TaxId|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], query: $query);
         return $result;
     }
 }

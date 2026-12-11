@@ -41,7 +41,7 @@ final class Order extends \SDKGenerator\Runtime\DTO
     /**
      * List of items constituting the order.
      */
-    public ?\StripeSDK\Collections\Source\Order\ItemsCollection $items;
+    public ?\StripeSDK\Collections\Source\OrderItemArray $items;
     public \StripeSDK\DTOs\Shipping $shipping;
 
     protected function assignMember(string $name, mixed $value): void
@@ -50,7 +50,7 @@ final class Order extends \SDKGenerator\Runtime\DTO
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'email' => is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
-            'items' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->items = $value === null ? null : new \StripeSDK\Collections\Source\Order\ItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Source\OrderItem::class)) : parent::assignMember($name, $value),
+            'items' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->items = $value === null ? null : new \StripeSDK\Collections\Source\OrderItemArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Source\OrderItem::class)) : parent::assignMember($name, $value),
             'shipping' => $value instanceof \stdClass ? $this->shipping = new \StripeSDK\DTOs\Shipping($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -9,12 +9,12 @@ namespace StripeSDK\DTOs\V1\Accounts\Post\Controller;
  */
 final class ControllerLossesDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Accounts\Post\Controller\Losses\LossesPaymentsEnum $payments;
+    public \StripeSDK\Enums\RequirementCollectionEnum $payments;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'payments' => is_string($value) ? $this->payments = \StripeSDK\Enums\V1\Accounts\Post\Controller\Losses\LossesPaymentsEnum::from($value) : parent::assignMember($name, $value),
+            'payments' => is_string($value) ? $this->payments = \StripeSDK\Enums\RequirementCollectionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

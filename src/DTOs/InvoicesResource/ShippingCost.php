@@ -34,7 +34,7 @@ final class ShippingCost extends \SDKGenerator\Runtime\DTO
     /**
      * The taxes applied to the shipping rate.
      */
-    public \StripeSDK\Collections\InvoicesResource\ShippingCost\TaxesCollection $taxes;
+    public \StripeSDK\Collections\LineItems\TaxAmountArray $taxes;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -42,7 +42,7 @@ final class ShippingCost extends \SDKGenerator\Runtime\DTO
             'amount_subtotal' => is_int($value) ? $this->amount_subtotal = $value : parent::assignMember($name, $value),
             'amount_tax' => is_int($value) ? $this->amount_tax = $value : parent::assignMember($name, $value),
             'amount_total' => is_int($value) ? $this->amount_total = $value : parent::assignMember($name, $value),
-            'taxes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->taxes = new \StripeSDK\Collections\InvoicesResource\ShippingCost\TaxesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\LineItems\TaxAmount::class)) : parent::assignMember($name, $value),
+            'taxes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->taxes = new \StripeSDK\Collections\LineItems\TaxAmountArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\LineItems\TaxAmount::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

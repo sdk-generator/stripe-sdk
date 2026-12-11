@@ -11,17 +11,10 @@ final class TaxDeductedAtSource extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',
-        'object_',
+        'object',
         'period_end',
         'period_start',
         'tax_deduction_account_number',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -45,7 +38,7 @@ final class TaxDeductedAtSource extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\TaxDeductedAtSource\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\AtSourceEnum $object;
     /**
      * The end of the invoicing period. This TDS applies to Stripe fees collected during this invoicing period.
      * Format: unix-time
@@ -70,7 +63,7 @@ final class TaxDeductedAtSource extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\TaxDeductedAtSource\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\AtSourceEnum::from($value) : parent::assignMember($name, $value),
             'period_end' => is_int($value) ? $this->period_end = $value : parent::assignMember($name, $value),
             'period_start' => is_int($value) ? $this->period_start = $value : parent::assignMember($name, $value),
             'tax_deduction_account_number' => is_string($value) ? $this->tax_deduction_account_number = $value : parent::assignMember($name, $value),

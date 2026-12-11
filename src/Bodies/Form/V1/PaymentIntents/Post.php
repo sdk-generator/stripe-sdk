@@ -62,7 +62,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The list of payment method types allowed for use with this payment. Stripe automatically returns compatible payment methods from this list in the `payment_method_types` field of the response, based on the other PaymentIntent parameters, such as `currency`, `amount`, and `customer`.
      */
-    public \StripeSDK\Collections\V1\PaymentIntents\Post\MethodTypesCollection $allowed_payment_method_types;
+    public \StripeSDK\Collections\AllowedPaymentMethodTypes\PaymentIntentEnumArray $allowed_payment_method_types;
     /**
      * Amount intended to be collected by this PaymentIntent. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency). The minimum amount is $0.50 US or [equivalent in charge currency](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts). The amount value supports up to eight digits (e.g., a value of 99999999 for a USD charge of $999,999.99).
      */
@@ -82,7 +82,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Controls when the funds will be captured from the customer's account.
      */
-    public \StripeSDK\Enums\V1\PaymentIntents\Post\CaptureMethodEnum $capture_method;
+    public \StripeSDK\Enums\CaptureMethod\PaymentIntentEnum $capture_method;
     /**
      * Set to `true` to attempt to [confirm this PaymentIntent](https://docs.stripe.com/api/payment_intents/confirm) immediately. This parameter defaults to `false`. When creating and confirming a PaymentIntent at the same time, you can also provide the parameters available in the [Confirm API](https://docs.stripe.com/api/payment_intents/confirm).
      */
@@ -90,7 +90,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Describes whether we can confirm this PaymentIntent automatically, or if it requires customer action to confirm the payment.
      */
-    public \StripeSDK\Enums\V1\PaymentIntents\Post\ConfirmationMethodEnum $confirmation_method;
+    public \StripeSDK\Enums\ReconciliationMode\CustomerBalanceSettingsEnum $confirmation_method;
     /**
      * ID of the ConfirmationToken used to confirm this PaymentIntent.
      *
@@ -149,11 +149,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The list of payment method types to exclude from use with this payment.
      */
-    public \StripeSDK\Collections\V1\PaymentIntents\Post\ExcludedPaymentMethodTypesArray\MethodTypesCollection $excluded_payment_method_types;
+    public \StripeSDK\Collections\ExcludedPaymentMethodTypesEnumArray $excluded_payment_method_types;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Automations to be run during the PaymentIntent lifecycle
      */
@@ -170,7 +170,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * This hash contains details about the Mandate to create. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/payment_intents/create#create_payment_intent-confirm).
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\Post\MandateDataDTO $mandate_data;
+    public \StripeSDK\DTOs\V1\PaymentIntents\Post\MandateDataDTO|\SDKGenerator\Runtime\Clear $mandate_data;
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
@@ -239,7 +239,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      *
      * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
      */
-    public \StripeSDK\Enums\V1\PaymentIntents\Post\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\ConfirmationTokenEnum $setup_future_usage;
     /**
      * Shipping information for this PaymentIntent.
      */
@@ -277,34 +277,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * Set to `true` when confirming server-side and using Stripe.js, iOS, or Android client-side SDKs to handle the next actions.
      */
     public bool $use_stripe_sdk;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'application_fee_amount' => is_int($value) ? $this->application_fee_amount = $value : parent::assignMember($name, $value),
-            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\V1\PaymentIntents\Post\CaptureMethodEnum::from($value) : parent::assignMember($name, $value),
-            'confirm' => is_bool($value) ? $this->confirm = $value : parent::assignMember($name, $value),
-            'confirmation_method' => is_string($value) ? $this->confirmation_method = \StripeSDK\Enums\V1\PaymentIntents\Post\ConfirmationMethodEnum::from($value) : parent::assignMember($name, $value),
-            'confirmation_token' => is_string($value) ? $this->confirmation_token = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'customer' => is_string($value) ? $this->customer = $value : parent::assignMember($name, $value),
-            'customer_account' => is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
-            'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'error_on_requires_action' => is_bool($value) ? $this->error_on_requires_action = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'mandate' => is_string($value) ? $this->mandate = $value : parent::assignMember($name, $value),
-            'on_behalf_of' => is_string($value) ? $this->on_behalf_of = $value : parent::assignMember($name, $value),
-            'payment_method' => is_string($value) ? $this->payment_method = $value : parent::assignMember($name, $value),
-            'payment_method_configuration' => is_string($value) ? $this->payment_method_configuration = $value : parent::assignMember($name, $value),
-            'receipt_email' => is_string($value) ? $this->receipt_email = $value : parent::assignMember($name, $value),
-            'return_url' => is_string($value) ? $this->return_url = $value : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\V1\PaymentIntents\Post\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
-            'statement_descriptor' => is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
-            'statement_descriptor_suffix' => is_string($value) ? $this->statement_descriptor_suffix = $value : parent::assignMember($name, $value),
-            'transfer_group' => is_string($value) ? $this->transfer_group = $value : parent::assignMember($name, $value),
-            'use_stripe_sdk' => is_bool($value) ? $this->use_stripe_sdk = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

@@ -23,7 +23,7 @@ final class BillResourceInvoicingTaxesTax extends \SDKGenerator\Runtime\DTO
     /**
      * Whether this tax is inclusive or exclusive.
      */
-    public \StripeSDK\Enums\Billing\BillResourceInvoicingTaxesTax\TaxBehaviorEnum $tax_behavior;
+    public \StripeSDK\Enums\TaxBehavior\TaxesTaxEnum $tax_behavior;
     /**
      * Additional details about the tax rate. Only present when `type` is `tax_rate_details`.
      */
@@ -31,7 +31,7 @@ final class BillResourceInvoicingTaxesTax extends \SDKGenerator\Runtime\DTO
     /**
      * The reasoning behind this tax, for example, if the product is tax exempt. The possible values for this field may be extended as new tax rules are supported.
      */
-    public \StripeSDK\Enums\Billing\BillResourceInvoicingTaxesTax\TaxabilityReasonEnum $taxability_reason;
+    public \StripeSDK\Enums\TaxabilityReason\TaxesTaxEnum $taxability_reason;
     /**
      * The amount on which tax is calculated, in cents (or local equivalent).
      */
@@ -39,17 +39,17 @@ final class BillResourceInvoicingTaxesTax extends \SDKGenerator\Runtime\DTO
     /**
      * The type of tax information.
      */
-    public \StripeSDK\Enums\Billing\BillResourceInvoicingTaxesTax\TypeEnum $type;
+    public \StripeSDK\Enums\Type\TaxesTaxEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\Billing\BillResourceInvoicingTaxesTax\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
+            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\TaxBehavior\TaxesTaxEnum::from($value) : parent::assignMember($name, $value),
             'tax_rate_details' => $value === null || $value instanceof \stdClass ? $this->tax_rate_details = $value === null ? null : new \StripeSDK\DTOs\Billing\BillResourceInvoicingTaxesTaxRateDetails($value) : parent::assignMember($name, $value),
-            'taxability_reason' => is_string($value) ? $this->taxability_reason = \StripeSDK\Enums\Billing\BillResourceInvoicingTaxesTax\TaxabilityReasonEnum::from($value) : parent::assignMember($name, $value),
+            'taxability_reason' => is_string($value) ? $this->taxability_reason = \StripeSDK\Enums\TaxabilityReason\TaxesTaxEnum::from($value) : parent::assignMember($name, $value),
             'taxable_amount' => $value === null || is_int($value) ? $this->taxable_amount = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Billing\BillResourceInvoicingTaxesTax\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\TaxesTaxEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

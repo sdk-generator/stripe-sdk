@@ -16,7 +16,7 @@ final class MandateOptionsDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public int $amount;
-    public \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodData\Upi\MandateOptions\AmountTypeEnum $amount_type;
+    public \StripeSDK\Enums\AmountType\OptionsCardEnum $amount_type;
     public string $description {
         set {
             $this->assigning('description', $value);
@@ -32,7 +32,7 @@ final class MandateOptionsDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'amount_type' => is_string($value) ? $this->amount_type = \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodData\Upi\MandateOptions\AmountTypeEnum::from($value) : parent::assignMember($name, $value),
+            'amount_type' => is_string($value) ? $this->amount_type = \StripeSDK\Enums\AmountType\OptionsCardEnum::from($value) : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'end_date' => is_int($value) ? $this->end_date = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

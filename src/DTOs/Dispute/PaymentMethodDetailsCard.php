@@ -39,7 +39,7 @@ final class PaymentMethodDetailsCard extends \SDKGenerator\Runtime\DTO
     /**
      * The type of dispute opened. Different case types may have varying fees and financial impact.
      */
-    public \StripeSDK\Enums\Dispute\PaymentMethodDetailsCard\CaseTypeEnum $case_type;
+    public \StripeSDK\Enums\CaseTypeEnum $case_type;
     /**
      * Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
      */
@@ -63,7 +63,7 @@ final class PaymentMethodDetailsCard extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'brand' => is_string($value) ? $this->brand = $value : parent::assignMember($name, $value),
-            'case_type' => is_string($value) ? $this->case_type = \StripeSDK\Enums\Dispute\PaymentMethodDetailsCard\CaseTypeEnum::from($value) : parent::assignMember($name, $value),
+            'case_type' => is_string($value) ? $this->case_type = \StripeSDK\Enums\CaseTypeEnum::from($value) : parent::assignMember($name, $value),
             'network' => is_string($value) ? $this->network = $value : parent::assignMember($name, $value),
             'network_reason_code' => $value === null || is_string($value) ? $this->network_reason_code = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

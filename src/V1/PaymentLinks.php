@@ -12,9 +12,9 @@ final class PaymentLinks extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your payment links.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\PaymentLinks\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentLinks\Get $query = null): \StripeSDK\Responses\V1\PaymentLinks\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\PaymentLinks\Get $query = null): \StripeSDK\Responses\V1\PaymentLinks\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentLinks::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentLinks::class)->get($query);
     }
 
     /** POST /v1/payment_links [operationId: PostPaymentLinks] */
@@ -34,9 +34,9 @@ final class PaymentLinks extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieve a payment link.</p>
      */
-    public static function getByPaymentLink(string $payment_link, \StripeSDK\Bodies\Form\V1\PaymentLinks\ByPaymentLink\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentLinks\ByPaymentLink\Get $query = null): \StripeSDK\DTOs\Payment\Link|\StripeSDK\DTOs\Error|null
+    public static function getByPaymentLink(string $payment_link, ?\StripeSDK\Params\Query\V1\PaymentLinks\ByPaymentLink\Get $query = null): \StripeSDK\DTOs\Payment\Link|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PaymentLinks::class)->getByPaymentLink($payment_link, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\PaymentLinks::class)->getByPaymentLink($payment_link, $query);
     }
 
     /** POST /v1/payment_links/{payment_link} [operationId: PostPaymentLinksPaymentLink] */

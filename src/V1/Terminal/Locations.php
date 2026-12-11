@@ -12,9 +12,9 @@ final class Locations extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of <code>Location</code> objects.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Terminal\Locations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Terminal\Locations\Get $query = null): \StripeSDK\Responses\V1\Terminal\Locations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Terminal\Locations\Get $query = null): \StripeSDK\Responses\V1\Terminal\Locations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Locations::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Locations::class)->get($query);
     }
 
     /** POST /v1/terminal/locations [operationId: PostTerminalLocations] */
@@ -35,9 +35,9 @@ final class Locations extends \StripeSDK\StripeAPISDK
      *
      * <p>Deletes a <code>Location</code> object.</p>
      */
-    public static function deleteByLocation(string $location, \StripeSDK\Bodies\Form\V1\Terminal\Locations\ByLocation\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\DeletedTerminal\Location|\StripeSDK\DTOs\Error|null
+    public static function deleteByLocation(string $location): \StripeSDK\DTOs\DeletedTerminal\Location|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Locations::class)->deleteByLocation($location, $body);
+        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Locations::class)->deleteByLocation($location);
     }
 
     /** GET /v1/terminal/locations/{location} [operationId: GetTerminalLocationsLocation] */
@@ -46,9 +46,9 @@ final class Locations extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a <code>Location</code> object.</p>
      */
-    public static function getByLocation(string $location, \StripeSDK\Bodies\Form\V1\Terminal\Locations\ByLocation\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Terminal\Locations\ByLocation\Get $query = null): \StripeSDK\Responses\V1\Terminal\Locations\ByLocation\GetStatus200\ByLocationGetStatus200Response|\StripeSDK\DTOs\Error|null
+    public static function getByLocation(string $location, ?\StripeSDK\Params\Query\V1\Terminal\Locations\ByLocation\Get $query = null): \StripeSDK\Responses\V1\Terminal\Locations\ByLocation\GetStatus200\ByLocationGetStatus200Response|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Locations::class)->getByLocation($location, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Locations::class)->getByLocation($location, $query);
     }
 
     /** POST /v1/terminal/locations/{location} [operationId: PostTerminalLocationsLocation] */

@@ -9,5 +9,5 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\Persons\Post\Documents;
  */
 final class DocumentsVisaDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Collections\V1\Accounts\ByAccount\Persons\Post\Documents\Visa\VisaFilesCollection $files;
+    public \StripeSDK\Collections\V1\Accounts\ByAccount\Persons\Post\Documents\Visa\VisaFilesArray $files;
 }

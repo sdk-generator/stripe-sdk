@@ -12,9 +12,9 @@ final class Settlements extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves an Issuing <code>Settlement</code> object.</p>
      */
-    public static function getBySettlement(string $settlement, \StripeSDK\Bodies\Form\V1\Issuing\Settlements\BySettlement\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Settlements\BySettlement\Get $query = null): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
+    public static function getBySettlement(string $settlement, ?\StripeSDK\Params\Query\V1\Issuing\Settlements\BySettlement\Get $query = null): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Settlements::class)->getBySettlement($settlement, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Settlements::class)->getBySettlement($settlement, $query);
     }
 
     /** POST /v1/issuing/settlements/{settlement} [operationId: PostIssuingSettlementsSettlement] */

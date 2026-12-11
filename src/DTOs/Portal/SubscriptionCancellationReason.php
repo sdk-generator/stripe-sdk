@@ -21,11 +21,11 @@ final class SubscriptionCancellationReason extends \SDKGenerator\Runtime\DTO
     /**
      * The IDs of custom feedback options configured for this cancellation reason.
      */
-    public ?\StripeSDK\Collections\Portal\SubscriptionCancellationReason\FeedbackOptionsCollection $feedback_options;
+    public ?\StripeSDK\Collections\Portal\SubscriptionCancellationReason\FeedbackOptionsArray $feedback_options;
     /**
      * Which cancellation reasons will be given as options to the customer.
      */
-    public \StripeSDK\Collections\Portal\SubscriptionCancellationReason\OptionsCollection $options;
+    public \StripeSDK\Collections\Feedback\CancellationDetailsEnumArray $options;
 
     protected function assignMember(string $name, mixed $value): void
     {

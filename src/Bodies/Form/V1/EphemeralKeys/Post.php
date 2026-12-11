@@ -37,7 +37,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The ID of the Issuing Card you'd like to access using the resulting ephemeral key.
      */
@@ -64,17 +64,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
             $this->assigning('verification_session', $value);
             $this->verification_session = $value;
         }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'customer' => is_string($value) ? $this->customer = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'issuing_card' => is_string($value) ? $this->issuing_card = $value : parent::assignMember($name, $value),
-            'nonce' => is_string($value) ? $this->nonce = $value : parent::assignMember($name, $value),
-            'verification_session' => is_string($value) ? $this->verification_session = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
     }
 }

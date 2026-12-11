@@ -40,7 +40,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * A lookup key used to retrieve personalization designs dynamically from a static string. This may be up to 200 characters.
      */
@@ -80,17 +80,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * If set to true, will atomically remove the lookup key from the existing personalization design, and assign it to this personalization design.
      */
     public bool $transfer_lookup_key;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'card_logo' => is_string($value) ? $this->card_logo = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'lookup_key' => is_string($value) ? $this->lookup_key = $value : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'physical_bundle' => is_string($value) ? $this->physical_bundle = $value : parent::assignMember($name, $value),
-            'transfer_lookup_key' => is_bool($value) ? $this->transfer_lookup_key = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

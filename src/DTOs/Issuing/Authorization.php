@@ -29,18 +29,11 @@ final class Authorization extends \SDKGenerator\Runtime\DTO
         'merchant_currency',
         'merchant_data',
         'metadata',
-        'object_',
+        'object',
         'request_history',
         'status',
         'transactions',
         'verification_data',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -67,16 +60,16 @@ final class Authorization extends \SDKGenerator\Runtime\DTO
     /**
      * How the card details were provided.
      */
-    public \StripeSDK\Enums\Issuing\Authorization\AuthorizationMethodEnum $authorization_method;
+    public \StripeSDK\Enums\AuthorizationMethodEnum $authorization_method;
     /**
      * List of balance transactions associated with this authorization.
      */
-    public \StripeSDK\Collections\Dispute\BalanceTransactionsCollection $balance_transactions;
+    public \StripeSDK\Collections\Balance\TransactionArray $balance_transactions;
     public \StripeSDK\DTOs\Issuing\Card $card;
     /**
      * Whether the card was present at the point of sale for the authorization.
      */
-    public ?\StripeSDK\Enums\Issuing\Authorization\CardPresenceEnum $card_presence;
+    public ?\StripeSDK\Enums\CardPresenceEnum $card_presence;
     /**
      * The cardholder to whom this authorization belongs.
      */
@@ -98,7 +91,7 @@ final class Authorization extends \SDKGenerator\Runtime\DTO
     /**
      * Fraud challenges sent to the cardholder, if this authorization was declined for fraud risk reasons.
      */
-    public ?\StripeSDK\Collections\Issuing\Authorization\FraudChallengesCollection $fraud_challenges;
+    public ?\StripeSDK\Collections\Issuing\AuthorizationFraudChallengeArray $fraud_challenges;
     /**
      * Information about fuel that was purchased with this transaction. Typically this information is received from the merchant after the authorization has been approved and the fuel dispensed.
      */
@@ -137,7 +130,7 @@ final class Authorization extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Issuing\Authorization\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\IssuingAuthorizationEnum $object;
     /**
      * The pending authorization request. This field will only be non-null during an `issuing_authorization.request` webhook.
      */
@@ -145,11 +138,11 @@ final class Authorization extends \SDKGenerator\Runtime\DTO
     /**
      * History of every time a `pending_request` authorization was approved/declined, either by you directly or by Stripe (e.g. based on your spending_controls). If the merchant changes the authorization by performing an incremental authorization, you can look at this field to see the previous requests for the authorization. This field can be helpful in determining why a given authorization was approved/declined.
      */
-    public \StripeSDK\Collections\Issuing\Authorization\HistoryCollection $request_history;
+    public \StripeSDK\Collections\Issuing\Authorization\RequestArray $request_history;
     /**
      * The current status of the authorization in its lifecycle.
      */
-    public \StripeSDK\Enums\Issuing\Authorization\StatusEnum $status;
+    public \StripeSDK\Enums\Status\IssuingAuthorizationEnum $status;
     /**
      * [Token](https://docs.stripe.com/api/issuing/tokens/object) object used for this authorization. If a network token was not used for this authorization, this field will be null.
      */
@@ -157,7 +150,7 @@ final class Authorization extends \SDKGenerator\Runtime\DTO
     /**
      * List of [transactions](https://docs.stripe.com/api/issuing/transactions) associated with this authorization.
      */
-    public \StripeSDK\Collections\Issuing\Authorization\TransactionsCollection $transactions;
+    public \StripeSDK\Collections\Issuing\TransactionArray $transactions;
     /**
      * [Treasury](https://docs.stripe.com/api/treasury) details related to this authorization if it was created on a [FinancialAccount](https://docs.stripe.com/api/treasury/financial_accounts).
      */
@@ -183,26 +176,27 @@ final class Authorization extends \SDKGenerator\Runtime\DTO
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'amount_details' => $value === null || $value instanceof \stdClass ? $this->amount_details = $value === null ? null : new \StripeSDK\DTOs\Issuing\AuthorizationAmountDetails($value) : parent::assignMember($name, $value),
             'approved' => is_bool($value) ? $this->approved = $value : parent::assignMember($name, $value),
-            'authorization_method' => is_string($value) ? $this->authorization_method = \StripeSDK\Enums\Issuing\Authorization\AuthorizationMethodEnum::from($value) : parent::assignMember($name, $value),
-            'balance_transactions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->balance_transactions = new \StripeSDK\Collections\Dispute\BalanceTransactionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Balance\Transaction::class)) : parent::assignMember($name, $value),
+            'authorization_method' => is_string($value) ? $this->authorization_method = \StripeSDK\Enums\AuthorizationMethodEnum::from($value) : parent::assignMember($name, $value),
+            'balance_transactions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->balance_transactions = new \StripeSDK\Collections\Balance\TransactionArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Balance\Transaction::class)) : parent::assignMember($name, $value),
             'card' => $value instanceof \stdClass ? $this->card = new \StripeSDK\DTOs\Issuing\Card($value) : parent::assignMember($name, $value),
-            'card_presence' => $value === null || is_string($value) ? $this->card_presence = $value === null ? null : \StripeSDK\Enums\Issuing\Authorization\CardPresenceEnum::from($value) : parent::assignMember($name, $value),
+            'card_presence' => $value === null || is_string($value) ? $this->card_presence = $value === null ? null : \StripeSDK\Enums\CardPresenceEnum::from($value) : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'fleet' => $value === null || $value instanceof \stdClass ? $this->fleet = $value === null ? null : new \StripeSDK\DTOs\Issuing\AuthorizationFleetData($value) : parent::assignMember($name, $value),
-            'fraud_challenges' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->fraud_challenges = $value === null ? null : new \StripeSDK\Collections\Issuing\Authorization\FraudChallengesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Issuing\AuthorizationFraudChallenge::class)) : parent::assignMember($name, $value),
+            'fraud_challenges' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->fraud_challenges = $value === null ? null : new \StripeSDK\Collections\Issuing\AuthorizationFraudChallengeArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Issuing\AuthorizationFraudChallenge::class)) : parent::assignMember($name, $value),
             'fuel' => $value === null || $value instanceof \stdClass ? $this->fuel = $value === null ? null : new \StripeSDK\DTOs\Issuing\AuthorizationFuelData($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
             'merchant_amount' => is_int($value) ? $this->merchant_amount = $value : parent::assignMember($name, $value),
             'merchant_currency' => is_string($value) ? $this->merchant_currency = $value : parent::assignMember($name, $value),
             'merchant_data' => $value instanceof \stdClass ? $this->merchant_data = new \StripeSDK\DTOs\Issuing\AuthorizationMerchantData($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Issuing\Authorization\MetadataMap($value) : parent::assignMember($name, $value),
             'network_data' => $value === null || $value instanceof \stdClass ? $this->network_data = $value === null ? null : new \StripeSDK\DTOs\Issuing\AuthorizationNetworkData($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Issuing\Authorization\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\IssuingAuthorizationEnum::from($value) : parent::assignMember($name, $value),
             'pending_request' => $value === null || $value instanceof \stdClass ? $this->pending_request = $value === null ? null : new \StripeSDK\DTOs\Issuing\AuthorizationPending\Request($value) : parent::assignMember($name, $value),
-            'request_history' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->request_history = new \StripeSDK\Collections\Issuing\Authorization\HistoryCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Issuing\Authorization\Request::class)) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Issuing\Authorization\StatusEnum::from($value) : parent::assignMember($name, $value),
-            'transactions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->transactions = new \StripeSDK\Collections\Issuing\Authorization\TransactionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Issuing\Transaction::class)) : parent::assignMember($name, $value),
+            'request_history' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->request_history = new \StripeSDK\Collections\Issuing\Authorization\RequestArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Issuing\Authorization\Request::class)) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\IssuingAuthorizationEnum::from($value) : parent::assignMember($name, $value),
+            'transactions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->transactions = new \StripeSDK\Collections\Issuing\TransactionArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Issuing\Transaction::class)) : parent::assignMember($name, $value),
             'treasury' => $value === null || $value instanceof \stdClass ? $this->treasury = $value === null ? null : new \StripeSDK\DTOs\Issuing\AuthorizationTreasury($value) : parent::assignMember($name, $value),
             'verification_data' => $value instanceof \stdClass ? $this->verification_data = new \StripeSDK\DTOs\Issuing\AuthorizationVerificationData($value) : parent::assignMember($name, $value),
             'verified_by_fraud_challenge' => $value === null || is_bool($value) ? $this->verified_by_fraud_challenge = $value : parent::assignMember($name, $value),

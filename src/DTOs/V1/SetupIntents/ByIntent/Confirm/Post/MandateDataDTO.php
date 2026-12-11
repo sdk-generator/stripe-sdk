@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post;
 
 final class MandateDataDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\DTOs\MandateDataDTO4Variant1\DTO4Variant1DTO::class, \StripeSDK\Enums\MandateDataDTO4Variant2\DTO4Variant2Enum::class, \StripeSDK\DTOs\DTO4Variant3DTO::class];
+    protected const array TYPES = [\StripeSDK\DTOs\MandateDataDTO2Variant1\DTO2Variant1DTO::class, \StripeSDK\DTOs\DTO2Variant2DTO::class];
     protected const array SELECTOR = [
         [
             'json' => [
@@ -14,16 +14,6 @@ final class MandateDataDTO extends \SDKGenerator\Runtime\AnyOf
             ],
             'required' => [
                 'customer_acceptance',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
             ],
         ],
         [

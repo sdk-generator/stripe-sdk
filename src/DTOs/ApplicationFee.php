@@ -19,16 +19,9 @@ final class ApplicationFee extends \SDKGenerator\Runtime\DTO
         'currency',
         'id',
         'livemode',
-        'object_',
+        'object',
         'refunded',
         'refunds',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -91,7 +84,7 @@ final class ApplicationFee extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\ApplicationFee\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ApplicationFeeEnum $object;
     /**
      * ID of the corresponding charge on the platform account, if this fee was the result of a charge using the `destination` parameter.
      */
@@ -115,7 +108,7 @@ final class ApplicationFee extends \SDKGenerator\Runtime\DTO
             'fee_source' => $value === null || $value instanceof \stdClass ? $this->fee_source = $value === null ? null : new \StripeSDK\DTOs\PlatformEarningFeeSource($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\ApplicationFee\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ApplicationFeeEnum::from($value) : parent::assignMember($name, $value),
             'refunded' => is_bool($value) ? $this->refunded = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

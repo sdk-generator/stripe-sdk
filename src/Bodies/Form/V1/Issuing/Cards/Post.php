@@ -31,6 +31,9 @@ final class Post extends \SDKGenerator\Runtime\FormBody
         'replacement_for' => [
             'maxLength' => 5000,
         ],
+        'second_line' => [
+            'maxLength' => 5000,
+        ],
     ];
 
     /**
@@ -57,7 +60,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The new financial account ID the card will be associated with. This field allows a card to be reassigned to a different financial account.
      */
@@ -95,11 +98,16 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * If `replacement_for` is specified, this should indicate why that card is being replaced.
      */
-    public \StripeSDK\Enums\V1\Issuing\Cards\Post\ReplacementReasonEnum $replacement_reason;
+    public \StripeSDK\Enums\ReplacementReason\IssuingCardsEnum $replacement_reason;
     /**
      * The second line to print on the card. Max length: 24 characters.
      */
-    public \StripeSDK\DTOs\V1\Issuing\Cards\Post\SecondLineDTO $second_line;
+    public string|\SDKGenerator\Runtime\Clear $second_line {
+        set {
+            $this->assigning('second_line', $value);
+            $this->second_line = $value;
+        }
+    }
     /**
      * The address where the card will be shipped.
      */
@@ -111,27 +119,9 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`.
      */
-    public \StripeSDK\Enums\V1\Issuing\Cards\Post\CardsStatusEnum $status;
+    public \StripeSDK\Enums\Status\FeedbackOptionEnum $status;
     /**
      * The type of card to issue. Possible values are `physical` or `virtual`.
      */
-    public \StripeSDK\Enums\V1\Issuing\Cards\Post\CardsTypeEnum $type;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'cardholder' => is_string($value) ? $this->cardholder = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'exp_month' => is_int($value) ? $this->exp_month = $value : parent::assignMember($name, $value),
-            'exp_year' => is_int($value) ? $this->exp_year = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'financial_account' => is_string($value) ? $this->financial_account = $value : parent::assignMember($name, $value),
-            'personalization_design' => is_string($value) ? $this->personalization_design = $value : parent::assignMember($name, $value),
-            'replacement_for' => is_string($value) ? $this->replacement_for = $value : parent::assignMember($name, $value),
-            'replacement_reason' => is_string($value) ? $this->replacement_reason = \StripeSDK\Enums\V1\Issuing\Cards\Post\ReplacementReasonEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\V1\Issuing\Cards\Post\CardsStatusEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Issuing\Cards\Post\CardsTypeEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public \StripeSDK\Enums\Type\IssuingCardEnum $type;
 }

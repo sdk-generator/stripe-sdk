@@ -13,7 +13,7 @@ final class CustomerUpdateDTO extends \SDKGenerator\Runtime\DTO
         'enabled',
     ];
 
-    public \StripeSDK\DTOs\V1\BillingPortal\Configurations\Post\Features\CustomerUpdate\AllowedUpdatesDTO $allowed_updates;
+    public \StripeSDK\Collections\AllowedUpdatesEnumArray|\SDKGenerator\Runtime\Clear $allowed_updates;
     public bool $enabled;
 
     protected function assignMember(string $name, mixed $value): void

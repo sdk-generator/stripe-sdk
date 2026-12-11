@@ -48,7 +48,7 @@ final class ResourceJurisdiction extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates the level of the jurisdiction imposing the tax.
      */
-    public \StripeSDK\Enums\TaxProduct\ResourceJurisdiction\LevelEnum $level;
+    public \StripeSDK\Enums\LevelEnum $level;
     /**
      * [ISO 3166-2 subdivision code](https://en.wikipedia.org/wiki/ISO_3166-2), without country prefix. For example, "NY" for New York, United States.
      */
@@ -64,7 +64,7 @@ final class ResourceJurisdiction extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
             'display_name' => is_string($value) ? $this->display_name = $value : parent::assignMember($name, $value),
-            'level' => is_string($value) ? $this->level = \StripeSDK\Enums\TaxProduct\ResourceJurisdiction\LevelEnum::from($value) : parent::assignMember($name, $value),
+            'level' => is_string($value) ? $this->level = \StripeSDK\Enums\LevelEnum::from($value) : parent::assignMember($name, $value),
             'state' => $value === null || is_string($value) ? $this->state = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

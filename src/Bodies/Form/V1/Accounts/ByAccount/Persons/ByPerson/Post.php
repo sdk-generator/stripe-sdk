@@ -77,7 +77,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The person's date of birth.
      */
-    public \StripeSDK\DTOs\V1\Accounts\ByAccount\Persons\ByPerson\Post\ByPersonDobDTO $dob;
+    public \StripeSDK\DTOs\V1\Accounts\ByAccount\Persons\ByPerson\Post\ByPersonDobDTO|\SDKGenerator\Runtime\Clear $dob;
     /**
      * Documents that may be submitted to satisfy various informational requests.
      */
@@ -89,7 +89,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The person's first name.
      */
@@ -120,7 +120,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * A list of alternate names or aliases that the person is known by.
      */
-    public \StripeSDK\DTOs\V1\Accounts\ByAccount\Persons\ByPerson\Post\NameAliasesDTO $full_name_aliases;
+    public \StripeSDK\Collections\StringMaxLength5000Array|\SDKGenerator\Runtime\Clear $full_name_aliases;
     /**
      * The person's gender (International regulations require either "male" or "female").
      */
@@ -186,7 +186,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\Accounts\ByAccount\Persons\ByPerson\Post\ByPersonMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Accounts\ByAccount\Persons\ByPerson\Post\ByPersonMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * The country where the person is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)), or "XX" if unavailable.
      */
@@ -212,7 +212,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Indicates if the person or any of their representatives, family members, or other closely related persons, declares that they hold or have held an important public job or function, in any jurisdiction.
      */
-    public \StripeSDK\Enums\V1\Accounts\ByAccount\Persons\ByPerson\Post\PoliticalExposureEnum $political_exposure;
+    public \StripeSDK\Enums\PoliticalExposureEnum $political_exposure;
     /**
      * The person's registered address.
      */
@@ -235,28 +235,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * The person's verification status.
      */
     public \StripeSDK\DTOs\V1\Accounts\ByAccount\Persons\ByPerson\Post\ByPersonVerificationDTO $verification;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'email' => is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'first_name' => is_string($value) ? $this->first_name = $value : parent::assignMember($name, $value),
-            'first_name_kana' => is_string($value) ? $this->first_name_kana = $value : parent::assignMember($name, $value),
-            'first_name_kanji' => is_string($value) ? $this->first_name_kanji = $value : parent::assignMember($name, $value),
-            'gender' => is_string($value) ? $this->gender = $value : parent::assignMember($name, $value),
-            'id_number' => is_string($value) ? $this->id_number = $value : parent::assignMember($name, $value),
-            'id_number_secondary' => is_string($value) ? $this->id_number_secondary = $value : parent::assignMember($name, $value),
-            'last_name' => is_string($value) ? $this->last_name = $value : parent::assignMember($name, $value),
-            'last_name_kana' => is_string($value) ? $this->last_name_kana = $value : parent::assignMember($name, $value),
-            'last_name_kanji' => is_string($value) ? $this->last_name_kanji = $value : parent::assignMember($name, $value),
-            'maiden_name' => is_string($value) ? $this->maiden_name = $value : parent::assignMember($name, $value),
-            'nationality' => is_string($value) ? $this->nationality = $value : parent::assignMember($name, $value),
-            'person_token' => is_string($value) ? $this->person_token = $value : parent::assignMember($name, $value),
-            'phone' => is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
-            'political_exposure' => is_string($value) ? $this->political_exposure = \StripeSDK\Enums\V1\Accounts\ByAccount\Persons\ByPerson\Post\PoliticalExposureEnum::from($value) : parent::assignMember($name, $value),
-            'ssn_last_4' => is_string($value) ? $this->ssn_last_4 = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

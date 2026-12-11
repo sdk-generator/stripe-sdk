@@ -18,14 +18,7 @@ final class Item extends \SDKGenerator\Runtime\DTO
         'amount_total',
         'currency',
         'id',
-        'object_',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
+        'object',
     ];
 
     protected const array VALIDATION = [
@@ -71,7 +64,7 @@ final class Item extends \SDKGenerator\Runtime\DTO
     /**
      * The discounts applied to the line item.
      */
-    public \StripeSDK\Collections\Item\DiscountsCollection $discounts;
+    public \StripeSDK\Collections\LineItems\DiscountAmountArray $discounts;
     /**
      * Unique identifier for the object.
      */
@@ -88,7 +81,7 @@ final class Item extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Item\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ItemEnum $object;
     /**
      * The price used to generate the line item.
      */
@@ -100,7 +93,7 @@ final class Item extends \SDKGenerator\Runtime\DTO
     /**
      * The taxes applied to the line item.
      */
-    public \StripeSDK\Collections\InvoicesResource\ShippingCost\TaxesCollection $taxes;
+    public \StripeSDK\Collections\LineItems\TaxAmountArray $taxes;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -112,12 +105,13 @@ final class Item extends \SDKGenerator\Runtime\DTO
             'amount_total' => is_int($value) ? $this->amount_total = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'discounts' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->discounts = new \StripeSDK\Collections\Item\DiscountsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\LineItems\DiscountAmount::class)) : parent::assignMember($name, $value),
+            'discounts' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->discounts = new \StripeSDK\Collections\LineItems\DiscountAmountArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\LineItems\DiscountAmount::class)) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Item\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Item\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ItemEnum::from($value) : parent::assignMember($name, $value),
             'price' => $value === null || $value instanceof \stdClass ? $this->price = $value === null ? null : new \StripeSDK\DTOs\Price($value) : parent::assignMember($name, $value),
             'quantity' => $value === null || is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
-            'taxes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->taxes = new \StripeSDK\Collections\InvoicesResource\ShippingCost\TaxesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\LineItems\TaxAmount::class)) : parent::assignMember($name, $value),
+            'taxes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->taxes = new \StripeSDK\Collections\LineItems\TaxAmountArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\LineItems\TaxAmount::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

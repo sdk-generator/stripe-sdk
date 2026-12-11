@@ -4,38 +4,22 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\BillingPortal\Configurations\ByConfiguration\Post\Features\SubscriptionUpdate\ScheduleAtPeriodEnd;
 
-final class EndConditionsDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * schedule_update_at_period_end_condition_param
+ */
+final class EndConditionsDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\Collections\ConditionsDTOVariant1Collection::class, \StripeSDK\Enums\ConditionsDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'array',
-            ],
-            'items' => [
-                'json' => [
-                    'object',
-                ],
-                'required' => [
-                    'type',
-                ],
-                'enum' => [
-                    'type' => [
-                        'decreasing_item_amount',
-                        'shortening_interval',
-                    ],
-                ],
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
+    public const array REQUIRED_FIELDS = [
+        'type',
     ];
+
+    public \StripeSDK\Enums\Type\EndConditionEnum $type;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\EndConditionEnum::from($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

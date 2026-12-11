@@ -31,6 +31,7 @@ final class BillResourceInvoicingParentsInvoiceSubscriptionParent extends \SDKGe
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Billing\BillResourceInvoicingParentsInvoiceSubscriptionParent\MetadataMap($value) : parent::assignMember($name, $value),
             'subscription_proration_date' => is_int($value) ? $this->subscription_proration_date = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

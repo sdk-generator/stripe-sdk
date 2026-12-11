@@ -75,6 +75,7 @@ final class ProductDataDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'active' => is_bool($value) ? $this->active = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\Prices\Post\ProductData\DataMetadataMap($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'statement_descriptor' => is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
             'tax_code' => is_string($value) ? $this->tax_code = $value : parent::assignMember($name, $value),

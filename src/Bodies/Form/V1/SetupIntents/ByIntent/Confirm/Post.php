@@ -29,7 +29,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The list of payment method types to allow for this SetupIntent. Stripe will only use methods in this list when determining the payment methods to offer. A list of valid payment method types can be found [here](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type).
      */
-    public \StripeSDK\Collections\V1\SetupIntents\ByIntent\Confirm\Post\MethodTypesCollection $allowed_payment_method_types;
+    public \StripeSDK\Collections\AllowedPaymentMethodTypes\PaymentIntentEnumArray $allowed_payment_method_types;
     /**
      * The client secret of the SetupIntent.
      */
@@ -53,8 +53,8 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
-    public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\MandateDataDTO $mandate_data;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
+    public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\MandateDataDTO|\SDKGenerator\Runtime\Clear $mandate_data;
     /**
      * ID of the payment method (a PaymentMethod, Card, or saved Source object) to attach to this SetupIntent.
      */
@@ -83,17 +83,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * Set to `true` when confirming server-side and using Stripe.js, iOS, or Android client-side SDKs to handle the next actions.
      */
     public bool $use_stripe_sdk;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'client_secret' => is_string($value) ? $this->client_secret = $value : parent::assignMember($name, $value),
-            'confirmation_token' => is_string($value) ? $this->confirmation_token = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'payment_method' => is_string($value) ? $this->payment_method = $value : parent::assignMember($name, $value),
-            'return_url' => is_string($value) ? $this->return_url = $value : parent::assignMember($name, $value),
-            'use_stripe_sdk' => is_bool($value) ? $this->use_stripe_sdk = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

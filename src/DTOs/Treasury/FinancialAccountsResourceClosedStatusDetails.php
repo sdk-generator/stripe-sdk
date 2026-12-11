@@ -16,5 +16,5 @@ final class FinancialAccountsResourceClosedStatusDetails extends \SDKGenerator\R
     /**
      * The array that contains reasons for a FinancialAccount closure.
      */
-    public \StripeSDK\Collections\Treasury\FinancialAccountsResourceClosedStatusDetails\ReasonsCollection $reasons;
+    public \StripeSDK\Collections\ReasonsEnumArray $reasons;
 }

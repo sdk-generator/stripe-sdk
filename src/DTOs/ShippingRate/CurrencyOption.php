@@ -21,13 +21,13 @@ final class CurrencyOption extends \SDKGenerator\Runtime\DTO
     /**
      * Specifies whether the rate is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`.
      */
-    public \StripeSDK\Enums\ShippingRate\CurrencyOption\TaxBehaviorEnum $tax_behavior;
+    public \StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum $tax_behavior;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\ShippingRate\CurrencyOption\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
+            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

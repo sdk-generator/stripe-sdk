@@ -4,24 +4,12 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Disputes\ByDispute\Post\Evidence;
 
-final class EnhancedEvidenceDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * enhanced_evidence
+ */
+final class EnhancedEvidenceDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\EnhancedEvidenceDTO2Variant1\DTO2Variant1DTO::class, \StripeSDK\Enums\EnhancedEvidenceDTO2Variant2\DTO2Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\DTOs\V1\Disputes\ByDispute\Post\Evidence\EnhancedEvidence\MastercardComplianceDTO $mastercard_compliance;
+    public \StripeSDK\DTOs\V1\Disputes\ByDispute\Post\Evidence\EnhancedEvidence\Evidence3DTO $visa_compelling_evidence_3;
+    public \StripeSDK\DTOs\V1\Disputes\ByDispute\Post\Evidence\EnhancedEvidence\VisaComplianceDTO $visa_compliance;
 }

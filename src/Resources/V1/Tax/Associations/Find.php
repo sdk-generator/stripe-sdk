@@ -21,9 +21,6 @@ final class Find extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Find extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,13 +44,13 @@ final class Find extends \StripeSDK\Client
      *
      * <p>Finds a tax association object by PaymentIntent id.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Tax\Associations\Find\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Associations\Find\Get $query = null): \StripeSDK\DTOs\Tax\Association|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Tax\Associations\Find\Get $query = null): \StripeSDK\DTOs\Tax\Association|\StripeSDK\DTOs\Error|null
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
         /** @var \StripeSDK\DTOs\Tax\Association|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

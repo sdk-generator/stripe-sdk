@@ -12,9 +12,9 @@ final class ActiveEntitlements extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieve a list of active entitlements for a customer</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Entitlements\ActiveEntitlements\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Entitlements\ActiveEntitlements\Get $query = null): \StripeSDK\Responses\V1\Entitlements\ActiveEntitlements\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Entitlements\ActiveEntitlements\Get $query = null): \StripeSDK\Responses\V1\Entitlements\ActiveEntitlements\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Entitlements\ActiveEntitlements::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Entitlements\ActiveEntitlements::class)->get($query);
     }
 
     /** GET /v1/entitlements/active_entitlements/{id} [operationId: GetEntitlementsActiveEntitlementsId] */
@@ -23,8 +23,8 @@ final class ActiveEntitlements extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieve an active entitlement</p>
      */
-    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\Entitlements\ActiveEntitlements\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Entitlements\ActiveEntitlements\ById\Get $query = null): \StripeSDK\DTOs\Entitlements\ActiveEntitlement|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, ?\StripeSDK\Params\Query\V1\Entitlements\ActiveEntitlements\ById\Get $query = null): \StripeSDK\DTOs\Entitlements\ActiveEntitlement|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Entitlements\ActiveEntitlements::class)->getById($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Entitlements\ActiveEntitlements::class)->getById($id, $query);
     }
 }

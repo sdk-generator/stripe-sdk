@@ -56,7 +56,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
@@ -64,7 +64,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The method used to send this payout, which is `standard` or `instant`. We support `instant` for payouts to debit cards and bank accounts in certain countries. Learn more about [bank support for Instant Payouts](https://stripe.com/docs/payouts/instant-payouts-banks).
      */
-    public \StripeSDK\Enums\V1\Payouts\Post\PayoutsMethodEnum $method {
+    public \StripeSDK\Enums\MethodEnum $method {
         set {
             $this->assigning('method', $value);
             $this->method = $value;
@@ -77,7 +77,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The balance type of your Stripe balance to draw this payout from. Balances for different payment sources are kept separately. You can find the amounts with the Balances API. One of `bank_account`, `card`, or `fpx`.
      */
-    public \StripeSDK\Enums\V1\Payouts\Post\SourceTypeEnum $source_type {
+    public \StripeSDK\Enums\SourceTypeEnum $source_type {
         set {
             $this->assigning('source_type', $value);
             $this->source_type = $value;
@@ -91,21 +91,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
             $this->assigning('statement_descriptor', $value);
             $this->statement_descriptor = $value;
         }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'destination' => is_string($value) ? $this->destination = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'method' => is_string($value) ? $this->method = \StripeSDK\Enums\V1\Payouts\Post\PayoutsMethodEnum::from($value) : parent::assignMember($name, $value),
-            'payout_method' => is_string($value) ? $this->payout_method = $value : parent::assignMember($name, $value),
-            'source_type' => is_string($value) ? $this->source_type = \StripeSDK\Enums\V1\Payouts\Post\SourceTypeEnum::from($value) : parent::assignMember($name, $value),
-            'statement_descriptor' => is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
     }
 }

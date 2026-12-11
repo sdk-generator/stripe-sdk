@@ -25,18 +25,11 @@ final class Quote extends \SDKGenerator\Runtime\DTO
         'invoice_settings',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'status',
         'status_transitions',
         'subscription_data',
         'total_details',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -87,7 +80,7 @@ final class Quote extends \SDKGenerator\Runtime\DTO
     /**
      * Either `charge_automatically`, or `send_invoice`. When charging automatically, Stripe will attempt to pay invoices at the end of the subscription cycle or on finalization using the default payment method attached to the subscription or customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as `active`. Defaults to `charge_automatically`.
      */
-    public \StripeSDK\Enums\Quote\CollectionMethodEnum $collection_method;
+    public \StripeSDK\Enums\CollectionMethod\InvoiceEnum $collection_method;
     public \StripeSDK\DTOs\QuotesResource\Computed $computed;
     /**
      * Time at which the object was created. Measured in seconds since the Unix epoch.
@@ -119,7 +112,7 @@ final class Quote extends \SDKGenerator\Runtime\DTO
     /**
      * The tax rates applied to this quote.
      */
-    public \StripeSDK\Collections\Quote\TaxRatesCollection $default_tax_rates;
+    public \StripeSDK\Collections\Quote\TaxRatesArray $default_tax_rates;
     /**
      * A description that will be displayed on the quote PDF.
      */
@@ -132,7 +125,7 @@ final class Quote extends \SDKGenerator\Runtime\DTO
     /**
      * The discounts applied to this quote.
      */
-    public \StripeSDK\Collections\Quote\DiscountsCollection $discounts;
+    public \StripeSDK\Collections\Quote\DiscountsArray $discounts;
     /**
      * The date on which the quote will be canceled if in `open` or `draft` status. Measured in seconds since the Unix epoch.
      * Format: unix-time
@@ -198,7 +191,7 @@ final class Quote extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Quote\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\QuoteEnum $object;
     /**
      * The account on behalf of which to charge. See the [Connect documentation](https://support.stripe.com/questions/sending-invoices-on-behalf-of-connected-accounts) for details.
      */
@@ -206,7 +199,7 @@ final class Quote extends \SDKGenerator\Runtime\DTO
     /**
      * The status of the quote.
      */
-    public \StripeSDK\Enums\Quote\StatusEnum $status;
+    public \StripeSDK\Enums\Status\QuoteEnum $status;
     public \StripeSDK\DTOs\QuotesResource\StatusTransitions $status_transitions;
     /**
      * The subscription that was created or updated from this quote.
@@ -235,7 +228,7 @@ final class Quote extends \SDKGenerator\Runtime\DTO
             'application_fee_amount' => $value === null || is_int($value) ? $this->application_fee_amount = $value : parent::assignMember($name, $value),
             'application_fee_percent' => $value === null || is_float($value) ? $this->application_fee_percent = $value : parent::assignMember($name, $value),
             'automatic_tax' => $value instanceof \stdClass ? $this->automatic_tax = new \StripeSDK\DTOs\QuotesResource\AutomaticTax($value) : parent::assignMember($name, $value),
-            'collection_method' => is_string($value) ? $this->collection_method = \StripeSDK\Enums\Quote\CollectionMethodEnum::from($value) : parent::assignMember($name, $value),
+            'collection_method' => is_string($value) ? $this->collection_method = \StripeSDK\Enums\CollectionMethod\InvoiceEnum::from($value) : parent::assignMember($name, $value),
             'computed' => $value instanceof \stdClass ? $this->computed = new \StripeSDK\DTOs\QuotesResource\Computed($value) : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => $value === null || is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
@@ -248,9 +241,10 @@ final class Quote extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'invoice_settings' => $value instanceof \stdClass ? $this->invoice_settings = new \StripeSDK\DTOs\Invoice\SettingQuoteSetting($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Quote\MetadataMap($value) : parent::assignMember($name, $value),
             'number' => $value === null || is_string($value) ? $this->number = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Quote\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Quote\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\QuoteEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\QuoteEnum::from($value) : parent::assignMember($name, $value),
             'status_transitions' => $value instanceof \stdClass ? $this->status_transitions = new \StripeSDK\DTOs\QuotesResource\StatusTransitions($value) : parent::assignMember($name, $value),
             'subscription_data' => $value instanceof \stdClass ? $this->subscription_data = new \StripeSDK\DTOs\QuotesResource\SubscriptionDataSubscriptionData($value) : parent::assignMember($name, $value),
             'total_details' => $value instanceof \stdClass ? $this->total_details = new \StripeSDK\DTOs\QuotesResource\TotalDetails($value) : parent::assignMember($name, $value),

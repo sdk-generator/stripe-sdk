@@ -18,12 +18,12 @@ final class PagesCheckoutSessionPaymentMethodReuseAgreement extends \SDKGenerato
      *
      * When set to `hidden`, the payment method reuse agreement text will always be hidden in the UI.
      */
-    public \StripeSDK\Enums\Payment\PagesCheckoutSessionPaymentMethodReuseAgreement\PositionEnum $position;
+    public \StripeSDK\Enums\PositionEnum $position;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'position' => is_string($value) ? $this->position = \StripeSDK\Enums\Payment\PagesCheckoutSessionPaymentMethodReuseAgreement\PositionEnum::from($value) : parent::assignMember($name, $value),
+            'position' => is_string($value) ? $this->position = \StripeSDK\Enums\PositionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

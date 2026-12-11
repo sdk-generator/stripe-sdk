@@ -17,7 +17,7 @@ final class ByInvoiceRenderingDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Enums\V1\Invoices\ByInvoice\Post\Rendering\TaxDisplayEnum $amount_tax_display;
+    public \StripeSDK\Enums\AmountTaxDisplayEnum $amount_tax_display;
     public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\Rendering\RenderingPdfDTO $pdf;
     public string $template {
         set {
@@ -25,13 +25,14 @@ final class ByInvoiceRenderingDTO extends \SDKGenerator\Runtime\DTO
             $this->template = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\Rendering\TemplateVersionDTO $template_version;
+    public int|\SDKGenerator\Runtime\Clear $template_version;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'amount_tax_display' => is_string($value) ? $this->amount_tax_display = \StripeSDK\Enums\V1\Invoices\ByInvoice\Post\Rendering\TaxDisplayEnum::from($value) : parent::assignMember($name, $value),
+            'amount_tax_display' => is_string($value) ? $this->amount_tax_display = \StripeSDK\Enums\AmountTaxDisplayEnum::from($value) : parent::assignMember($name, $value),
             'template' => is_string($value) ? $this->template = $value : parent::assignMember($name, $value),
+            'template_version' => $value === '' ? $this->template_version = \SDKGenerator\Runtime\Clear::Value : (is_int($value) ? $this->template_version = $value : parent::assignMember($name, $value)),
             default => parent::assignMember($name, $value),
         };
     }

@@ -40,7 +40,7 @@ final class NetworkTokenWalletProvider extends \SDKGenerator\Runtime\DTO
     /**
      * The method used for tokenizing a card.
      */
-    public \StripeSDK\Enums\Issuing\NetworkTokenWalletProvider\NumberSourceEnum $card_number_source;
+    public \StripeSDK\Enums\CardNumberSourceEnum $card_number_source;
     public \StripeSDK\DTOs\Issuing\NetworkTokenAddress $cardholder_address;
     /**
      * The name of the cardholder tokenizing the card.
@@ -67,11 +67,11 @@ final class NetworkTokenWalletProvider extends \SDKGenerator\Runtime\DTO
     /**
      * The reasons for suggested tokenization given by the card network.
      */
-    public \StripeSDK\Collections\Issuing\NetworkTokenWalletProvider\ReasonCodesCollection $reason_codes;
+    public \StripeSDK\Collections\ReasonCodesEnumArray $reason_codes;
     /**
      * The recommendation on responding to the tokenization request.
      */
-    public \StripeSDK\Enums\Issuing\NetworkTokenWalletProvider\SuggestedDecisionEnum $suggested_decision;
+    public \StripeSDK\Enums\SuggestedDecisionEnum $suggested_decision;
     /**
      * The version of the standard for mapping reason codes followed by the wallet provider.
      */
@@ -87,12 +87,12 @@ final class NetworkTokenWalletProvider extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'account_id' => is_string($value) ? $this->account_id = $value : parent::assignMember($name, $value),
             'account_trust_score' => is_int($value) ? $this->account_trust_score = $value : parent::assignMember($name, $value),
-            'card_number_source' => is_string($value) ? $this->card_number_source = \StripeSDK\Enums\Issuing\NetworkTokenWalletProvider\NumberSourceEnum::from($value) : parent::assignMember($name, $value),
+            'card_number_source' => is_string($value) ? $this->card_number_source = \StripeSDK\Enums\CardNumberSourceEnum::from($value) : parent::assignMember($name, $value),
             'cardholder_address' => $value instanceof \stdClass ? $this->cardholder_address = new \StripeSDK\DTOs\Issuing\NetworkTokenAddress($value) : parent::assignMember($name, $value),
             'cardholder_name' => is_string($value) ? $this->cardholder_name = $value : parent::assignMember($name, $value),
             'device_trust_score' => is_int($value) ? $this->device_trust_score = $value : parent::assignMember($name, $value),
             'hashed_account_email_address' => is_string($value) ? $this->hashed_account_email_address = $value : parent::assignMember($name, $value),
-            'suggested_decision' => is_string($value) ? $this->suggested_decision = \StripeSDK\Enums\Issuing\NetworkTokenWalletProvider\SuggestedDecisionEnum::from($value) : parent::assignMember($name, $value),
+            'suggested_decision' => is_string($value) ? $this->suggested_decision = \StripeSDK\Enums\SuggestedDecisionEnum::from($value) : parent::assignMember($name, $value),
             'suggested_decision_version' => is_string($value) ? $this->suggested_decision_version = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -9,12 +9,12 @@ namespace StripeSDK\DTOs\V1\Subscriptions\Post\BillingMode;
  */
 final class ModeFlexibleDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Subscriptions\Post\BillingMode\Flexible\ProrationDiscountsEnum $proration_discounts;
+    public \StripeSDK\Enums\ProrationDiscountsEnum $proration_discounts;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'proration_discounts' => is_string($value) ? $this->proration_discounts = \StripeSDK\Enums\V1\Subscriptions\Post\BillingMode\Flexible\ProrationDiscountsEnum::from($value) : parent::assignMember($name, $value),
+            'proration_discounts' => is_string($value) ? $this->proration_discounts = \StripeSDK\Enums\ProrationDiscountsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

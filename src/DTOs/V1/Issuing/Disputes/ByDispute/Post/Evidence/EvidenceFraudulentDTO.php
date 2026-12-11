@@ -4,24 +4,31 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Issuing\Disputes\ByDispute\Post\Evidence;
 
-final class EvidenceFraudulentDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * fraudulent
+ */
+final class EvidenceFraudulentDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\EvidenceFraudulentDTO2Variant1\DTO2Variant1DTO::class, \StripeSDK\Enums\EvidenceFraudulentDTO2Variant2\DTO2Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
+    protected const array VALIDATION = [
+        'explanation' => [
+            'maxLength' => 2500,
         ],
     ];
+
+    public string|\SDKGenerator\Runtime\Clear $additional_documentation;
+    public string|\SDKGenerator\Runtime\Clear $explanation {
+        set {
+            $this->assigning('explanation', $value);
+            $this->explanation = $value;
+        }
+    }
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'additional_documentation' => $value === '' ? $this->additional_documentation = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->additional_documentation = $value : parent::assignMember($name, $value)),
+            'explanation' => $value === '' ? $this->explanation = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->explanation = $value : parent::assignMember($name, $value)),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

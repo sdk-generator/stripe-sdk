@@ -10,9 +10,9 @@ final class Sources extends \StripeSDK\StripeAPISDK
     /**
      * <p>List sources for a specified customer.</p>
      */
-    public static function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Sources\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Sources\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $customer, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Sources\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\Sources\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->get($customer, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->get($customer, $query);
     }
 
     /** POST /v1/customers/{customer}/sources [operationId: PostCustomersCustomerSources] */
@@ -45,9 +45,9 @@ final class Sources extends \StripeSDK\StripeAPISDK
     /**
      * <p>Retrieve a specified source for a given customer.</p>
      */
-    public static function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Sources\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Sources\ById\Get $query = null): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
+    public static function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\Sources\ById $identifier, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Sources\ById\Get $query = null): \StripeSDK\DTOs\Payment\AnyOfSource|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->getById($identifier, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\Sources::class)->getById($identifier, $query);
     }
 
     /** POST /v1/customers/{customer}/sources/{id} [operationId: PostCustomersCustomerSourcesId] */

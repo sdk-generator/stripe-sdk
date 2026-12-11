@@ -43,7 +43,7 @@ final class MethodOptionsDTO extends \SDKGenerator\Runtime\DTO
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\NaverPayDTO $naver_pay;
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\OptionsOxxoDTO $oxxo;
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\OptionsP24DTO $p24;
-    public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\ByBankDTO $pay_by_bank;
+    public \stdClass $pay_by_bank;
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\OptionsPaycoDTO $payco;
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\OptionsPaynowDTO $paynow;
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\OptionsPaypalDTO $paypal;

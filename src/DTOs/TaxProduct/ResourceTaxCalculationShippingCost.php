@@ -45,11 +45,11 @@ final class ResourceTaxCalculationShippingCost extends \SDKGenerator\Runtime\DTO
     /**
      * Specifies whether the `amount` includes taxes. If `tax_behavior=inclusive`, then the amount includes taxes.
      */
-    public \StripeSDK\Enums\TaxProduct\ResourceTaxCalculationShippingCost\TaxBehaviorEnum $tax_behavior;
+    public \StripeSDK\Enums\TaxBehavior\TaxesTaxEnum $tax_behavior;
     /**
      * Detailed account of taxes relevant to shipping cost.
      */
-    public \StripeSDK\Collections\Tax\CalculationLineItem\TaxBreakdownCollection $tax_breakdown;
+    public \StripeSDK\Collections\TaxProduct\ResourceLineItemTaxBreakdownArray $tax_breakdown;
     /**
      * The [tax code](https://docs.stripe.com/tax/tax-categories) ID used for shipping.
      */
@@ -66,8 +66,8 @@ final class ResourceTaxCalculationShippingCost extends \SDKGenerator\Runtime\DTO
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'amount_tax' => is_int($value) ? $this->amount_tax = $value : parent::assignMember($name, $value),
             'shipping_rate' => is_string($value) ? $this->shipping_rate = $value : parent::assignMember($name, $value),
-            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\TaxProduct\ResourceTaxCalculationShippingCost\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
-            'tax_breakdown' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tax_breakdown = new \StripeSDK\Collections\Tax\CalculationLineItem\TaxBreakdownCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxProduct\ResourceLineItemTaxBreakdown::class)) : parent::assignMember($name, $value),
+            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\TaxBehavior\TaxesTaxEnum::from($value) : parent::assignMember($name, $value),
+            'tax_breakdown' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tax_breakdown = new \StripeSDK\Collections\TaxProduct\ResourceLineItemTaxBreakdownArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxProduct\ResourceLineItemTaxBreakdown::class)) : parent::assignMember($name, $value),
             'tax_code' => is_string($value) ? $this->tax_code = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

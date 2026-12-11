@@ -18,19 +18,12 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
         'description',
         'id',
         'livemode',
-        'object_',
+        'object',
         'status',
         'status_transitions',
         'transacted_at',
         'transaction_refresh',
         'updated',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -98,11 +91,11 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\FinancialConnections\Transaction\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ConnectionsTransactionEnum $object;
     /**
      * The status of the transaction.
      */
-    public \StripeSDK\Enums\FinancialConnections\Transaction\StatusEnum $status;
+    public \StripeSDK\Enums\Status\ConnectionsTransactionEnum $status;
     public \StripeSDK\DTOs\BankConnectionsResource\TransactionResourceStatusTransitions $status_transitions;
     /**
      * Time at which the transaction was transacted. Measured in seconds since the Unix epoch.
@@ -133,8 +126,8 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\FinancialConnections\Transaction\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\FinancialConnections\Transaction\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ConnectionsTransactionEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\ConnectionsTransactionEnum::from($value) : parent::assignMember($name, $value),
             'status_transitions' => $value instanceof \stdClass ? $this->status_transitions = new \StripeSDK\DTOs\BankConnectionsResource\TransactionResourceStatusTransitions($value) : parent::assignMember($name, $value),
             'transacted_at' => is_int($value) ? $this->transacted_at = $value : parent::assignMember($name, $value),
             'transaction_refresh' => is_string($value) ? $this->transaction_refresh = $value : parent::assignMember($name, $value),

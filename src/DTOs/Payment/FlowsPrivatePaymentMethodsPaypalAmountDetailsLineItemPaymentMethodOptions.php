@@ -21,7 +21,7 @@ final class FlowsPrivatePaymentMethodsPaypalAmountDetailsLineItemPaymentMethodOp
     /**
      * Type of the line item.
      */
-    public \StripeSDK\Enums\Payment\FlowsPrivatePaymentMethodsPaypalAmountDetailsLineItemPaymentMethodOptions\CategoryEnum $category;
+    public \StripeSDK\Enums\Category\MethodOptionsEnum $category;
     /**
      * Description of the line item.
      */
@@ -44,7 +44,7 @@ final class FlowsPrivatePaymentMethodsPaypalAmountDetailsLineItemPaymentMethodOp
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'category' => is_string($value) ? $this->category = \StripeSDK\Enums\Payment\FlowsPrivatePaymentMethodsPaypalAmountDetailsLineItemPaymentMethodOptions\CategoryEnum::from($value) : parent::assignMember($name, $value),
+            'category' => is_string($value) ? $this->category = \StripeSDK\Enums\Category\MethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'sold_by' => is_string($value) ? $this->sold_by = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

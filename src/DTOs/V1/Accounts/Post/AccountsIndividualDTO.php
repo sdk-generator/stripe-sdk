@@ -47,7 +47,7 @@ final class AccountsIndividualDTO extends \SDKGenerator\Runtime\DTO
     public \StripeSDK\DTOs\V1\Accounts\Post\Individual\IndividualAddressDTO $address;
     public \StripeSDK\DTOs\V1\Accounts\Post\Individual\AddressKanaDTO $address_kana;
     public \StripeSDK\DTOs\V1\Accounts\Post\Individual\AddressKanjiDTO $address_kanji;
-    public \StripeSDK\DTOs\V1\Accounts\Post\Individual\IndividualDobDTO $dob;
+    public \StripeSDK\DTOs\V1\Accounts\Post\Individual\IndividualDobDTO|\SDKGenerator\Runtime\Clear $dob;
     public string $email;
     public string $first_name {
         set {
@@ -67,7 +67,7 @@ final class AccountsIndividualDTO extends \SDKGenerator\Runtime\DTO
             $this->first_name_kanji = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\Accounts\Post\Individual\NameAliasesDTO $full_name_aliases;
+    public \StripeSDK\Collections\StringMaxLength300Array|\SDKGenerator\Runtime\Clear $full_name_aliases;
     public string $gender;
     public string $id_number {
         set {
@@ -105,9 +105,9 @@ final class AccountsIndividualDTO extends \SDKGenerator\Runtime\DTO
             $this->maiden_name = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\Accounts\Post\Individual\IndividualMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Accounts\Post\Individual\IndividualMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     public string $phone;
-    public \StripeSDK\Enums\V1\Accounts\Post\Individual\PoliticalExposureEnum $political_exposure;
+    public \StripeSDK\Enums\PoliticalExposureEnum $political_exposure;
     public \StripeSDK\DTOs\V1\Accounts\Post\Individual\RegisteredAddressDTO $registered_address;
     public \StripeSDK\DTOs\V1\Accounts\Post\Individual\IndividualRelationshipDTO $relationship;
     public string $ssn_last_4 {
@@ -125,6 +125,7 @@ final class AccountsIndividualDTO extends \SDKGenerator\Runtime\DTO
             'first_name' => is_string($value) ? $this->first_name = $value : parent::assignMember($name, $value),
             'first_name_kana' => is_string($value) ? $this->first_name_kana = $value : parent::assignMember($name, $value),
             'first_name_kanji' => is_string($value) ? $this->first_name_kanji = $value : parent::assignMember($name, $value),
+            'full_name_aliases' => $value === '' ? $this->full_name_aliases = \SDKGenerator\Runtime\Clear::Value : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength300Array::class, 'string')) !== null ? $this->full_name_aliases = $list : parent::assignMember($name, $value)),
             'gender' => is_string($value) ? $this->gender = $value : parent::assignMember($name, $value),
             'id_number' => is_string($value) ? $this->id_number = $value : parent::assignMember($name, $value),
             'id_number_secondary' => is_string($value) ? $this->id_number_secondary = $value : parent::assignMember($name, $value),
@@ -132,8 +133,9 @@ final class AccountsIndividualDTO extends \SDKGenerator\Runtime\DTO
             'last_name_kana' => is_string($value) ? $this->last_name_kana = $value : parent::assignMember($name, $value),
             'last_name_kanji' => is_string($value) ? $this->last_name_kanji = $value : parent::assignMember($name, $value),
             'maiden_name' => is_string($value) ? $this->maiden_name = $value : parent::assignMember($name, $value),
+            'metadata' => $value === '' ? $this->metadata = \SDKGenerator\Runtime\Clear::Value : ($value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\Accounts\Post\Individual\IndividualMetadataMap($value) : parent::assignMember($name, $value)),
             'phone' => is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
-            'political_exposure' => is_string($value) ? $this->political_exposure = \StripeSDK\Enums\V1\Accounts\Post\Individual\PoliticalExposureEnum::from($value) : parent::assignMember($name, $value),
+            'political_exposure' => is_string($value) ? $this->political_exposure = \StripeSDK\Enums\PoliticalExposureEnum::from($value) : parent::assignMember($name, $value),
             'ssn_last_4' => is_string($value) ? $this->ssn_last_4 = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

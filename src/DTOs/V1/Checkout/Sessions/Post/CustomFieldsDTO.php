@@ -32,14 +32,14 @@ final class CustomFieldsDTO extends \SDKGenerator\Runtime\DTO
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\CustomFieldsItem\FieldsItemNumericDTO $numeric;
     public bool $optional;
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\CustomFieldsItem\FieldsItemTextDTO $text;
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\CustomFieldsItem\FieldsItemTypeEnum $type;
+    public \StripeSDK\Enums\Type\CustomFieldsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'key' => is_string($value) ? $this->key = $value : parent::assignMember($name, $value),
             'optional' => is_bool($value) ? $this->optional = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Checkout\Sessions\Post\CustomFieldsItem\FieldsItemTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\CustomFieldsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -17,17 +17,17 @@ final class VerificationFieldDetails extends \SDKGenerator\Runtime\DTO
     /**
      * Additional fields which are only required for some users.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $additional;
+    public \StripeSDK\Collections\StringMaxLength5000Array $additional;
     /**
      * Fields which every account must eventually provide.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $minimum;
+    public \StripeSDK\Collections\StringMaxLength5000Array $minimum;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'additional' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->additional = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'minimum' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->minimum = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'additional' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->additional = $list : parent::assignMember($name, $value),
+            'minimum' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->minimum = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

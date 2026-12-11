@@ -12,9 +12,9 @@ final class Lines extends \StripeSDK\StripeAPISDK
      *
      * <p>When retrieving an invoice, you’ll get a <strong>lines</strong> property containing the total count of line items and the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.</p>
      */
-    public static function get(string $invoice, \StripeSDK\Bodies\Form\V1\Invoices\ByInvoice\Lines\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Invoices\ByInvoice\Lines\Get $query = null): \StripeSDK\Responses\V1\Invoices\ByInvoice\Lines\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $invoice, ?\StripeSDK\Params\Query\V1\Invoices\ByInvoice\Lines\Get $query = null): \StripeSDK\Responses\V1\Invoices\ByInvoice\Lines\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Invoices\ByInvoice\Lines::class)->get($invoice, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Invoices\ByInvoice\Lines::class)->get($invoice, $query);
     }
 
     /** POST /v1/invoices/{invoice}/lines/{line_item_id} [operationId: PostInvoicesInvoiceLinesLineItemId] */

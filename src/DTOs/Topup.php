@@ -22,15 +22,8 @@ final class Topup extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'status',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -122,7 +115,7 @@ final class Topup extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates whether the top-up was initiated by Stripe or by the user.
      */
-    public ?\StripeSDK\Enums\Topup\InitiatedByEnum $initiated_by;
+    public ?\StripeSDK\Enums\InitiatedByEnum $initiated_by;
     /**
      * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
      */
@@ -134,7 +127,7 @@ final class Topup extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Topup\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\TopupEnum $object;
     /**
      * The ID of a PaymentMethod representing the payment method used for the top-up. A PaymentMethod of type `us_bank_account` can be used.
      */
@@ -159,7 +152,7 @@ final class Topup extends \SDKGenerator\Runtime\DTO
     /**
      * The status of the top-up is either `canceled`, `failed`, `pending`, `reversed`, or `succeeded`.
      */
-    public \StripeSDK\Enums\Topup\StatusEnum $status;
+    public \StripeSDK\Enums\Status\TopupEnum $status;
     /**
      * A string that identifies this top-up as part of a group.
      */
@@ -181,13 +174,14 @@ final class Topup extends \SDKGenerator\Runtime\DTO
             'failure_code' => $value === null || is_string($value) ? $this->failure_code = $value : parent::assignMember($name, $value),
             'failure_message' => $value === null || is_string($value) ? $this->failure_message = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'initiated_by' => $value === null || is_string($value) ? $this->initiated_by = $value === null ? null : \StripeSDK\Enums\Topup\InitiatedByEnum::from($value) : parent::assignMember($name, $value),
+            'initiated_by' => $value === null || is_string($value) ? $this->initiated_by = $value === null ? null : \StripeSDK\Enums\InitiatedByEnum::from($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Topup\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Topup\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\TopupEnum::from($value) : parent::assignMember($name, $value),
             'payment_method_options' => $value === null || $value instanceof \stdClass ? $this->payment_method_options = $value === null ? null : new \StripeSDK\DTOs\TopupResourcePaymentMethodOptions($value) : parent::assignMember($name, $value),
             'source' => $value === null || $value instanceof \stdClass ? $this->source = $value === null ? null : new \StripeSDK\DTOs\Source($value) : parent::assignMember($name, $value),
             'statement_descriptor' => $value === null || is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Topup\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\TopupEnum::from($value) : parent::assignMember($name, $value),
             'transfer_group' => $value === null || is_string($value) ? $this->transfer_group = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

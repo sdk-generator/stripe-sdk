@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Tax\Registrations\Post;
 
 final class ActiveFromDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\Enums\FromDTOVariant1Enum::class, 'int'];
+    protected const array TYPES = [\StripeSDK\Enums\TrialEndDTOVariant1Enum::class, 'int'];
     protected const array SELECTOR = [
         [
             'json' => [

@@ -11,6 +11,6 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Issuing\PersonalizationDesigns\ByPersona
  */
 final class RejectionReasonsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Collections\V1\TestHelpers\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Reject\Post\RejectionReasons\CardLogoCollection $card_logo;
-    public \StripeSDK\Collections\V1\TestHelpers\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Reject\Post\RejectionReasons\CarrierTextCollection $carrier_text;
+    public \StripeSDK\Collections\CardLogo\RejectionReasonsEnumArray $card_logo;
+    public \StripeSDK\Collections\CarrierTextEnumArray $carrier_text;
 }

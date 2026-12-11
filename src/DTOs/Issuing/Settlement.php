@@ -24,18 +24,11 @@ final class Settlement extends \SDKGenerator\Runtime\DTO
         'network',
         'network_fees_amount',
         'network_settlement_identifier',
-        'object_',
+        'object',
         'settlement_service',
         'status',
         'transaction_amount',
         'transaction_count',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -105,7 +98,7 @@ final class Settlement extends \SDKGenerator\Runtime\DTO
     /**
      * The card network for this settlement report. One of ["visa", "maestro", "mastercard"]
      */
-    public \StripeSDK\Enums\Issuing\Settlement\NetworkEnum $network;
+    public \StripeSDK\Enums\Network\IssuingSettlementEnum $network;
     /**
      * The total amount of fees owed to the network.
      */
@@ -122,7 +115,7 @@ final class Settlement extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Issuing\Settlement\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\IssuingSettlementEnum $object;
     /**
      * One of `international` or `uk_national_net`.
      */
@@ -135,7 +128,7 @@ final class Settlement extends \SDKGenerator\Runtime\DTO
     /**
      * The current processing status of this settlement.
      */
-    public \StripeSDK\Enums\Issuing\Settlement\StatusEnum $status;
+    public \StripeSDK\Enums\Status\EventAdjustmentEnum $status;
     /**
      * The total transaction amount reflected in this settlement.
      */
@@ -155,13 +148,14 @@ final class Settlement extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'interchange_fees_amount' => is_int($value) ? $this->interchange_fees_amount = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Issuing\Settlement\MetadataMap($value) : parent::assignMember($name, $value),
             'net_total_amount' => is_int($value) ? $this->net_total_amount = $value : parent::assignMember($name, $value),
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Issuing\Settlement\NetworkEnum::from($value) : parent::assignMember($name, $value),
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\IssuingSettlementEnum::from($value) : parent::assignMember($name, $value),
             'network_fees_amount' => is_int($value) ? $this->network_fees_amount = $value : parent::assignMember($name, $value),
             'network_settlement_identifier' => is_string($value) ? $this->network_settlement_identifier = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Issuing\Settlement\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\IssuingSettlementEnum::from($value) : parent::assignMember($name, $value),
             'settlement_service' => is_string($value) ? $this->settlement_service = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Issuing\Settlement\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\EventAdjustmentEnum::from($value) : parent::assignMember($name, $value),
             'transaction_amount' => is_int($value) ? $this->transaction_amount = $value : parent::assignMember($name, $value),
             'transaction_count' => is_int($value) ? $this->transaction_count = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

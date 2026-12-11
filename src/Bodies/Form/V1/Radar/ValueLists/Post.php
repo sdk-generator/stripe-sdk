@@ -40,11 +40,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Type of the items in the value list. One of `card_fingerprint`, `card_bin`, `crypto_fingerprint`, `email`, `ip_address`, `country`, `string`, `case_sensitive_string`, `customer_id`, `account`, `sepa_debit_fingerprint`, or `us_bank_account_fingerprint`. Use `string` if the item type is unknown or mixed.
      */
-    public \StripeSDK\Enums\V1\Radar\ValueLists\Post\ValueListsTypeEnum $item_type {
+    public \StripeSDK\Enums\ItemTypeEnum $item_type {
         set {
             $this->assigning('item_type', $value);
             $this->item_type = $value;
@@ -62,16 +62,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
             $this->assigning('name', $value);
             $this->name = $value;
         }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'alias' => is_string($value) ? $this->alias = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'item_type' => is_string($value) ? $this->item_type = \StripeSDK\Enums\V1\Radar\ValueLists\Post\ValueListsTypeEnum::from($value) : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
     }
 }

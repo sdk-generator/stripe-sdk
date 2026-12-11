@@ -31,13 +31,13 @@ final class LinksResourceCustomFieldsLabel extends \SDKGenerator\Runtime\DTO
     /**
      * The type of the label.
      */
-    public \StripeSDK\Enums\Payment\LinksResourceCustomFieldsLabel\TypeEnum $type;
+    public \StripeSDK\Enums\Type\FieldsLabelEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'custom' => $value === null || is_string($value) ? $this->custom = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Payment\LinksResourceCustomFieldsLabel\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\FieldsLabelEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

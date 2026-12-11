@@ -20,12 +20,12 @@ final class FlowPreferenceDTO extends \SDKGenerator\Runtime\DTO
     public \StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\FlowPreference\PreferenceChallengeDTO $challenge;
     public \StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\FlowPreference\DataShareDTO $data_share;
     public \StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\FlowPreference\PreferenceFrictionlessDTO $frictionless;
-    public \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\FlowPreference\PreferenceTypeEnum $type;
+    public \StripeSDK\Enums\Type\FlowPreferenceEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\FlowPreference\PreferenceTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\FlowPreferenceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

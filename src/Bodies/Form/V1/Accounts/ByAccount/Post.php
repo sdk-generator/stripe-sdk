@@ -44,7 +44,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The business type. Once you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.
      */
-    public \StripeSDK\Enums\V1\Accounts\ByAccount\Post\BusinessTypeEnum $business_type;
+    public \StripeSDK\Enums\BusinessTypeEnum $business_type;
     /**
      * Each key of the dictionary represents a capability, and each capability
      * maps to its settings (for example, whether it has been requested or not). Each
@@ -76,7 +76,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * A card or bank account to attach to the account for receiving [payouts](/connect/bank-debit-card-payouts) (you won’t be able to use it for top-ups). You can provide either a token, like the ones returned by [Stripe.js](/js), or a dictionary, as documented in the `external_account` parameter for [bank account](/api#account_create_bank_account) creation. <br><br>By default, providing an external account sets it as the new default external account for its currency, and deletes the old default if one exists. To add additional external accounts without replacing the existing default for the currency, use the [bank account](/api#account_create_bank_account) or [card creation](/api#account_create_card) APIs. After you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions), this property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts.
      */
@@ -97,7 +97,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\ByAccountMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\ByAccountMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * Options for customizing how the account functions within Stripe.
      */
@@ -106,17 +106,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * Details on the account's acceptance of the [Stripe Services Agreement](/connect/updating-accounts#tos-acceptance). This property can only be updated for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts. This property defaults to a `full` service agreement when empty.
      */
     public \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\TosAcceptanceDTO $tos_acceptance;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'account_token' => is_string($value) ? $this->account_token = $value : parent::assignMember($name, $value),
-            'business_type' => is_string($value) ? $this->business_type = \StripeSDK\Enums\V1\Accounts\ByAccount\Post\BusinessTypeEnum::from($value) : parent::assignMember($name, $value),
-            'default_currency' => is_string($value) ? $this->default_currency = $value : parent::assignMember($name, $value),
-            'email' => is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'external_account' => is_string($value) ? $this->external_account = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

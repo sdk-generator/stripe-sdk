@@ -12,9 +12,9 @@ final class CashBalance extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a customer’s cash balance.</p>
      */
-    public static function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\CashBalance\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\CashBalance\Get $query = null): \StripeSDK\DTOs\CashBalance|\StripeSDK\DTOs\Error|null
+    public static function get(string $customer, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\CashBalance\Get $query = null): \StripeSDK\DTOs\CashBalance|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\CashBalance::class)->get($customer, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\CashBalance::class)->get($customer, $query);
     }
 
     /** POST /v1/customers/{customer}/cash_balance [operationId: PostCustomersCustomerCashBalance] */

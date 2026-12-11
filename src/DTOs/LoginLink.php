@@ -14,15 +14,8 @@ final class LoginLink extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'created',
-        'object_',
+        'object',
         'url',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -39,7 +32,7 @@ final class LoginLink extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\LoginLink\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\LoginLinkEnum $object;
     /**
      * The URL for the login link.
      */
@@ -54,7 +47,7 @@ final class LoginLink extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\LoginLink\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\LoginLinkEnum::from($value) : parent::assignMember($name, $value),
             'url' => is_string($value) ? $this->url = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

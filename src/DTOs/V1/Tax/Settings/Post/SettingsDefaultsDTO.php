@@ -11,13 +11,13 @@ namespace StripeSDK\DTOs\V1\Tax\Settings\Post;
  */
 final class SettingsDefaultsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Tax\Settings\Post\Defaults\TaxBehaviorEnum $tax_behavior;
+    public \StripeSDK\Enums\TaxBehavior\SettingsDefaultsEnum $tax_behavior;
     public string $tax_code;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\V1\Tax\Settings\Post\Defaults\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
+            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\TaxBehavior\SettingsDefaultsEnum::from($value) : parent::assignMember($name, $value),
             'tax_code' => is_string($value) ? $this->tax_code = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

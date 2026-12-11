@@ -26,17 +26,10 @@ final class Payment extends \SDKGenerator\Runtime\DTO
         'invoice',
         'is_default',
         'livemode',
-        'object_',
+        'object',
         'payment',
         'status',
         'status_transitions',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -97,7 +90,7 @@ final class Payment extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Invoice\Payment\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\InvoicePaymentEnum $object;
     public \StripeSDK\DTOs\InvoicesPaymentsInvoicePaymentAssociatedPayment $payment;
     /**
      * The status of the payment, one of `open`, `paid`, or `canceled`.
@@ -120,7 +113,7 @@ final class Payment extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'is_default' => is_bool($value) ? $this->is_default = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Invoice\Payment\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\InvoicePaymentEnum::from($value) : parent::assignMember($name, $value),
             'payment' => $value instanceof \stdClass ? $this->payment = new \StripeSDK\DTOs\InvoicesPaymentsInvoicePaymentAssociatedPayment($value) : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = $value : parent::assignMember($name, $value),
             'status_transitions' => $value instanceof \stdClass ? $this->status_transitions = new \StripeSDK\DTOs\InvoicesPaymentsInvoicePaymentStatusTransitions($value) : parent::assignMember($name, $value),

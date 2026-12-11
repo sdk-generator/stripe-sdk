@@ -4,30 +4,18 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions;
 
-final class OptionsTwintDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * payment_method_options_param
+ */
+final class OptionsTwintDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\OptionsTwintDTO3Variant1\DTO3Variant1DTO::class, \StripeSDK\Enums\OptionsTwintDTO3Variant2\DTO3Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'enum' => [
-                'setup_future_usage' => [
-                    'none',
-                    'off_session',
-                ],
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\Enums\SetupFutureUsage\PayPaymentMethodOptionsEnum $setup_future_usage;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\PayPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

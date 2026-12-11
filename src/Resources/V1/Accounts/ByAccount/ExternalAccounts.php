@@ -21,9 +21,6 @@ final class ExternalAccounts extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class ExternalAccounts extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -53,10 +49,10 @@ final class ExternalAccounts extends \StripeSDK\Client
      *
      * <p>List external accounts for an account.</p>
      */
-    public function get(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\ExternalAccounts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\ExternalAccounts\Get $query = null): \StripeSDK\Responses\V1\Accounts\ByAccount\ExternalAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $account, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\ExternalAccounts\Get $query = null): \StripeSDK\Responses\V1\Accounts\ByAccount\ExternalAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Accounts\ByAccount\ExternalAccounts\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['account' => $account], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['account' => $account], query: $query);
         return $result;
     }
 
@@ -74,9 +70,6 @@ final class ExternalAccounts extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -129,9 +122,6 @@ final class ExternalAccounts extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -153,7 +143,6 @@ final class ExternalAccounts extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -161,10 +150,10 @@ final class ExternalAccounts extends \StripeSDK\Client
      *
      * <p>Delete a specified external account for a given account.</p>
      */
-    public function deleteById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\ExternalAccounts\ById\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public function deleteById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier): \StripeSDK\DTOs\Deleted\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier);
         return $result;
     }
 
@@ -182,9 +171,6 @@ final class ExternalAccounts extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -207,7 +193,6 @@ final class ExternalAccounts extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -215,10 +200,10 @@ final class ExternalAccounts extends \StripeSDK\Client
      *
      * <p>Retrieve a specified external account for a given account.</p>
      */
-    public function getById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\ExternalAccounts\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\ExternalAccounts\ById\Get $query = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
+    public function getById(\StripeSDK\PathParams\V1\Accounts\ByAccount\ExternalAccounts\ById $identifier, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\ExternalAccounts\ById\Get $query = null): \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\AnyOfExternalAccount|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 
@@ -236,9 +221,6 @@ final class ExternalAccounts extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

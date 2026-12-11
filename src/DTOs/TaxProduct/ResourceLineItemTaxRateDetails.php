@@ -45,14 +45,14 @@ final class ResourceLineItemTaxRateDetails extends \SDKGenerator\Runtime\DTO
     /**
      * The tax type, such as `vat` or `sales_tax`.
      */
-    public \StripeSDK\Enums\TaxProduct\ResourceLineItemTaxRateDetails\TaxTypeEnum $tax_type;
+    public \StripeSDK\Enums\TaxType\RateDetailsEnum $tax_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'display_name' => is_string($value) ? $this->display_name = $value : parent::assignMember($name, $value),
             'percentage_decimal' => is_string($value) ? $this->percentage_decimal = $value : parent::assignMember($name, $value),
-            'tax_type' => is_string($value) ? $this->tax_type = \StripeSDK\Enums\TaxProduct\ResourceLineItemTaxRateDetails\TaxTypeEnum::from($value) : parent::assignMember($name, $value),
+            'tax_type' => is_string($value) ? $this->tax_type = \StripeSDK\Enums\TaxType\RateDetailsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

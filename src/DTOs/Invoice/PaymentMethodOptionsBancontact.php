@@ -16,12 +16,12 @@ final class PaymentMethodOptionsBancontact extends \SDKGenerator\Runtime\DTO
     /**
      * Preferred language of the Bancontact authorization page that the customer is redirected to.
      */
-    public \StripeSDK\Enums\Invoice\PaymentMethodOptionsBancontact\PreferredLanguageEnum $preferred_language;
+    public \StripeSDK\Enums\PreferredLanguage\OptionsBancontactEnum $preferred_language;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'preferred_language' => is_string($value) ? $this->preferred_language = \StripeSDK\Enums\Invoice\PaymentMethodOptionsBancontact\PreferredLanguageEnum::from($value) : parent::assignMember($name, $value),
+            'preferred_language' => is_string($value) ? $this->preferred_language = \StripeSDK\Enums\PreferredLanguage\OptionsBancontactEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -22,17 +22,10 @@ final class Card extends \SDKGenerator\Runtime\DTO
         'last4',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'spending_controls',
         'status',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -71,7 +64,7 @@ final class Card extends \SDKGenerator\Runtime\DTO
     /**
      * The reason why the card was canceled.
      */
-    public ?\StripeSDK\Enums\Issuing\Card\CancellationReasonEnum $cancellation_reason;
+    public ?\StripeSDK\Enums\CancellationReason\IssuingCardEnum $cancellation_reason;
     public \StripeSDK\DTOs\Issuing\Cardholder $cardholder;
     /**
      * Time at which the object was created. Measured in seconds since the Unix epoch.
@@ -155,7 +148,7 @@ final class Card extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Issuing\Card\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\IssuingCardEnum $object;
     /**
      * The personalization design object belonging to this card.
      */
@@ -171,7 +164,7 @@ final class Card extends \SDKGenerator\Runtime\DTO
     /**
      * The reason why the previous card needed to be replaced.
      */
-    public ?\StripeSDK\Enums\Issuing\Card\ReplacementReasonEnum $replacement_reason;
+    public ?\StripeSDK\Enums\ReplacementReason\IssuingCardEnum $replacement_reason;
     /**
      * Text separate from cardholder name, printed on the card.
      */
@@ -189,11 +182,11 @@ final class Card extends \SDKGenerator\Runtime\DTO
     /**
      * Whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`.
      */
-    public \StripeSDK\Enums\Issuing\Card\StatusEnum $status;
+    public \StripeSDK\Enums\Status\IssuingCardEnum $status;
     /**
      * The type of the card.
      */
-    public \StripeSDK\Enums\Issuing\Card\TypeEnum $type;
+    public \StripeSDK\Enums\Type\IssuingCardEnum $type;
     /**
      * Information relating to digital wallets (like Apple Pay and Google Pay).
      */
@@ -203,7 +196,7 @@ final class Card extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'brand' => is_string($value) ? $this->brand = $value : parent::assignMember($name, $value),
-            'cancellation_reason' => $value === null || is_string($value) ? $this->cancellation_reason = $value === null ? null : \StripeSDK\Enums\Issuing\Card\CancellationReasonEnum::from($value) : parent::assignMember($name, $value),
+            'cancellation_reason' => $value === null || is_string($value) ? $this->cancellation_reason = $value === null ? null : \StripeSDK\Enums\CancellationReason\IssuingCardEnum::from($value) : parent::assignMember($name, $value),
             'cardholder' => $value instanceof \stdClass ? $this->cardholder = new \StripeSDK\DTOs\Issuing\Cardholder($value) : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
@@ -216,14 +209,15 @@ final class Card extends \SDKGenerator\Runtime\DTO
             'latest_fraud_warning' => $value === null || $value instanceof \stdClass ? $this->latest_fraud_warning = $value === null ? null : new \StripeSDK\DTOs\Issuing\CardFraudWarning($value) : parent::assignMember($name, $value),
             'lifecycle_controls' => $value === null || $value instanceof \stdClass ? $this->lifecycle_controls = $value === null ? null : new \StripeSDK\DTOs\Issuing\CardLifecycleControls($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Issuing\Card\MetadataMap($value) : parent::assignMember($name, $value),
             'number' => is_string($value) ? $this->number = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Issuing\Card\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'replacement_reason' => $value === null || is_string($value) ? $this->replacement_reason = $value === null ? null : \StripeSDK\Enums\Issuing\Card\ReplacementReasonEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\IssuingCardEnum::from($value) : parent::assignMember($name, $value),
+            'replacement_reason' => $value === null || is_string($value) ? $this->replacement_reason = $value === null ? null : \StripeSDK\Enums\ReplacementReason\IssuingCardEnum::from($value) : parent::assignMember($name, $value),
             'second_line' => $value === null || is_string($value) ? $this->second_line = $value : parent::assignMember($name, $value),
             'shipping' => $value === null || $value instanceof \stdClass ? $this->shipping = $value === null ? null : new \StripeSDK\DTOs\Issuing\CardShipping($value) : parent::assignMember($name, $value),
             'spending_controls' => $value instanceof \stdClass ? $this->spending_controls = new \StripeSDK\DTOs\Issuing\CardAuthorizationControls($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Issuing\Card\StatusEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Issuing\Card\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\IssuingCardEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\IssuingCardEnum::from($value) : parent::assignMember($name, $value),
             'wallets' => $value === null || $value instanceof \stdClass ? $this->wallets = $value === null ? null : new \StripeSDK\DTOs\Issuing\CardWallets($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

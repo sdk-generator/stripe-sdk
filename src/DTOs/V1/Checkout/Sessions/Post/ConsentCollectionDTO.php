@@ -12,14 +12,14 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post;
 final class ConsentCollectionDTO extends \SDKGenerator\Runtime\DTO
 {
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\ConsentCollection\ReuseAgreementDTO $payment_method_reuse_agreement;
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\ConsentCollection\CollectionPromotionsEnum $promotions;
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\ConsentCollection\TermsServiceEnum $terms_of_service;
+    public \StripeSDK\Enums\Promotions\ConsentCollectionEnum $promotions;
+    public \StripeSDK\Enums\TermsOfService\ConsentCollectionEnum $terms_of_service;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'promotions' => is_string($value) ? $this->promotions = \StripeSDK\Enums\V1\Checkout\Sessions\Post\ConsentCollection\CollectionPromotionsEnum::from($value) : parent::assignMember($name, $value),
-            'terms_of_service' => is_string($value) ? $this->terms_of_service = \StripeSDK\Enums\V1\Checkout\Sessions\Post\ConsentCollection\TermsServiceEnum::from($value) : parent::assignMember($name, $value),
+            'promotions' => is_string($value) ? $this->promotions = \StripeSDK\Enums\Promotions\ConsentCollectionEnum::from($value) : parent::assignMember($name, $value),
+            'terms_of_service' => is_string($value) ? $this->terms_of_service = \StripeSDK\Enums\TermsOfService\ConsentCollectionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

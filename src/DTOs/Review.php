@@ -18,17 +18,10 @@ final class Review extends \SDKGenerator\Runtime\DTO
         'created',
         'id',
         'livemode',
-        'object_',
+        'object',
         'open',
         'opened_reason',
         'reason',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -62,7 +55,7 @@ final class Review extends \SDKGenerator\Runtime\DTO
     /**
      * The reason the review was closed, or null if it has not yet been closed. One of `approved`, `refunded`, `refunded_as_fraud`, `disputed`, `redacted`, `canceled`, `payment_never_settled`, or `acknowledged`.
      */
-    public ?\StripeSDK\Enums\Review\ClosedReasonEnum $closed_reason;
+    public ?\StripeSDK\Enums\ClosedReasonEnum $closed_reason;
     /**
      * Time at which the object was created. Measured in seconds since the Unix epoch.
      * Format: unix-time
@@ -97,7 +90,7 @@ final class Review extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Review\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ReviewEnum $object;
     /**
      * If `true`, the review needs action.
      */
@@ -105,7 +98,7 @@ final class Review extends \SDKGenerator\Runtime\DTO
     /**
      * The reason the review was opened. One of `rule` or `manual`.
      */
-    public \StripeSDK\Enums\Review\OpenedReasonEnum $opened_reason;
+    public \StripeSDK\Enums\OpenedReasonEnum $opened_reason;
     /**
      * The PaymentIntent ID associated with this review, if one exists.
      */
@@ -128,15 +121,15 @@ final class Review extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'billing_zip' => $value === null || is_string($value) ? $this->billing_zip = $value : parent::assignMember($name, $value),
-            'closed_reason' => $value === null || is_string($value) ? $this->closed_reason = $value === null ? null : \StripeSDK\Enums\Review\ClosedReasonEnum::from($value) : parent::assignMember($name, $value),
+            'closed_reason' => $value === null || is_string($value) ? $this->closed_reason = $value === null ? null : \StripeSDK\Enums\ClosedReasonEnum::from($value) : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'ip_address' => $value === null || is_string($value) ? $this->ip_address = $value : parent::assignMember($name, $value),
             'ip_address_location' => $value === null || $value instanceof \stdClass ? $this->ip_address_location = $value === null ? null : new \StripeSDK\DTOs\Radar\ReviewResourceLocation($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Review\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ReviewEnum::from($value) : parent::assignMember($name, $value),
             'open' => is_bool($value) ? $this->open = $value : parent::assignMember($name, $value),
-            'opened_reason' => is_string($value) ? $this->opened_reason = \StripeSDK\Enums\Review\OpenedReasonEnum::from($value) : parent::assignMember($name, $value),
+            'opened_reason' => is_string($value) ? $this->opened_reason = \StripeSDK\Enums\OpenedReasonEnum::from($value) : parent::assignMember($name, $value),
             'reason' => is_string($value) ? $this->reason = $value : parent::assignMember($name, $value),
             'session' => $value === null || $value instanceof \stdClass ? $this->session = $value === null ? null : new \StripeSDK\DTOs\Radar\ReviewResourceSession($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

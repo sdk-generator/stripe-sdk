@@ -21,9 +21,6 @@ final class Locations extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Locations extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -52,13 +48,13 @@ final class Locations extends \StripeSDK\Client
      *
      * <p>You can paginate through the list by using the <code>limit</code> parameter to control the number of results returned in each request.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Tax\Locations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Locations\Get $query = null): \StripeSDK\Responses\V1\Tax\Locations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Tax\Locations\Get $query = null): \StripeSDK\Responses\V1\Tax\Locations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
         /** @var \StripeSDK\Responses\V1\Tax\Locations\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -76,9 +72,6 @@ final class Locations extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -126,9 +119,6 @@ final class Locations extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -150,7 +140,6 @@ final class Locations extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -158,10 +147,10 @@ final class Locations extends \StripeSDK\Client
      *
      * <p>Fetch the details of a specific tax location using its unique identifier. Use a tax location to calculate taxes based on the location of the end product, such as a performance, instead of the customer address. For more details, check the <a href="https://docs.stripe.com/tax/tax-for-tickets/integration-guide">integration guide</a>.</p>
      */
-    public function getByLocation(string $location, \StripeSDK\Bodies\Form\V1\Tax\Locations\ByLocation\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Locations\ByLocation\Get $query = null): \StripeSDK\DTOs\Tax\Location|\StripeSDK\DTOs\Error|null
+    public function getByLocation(string $location, ?\StripeSDK\Params\Query\V1\Tax\Locations\ByLocation\Get $query = null): \StripeSDK\DTOs\Tax\Location|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Tax\Location|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_LOCATION), path: ['location' => $location], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_LOCATION), path: ['location' => $location], query: $query);
         return $result;
     }
 }

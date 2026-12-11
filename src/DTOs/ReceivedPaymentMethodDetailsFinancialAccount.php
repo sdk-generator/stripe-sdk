@@ -32,13 +32,13 @@ final class ReceivedPaymentMethodDetailsFinancialAccount extends \SDKGenerator\R
     /**
      * The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
      */
-    public \StripeSDK\Enums\ReceivedPaymentMethodDetailsFinancialAccount\NetworkEnum $network;
+    public \StripeSDK\Enums\Network\FinancialAccountEnum $network;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\ReceivedPaymentMethodDetailsFinancialAccount\NetworkEnum::from($value) : parent::assignMember($name, $value),
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\FinancialAccountEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

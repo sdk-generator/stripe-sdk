@@ -18,12 +18,12 @@ final class EarlyFraudWarningReceived extends \SDKGenerator\Runtime\DTO
     /**
      * The type of fraud labeled by the issuer.
      */
-    public \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\EarlyFraudWarningReceived\FraudTypeEnum $fraud_type;
+    public \StripeSDK\Enums\FraudTypeEnum $fraud_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'fraud_type' => is_string($value) ? $this->fraud_type = \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\EarlyFraudWarningReceived\FraudTypeEnum::from($value) : parent::assignMember($name, $value),
+            'fraud_type' => is_string($value) ? $this->fraud_type = \StripeSDK\Enums\FraudTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

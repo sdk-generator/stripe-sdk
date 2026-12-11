@@ -6,21 +6,7 @@ namespace StripeSDK\Params\Query\V1\Prices;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'active' => 'active',
-            'created' => 'created',
-            'currency' => 'currency',
-            'ending_before' => 'ending_before',
-            'expand' => 'expand',
-            'limit' => 'limit',
-            'lookup_keys' => 'lookup_keys',
-            'product' => 'product',
-            'recurring' => 'recurring',
-            'starting_after' => 'starting_after',
-            'type' => 'type',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'created' => 'nested',
@@ -50,9 +36,9 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->ending_before = $value;
         }
     }
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public ?int $limit;
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $lookup_keys;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $lookup_keys;
     public ?string $product {
         set {
             $this->assigning('product', $value);
@@ -66,9 +52,9 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->starting_after = $value;
         }
     }
-    public ?\StripeSDK\Enums\V1\Prices\Get\Query\QueryTypeEnum $type;
+    public ?\StripeSDK\Enums\Type\PriceEnum $type;
 
-    public function __construct(bool|null|\SDKGenerator\Runtime\Omitted $active = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Prices\Get\Query\QueryCreatedDTO|null|\SDKGenerator\Runtime\Omitted $created = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $currency = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $lookup_keys = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $product = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Prices\Get\Query\QueryRecurringDTO|null|\SDKGenerator\Runtime\Omitted $recurring = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\V1\Prices\Get\Query\QueryTypeEnum|null|\SDKGenerator\Runtime\Omitted $type = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(bool|null|\SDKGenerator\Runtime\Omitted $active = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Prices\Get\Query\QueryCreatedDTO|null|\SDKGenerator\Runtime\Omitted $created = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $currency = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $lookup_keys = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $product = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Prices\Get\Query\QueryRecurringDTO|null|\SDKGenerator\Runtime\Omitted $recurring = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\Type\PriceEnum|null|\SDKGenerator\Runtime\Omitted $type = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($active !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->active = $active;

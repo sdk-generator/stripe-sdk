@@ -20,15 +20,8 @@ final class TaxRate extends \SDKGenerator\Runtime\DTO
         'id',
         'inclusive',
         'livemode',
-        'object_',
+        'object',
         'percentage',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -123,7 +116,7 @@ final class TaxRate extends \SDKGenerator\Runtime\DTO
     /**
      * The level of the jurisdiction that imposes this tax rate. Will be `null` for manually defined tax rates.
      */
-    public ?\StripeSDK\Enums\TaxRate\JurisdictionLevelEnum $jurisdiction_level;
+    public ?\StripeSDK\Enums\JurisdictionLevelEnum $jurisdiction_level;
     /**
      * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
      */
@@ -135,7 +128,7 @@ final class TaxRate extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\TaxRate\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\TaxRateEnum $object;
     /**
      * Tax rate percentage out of 100. For tax calculations with automatic_tax[enabled]=true, this percentage includes the statutory tax rate of non-taxable jurisdictions.
      */
@@ -143,7 +136,7 @@ final class TaxRate extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates the type of tax rate applied to the taxable amount. This value can be `null` when no tax applies to the location. This field is only present for TaxRates created by Stripe Tax.
      */
-    public ?\StripeSDK\Enums\TaxRate\RateTypeEnum $rate_type;
+    public ?\StripeSDK\Enums\RateTypeEnum $rate_type;
     /**
      * [ISO 3166-2 subdivision code](https://en.wikipedia.org/wiki/ISO_3166-2), without country prefix. For example, "NY" for New York, United States.
      */
@@ -156,7 +149,7 @@ final class TaxRate extends \SDKGenerator\Runtime\DTO
     /**
      * The high-level tax type, such as `vat` or `sales_tax`.
      */
-    public ?\StripeSDK\Enums\TaxRate\TaxTypeEnum $tax_type;
+    public ?\StripeSDK\Enums\TaxType\TaxRateEnum $tax_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -171,13 +164,14 @@ final class TaxRate extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'inclusive' => is_bool($value) ? $this->inclusive = $value : parent::assignMember($name, $value),
             'jurisdiction' => $value === null || is_string($value) ? $this->jurisdiction = $value : parent::assignMember($name, $value),
-            'jurisdiction_level' => $value === null || is_string($value) ? $this->jurisdiction_level = $value === null ? null : \StripeSDK\Enums\TaxRate\JurisdictionLevelEnum::from($value) : parent::assignMember($name, $value),
+            'jurisdiction_level' => $value === null || is_string($value) ? $this->jurisdiction_level = $value === null ? null : \StripeSDK\Enums\JurisdictionLevelEnum::from($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\TaxRate\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\TaxRate\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\TaxRateEnum::from($value) : parent::assignMember($name, $value),
             'percentage' => is_float($value) ? $this->percentage = $value : parent::assignMember($name, $value),
-            'rate_type' => $value === null || is_string($value) ? $this->rate_type = $value === null ? null : \StripeSDK\Enums\TaxRate\RateTypeEnum::from($value) : parent::assignMember($name, $value),
+            'rate_type' => $value === null || is_string($value) ? $this->rate_type = $value === null ? null : \StripeSDK\Enums\RateTypeEnum::from($value) : parent::assignMember($name, $value),
             'state' => $value === null || is_string($value) ? $this->state = $value : parent::assignMember($name, $value),
-            'tax_type' => $value === null || is_string($value) ? $this->tax_type = $value === null ? null : \StripeSDK\Enums\TaxRate\TaxTypeEnum::from($value) : parent::assignMember($name, $value),
+            'tax_type' => $value === null || is_string($value) ? $this->tax_type = $value === null ? null : \StripeSDK\Enums\TaxType\TaxRateEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

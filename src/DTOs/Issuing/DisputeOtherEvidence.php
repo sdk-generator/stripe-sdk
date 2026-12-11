@@ -43,14 +43,14 @@ final class DisputeOtherEvidence extends \SDKGenerator\Runtime\DTO
     /**
      * Whether the product was a merchandise or service.
      */
-    public ?\StripeSDK\Enums\Issuing\DisputeOtherEvidence\ProductTypeEnum $product_type;
+    public ?\StripeSDK\Enums\ProductType\CanceledEvidenceEnum $product_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'explanation' => $value === null || is_string($value) ? $this->explanation = $value : parent::assignMember($name, $value),
             'product_description' => $value === null || is_string($value) ? $this->product_description = $value : parent::assignMember($name, $value),
-            'product_type' => $value === null || is_string($value) ? $this->product_type = $value === null ? null : \StripeSDK\Enums\Issuing\DisputeOtherEvidence\ProductTypeEnum::from($value) : parent::assignMember($name, $value),
+            'product_type' => $value === null || is_string($value) ? $this->product_type = $value === null ? null : \StripeSDK\Enums\ProductType\CanceledEvidenceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

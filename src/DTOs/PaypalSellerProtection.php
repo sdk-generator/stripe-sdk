@@ -16,16 +16,16 @@ final class PaypalSellerProtection extends \SDKGenerator\Runtime\DTO
     /**
      * An array of conditions that are covered for the transaction, if applicable.
      */
-    public ?\StripeSDK\Collections\PaypalSellerProtection\DisputeCategoriesCollection $dispute_categories;
+    public ?\StripeSDK\Collections\DisputeCategoriesEnumArray $dispute_categories;
     /**
      * Indicates whether the transaction is eligible for PayPal's seller protection.
      */
-    public \StripeSDK\Enums\PaypalSellerProtection\StatusEnum $status;
+    public \StripeSDK\Enums\Status\SellerProtectionEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\PaypalSellerProtection\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\SellerProtectionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

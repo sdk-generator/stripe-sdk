@@ -45,7 +45,7 @@ final class RegistrationsResourceCountryOptionsUnitedStates extends \SDKGenerato
     /**
      * Type of registration in the US.
      */
-    public \StripeSDK\Enums\TaxProduct\RegistrationsResourceCountryOptionsUnitedStates\TypeEnum $type;
+    public \StripeSDK\Enums\Type\UnitedStatesEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -64,7 +64,7 @@ final class RegistrationsResourceCountryOptionsUnitedStates extends \SDKGenerato
             'state' => is_string($value) ? $this->state = $value : parent::assignMember($name, $value),
             'state_sales_tax' => $value instanceof \stdClass ? $this->state_sales_tax = new \StripeSDK\DTOs\TaxProduct\RegistrationsResourceCountryOptionsUsStateSalesTax($value) : parent::assignMember($name, $value),
             'tourism_tax' => $value instanceof \stdClass ? $this->tourism_tax = new \StripeSDK\DTOs\TaxProduct\RegistrationsResourceCountryOptionsUsTourismTax($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\TaxProduct\RegistrationsResourceCountryOptionsUnitedStates\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\UnitedStatesEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

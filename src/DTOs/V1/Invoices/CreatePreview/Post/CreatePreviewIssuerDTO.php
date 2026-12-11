@@ -16,13 +16,13 @@ final class CreatePreviewIssuerDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public string $account;
-    public \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\Issuer\IssuerTypeEnum $type;
+    public \StripeSDK\Enums\Type\AccountReferenceEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'account' => is_string($value) ? $this->account = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\Issuer\IssuerTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\AccountReferenceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

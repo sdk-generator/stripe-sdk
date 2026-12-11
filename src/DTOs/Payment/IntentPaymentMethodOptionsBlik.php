@@ -19,13 +19,13 @@ final class IntentPaymentMethodOptionsBlik extends \SDKGenerator\Runtime\DTO
      *
      * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
      */
-    public \StripeSDK\Enums\Payment\IntentPaymentMethodOptionsBlik\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\PayPaymentMethodOptionsEnum $setup_future_usage;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'mandate_options' => $value instanceof \stdClass ? $this->mandate_options = new \StripeSDK\DTOs\Payment\IntentPaymentMethodOptionsMandateOptionsBlik($value) : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\Payment\IntentPaymentMethodOptionsBlik\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\PayPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

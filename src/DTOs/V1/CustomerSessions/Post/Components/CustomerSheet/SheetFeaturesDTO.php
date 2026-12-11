@@ -9,13 +9,13 @@ namespace StripeSDK\DTOs\V1\CustomerSessions\Post\Components\CustomerSheet;
  */
 final class SheetFeaturesDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Collections\V1\CustomerSessions\Post\Components\CustomerSheet\Features\RedisplayFiltersCollection $payment_method_allow_redisplay_filters;
-    public \StripeSDK\Enums\V1\CustomerSessions\Post\Components\CustomerSheet\Features\MethodRemoveEnum $payment_method_remove;
+    public \StripeSDK\Collections\AllowRedisplayEnumArray $payment_method_allow_redisplay_filters;
+    public \StripeSDK\Enums\Status\ResourcePayoutsEnum $payment_method_remove;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'payment_method_remove' => is_string($value) ? $this->payment_method_remove = \StripeSDK\Enums\V1\CustomerSessions\Post\Components\CustomerSheet\Features\MethodRemoveEnum::from($value) : parent::assignMember($name, $value),
+            'payment_method_remove' => is_string($value) ? $this->payment_method_remove = \StripeSDK\Enums\Status\ResourcePayoutsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

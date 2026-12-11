@@ -11,7 +11,7 @@ namespace StripeSDK\DTOs\V1\Terminal\Readers\ByReader\CollectPaymentMethod\Post;
  */
 final class CollectConfigDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Terminal\Readers\ByReader\CollectPaymentMethod\Post\CollectConfig\AllowRedisplayEnum $allow_redisplay;
+    public \StripeSDK\Enums\AllowRedisplayEnum $allow_redisplay;
     public bool $enable_customer_cancellation;
     public bool $skip_tipping;
     public \StripeSDK\DTOs\V1\Terminal\Readers\ByReader\CollectPaymentMethod\Post\CollectConfig\ConfigTippingDTO $tipping;
@@ -19,7 +19,7 @@ final class CollectConfigDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'allow_redisplay' => is_string($value) ? $this->allow_redisplay = \StripeSDK\Enums\V1\Terminal\Readers\ByReader\CollectPaymentMethod\Post\CollectConfig\AllowRedisplayEnum::from($value) : parent::assignMember($name, $value),
+            'allow_redisplay' => is_string($value) ? $this->allow_redisplay = \StripeSDK\Enums\AllowRedisplayEnum::from($value) : parent::assignMember($name, $value),
             'enable_customer_cancellation' => is_bool($value) ? $this->enable_customer_cancellation = $value : parent::assignMember($name, $value),
             'skip_tipping' => is_bool($value) ? $this->skip_tipping = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

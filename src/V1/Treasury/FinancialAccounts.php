@@ -12,9 +12,9 @@ final class FinancialAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of FinancialAccounts.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\FinancialAccounts\Get $query = null): \StripeSDK\Responses\V1\Treasury\FinancialAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Treasury\FinancialAccounts\Get $query = null): \StripeSDK\Responses\V1\Treasury\FinancialAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts::class)->get($query);
     }
 
     /** POST /v1/treasury/financial_accounts [operationId: PostTreasuryFinancialAccounts] */
@@ -34,9 +34,9 @@ final class FinancialAccounts extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of a FinancialAccount.</p>
      */
-    public static function getByFinancialAccount(string $financial_account, \StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\ByFinancialAccount\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\FinancialAccounts\ByFinancialAccount\Get $query = null): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
+    public static function getByFinancialAccount(string $financial_account, ?\StripeSDK\Params\Query\V1\Treasury\FinancialAccounts\ByFinancialAccount\Get $query = null): \StripeSDK\DTOs\Treasury\FinancialAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts::class)->getByFinancialAccount($financial_account, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts::class)->getByFinancialAccount($financial_account, $query);
     }
 
     /** POST /v1/treasury/financial_accounts/{financial_account} [operationId: PostTreasuryFinancialAccountsFinancialAccount] */

@@ -146,11 +146,11 @@ final class MethodCardPresent extends \SDKGenerator\Runtime\DTO
     /**
      * The languages that the issuing bank recommends using for localizing any customer-facing text, as read from the card. Referenced from EMV tag 5F2D, data encoded on the card's chip.
      */
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $preferred_locales;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $preferred_locales;
     /**
      * How card details were read in this transaction.
      */
-    public ?\StripeSDK\Enums\Payment\MethodCardPresent\ReadMethodEnum $read_method;
+    public ?\StripeSDK\Enums\ReadMethodEnum $read_method;
     public \StripeSDK\DTOs\Payment\FlowsPrivatePaymentMethodsCardPresentCommonWallet $wallet;
 
     protected function assignMember(string $name, mixed $value): void
@@ -169,8 +169,8 @@ final class MethodCardPresent extends \SDKGenerator\Runtime\DTO
             'last4' => $value === null || is_string($value) ? $this->last4 = $value : parent::assignMember($name, $value),
             'networks' => $value === null || $value instanceof \stdClass ? $this->networks = $value === null ? null : new \StripeSDK\DTOs\Payment\MethodCardPresentNetworks($value) : parent::assignMember($name, $value),
             'offline' => $value === null || $value instanceof \stdClass ? $this->offline = $value === null ? null : new \StripeSDK\DTOs\Payment\MethodDetailsCardPresentOffline($value) : parent::assignMember($name, $value),
-            'preferred_locales' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item))) ? $this->preferred_locales = $value === null ? null : new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'read_method' => $value === null || is_string($value) ? $this->read_method = $value === null ? null : \StripeSDK\Enums\Payment\MethodCardPresent\ReadMethodEnum::from($value) : parent::assignMember($name, $value),
+            'preferred_locales' => $value === null ? $this->preferred_locales = null : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->preferred_locales = $list : parent::assignMember($name, $value)),
+            'read_method' => $value === null || is_string($value) ? $this->read_method = $value === null ? null : \StripeSDK\Enums\ReadMethodEnum::from($value) : parent::assignMember($name, $value),
             'wallet' => $value instanceof \stdClass ? $this->wallet = new \StripeSDK\DTOs\Payment\FlowsPrivatePaymentMethodsCardPresentCommonWallet($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

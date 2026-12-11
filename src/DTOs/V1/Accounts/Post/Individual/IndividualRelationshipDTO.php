@@ -18,7 +18,7 @@ final class IndividualRelationshipDTO extends \SDKGenerator\Runtime\DTO
     public bool $director;
     public bool $executive;
     public bool $owner;
-    public \StripeSDK\DTOs\V1\Accounts\Post\Individual\Relationship\PercentOwnershipDTO $percent_ownership;
+    public float|\SDKGenerator\Runtime\Clear $percent_ownership;
     public string $title {
         set {
             $this->assigning('title', $value);
@@ -32,6 +32,7 @@ final class IndividualRelationshipDTO extends \SDKGenerator\Runtime\DTO
             'director' => is_bool($value) ? $this->director = $value : parent::assignMember($name, $value),
             'executive' => is_bool($value) ? $this->executive = $value : parent::assignMember($name, $value),
             'owner' => is_bool($value) ? $this->owner = $value : parent::assignMember($name, $value),
+            'percent_ownership' => $value === '' ? $this->percent_ownership = \SDKGenerator\Runtime\Clear::Value : (is_float($value) ? $this->percent_ownership = $value : parent::assignMember($name, $value)),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

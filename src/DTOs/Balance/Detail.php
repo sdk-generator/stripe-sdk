@@ -16,12 +16,12 @@ final class Detail extends \SDKGenerator\Runtime\DTO
     /**
      * Funds that are available for use.
      */
-    public \StripeSDK\Collections\Balance\AvailableCollection $available;
+    public \StripeSDK\Collections\Balance\AmountArray $available;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'available' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->available = new \StripeSDK\Collections\Balance\AvailableCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Balance\Amount::class)) : parent::assignMember($name, $value),
+            'available' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->available = new \StripeSDK\Collections\Balance\AmountArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Balance\Amount::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

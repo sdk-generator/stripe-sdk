@@ -20,14 +20,14 @@ final class Channel extends \SDKGenerator\Runtime\DTO
     /**
      * Type of channel you would prefer to use for this 3DS Authentication. Only browser.
      */
-    public \StripeSDK\Enums\ThreeDSecureStandaloneResource\Channel\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ResourceChannelEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'browser' => $value instanceof \stdClass ? $this->browser = new \StripeSDK\DTOs\ThreeDSecureStandaloneResource\BrowserDetails($value) : parent::assignMember($name, $value),
             'three_r_i' => $value instanceof \stdClass ? $this->three_r_i = new \StripeSDK\DTOs\ThreeDSecureStandaloneResource\ThreeRiDetails($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\ThreeDSecureStandaloneResource\Channel\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ResourceChannelEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

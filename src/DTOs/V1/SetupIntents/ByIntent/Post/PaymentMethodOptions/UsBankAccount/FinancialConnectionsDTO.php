@@ -16,8 +16,8 @@ final class FinancialConnectionsDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\FinancialConnections\ConnectionsFiltersDTO $filters;
-    public \StripeSDK\Collections\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\FinancialConnections\ConnectionsPermissionsCollection $permissions;
-    public \StripeSDK\Collections\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\FinancialConnections\ConnectionsPrefetchCollection $prefetch;
+    public \StripeSDK\Collections\PermissionsEnumArray $permissions;
+    public \StripeSDK\Collections\PrefetchEnumArray $prefetch;
     public string $return_url {
         set {
             $this->assigning('return_url', $value);

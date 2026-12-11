@@ -4,19 +4,11 @@ declare(strict_types=1);
 
 namespace StripeSDK\PathParams\V1\Products\ByProduct\Features;
 
-final class ById extends \SDKGenerator\Runtime\DTO
+final class ById extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'id',
         'product',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'id' => 'id',
-            'product' => 'product',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -39,5 +31,12 @@ final class ById extends \SDKGenerator\Runtime\DTO
             $this->assigning('product', $value);
             $this->product = $value;
         }
+    }
+
+    public function __construct(string $id, string $product)
+    {
+        $this->id = $id;
+        $this->product = $product;
+        $this->validateLevel('request');
     }
 }

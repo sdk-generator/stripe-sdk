@@ -21,7 +21,7 @@ final class SetReaderDisplayCartDTO extends \SDKGenerator\Runtime\DTO
      * Format: currency
      */
     public string $currency;
-    public \StripeSDK\Collections\V1\Terminal\Readers\ByReader\SetReaderDisplay\Post\Cart\LineItemsCollection $line_items;
+    public \StripeSDK\Collections\V1\Terminal\Readers\ByReader\SetReaderDisplay\Post\Cart\LineItemsArray $line_items;
     public int $tax;
     public int $total;
 

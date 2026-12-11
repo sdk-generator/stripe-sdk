@@ -20,6 +20,9 @@ final class ConfirmationTokensShippingDTO extends \SDKGenerator\Runtime\DTO
         'name' => [
             'maxLength' => 5000,
         ],
+        'phone' => [
+            'maxLength' => 5000,
+        ],
     ];
 
     public \StripeSDK\DTOs\V1\TestHelpers\ConfirmationTokens\Post\Shipping\ShippingAddressDTO $address;
@@ -29,12 +32,18 @@ final class ConfirmationTokensShippingDTO extends \SDKGenerator\Runtime\DTO
             $this->name = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\TestHelpers\ConfirmationTokens\Post\Shipping\ShippingPhoneDTO $phone;
+    public string|\SDKGenerator\Runtime\Clear $phone {
+        set {
+            $this->assigning('phone', $value);
+            $this->phone = $value;
+        }
+    }
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
+            'phone' => $value === '' ? $this->phone = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->phone = $value : parent::assignMember($name, $value)),
             default => parent::assignMember($name, $value),
         };
     }

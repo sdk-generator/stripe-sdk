@@ -23,11 +23,17 @@ final class Post extends \SDKGenerator\Runtime\FormBody
         'default_price' => [
             'maxLength' => 5000,
         ],
+        'description' => [
+            'maxLength' => 40000,
+        ],
         'name' => [
             'maxLength' => 5000,
         ],
         'statement_descriptor' => [
             'maxLength' => 22,
+        ],
+        'unit_label' => [
+            'maxLength' => 12,
         ],
     ];
 
@@ -47,23 +53,28 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The product's description, meant to be displayable to the customer. Use this field to optionally store a long form explanation of the product being sold for your own rendering purposes.
      */
-    public \StripeSDK\DTOs\V1\Products\ById\Post\ByIdDescriptionDTO $description;
+    public string|\SDKGenerator\Runtime\Clear $description {
+        set {
+            $this->assigning('description', $value);
+            $this->description = $value;
+        }
+    }
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * A list of up to 8 URLs of images for this product, meant to be displayable to the customer.
      */
-    public \StripeSDK\DTOs\V1\Products\ById\Post\ByIdImagesDTO $images;
+    public \TypedArray\StringArray|\SDKGenerator\Runtime\Clear $images;
     /**
      * A list of up to 15 marketing features for this product. These are displayed in [pricing tables](https://docs.stripe.com/payments/checkout/pricing-table).
      */
-    public \StripeSDK\DTOs\V1\Products\ById\Post\MarketingFeaturesDTO $marketing_features;
+    public \StripeSDK\Collections\V1\Products\ById\Post\MarketingFeaturesArray|\SDKGenerator\Runtime\Clear $marketing_features;
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\Products\ById\Post\ByIdMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Products\ById\Post\ByIdMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * The product's name, meant to be displayable to the customer.
      */
@@ -76,7 +87,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The dimensions of this product for shipping purposes.
      */
-    public \StripeSDK\DTOs\V1\Products\ById\Post\PackageDimensionsDTO $package_dimensions;
+    public \StripeSDK\DTOs\V1\Products\ById\Post\PackageDimensionsDTO|\SDKGenerator\Runtime\Clear $package_dimensions;
     /**
      * Whether this product is shipped (i.e., physical goods).
      */
@@ -96,30 +107,22 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
      */
-    public \StripeSDK\DTOs\V1\Products\ById\Post\TaxCodeDTO $tax_code;
+    public string|\SDKGenerator\Runtime\Clear $tax_code;
     /**
      * Tax details for this product, including the [tax code](/tax/tax-codes) and an optional performance location.
      */
-    public \StripeSDK\DTOs\V1\Products\ById\Post\TaxDetailsDTO $tax_details;
+    public \StripeSDK\DTOs\V1\Products\ById\Post\TaxDetailsDTO|\SDKGenerator\Runtime\Clear $tax_details;
     /**
      * A label that represents units of this product. When set, this will be included in customers' receipts, invoices, Checkout, and the customer portal. May only be set if `type=service`.
      */
-    public \StripeSDK\DTOs\V1\Products\ById\Post\UnitLabelDTO $unit_label;
+    public string|\SDKGenerator\Runtime\Clear $unit_label {
+        set {
+            $this->assigning('unit_label', $value);
+            $this->unit_label = $value;
+        }
+    }
     /**
      * A URL of a publicly-accessible webpage for this product.
      */
-    public \StripeSDK\DTOs\V1\Products\ById\Post\ByIdUrlDTO $url;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'active' => is_bool($value) ? $this->active = $value : parent::assignMember($name, $value),
-            'default_price' => is_string($value) ? $this->default_price = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'shippable' => is_bool($value) ? $this->shippable = $value : parent::assignMember($name, $value),
-            'statement_descriptor' => is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public string|\SDKGenerator\Runtime\Clear $url;
 }

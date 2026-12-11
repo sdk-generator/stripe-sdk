@@ -22,7 +22,7 @@ final class MandateOptionsCard extends \SDKGenerator\Runtime\DTO
     /**
      * One of `fixed` or `maximum`. If `fixed`, the `amount` param refers to the exact amount to be charged in future payments. If `maximum`, the amount charged can be up to the value passed for the `amount` param.
      */
-    public ?\StripeSDK\Enums\Invoice\MandateOptionsCard\AmountTypeEnum $amount_type;
+    public ?\StripeSDK\Enums\AmountType\OptionsCardEnum $amount_type;
     /**
      * A description of the mandate or subscription that is meant to be displayed to the customer.
      */
@@ -37,7 +37,7 @@ final class MandateOptionsCard extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'amount' => $value === null || is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'amount_type' => $value === null || is_string($value) ? $this->amount_type = $value === null ? null : \StripeSDK\Enums\Invoice\MandateOptionsCard\AmountTypeEnum::from($value) : parent::assignMember($name, $value),
+            'amount_type' => $value === null || is_string($value) ? $this->amount_type = $value === null ? null : \StripeSDK\Enums\AmountType\OptionsCardEnum::from($value) : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

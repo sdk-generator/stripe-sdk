@@ -12,9 +12,9 @@ final class ApplicationFees extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of application fees you’ve previously collected. The application fees are returned in sorted order, with the most recent fees appearing first.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\ApplicationFees\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ApplicationFees\Get $query = null): \StripeSDK\Responses\V1\ApplicationFees\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\ApplicationFees\Get $query = null): \StripeSDK\Responses\V1\ApplicationFees\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ApplicationFees::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\ApplicationFees::class)->get($query);
     }
 
     /** GET /v1/application_fees/{id} [operationId: GetApplicationFeesId] */
@@ -23,8 +23,8 @@ final class ApplicationFees extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an application fee that your account has collected. The same information is returned when refunding the application fee.</p>
      */
-    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\ApplicationFees\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ApplicationFees\ById\Get $query = null): \StripeSDK\DTOs\ApplicationFee|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, ?\StripeSDK\Params\Query\V1\ApplicationFees\ById\Get $query = null): \StripeSDK\DTOs\ApplicationFee|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ApplicationFees::class)->getById($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\ApplicationFees::class)->getById($id, $query);
     }
 }

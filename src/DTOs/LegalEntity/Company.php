@@ -111,7 +111,7 @@ final class Company extends \SDKGenerator\Runtime\DTO
     /**
      * This value is used to determine if a business is exempt from providing ultimate beneficial owners. See [this support article](https://support.stripe.com/questions/exemption-from-providing-ownership-details) and [changelog](https://docs.stripe.com/changelog/acacia/2025-01-27/ownership-exemption-reason-accounts-api) for more details.
      */
-    public \StripeSDK\Enums\LegalEntity\Company\ExemptionReasonEnum $ownership_exemption_reason;
+    public \StripeSDK\Enums\OwnershipExemptionReason\EntityCompanyEnum $ownership_exemption_reason;
     /**
      * The company's phone number (used for verification).
      */
@@ -130,7 +130,7 @@ final class Company extends \SDKGenerator\Runtime\DTO
     /**
      * The category identifying the legal structure of the company or legal entity. Also available for accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `stripe`. See [Business structure](https://docs.stripe.com/connect/identity-verification#business-structure) for more details.
      */
-    public \StripeSDK\Enums\LegalEntity\Company\StructureEnum $structure;
+    public \StripeSDK\Enums\Structure\EntityCompanyEnum $structure;
     /**
      * Whether the company's business ID number was provided.
      */
@@ -170,12 +170,12 @@ final class Company extends \SDKGenerator\Runtime\DTO
             'name_kanji' => $value === null || is_string($value) ? $this->name_kanji = $value : parent::assignMember($name, $value),
             'owners_provided' => is_bool($value) ? $this->owners_provided = $value : parent::assignMember($name, $value),
             'ownership_declaration' => $value === null || $value instanceof \stdClass ? $this->ownership_declaration = $value === null ? null : new \StripeSDK\DTOs\LegalEntity\UboDeclaration($value) : parent::assignMember($name, $value),
-            'ownership_exemption_reason' => is_string($value) ? $this->ownership_exemption_reason = \StripeSDK\Enums\LegalEntity\Company\ExemptionReasonEnum::from($value) : parent::assignMember($name, $value),
+            'ownership_exemption_reason' => is_string($value) ? $this->ownership_exemption_reason = \StripeSDK\Enums\OwnershipExemptionReason\EntityCompanyEnum::from($value) : parent::assignMember($name, $value),
             'phone' => $value === null || is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
             'principal_place_of_business' => $value instanceof \stdClass ? $this->principal_place_of_business = new \StripeSDK\DTOs\Address($value) : parent::assignMember($name, $value),
             'registration_date' => $value instanceof \stdClass ? $this->registration_date = new \StripeSDK\DTOs\LegalEntity\RegistrationDate($value) : parent::assignMember($name, $value),
             'representative_declaration' => $value === null || $value instanceof \stdClass ? $this->representative_declaration = $value === null ? null : new \StripeSDK\DTOs\LegalEntity\RepresentativeDeclaration($value) : parent::assignMember($name, $value),
-            'structure' => is_string($value) ? $this->structure = \StripeSDK\Enums\LegalEntity\Company\StructureEnum::from($value) : parent::assignMember($name, $value),
+            'structure' => is_string($value) ? $this->structure = \StripeSDK\Enums\Structure\EntityCompanyEnum::from($value) : parent::assignMember($name, $value),
             'tax_id_provided' => is_bool($value) ? $this->tax_id_provided = $value : parent::assignMember($name, $value),
             'tax_id_registrar' => is_string($value) ? $this->tax_id_registrar = $value : parent::assignMember($name, $value),
             'vat_id_provided' => is_bool($value) ? $this->vat_id_provided = $value : parent::assignMember($name, $value),

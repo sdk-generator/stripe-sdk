@@ -12,5 +12,5 @@ final class FinancialConnectionsPaymentMethodOptionsFilters extends \SDKGenerato
     /**
      * The account subcategories to use to filter for possible accounts to link. Valid subcategories are `checking` and `savings`.
      */
-    public \StripeSDK\Collections\Checkout\FinancialConnectionsPaymentMethodOptionsFilters\AccountSubcategoriesCollection $account_subcategories;
+    public \StripeSDK\Collections\AccountType\BankAccountEnumArray $account_subcategories;
 }

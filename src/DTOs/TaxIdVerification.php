@@ -25,7 +25,7 @@ final class TaxIdVerification extends \SDKGenerator\Runtime\DTO
     /**
      * Verification status, one of `pending`, `verified`, `unverified`, or `unavailable`.
      */
-    public \StripeSDK\Enums\TaxIdVerification\StatusEnum $status;
+    public \StripeSDK\Enums\Status\IdVerificationEnum $status;
     /**
      * Verified address.
      */
@@ -48,7 +48,7 @@ final class TaxIdVerification extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\TaxIdVerification\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\IdVerificationEnum::from($value) : parent::assignMember($name, $value),
             'verified_address' => $value === null || is_string($value) ? $this->verified_address = $value : parent::assignMember($name, $value),
             'verified_name' => $value === null || is_string($value) ? $this->verified_name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

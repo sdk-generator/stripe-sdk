@@ -22,12 +22,12 @@ final class BillingSchedulesAppliesTo extends \SDKGenerator\Runtime\DTO
     /**
      * Controls which subscription items the billing schedule applies to.
      */
-    public \StripeSDK\Enums\SubscriptionsResource\BillingSchedulesAppliesTo\TypeEnum $type;
+    public \StripeSDK\Enums\Object\DeletedPriceEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\SubscriptionsResource\BillingSchedulesAppliesTo\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Object\DeletedPriceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

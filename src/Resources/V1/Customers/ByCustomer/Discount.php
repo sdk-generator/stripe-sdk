@@ -21,9 +21,6 @@ final class Discount extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class Discount extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -53,10 +49,10 @@ final class Discount extends \StripeSDK\Client
      *
      * <p>Removes the currently applied discount on a customer.</p>
      */
-    public function delete(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Discount\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Discount|\StripeSDK\DTOs\Error|null
+    public function delete(string $customer): \StripeSDK\DTOs\Deleted\Discount|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\Discount|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE), path: ['customer' => $customer], body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: ['customer' => $customer]);
         return $result;
     }
 
@@ -74,9 +70,6 @@ final class Discount extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -99,13 +92,12 @@ final class Discount extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
-    public function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\Discount\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Discount\Get $query = null): \StripeSDK\DTOs\Discount|\StripeSDK\DTOs\Error|null
+    public function get(string $customer, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\Discount\Get $query = null): \StripeSDK\DTOs\Discount|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Discount|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], query: $query);
         return $result;
     }
 }

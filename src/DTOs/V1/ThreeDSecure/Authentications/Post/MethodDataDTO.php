@@ -18,12 +18,12 @@ final class MethodDataDTO extends \SDKGenerator\Runtime\DTO
 
     public \StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\PaymentMethodData\BillingDetailsDTO $billing_details;
     public \StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\PaymentMethodData\DataCardDTO $card;
-    public \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\PaymentMethodData\DataTypeEnum $type;
+    public \StripeSDK\Enums\Type\FundingDetailsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\PaymentMethodData\DataTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\FundingDetailsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

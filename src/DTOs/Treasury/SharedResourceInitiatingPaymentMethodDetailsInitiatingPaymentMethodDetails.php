@@ -23,7 +23,7 @@ final class SharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodD
     /**
      * Set when `type` is `balance`.
      */
-    public \StripeSDK\Enums\Treasury\SharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails\BalanceEnum $balance;
+    public \StripeSDK\Enums\BalanceEnum $balance;
     public \StripeSDK\DTOs\Treasury\SharedResourceBillingDetails $billing_details;
     public \StripeSDK\DTOs\ReceivedPaymentMethodDetailsFinancialAccount $financial_account;
     /**
@@ -38,17 +38,17 @@ final class SharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodD
     /**
      * Polymorphic type matching the originating money movement's source. This can be an external account, a Stripe balance, or a FinancialAccount.
      */
-    public \StripeSDK\Enums\Treasury\SharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails\TypeEnum $type;
+    public \StripeSDK\Enums\Type\InitiatingPaymentMethodDetailsEnum $type;
     public \StripeSDK\DTOs\Treasury\SharedResourceInitiatingPaymentMethodDetailsUsBankAccount $us_bank_account;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'balance' => is_string($value) ? $this->balance = \StripeSDK\Enums\Treasury\SharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails\BalanceEnum::from($value) : parent::assignMember($name, $value),
+            'balance' => is_string($value) ? $this->balance = \StripeSDK\Enums\BalanceEnum::from($value) : parent::assignMember($name, $value),
             'billing_details' => $value instanceof \stdClass ? $this->billing_details = new \StripeSDK\DTOs\Treasury\SharedResourceBillingDetails($value) : parent::assignMember($name, $value),
             'financial_account' => $value instanceof \stdClass ? $this->financial_account = new \StripeSDK\DTOs\ReceivedPaymentMethodDetailsFinancialAccount($value) : parent::assignMember($name, $value),
             'issuing_card' => is_string($value) ? $this->issuing_card = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Treasury\SharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\InitiatingPaymentMethodDetailsEnum::from($value) : parent::assignMember($name, $value),
             'us_bank_account' => $value instanceof \stdClass ? $this->us_bank_account = new \StripeSDK\DTOs\Treasury\SharedResourceInitiatingPaymentMethodDetailsUsBankAccount($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

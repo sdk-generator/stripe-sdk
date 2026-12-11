@@ -21,7 +21,7 @@ final class FraudDetailsDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Enums\V1\Charges\ByCharge\Post\FraudDetails\UserReportEnum $user_report {
+    public \StripeSDK\Enums\UserReportEnum $user_report {
         set {
             $this->assigning('user_report', $value);
             $this->user_report = $value;
@@ -31,7 +31,7 @@ final class FraudDetailsDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'user_report' => is_string($value) ? $this->user_report = \StripeSDK\Enums\V1\Charges\ByCharge\Post\FraudDetails\UserReportEnum::from($value) : parent::assignMember($name, $value),
+            'user_report' => is_string($value) ? $this->user_report = \StripeSDK\Enums\UserReportEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

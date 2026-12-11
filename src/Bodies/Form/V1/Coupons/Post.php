@@ -42,7 +42,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies how long the discount will be in effect if used on a subscription. Defaults to `once`.
      */
-    public \StripeSDK\Enums\V1\Coupons\Post\CouponsDurationEnum $duration;
+    public \StripeSDK\Enums\DurationEnum $duration;
     /**
      * Required only if `duration` is `repeating`, in which case it must be a positive integer that specifies the number of months the discount will be in effect.
      */
@@ -50,7 +50,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Unique string of your choice that will be used to identify this coupon when applying it to a customer. If you don't want to specify a particular code, you can leave the ID blank and we'll generate a random code for you.
      */
@@ -67,7 +67,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\Coupons\Post\CouponsMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Coupons\Post\CouponsMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * Name of the coupon displayed to customers on, for instance invoices, or receipts. By default the `id` is shown if `name` is not set.
      */
@@ -86,21 +86,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * Format: unix-time
      */
     public int $redeem_by;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount_off' => is_int($value) ? $this->amount_off = $value : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'duration' => is_string($value) ? $this->duration = \StripeSDK\Enums\V1\Coupons\Post\CouponsDurationEnum::from($value) : parent::assignMember($name, $value),
-            'duration_in_months' => is_int($value) ? $this->duration_in_months = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'max_redemptions' => is_int($value) ? $this->max_redemptions = $value : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'percent_off' => is_float($value) ? $this->percent_off = $value : parent::assignMember($name, $value),
-            'redeem_by' => is_int($value) ? $this->redeem_by = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

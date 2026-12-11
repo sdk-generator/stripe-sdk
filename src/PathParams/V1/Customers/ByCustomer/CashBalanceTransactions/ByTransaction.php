@@ -4,19 +4,11 @@ declare(strict_types=1);
 
 namespace StripeSDK\PathParams\V1\Customers\ByCustomer\CashBalanceTransactions;
 
-final class ByTransaction extends \SDKGenerator\Runtime\DTO
+final class ByTransaction extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'customer',
         'transaction',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'customer' => 'customer',
-            'transaction' => 'transaction',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -32,4 +24,11 @@ final class ByTransaction extends \SDKGenerator\Runtime\DTO
         }
     }
     public string $transaction;
+
+    public function __construct(string $customer, string $transaction)
+    {
+        $this->customer = $customer;
+        $this->transaction = $transaction;
+        $this->validateLevel('request');
+    }
 }

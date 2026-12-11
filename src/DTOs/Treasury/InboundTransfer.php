@@ -23,17 +23,10 @@ final class InboundTransfer extends \SDKGenerator\Runtime\DTO
         'linked_flows',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'statement_descriptor',
         'status',
         'status_transitions',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -127,7 +120,7 @@ final class InboundTransfer extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Treasury\InboundTransfer\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\InboundTransferEnum $object;
     /**
      * The origin payment method to be debited for an InboundTransfer.
      */
@@ -157,7 +150,7 @@ final class InboundTransfer extends \SDKGenerator\Runtime\DTO
     /**
      * Status of the InboundTransfer: `processing`, `succeeded`, `failed`, and `canceled`. An InboundTransfer is `processing` if it is created and pending. The status changes to `succeeded` once the funds have been "confirmed" and a `transaction` is created and posted. The status changes to `failed` if the transfer fails.
      */
-    public \StripeSDK\Enums\Treasury\InboundTransfer\StatusEnum $status;
+    public \StripeSDK\Enums\Status\InboundTransferEnum $status;
     public \StripeSDK\DTOs\Treasury\InboundTransfersResourceInboundTransferResourceStatusTransitions $status_transitions;
     /**
      * The Transaction associated with this object.
@@ -178,12 +171,13 @@ final class InboundTransfer extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'linked_flows' => $value instanceof \stdClass ? $this->linked_flows = new \StripeSDK\DTOs\Treasury\InboundTransfersResourceInboundTransferResourceLinkedFlows($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Treasury\InboundTransfer\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Treasury\InboundTransfer\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\InboundTransferEnum::from($value) : parent::assignMember($name, $value),
             'origin_payment_method' => $value === null || is_string($value) ? $this->origin_payment_method = $value : parent::assignMember($name, $value),
             'origin_payment_method_details' => $value === null || $value instanceof \stdClass ? $this->origin_payment_method_details = $value === null ? null : new \StripeSDK\DTOs\InboundTransfers($value) : parent::assignMember($name, $value),
             'returned' => $value === null || is_bool($value) ? $this->returned = $value : parent::assignMember($name, $value),
             'statement_descriptor' => is_string($value) ? $this->statement_descriptor = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Treasury\InboundTransfer\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\InboundTransferEnum::from($value) : parent::assignMember($name, $value),
             'status_transitions' => $value instanceof \stdClass ? $this->status_transitions = new \StripeSDK\DTOs\Treasury\InboundTransfersResourceInboundTransferResourceStatusTransitions($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

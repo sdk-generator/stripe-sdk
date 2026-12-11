@@ -20,7 +20,7 @@ final class PaymentMethodDetails extends \SDKGenerator\Runtime\DTO
     /**
      * Payment method type.
      */
-    public \StripeSDK\Enums\Dispute\PaymentMethodDetails\TypeEnum $type;
+    public \StripeSDK\Enums\Type\DisputePaymentMethodDetailsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -29,7 +29,7 @@ final class PaymentMethodDetails extends \SDKGenerator\Runtime\DTO
             'card' => $value instanceof \stdClass ? $this->card = new \StripeSDK\DTOs\Dispute\PaymentMethodDetailsCard($value) : parent::assignMember($name, $value),
             'klarna' => $value instanceof \stdClass ? $this->klarna = new \StripeSDK\DTOs\Dispute\PaymentMethodDetailsKlarna($value) : parent::assignMember($name, $value),
             'paypal' => $value instanceof \stdClass ? $this->paypal = new \StripeSDK\DTOs\Dispute\PaymentMethodDetailsPaypal($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Dispute\PaymentMethodDetails\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\DisputePaymentMethodDetailsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

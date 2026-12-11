@@ -18,18 +18,11 @@ final class Calculation extends \SDKGenerator\Runtime\DTO
         'currency',
         'customer_details',
         'livemode',
-        'object_',
+        'object',
         'tax_amount_exclusive',
         'tax_amount_inclusive',
         'tax_breakdown',
         'tax_date',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -92,7 +85,7 @@ final class Calculation extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Tax\Calculation\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\TaxCalculationEnum $object;
     /**
      * The details of the ship from location, such as the address.
      */
@@ -112,7 +105,7 @@ final class Calculation extends \SDKGenerator\Runtime\DTO
     /**
      * Breakdown of individual tax amounts that add up to the total.
      */
-    public \StripeSDK\Collections\Tax\Calculation\TaxBreakdownCollection $tax_breakdown;
+    public \StripeSDK\Collections\TaxProduct\ResourceTaxBreakdownArray $tax_breakdown;
     /**
      * The calculation uses the tax rules and rates that are in effect at this timestamp. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
      * Format: unix-time
@@ -129,12 +122,12 @@ final class Calculation extends \SDKGenerator\Runtime\DTO
             'expires_at' => $value === null || is_int($value) ? $this->expires_at = $value : parent::assignMember($name, $value),
             'id' => $value === null || is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Tax\Calculation\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\TaxCalculationEnum::from($value) : parent::assignMember($name, $value),
             'ship_from_details' => $value === null || $value instanceof \stdClass ? $this->ship_from_details = $value === null ? null : new \StripeSDK\DTOs\TaxProduct\ResourceShipFromDetails($value) : parent::assignMember($name, $value),
             'shipping_cost' => $value === null || $value instanceof \stdClass ? $this->shipping_cost = $value === null ? null : new \StripeSDK\DTOs\TaxProduct\ResourceTaxCalculationShippingCost($value) : parent::assignMember($name, $value),
             'tax_amount_exclusive' => is_int($value) ? $this->tax_amount_exclusive = $value : parent::assignMember($name, $value),
             'tax_amount_inclusive' => is_int($value) ? $this->tax_amount_inclusive = $value : parent::assignMember($name, $value),
-            'tax_breakdown' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tax_breakdown = new \StripeSDK\Collections\Tax\Calculation\TaxBreakdownCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxProduct\ResourceTaxBreakdown::class)) : parent::assignMember($name, $value),
+            'tax_breakdown' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->tax_breakdown = new \StripeSDK\Collections\TaxProduct\ResourceTaxBreakdownArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxProduct\ResourceTaxBreakdown::class)) : parent::assignMember($name, $value),
             'tax_date' => is_int($value) ? $this->tax_date = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

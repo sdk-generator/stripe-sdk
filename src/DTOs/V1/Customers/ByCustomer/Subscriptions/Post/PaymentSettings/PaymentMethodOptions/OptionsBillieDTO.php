@@ -4,24 +4,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\PaymentSettings\PaymentMethodOptions;
 
-final class OptionsBillieDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * subscription_payment_method_options_param
+ */
+final class OptionsBillieDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\BillieDTOVariant1DTO::class, \StripeSDK\Enums\BillieDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Billie\CompanyDetailsDTO|\SDKGenerator\Runtime\Clear $company_details;
 }

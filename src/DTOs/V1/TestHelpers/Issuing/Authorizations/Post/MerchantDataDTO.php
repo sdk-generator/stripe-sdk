@@ -41,7 +41,7 @@ final class MerchantDataDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\MerchantData\DataCategoryEnum $category {
+    public \StripeSDK\Enums\Category\MerchantDataEnum $category {
         set {
             $this->assigning('category', $value);
             $this->category = $value;
@@ -99,7 +99,7 @@ final class MerchantDataDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'category' => is_string($value) ? $this->category = \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\MerchantData\DataCategoryEnum::from($value) : parent::assignMember($name, $value),
+            'category' => is_string($value) ? $this->category = \StripeSDK\Enums\Category\MerchantDataEnum::from($value) : parent::assignMember($name, $value),
             'city' => is_string($value) ? $this->city = $value : parent::assignMember($name, $value),
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),

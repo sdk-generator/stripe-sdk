@@ -14,15 +14,8 @@ namespace StripeSDK\DTOs\Terminal;
 final class ConnectionToken extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
-        'object_',
+        'object',
         'secret',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -46,7 +39,7 @@ final class ConnectionToken extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Terminal\ConnectionToken\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ConnectionTokenEnum $object;
     /**
      * Your application should pass this token to the Stripe Terminal SDK.
      */
@@ -61,7 +54,7 @@ final class ConnectionToken extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'location' => is_string($value) ? $this->location = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Terminal\ConnectionToken\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ConnectionTokenEnum::from($value) : parent::assignMember($name, $value),
             'secret' => is_string($value) ? $this->secret = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -24,7 +24,7 @@ final class TransferDataDTO extends \SDKGenerator\Runtime\DTO
             $this->description = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\TransferData\DataMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\TransferData\DataMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\TransferData\PaymentDataDTO $payment_data;
 
     protected function assignMember(string $name, mixed $value): void
@@ -32,6 +32,7 @@ final class TransferDataDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
+            'metadata' => $value === '' ? $this->metadata = \SDKGenerator\Runtime\Clear::Value : ($value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\TransferData\DataMetadataMap($value) : parent::assignMember($name, $value)),
             default => parent::assignMember($name, $value),
         };
     }

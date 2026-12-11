@@ -23,8 +23,8 @@ final class LinkAccountSessions extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of a Financial Connections <code>Session</code></p>
      */
-    public static function getBySession(string $session, \StripeSDK\Bodies\Form\V1\LinkAccountSessions\BySession\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\LinkAccountSessions\BySession\Get $query = null): \StripeSDK\DTOs\FinancialConnections\Session|\StripeSDK\DTOs\Error|null
+    public static function getBySession(string $session, ?\StripeSDK\Params\Query\V1\LinkAccountSessions\BySession\Get $query = null): \StripeSDK\DTOs\FinancialConnections\Session|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\LinkAccountSessions::class)->getBySession($session, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\LinkAccountSessions::class)->getBySession($session, $query);
     }
 }

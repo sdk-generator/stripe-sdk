@@ -17,13 +17,13 @@ final class SchedulesResourcePauseScheduleResumeStatus extends \SDKGenerator\Run
     /**
      * The lifecycle state of the resume operation.
      */
-    public \StripeSDK\Enums\Subscription\SchedulesResourcePauseScheduleResumeStatus\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ResumeStatusEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'error' => $value instanceof \stdClass ? $this->error = new \StripeSDK\DTOs\Subscription\SchedulesResourcePauseScheduleStatusError($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Subscription\SchedulesResourcePauseScheduleResumeStatus\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ResumeStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

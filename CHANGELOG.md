@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0] — 2026-12-11
+
+Regenerated all 612 operations from the same Stripe contract using sdk-generator 4.0.0. The package requires `sdk-generator/sdk-runtime:^3.0` and `sdk-generator/typed-array:^1.5`. The generated names of enums and collections changed. Empty objects use `stdClass` where a class has no fields, and closed optional empty form bodies are omitted from operation signatures. See the [generator migration guide](https://github.com/sdk-generator/sdk-generator/blob/v4.0.0/docs/SEPARATE_INPUTS.md) and [collection guide](https://github.com/sdk-generator/sdk-generator/blob/v4.0.0/docs/COLLECTIONS.md).
+
+The quick start passes a generated `PaymentMethodsDTO` to the inline PaymentIntent form. A mock transport verifies its encoded fields and HTTP Basic header. PHPStan at its maximum level and the autoload test cover all 7,805 generated PHP files.
+
 ## [0.4.0] — 2026-12-08
 
 Regenerated from the same API contract with sdk-generator 3.0.0 and requires `sdk-generator/sdk-runtime ^2.1.0`. Operations now take separate body, query, header and cookie arguments where the contract declares them. Review signatures and generated input classes when upgrading. The [input migration guide](https://github.com/sdk-generator/sdk-generator/blob/v3.0.0/docs/SEPARATE_INPUTS.md) lists the new locations and examples.

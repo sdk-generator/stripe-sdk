@@ -11,5 +11,5 @@ namespace StripeSDK\DTOs\V1\Treasury\OutboundTransfers\Post;
  */
 final class MethodOptionsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\DTOs\V1\Treasury\OutboundTransfers\Post\DestinationPaymentMethodOptions\BankAccountDTO $us_bank_account;
+    public \StripeSDK\DTOs\V1\Treasury\OutboundTransfers\Post\DestinationPaymentMethodOptions\BankAccountDTO|\SDKGenerator\Runtime\Clear $us_bank_account;
 }

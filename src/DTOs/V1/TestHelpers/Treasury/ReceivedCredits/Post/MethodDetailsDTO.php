@@ -15,13 +15,13 @@ final class MethodDetailsDTO extends \SDKGenerator\Runtime\DTO
         'type',
     ];
 
-    public \StripeSDK\Enums\V1\TestHelpers\Treasury\ReceivedCredits\Post\InitiatingPaymentMethodDetails\DetailsTypeEnum $type;
+    public \StripeSDK\Enums\Type\InboundTransfersEnum $type;
     public \StripeSDK\DTOs\V1\TestHelpers\Treasury\ReceivedCredits\Post\InitiatingPaymentMethodDetails\BankAccountDTO $us_bank_account;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\TestHelpers\Treasury\ReceivedCredits\Post\InitiatingPaymentMethodDetails\DetailsTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\InboundTransfersEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -43,7 +43,7 @@ final class TransactionRefresh extends \SDKGenerator\Runtime\DTO
     /**
      * The status of the last refresh attempt.
      */
-    public \StripeSDK\Enums\BankConnectionsResource\TransactionRefresh\StatusEnum $status;
+    public \StripeSDK\Enums\Status\BalanceRefreshEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -51,7 +51,7 @@ final class TransactionRefresh extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'last_attempted_at' => is_int($value) ? $this->last_attempted_at = $value : parent::assignMember($name, $value),
             'next_refresh_available_at' => $value === null || is_int($value) ? $this->next_refresh_available_at = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\BankConnectionsResource\TransactionRefresh\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\BalanceRefreshEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

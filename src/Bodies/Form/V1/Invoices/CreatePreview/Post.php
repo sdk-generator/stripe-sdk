@@ -67,15 +67,15 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The coupons to redeem into discounts for the invoice preview. If not specified, inherits the discount from the subscription or customer. This works for both coupons directly applied to an invoice and coupons applied to a subscription. Pass an empty string to avoid inheriting any discounts.
      */
-    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\CreatePreviewDiscountsDTO $discounts;
+    public \StripeSDK\Collections\V1\Invoices\CreatePreview\Post\CreatePreviewDiscountsArray|\SDKGenerator\Runtime\Clear $discounts;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * List of invoice items to add or update in the upcoming invoice preview (up to 250).
      */
-    public \StripeSDK\Collections\V1\Invoices\CreatePreview\Post\InvoiceItemsCollection $invoice_items;
+    public \StripeSDK\Collections\V1\Invoices\CreatePreview\Post\InvoiceItemsArray $invoice_items;
     /**
      * The connected account that issues the invoice. The invoice is presented with the branding and support information of the specified account.
      */
@@ -83,11 +83,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The account (if any) for which the funds of the invoice payment are intended. If set, the invoice will be presented with the branding and support information of the specified account. See the [Invoices with Connect](https://docs.stripe.com/billing/invoices/connect) documentation for details.
      */
-    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\OnBehalfDTO $on_behalf_of;
+    public string|\SDKGenerator\Runtime\Clear $on_behalf_of;
     /**
      * Customizes the types of values to include when calculating the invoice. Defaults to `next` if unspecified.
      */
-    public \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\PreviewModeEnum $preview_mode;
+    public \StripeSDK\Enums\PreviewModeEnum $preview_mode;
     /**
      * The identifier of the schedule whose upcoming invoice you'd like to retrieve. Cannot be used with subscription or subscription fields.
      */
@@ -114,18 +114,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * The subscription creation or modification params to apply as a preview. Cannot be used with `schedule` or `schedule_details` fields.
      */
     public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\SubscriptionDetailsDTO $subscription_details;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'customer' => is_string($value) ? $this->customer = $value : parent::assignMember($name, $value),
-            'customer_account' => is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'preview_mode' => is_string($value) ? $this->preview_mode = \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\PreviewModeEnum::from($value) : parent::assignMember($name, $value),
-            'schedule' => is_string($value) ? $this->schedule = $value : parent::assignMember($name, $value),
-            'subscription' => is_string($value) ? $this->subscription = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

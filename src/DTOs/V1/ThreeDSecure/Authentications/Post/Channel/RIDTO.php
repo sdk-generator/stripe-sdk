@@ -26,13 +26,13 @@ final class RIDTO extends \SDKGenerator\Runtime\DTO
             $this->previous_authentication = $value;
         }
     }
-    public \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\Channel\ThreeRI\ITypeEnum $type;
+    public \StripeSDK\Enums\Type\RiDetailsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'previous_authentication' => is_string($value) ? $this->previous_authentication = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\Channel\ThreeRI\ITypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\RiDetailsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -13,12 +13,12 @@ final class EndConditionsDTO extends \SDKGenerator\Runtime\DTO
         'type',
     ];
 
-    public \StripeSDK\Enums\V1\BillingPortal\Configurations\Post\Features\SubscriptionUpdate\ScheduleAtPeriodEnd\ConditionsItem\ConditionsItemTypeEnum $type;
+    public \StripeSDK\Enums\Type\EndConditionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\BillingPortal\Configurations\Post\Features\SubscriptionUpdate\ScheduleAtPeriodEnd\ConditionsItem\ConditionsItemTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\EndConditionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -9,6 +9,6 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\Card;
  */
 final class CardRestrictionsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\PaymentMethodOptions\Card\Restrictions\BrandsBlockedCollection $brands_blocked;
-    public \StripeSDK\Collections\V1\Checkout\Sessions\Post\PaymentMethodOptions\Card\Restrictions\TypesBlockedCollection $funding_types_blocked;
+    public \StripeSDK\Collections\BrandsBlockedEnumArray $brands_blocked;
+    public \StripeSDK\Collections\FundingTypesBlockedEnumArray $funding_types_blocked;
 }

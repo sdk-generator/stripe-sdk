@@ -22,8 +22,8 @@ final class MandateOptionsDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public int $amount;
-    public \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Pix\MandateOptions\IncludesIofEnum $amount_includes_iof;
-    public \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Pix\MandateOptions\AmountTypeEnum $amount_type;
+    public \StripeSDK\Enums\AmountIncludesIofEnum $amount_includes_iof;
+    public \StripeSDK\Enums\AmountType\OptionsCardEnum $amount_type;
     /**
      * Format: currency
      */
@@ -34,7 +34,7 @@ final class MandateOptionsDTO extends \SDKGenerator\Runtime\DTO
             $this->end_date = $value;
         }
     }
-    public \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Pix\MandateOptions\PaymentScheduleEnum $payment_schedule;
+    public \StripeSDK\Enums\PaymentSchedule\MandatePixEnum $payment_schedule;
     public string $reference {
         set {
             $this->assigning('reference', $value);
@@ -52,11 +52,11 @@ final class MandateOptionsDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'amount_includes_iof' => is_string($value) ? $this->amount_includes_iof = \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Pix\MandateOptions\IncludesIofEnum::from($value) : parent::assignMember($name, $value),
-            'amount_type' => is_string($value) ? $this->amount_type = \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Pix\MandateOptions\AmountTypeEnum::from($value) : parent::assignMember($name, $value),
+            'amount_includes_iof' => is_string($value) ? $this->amount_includes_iof = \StripeSDK\Enums\AmountIncludesIofEnum::from($value) : parent::assignMember($name, $value),
+            'amount_type' => is_string($value) ? $this->amount_type = \StripeSDK\Enums\AmountType\OptionsCardEnum::from($value) : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'end_date' => is_string($value) ? $this->end_date = $value : parent::assignMember($name, $value),
-            'payment_schedule' => is_string($value) ? $this->payment_schedule = \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Pix\MandateOptions\PaymentScheduleEnum::from($value) : parent::assignMember($name, $value),
+            'payment_schedule' => is_string($value) ? $this->payment_schedule = \StripeSDK\Enums\PaymentSchedule\MandatePixEnum::from($value) : parent::assignMember($name, $value),
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
             'start_date' => is_string($value) ? $this->start_date = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

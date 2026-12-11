@@ -12,9 +12,9 @@ final class Coupons extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your coupons.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Coupons\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Coupons\Get $query = null): \StripeSDK\Responses\V1\Coupons\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Coupons\Get $query = null): \StripeSDK\Responses\V1\Coupons\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Coupons::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Coupons::class)->get($query);
     }
 
     /** POST /v1/coupons [operationId: PostCoupons] */
@@ -36,9 +36,9 @@ final class Coupons extends \StripeSDK\StripeAPISDK
      *
      * <p>You can delete coupons via the <a href="https://dashboard.stripe.com/coupons">coupon management</a> page of the Stripe dashboard. However, deleting a coupon does not affect any customers who have already applied the coupon; it means that new customers can’t redeem the coupon. You can also delete coupons via the API.</p>
      */
-    public static function deleteByCoupon(string $coupon, \StripeSDK\Bodies\Form\V1\Coupons\ByCoupon\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Coupon|\StripeSDK\DTOs\Error|null
+    public static function deleteByCoupon(string $coupon): \StripeSDK\DTOs\Deleted\Coupon|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Coupons::class)->deleteByCoupon($coupon, $body);
+        return self::client()->resource(\StripeSDK\Resources\V1\Coupons::class)->deleteByCoupon($coupon);
     }
 
     /** GET /v1/coupons/{coupon} [operationId: GetCouponsCoupon] */
@@ -47,9 +47,9 @@ final class Coupons extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the coupon with the given ID.</p>
      */
-    public static function getByCoupon(string $coupon, \StripeSDK\Bodies\Form\V1\Coupons\ByCoupon\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Coupons\ByCoupon\Get $query = null): \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null
+    public static function getByCoupon(string $coupon, ?\StripeSDK\Params\Query\V1\Coupons\ByCoupon\Get $query = null): \StripeSDK\DTOs\Coupon|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Coupons::class)->getByCoupon($coupon, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Coupons::class)->getByCoupon($coupon, $query);
     }
 
     /** POST /v1/coupons/{coupon} [operationId: PostCouponsCoupon] */

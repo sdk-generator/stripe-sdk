@@ -117,7 +117,7 @@ final class MethodCard extends \SDKGenerator\Runtime\DTO
     /**
      * Status of a card based on the card issuer.
      */
-    public ?\StripeSDK\Enums\Payment\MethodCard\RegulatedStatusEnum $regulated_status;
+    public ?\StripeSDK\Enums\RegulatedStatusEnum $regulated_status;
     /**
      * Contains details on how this Card may be used for 3D Secure authentication.
      */
@@ -141,7 +141,7 @@ final class MethodCard extends \SDKGenerator\Runtime\DTO
             'generated_from' => $value === null || $value instanceof \stdClass ? $this->generated_from = $value === null ? null : new \StripeSDK\DTOs\Payment\MethodCardGeneratedCard($value) : parent::assignMember($name, $value),
             'last4' => is_string($value) ? $this->last4 = $value : parent::assignMember($name, $value),
             'networks' => $value === null || $value instanceof \stdClass ? $this->networks = $value === null ? null : new \StripeSDK\DTOs\Networks($value) : parent::assignMember($name, $value),
-            'regulated_status' => $value === null || is_string($value) ? $this->regulated_status = $value === null ? null : \StripeSDK\Enums\Payment\MethodCard\RegulatedStatusEnum::from($value) : parent::assignMember($name, $value),
+            'regulated_status' => $value === null || is_string($value) ? $this->regulated_status = $value === null ? null : \StripeSDK\Enums\RegulatedStatusEnum::from($value) : parent::assignMember($name, $value),
             'three_d_secure_usage' => $value === null || $value instanceof \stdClass ? $this->three_d_secure_usage = $value === null ? null : new \StripeSDK\DTOs\ThreeDSecureUsage($value) : parent::assignMember($name, $value),
             'wallet' => $value === null || $value instanceof \stdClass ? $this->wallet = $value === null ? null : new \StripeSDK\DTOs\Payment\MethodCardWallet($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

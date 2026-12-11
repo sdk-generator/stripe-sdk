@@ -12,8 +12,8 @@ final class SetupAttempts extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of SetupAttempts that associate with a provided SetupIntent.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\SetupAttempts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SetupAttempts\Get $query = null): \StripeSDK\Responses\V1\SetupAttempts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\SetupAttempts\Get $query = null): \StripeSDK\Responses\V1\SetupAttempts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SetupAttempts::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\SetupAttempts::class)->get($query);
     }
 }

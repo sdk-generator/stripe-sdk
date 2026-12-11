@@ -12,9 +12,9 @@ final class TrialOffers extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of trial offers.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\ProductCatalog\TrialOffers\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ProductCatalog\TrialOffers\Get $query = null): \StripeSDK\Responses\V1\ProductCatalog\TrialOffers\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\ProductCatalog\TrialOffers\Get $query = null): \StripeSDK\Responses\V1\ProductCatalog\TrialOffers\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ProductCatalog\TrialOffers::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\ProductCatalog\TrialOffers::class)->get($query);
     }
 
     /** POST /v1/product_catalog/trial_offers [operationId: PostProductCatalogTrialOffers] */
@@ -34,9 +34,9 @@ final class TrialOffers extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the trial offer with the given ID.</p>
      */
-    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\ProductCatalog\TrialOffers\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ProductCatalog\TrialOffers\ById\Get $query = null): \StripeSDK\DTOs\ProductCatalog\TrialOffer|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, ?\StripeSDK\Params\Query\V1\ProductCatalog\TrialOffers\ById\Get $query = null): \StripeSDK\DTOs\ProductCatalog\TrialOffer|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ProductCatalog\TrialOffers::class)->getById($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\ProductCatalog\TrialOffers::class)->getById($id, $query);
     }
 
     /** POST /v1/product_catalog/trial_offers/{id} [operationId: PostProductCatalogTrialOffersId] */

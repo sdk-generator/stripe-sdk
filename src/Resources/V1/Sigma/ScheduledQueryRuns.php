@@ -21,9 +21,6 @@ final class ScheduledQueryRuns extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class ScheduledQueryRuns extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class ScheduledQueryRuns extends \StripeSDK\Client
      *
      * <p>Returns a list of scheduled query runs.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Sigma\ScheduledQueryRuns\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Sigma\ScheduledQueryRuns\Get $query = null): \StripeSDK\Responses\V1\Sigma\ScheduledQueryRuns\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Sigma\ScheduledQueryRuns\Get $query = null): \StripeSDK\Responses\V1\Sigma\ScheduledQueryRuns\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Sigma\ScheduledQueryRuns\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class ScheduledQueryRuns extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -94,7 +87,6 @@ final class ScheduledQueryRuns extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -102,10 +94,10 @@ final class ScheduledQueryRuns extends \StripeSDK\Client
      *
      * <p>Retrieves the details of a scheduled query run.</p>
      */
-    public function getByScheduledQueryRun(string $scheduled_query_run, \StripeSDK\Bodies\Form\V1\Sigma\ScheduledQueryRuns\ByScheduledQueryRun\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Sigma\ScheduledQueryRuns\ByScheduledQueryRun\Get $query = null): \StripeSDK\DTOs\ScheduledQueryRun|\StripeSDK\DTOs\Error|null
+    public function getByScheduledQueryRun(string $scheduled_query_run, ?\StripeSDK\Params\Query\V1\Sigma\ScheduledQueryRuns\ByScheduledQueryRun\Get $query = null): \StripeSDK\DTOs\ScheduledQueryRun|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ScheduledQueryRun|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_SCHEDULED_QUERY_RUN), path: ['scheduled_query_run' => $scheduled_query_run], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SCHEDULED_QUERY_RUN), path: ['scheduled_query_run' => $scheduled_query_run], query: $query);
         return $result;
     }
 }

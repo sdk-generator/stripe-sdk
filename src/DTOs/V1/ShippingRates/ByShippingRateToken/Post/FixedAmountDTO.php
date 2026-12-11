@@ -12,4 +12,12 @@ namespace StripeSDK\DTOs\V1\ShippingRates\ByShippingRateToken\Post;
 final class FixedAmountDTO extends \SDKGenerator\Runtime\DTO
 {
     public \StripeSDK\DTOs\V1\ShippingRates\ByShippingRateToken\Post\FixedAmount\CurrencyOptionsMap $currency_options;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'currency_options' => $value instanceof \stdClass ? $this->currency_options = new \StripeSDK\DTOs\V1\ShippingRates\ByShippingRateToken\Post\FixedAmount\CurrencyOptionsMap($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

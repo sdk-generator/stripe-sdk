@@ -18,7 +18,7 @@ final class InputsItemTogglesDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Enums\V1\Terminal\Readers\ByReader\CollectInputs\Post\InputsItem\TogglesItem\DefaultValueEnum $default_value;
+    public \StripeSDK\Enums\Status\ResourcePayoutsEnum $default_value;
     public string $description {
         set {
             $this->assigning('description', $value);
@@ -35,7 +35,7 @@ final class InputsItemTogglesDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'default_value' => is_string($value) ? $this->default_value = \StripeSDK\Enums\V1\Terminal\Readers\ByReader\CollectInputs\Post\InputsItem\TogglesItem\DefaultValueEnum::from($value) : parent::assignMember($name, $value),
+            'default_value' => is_string($value) ? $this->default_value = \StripeSDK\Enums\Status\ResourcePayoutsEnum::from($value) : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

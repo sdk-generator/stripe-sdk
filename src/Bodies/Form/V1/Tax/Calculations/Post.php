@@ -46,11 +46,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * A list of items the customer is purchasing. You can pass up to 100 line items, or 1,000 if your account has an increased limit.
      */
-    public \StripeSDK\Collections\V1\Tax\Calculations\Post\LineItemsCollection $line_items;
+    public \StripeSDK\Collections\V1\Tax\Calculations\Post\LineItemsArray $line_items;
     /**
      * Details about the address from which the goods are being shipped.
      */
@@ -63,15 +63,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * The calculation uses the tax rules and rates that are in effect at this timestamp. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
      */
     public int $tax_date;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'customer' => is_string($value) ? $this->customer = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'tax_date' => is_int($value) ? $this->tax_date = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

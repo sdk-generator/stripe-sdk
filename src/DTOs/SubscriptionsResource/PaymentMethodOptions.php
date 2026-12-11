@@ -36,7 +36,7 @@ final class PaymentMethodOptions extends \SDKGenerator\Runtime\DTO
     /**
      * This sub-hash contains details about the Konbini payment method options to pass to invoices created by the subscription.
      */
-    public ?\StripeSDK\DTOs\Invoice\PaymentMethodOptionsKonbini $konbini;
+    public ?\stdClass $konbini;
     /**
      * This sub-hash contains details about the PayTo payment method options to pass to invoices created by the subscription.
      */
@@ -48,7 +48,7 @@ final class PaymentMethodOptions extends \SDKGenerator\Runtime\DTO
     /**
      * This sub-hash contains details about the SEPA Direct Debit payment method options to pass to invoices created by the subscription.
      */
-    public ?\StripeSDK\DTOs\Invoice\PaymentMethodOptionsSepaDebit $sepa_debit;
+    public ?\stdClass $sepa_debit;
     /**
      * This sub-hash contains details about the UPI payment method options to pass to invoices created by the subscription.
      */

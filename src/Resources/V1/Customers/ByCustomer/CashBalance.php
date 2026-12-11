@@ -21,9 +21,6 @@ final class CashBalance extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class CashBalance extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -53,10 +49,10 @@ final class CashBalance extends \StripeSDK\Client
      *
      * <p>Retrieves a customer’s cash balance.</p>
      */
-    public function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\CashBalance\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\CashBalance\Get $query = null): \StripeSDK\DTOs\CashBalance|\StripeSDK\DTOs\Error|null
+    public function get(string $customer, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\CashBalance\Get $query = null): \StripeSDK\DTOs\CashBalance|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\CashBalance|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['customer' => $customer], query: $query);
         return $result;
     }
 
@@ -74,9 +70,6 @@ final class CashBalance extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

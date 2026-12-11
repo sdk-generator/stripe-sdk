@@ -30,6 +30,7 @@ final class IntentDataDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\Checkout\Sessions\Post\SetupIntentData\DataMetadataMap($value) : parent::assignMember($name, $value),
             'on_behalf_of' => is_string($value) ? $this->on_behalf_of = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

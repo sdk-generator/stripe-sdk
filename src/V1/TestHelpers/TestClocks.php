@@ -12,9 +12,9 @@ final class TestClocks extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your test clocks.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\TestHelpers\TestClocks\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TestHelpers\TestClocks\Get $query = null): \StripeSDK\Responses\V1\TestHelpers\TestClocks\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\TestHelpers\TestClocks\Get $query = null): \StripeSDK\Responses\V1\TestHelpers\TestClocks\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\TestClocks::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\TestClocks::class)->get($query);
     }
 
     /** POST /v1/test_helpers/test_clocks [operationId: PostTestHelpersTestClocks] */
@@ -34,9 +34,9 @@ final class TestClocks extends \StripeSDK\StripeAPISDK
      *
      * <p>Deletes a test clock.</p>
      */
-    public static function deleteByTestClock(string $test_clock, \StripeSDK\Bodies\Form\V1\TestHelpers\TestClocks\ByTestClock\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\DeletedTestHelpers\TestClock|\StripeSDK\DTOs\Error|null
+    public static function deleteByTestClock(string $test_clock): \StripeSDK\DTOs\DeletedTestHelpers\TestClock|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\TestClocks::class)->deleteByTestClock($test_clock, $body);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\TestClocks::class)->deleteByTestClock($test_clock);
     }
 
     /** GET /v1/test_helpers/test_clocks/{test_clock} [operationId: GetTestHelpersTestClocksTestClock] */
@@ -45,8 +45,8 @@ final class TestClocks extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a test clock.</p>
      */
-    public static function getByTestClock(string $test_clock, \StripeSDK\Bodies\Form\V1\TestHelpers\TestClocks\ByTestClock\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TestHelpers\TestClocks\ByTestClock\Get $query = null): \StripeSDK\DTOs\TestHelpers\TestClock|\StripeSDK\DTOs\Error|null
+    public static function getByTestClock(string $test_clock, ?\StripeSDK\Params\Query\V1\TestHelpers\TestClocks\ByTestClock\Get $query = null): \StripeSDK\DTOs\TestHelpers\TestClock|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\TestClocks::class)->getByTestClock($test_clock, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\TestHelpers\TestClocks::class)->getByTestClock($test_clock, $query);
     }
 }

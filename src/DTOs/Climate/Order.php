@@ -24,16 +24,9 @@ final class Order extends \SDKGenerator\Runtime\DTO
         'livemode',
         'metadata',
         'metric_tons',
-        'object_',
+        'object',
         'product',
         'status',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -69,7 +62,7 @@ final class Order extends \SDKGenerator\Runtime\DTO
     /**
      * Reason for the cancellation of this order.
      */
-    public ?\StripeSDK\Enums\Climate\Order\CancellationReasonEnum $cancellation_reason;
+    public ?\StripeSDK\Enums\CancellationReason\ClimateOrderEnum $cancellation_reason;
     /**
      * For delivered orders, a URL to a delivery certificate for the order.
      */
@@ -111,7 +104,7 @@ final class Order extends \SDKGenerator\Runtime\DTO
     /**
      * Details about the delivery of carbon removal for this order.
      */
-    public \StripeSDK\Collections\Climate\Order\DeliveryDetailsCollection $delivery_details;
+    public \StripeSDK\Collections\ClimateRemovals\OrderDeliveriesArray $delivery_details;
     /**
      * The year this order is expected to be delivered. If the year is in the past, the order is a spot purchase and will be delivered within 30 days of purchase.
      */
@@ -141,7 +134,7 @@ final class Order extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Climate\Order\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ClimateOrderEnum $object;
     /**
      * Unique ID for the Climate `Product` this order is purchasing.
      */
@@ -154,7 +147,7 @@ final class Order extends \SDKGenerator\Runtime\DTO
     /**
      * The current status of this order.
      */
-    public \StripeSDK\Enums\Climate\Order\StatusEnum $status;
+    public \StripeSDK\Enums\Status\ClimateOrderEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -164,21 +157,22 @@ final class Order extends \SDKGenerator\Runtime\DTO
             'amount_total' => is_int($value) ? $this->amount_total = $value : parent::assignMember($name, $value),
             'beneficiary' => $value instanceof \stdClass ? $this->beneficiary = new \StripeSDK\DTOs\ClimateRemovals\Beneficiary($value) : parent::assignMember($name, $value),
             'canceled_at' => $value === null || is_int($value) ? $this->canceled_at = $value : parent::assignMember($name, $value),
-            'cancellation_reason' => $value === null || is_string($value) ? $this->cancellation_reason = $value === null ? null : \StripeSDK\Enums\Climate\Order\CancellationReasonEnum::from($value) : parent::assignMember($name, $value),
+            'cancellation_reason' => $value === null || is_string($value) ? $this->cancellation_reason = $value === null ? null : \StripeSDK\Enums\CancellationReason\ClimateOrderEnum::from($value) : parent::assignMember($name, $value),
             'certificate' => $value === null || is_string($value) ? $this->certificate = $value : parent::assignMember($name, $value),
             'confirmed_at' => $value === null || is_int($value) ? $this->confirmed_at = $value : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'delayed_at' => $value === null || is_int($value) ? $this->delayed_at = $value : parent::assignMember($name, $value),
             'delivered_at' => $value === null || is_int($value) ? $this->delivered_at = $value : parent::assignMember($name, $value),
-            'delivery_details' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->delivery_details = new \StripeSDK\Collections\Climate\Order\DeliveryDetailsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\ClimateRemovals\OrderDeliveries::class)) : parent::assignMember($name, $value),
+            'delivery_details' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->delivery_details = new \StripeSDK\Collections\ClimateRemovals\OrderDeliveriesArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\ClimateRemovals\OrderDeliveries::class)) : parent::assignMember($name, $value),
             'expected_delivery_year' => is_int($value) ? $this->expected_delivery_year = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Climate\Order\MetadataMap($value) : parent::assignMember($name, $value),
             'metric_tons' => is_string($value) ? $this->metric_tons = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Climate\Order\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ClimateOrderEnum::from($value) : parent::assignMember($name, $value),
             'product_substituted_at' => $value === null || is_int($value) ? $this->product_substituted_at = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Climate\Order\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\ClimateOrderEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

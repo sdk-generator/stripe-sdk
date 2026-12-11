@@ -11,7 +11,7 @@ final class VerificationSessionOptions extends \SDKGenerator\Runtime\DTO
 {
     public \StripeSDK\DTOs\Gelato\SessionDocumentOptions $document;
     public \StripeSDK\DTOs\Gelato\SessionEmailOptions $email;
-    public \StripeSDK\DTOs\Gelato\SessionIdNumberOptions $id_number;
+    public \stdClass $id_number;
     public \StripeSDK\DTOs\Gelato\SessionMatchingOptions $matching;
     public \StripeSDK\DTOs\Gelato\SessionPhoneOptions $phone;
 

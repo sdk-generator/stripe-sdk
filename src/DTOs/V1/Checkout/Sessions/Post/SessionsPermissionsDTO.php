@@ -13,12 +13,12 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post;
  */
 final class SessionsPermissionsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\Permissions\ShippingDetailsEnum $update_shipping_details;
+    public \StripeSDK\Enums\UpdateShippingDetailsEnum $update_shipping_details;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'update_shipping_details' => is_string($value) ? $this->update_shipping_details = \StripeSDK\Enums\V1\Checkout\Sessions\Post\Permissions\ShippingDetailsEnum::from($value) : parent::assignMember($name, $value),
+            'update_shipping_details' => is_string($value) ? $this->update_shipping_details = \StripeSDK\Enums\UpdateShippingDetailsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

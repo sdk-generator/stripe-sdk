@@ -12,9 +12,9 @@ final class PromotionCodes extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your promotion codes.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\PromotionCodes\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PromotionCodes\Get $query = null): \StripeSDK\Responses\V1\PromotionCodes\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\PromotionCodes\Get $query = null): \StripeSDK\Responses\V1\PromotionCodes\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PromotionCodes::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\PromotionCodes::class)->get($query);
     }
 
     /** POST /v1/promotion_codes [operationId: PostPromotionCodes] */
@@ -34,9 +34,9 @@ final class PromotionCodes extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the promotion code with the given ID. In order to retrieve a promotion code by the customer-facing <code>code</code> use <a href="/docs/api/promotion_codes/list">list</a> with the desired <code>code</code>.</p>
      */
-    public static function getByPromotionCode(string $promotion_code, \StripeSDK\Bodies\Form\V1\PromotionCodes\ByPromotionCode\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PromotionCodes\ByPromotionCode\Get $query = null): \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null
+    public static function getByPromotionCode(string $promotion_code, ?\StripeSDK\Params\Query\V1\PromotionCodes\ByPromotionCode\Get $query = null): \StripeSDK\DTOs\Promotion\Code|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\PromotionCodes::class)->getByPromotionCode($promotion_code, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\PromotionCodes::class)->getByPromotionCode($promotion_code, $query);
     }
 
     /** POST /v1/promotion_codes/{promotion_code} [operationId: PostPromotionCodesPromotionCode] */

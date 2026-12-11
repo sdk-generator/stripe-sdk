@@ -16,7 +16,7 @@ final class AuthorizationFleetData extends \SDKGenerator\Runtime\DTO
     /**
      * The type of purchase.
      */
-    public ?\StripeSDK\Enums\Issuing\AuthorizationFleetData\PurchaseTypeEnum $purchase_type;
+    public ?\StripeSDK\Enums\PurchaseTypeEnum $purchase_type;
     /**
      * More information about the total amount. Typically this information is received from the merchant after the authorization has been approved and the fuel dispensed. This information is not guaranteed to be accurate as some merchants may provide unreliable data.
      */
@@ -24,15 +24,15 @@ final class AuthorizationFleetData extends \SDKGenerator\Runtime\DTO
     /**
      * The type of fuel service.
      */
-    public ?\StripeSDK\Enums\Issuing\AuthorizationFleetData\ServiceTypeEnum $service_type;
+    public ?\StripeSDK\Enums\ServiceTypeEnum $service_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'cardholder_prompt_data' => $value === null || $value instanceof \stdClass ? $this->cardholder_prompt_data = $value === null ? null : new \StripeSDK\DTOs\Issuing\AuthorizationFleetCardholderPromptData($value) : parent::assignMember($name, $value),
-            'purchase_type' => $value === null || is_string($value) ? $this->purchase_type = $value === null ? null : \StripeSDK\Enums\Issuing\AuthorizationFleetData\PurchaseTypeEnum::from($value) : parent::assignMember($name, $value),
+            'purchase_type' => $value === null || is_string($value) ? $this->purchase_type = $value === null ? null : \StripeSDK\Enums\PurchaseTypeEnum::from($value) : parent::assignMember($name, $value),
             'reported_breakdown' => $value === null || $value instanceof \stdClass ? $this->reported_breakdown = $value === null ? null : new \StripeSDK\DTOs\Issuing\AuthorizationFleetReportedBreakdown($value) : parent::assignMember($name, $value),
-            'service_type' => $value === null || is_string($value) ? $this->service_type = $value === null ? null : \StripeSDK\Enums\Issuing\AuthorizationFleetData\ServiceTypeEnum::from($value) : parent::assignMember($name, $value),
+            'service_type' => $value === null || is_string($value) ? $this->service_type = $value === null ? null : \StripeSDK\Enums\ServiceTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

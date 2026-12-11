@@ -9,17 +9,17 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
  */
 final class OptionsPixDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\Pix\IncludesIofEnum $amount_includes_iof;
+    public \StripeSDK\Enums\AmountIncludesIofEnum $amount_includes_iof;
     public int $expires_after_seconds;
     public \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\Pix\MandateOptionsDTO $mandate_options;
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\Pix\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\PayPaymentMethodOptionsEnum $setup_future_usage;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'amount_includes_iof' => is_string($value) ? $this->amount_includes_iof = \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\Pix\IncludesIofEnum::from($value) : parent::assignMember($name, $value),
+            'amount_includes_iof' => is_string($value) ? $this->amount_includes_iof = \StripeSDK\Enums\AmountIncludesIofEnum::from($value) : parent::assignMember($name, $value),
             'expires_after_seconds' => is_int($value) ? $this->expires_after_seconds = $value : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\Pix\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\PayPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

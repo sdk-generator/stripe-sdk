@@ -13,12 +13,12 @@ final class DataSofortDTO extends \SDKGenerator\Runtime\DTO
         'country',
     ];
 
-    public \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodData\Sofort\SofortCountryEnum $country;
+    public \StripeSDK\Enums\Country\DataSofortEnum $country;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'country' => is_string($value) ? $this->country = \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodData\Sofort\SofortCountryEnum::from($value) : parent::assignMember($name, $value),
+            'country' => is_string($value) ? $this->country = \StripeSDK\Enums\Country\DataSofortEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

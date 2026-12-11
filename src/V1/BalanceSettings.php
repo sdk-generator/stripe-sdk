@@ -13,9 +13,9 @@ final class BalanceSettings extends \StripeSDK\StripeAPISDK
      * <p>Retrieves balance settings for a given connected account.
      *  Related guide: <a href="/connect/authentication">Making API calls for connected accounts</a></p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\BalanceSettings\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\BalanceSettings\Get $query = null): \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\BalanceSettings\Get $query = null): \StripeSDK\DTOs\Balance\Settings|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\BalanceSettings::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\BalanceSettings::class)->get($query);
     }
 
     /** POST /v1/balance_settings [operationId: PostBalanceSettings] */

@@ -16,16 +16,9 @@ final class RenderingTemplate extends \SDKGenerator\Runtime\DTO
         'created',
         'id',
         'livemode',
-        'object_',
+        'object',
         'status',
         'version',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -71,11 +64,11 @@ final class RenderingTemplate extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Invoice\RenderingTemplate\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\RenderingTemplateEnum $object;
     /**
      * The status of the template, one of `active` or `archived`.
      */
-    public \StripeSDK\Enums\Invoice\RenderingTemplate\StatusEnum $status;
+    public \StripeSDK\Enums\Status\RenderingTemplateEnum $status;
     /**
      * Version of this template; version increases by one when an update on the template changes any field that controls invoice rendering
      */
@@ -87,9 +80,10 @@ final class RenderingTemplate extends \SDKGenerator\Runtime\DTO
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Invoice\RenderingTemplate\MetadataMap($value) : parent::assignMember($name, $value),
             'nickname' => $value === null || is_string($value) ? $this->nickname = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Invoice\RenderingTemplate\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Invoice\RenderingTemplate\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\RenderingTemplateEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\RenderingTemplateEnum::from($value) : parent::assignMember($name, $value),
             'version' => is_int($value) ? $this->version = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

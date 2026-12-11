@@ -11,19 +11,19 @@ namespace StripeSDK\DTOs\V1\Issuing\Cards\Post;
  */
 final class SpendingControlsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Collections\V1\Issuing\Cards\Post\SpendingControls\CardPresencesCollection $allowed_card_presences;
-    public \StripeSDK\Collections\V1\Issuing\Cards\Post\SpendingControls\AllowedCategoriesCollection $allowed_categories;
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $allowed_merchant_countries;
-    public \StripeSDK\Collections\V1\Issuing\Cards\Post\SpendingControls\BlockedCardPresencesArray\CardPresencesCollection $blocked_card_presences;
-    public \StripeSDK\Collections\V1\Issuing\Cards\Post\SpendingControls\BlockedCategoriesCollection $blocked_categories;
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $blocked_merchant_countries;
-    public \StripeSDK\Collections\V1\Issuing\Cards\Post\SpendingControls\SpendingLimitsCollection $spending_limits;
+    public \StripeSDK\Collections\CardPresenceEnumArray $allowed_card_presences;
+    public \StripeSDK\Collections\AllowedCategoriesEnumArray $allowed_categories;
+    public \StripeSDK\Collections\StringMaxLength5000Array $allowed_merchant_countries;
+    public \StripeSDK\Collections\CardPresenceEnumArray $blocked_card_presences;
+    public \StripeSDK\Collections\AllowedCategoriesEnumArray $blocked_categories;
+    public \StripeSDK\Collections\StringMaxLength5000Array $blocked_merchant_countries;
+    public \StripeSDK\Collections\V1\Issuing\Cards\Post\SpendingControls\SpendingLimitsArray $spending_limits;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'allowed_merchant_countries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->allowed_merchant_countries = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'blocked_merchant_countries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->blocked_merchant_countries = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'allowed_merchant_countries' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->allowed_merchant_countries = $list : parent::assignMember($name, $value),
+            'blocked_merchant_countries' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->blocked_merchant_countries = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -9,16 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'financial_account',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'ending_before' => 'ending_before',
-            'expand' => 'expand',
-            'financial_account' => 'financial_account',
-            'limit' => 'limit',
-            'starting_after' => 'starting_after',
-            'status' => 'status',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'nested',
@@ -39,7 +31,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->ending_before = $value;
         }
     }
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public string $financial_account;
     public ?int $limit;
     public ?string $starting_after {
@@ -48,9 +40,9 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->starting_after = $value;
         }
     }
-    public ?\StripeSDK\Enums\V1\Treasury\ReceivedDebits\Get\Query\QueryStatusEnum $status;
+    public ?\StripeSDK\Enums\Status\ReceivedCreditEnum $status;
 
-    public function __construct(string $financial_account, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\V1\Treasury\ReceivedDebits\Get\Query\QueryStatusEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string $financial_account, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\Status\ReceivedCreditEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($ending_before !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->ending_before = $ending_before;

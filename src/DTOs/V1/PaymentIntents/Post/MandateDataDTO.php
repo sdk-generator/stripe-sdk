@@ -4,27 +4,16 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\PaymentIntents\Post;
 
-final class MandateDataDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * secret_key_param
+ *
+ * This hash contains details about the Mandate to create. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/payment_intents/create#create_payment_intent-confirm).
+ */
+final class MandateDataDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\MandateDataDTOVariant1\DataDTOVariant1DTO::class, \StripeSDK\Enums\MandateDataDTOVariant2\DataDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'required' => [
-                'customer_acceptance',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
+    public const array REQUIRED_FIELDS = [
+        'customer_acceptance',
     ];
+
+    public \StripeSDK\DTOs\V1\PaymentIntents\Post\MandateData\CustomerAcceptanceDTO $customer_acceptance;
 }

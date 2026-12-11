@@ -14,9 +14,9 @@ final class BankAccounts extends \StripeSDK\StripeAPISDK
      *
      * @deprecated
      */
-    public static function get(string $customer, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\BankAccounts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BankAccounts\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\BankAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(string $customer, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BankAccounts\Get $query = null): \StripeSDK\Responses\V1\Customers\ByCustomer\BankAccounts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->get($customer, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->get($customer, $query);
     }
 
     /** POST /v1/customers/{customer}/bank_accounts [operationId: PostCustomersCustomerBankAccounts] */
@@ -53,9 +53,9 @@ final class BankAccounts extends \StripeSDK\StripeAPISDK
      *
      * @deprecated
      */
-    public static function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\BankAccounts\ById $identifier, \StripeSDK\Bodies\Form\V1\Customers\ByCustomer\BankAccounts\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BankAccounts\ById\Get $query = null): \StripeSDK\DTOs\BankAccount|\StripeSDK\DTOs\Error|null
+    public static function getById(\StripeSDK\PathParams\V1\Customers\ByCustomer\BankAccounts\ById $identifier, ?\StripeSDK\Params\Query\V1\Customers\ByCustomer\BankAccounts\ById\Get $query = null): \StripeSDK\DTOs\BankAccount|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->getById($identifier, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\ByCustomer\BankAccounts::class)->getById($identifier, $query);
     }
 
     /** POST /v1/customers/{customer}/bank_accounts/{id} [operationId: PostCustomersCustomerBankAccountsId] */

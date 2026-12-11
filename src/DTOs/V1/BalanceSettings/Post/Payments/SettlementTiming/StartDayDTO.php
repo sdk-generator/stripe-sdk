@@ -4,24 +4,33 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\BalanceSettings\Post\Payments\SettlementTiming;
 
-final class StartDayDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * start_of_day
+ */
+final class StartDayDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\DayDTOVariant1DTO::class, \StripeSDK\Enums\DayDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
+    protected const array VALIDATION = [
+        'timezone' => [
+            'maxLength' => 5000,
         ],
     ];
+
+    public int $hour;
+    public int $minutes;
+    public string $timezone {
+        set {
+            $this->assigning('timezone', $value);
+            $this->timezone = $value;
+        }
+    }
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'hour' => is_int($value) ? $this->hour = $value : parent::assignMember($name, $value),
+            'minutes' => is_int($value) ? $this->minutes = $value : parent::assignMember($name, $value),
+            'timezone' => is_string($value) ? $this->timezone = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

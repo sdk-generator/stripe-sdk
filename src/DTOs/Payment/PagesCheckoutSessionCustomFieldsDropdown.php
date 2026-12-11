@@ -34,7 +34,7 @@ final class PagesCheckoutSessionCustomFieldsDropdown extends \SDKGenerator\Runti
     /**
      * The options available for the customer to select. Up to 200 options allowed.
      */
-    public \StripeSDK\Collections\Payment\PagesCheckoutSessionCustomFieldsDropdown\OptionsCollection $options;
+    public \StripeSDK\Collections\Payment\PagesCheckoutSessionCustomFieldsOptionArray $options;
     /**
      * The option selected by the customer. This will be the `value` for the option.
      */
@@ -49,7 +49,7 @@ final class PagesCheckoutSessionCustomFieldsDropdown extends \SDKGenerator\Runti
     {
         match ($name) {
             'default_value' => $value === null || is_string($value) ? $this->default_value = $value : parent::assignMember($name, $value),
-            'options' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->options = new \StripeSDK\Collections\Payment\PagesCheckoutSessionCustomFieldsDropdown\OptionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\PagesCheckoutSessionCustomFieldsOption::class)) : parent::assignMember($name, $value),
+            'options' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->options = new \StripeSDK\Collections\Payment\PagesCheckoutSessionCustomFieldsOptionArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Payment\PagesCheckoutSessionCustomFieldsOption::class)) : parent::assignMember($name, $value),
             'value' => $value === null || is_string($value) ? $this->value = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

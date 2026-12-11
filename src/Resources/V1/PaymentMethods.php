@@ -21,9 +21,6 @@ final class PaymentMethods extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class PaymentMethods extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class PaymentMethods extends \StripeSDK\Client
      *
      * <p>Returns a list of all PaymentMethods.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\PaymentMethods\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentMethods\Get $query = null): \StripeSDK\Responses\V1\PaymentMethods\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\PaymentMethods\Get $query = null): \StripeSDK\Responses\V1\PaymentMethods\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\PaymentMethods\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class PaymentMethods extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -121,9 +114,6 @@ final class PaymentMethods extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -145,7 +135,6 @@ final class PaymentMethods extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -153,10 +142,10 @@ final class PaymentMethods extends \StripeSDK\Client
      *
      * <p>Retrieves a PaymentMethod object attached to the StripeAccount. To retrieve a payment method attached to a Customer, you should use <a href="/docs/api/payment_methods/customer">Retrieve a Customer’s PaymentMethods</a></p>
      */
-    public function getByPaymentMethod(string $payment_method, \StripeSDK\Bodies\Form\V1\PaymentMethods\ByPaymentMethod\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\PaymentMethods\ByPaymentMethod\Get $query = null): \StripeSDK\DTOs\Payment\Method|\StripeSDK\DTOs\Error|null
+    public function getByPaymentMethod(string $payment_method, ?\StripeSDK\Params\Query\V1\PaymentMethods\ByPaymentMethod\Get $query = null): \StripeSDK\DTOs\Payment\Method|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Payment\Method|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_PAYMENT_METHOD), path: ['payment_method' => $payment_method], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_PAYMENT_METHOD), path: ['payment_method' => $payment_method], query: $query);
         return $result;
     }
 
@@ -174,9 +163,6 @@ final class PaymentMethods extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

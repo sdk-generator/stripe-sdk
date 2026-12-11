@@ -69,11 +69,11 @@ final class DisputeCanceledEvidence extends \SDKGenerator\Runtime\DTO
     /**
      * Whether the product was a merchandise or service.
      */
-    public ?\StripeSDK\Enums\Issuing\DisputeCanceledEvidence\ProductTypeEnum $product_type;
+    public ?\StripeSDK\Enums\ProductType\CanceledEvidenceEnum $product_type;
     /**
      * Result of cardholder's attempt to return the product.
      */
-    public ?\StripeSDK\Enums\Issuing\DisputeCanceledEvidence\ReturnStatusEnum $return_status;
+    public ?\StripeSDK\Enums\ReturnStatus\CanceledEvidenceEnum $return_status;
     /**
      * Date when the product was returned or attempted to be returned.
      * Format: unix-time
@@ -89,8 +89,8 @@ final class DisputeCanceledEvidence extends \SDKGenerator\Runtime\DTO
             'expected_at' => $value === null || is_int($value) ? $this->expected_at = $value : parent::assignMember($name, $value),
             'explanation' => $value === null || is_string($value) ? $this->explanation = $value : parent::assignMember($name, $value),
             'product_description' => $value === null || is_string($value) ? $this->product_description = $value : parent::assignMember($name, $value),
-            'product_type' => $value === null || is_string($value) ? $this->product_type = $value === null ? null : \StripeSDK\Enums\Issuing\DisputeCanceledEvidence\ProductTypeEnum::from($value) : parent::assignMember($name, $value),
-            'return_status' => $value === null || is_string($value) ? $this->return_status = $value === null ? null : \StripeSDK\Enums\Issuing\DisputeCanceledEvidence\ReturnStatusEnum::from($value) : parent::assignMember($name, $value),
+            'product_type' => $value === null || is_string($value) ? $this->product_type = $value === null ? null : \StripeSDK\Enums\ProductType\CanceledEvidenceEnum::from($value) : parent::assignMember($name, $value),
+            'return_status' => $value === null || is_string($value) ? $this->return_status = $value === null ? null : \StripeSDK\Enums\ReturnStatus\CanceledEvidenceEnum::from($value) : parent::assignMember($name, $value),
             'returned_at' => $value === null || is_int($value) ? $this->returned_at = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

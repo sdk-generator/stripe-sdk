@@ -17,7 +17,7 @@ final class SourcesReceiverDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Enums\V1\Sources\Post\Receiver\AttributesMethodEnum $refund_attributes_method {
+    public \StripeSDK\Enums\RefundAttributesMethodEnum $refund_attributes_method {
         set {
             $this->assigning('refund_attributes_method', $value);
             $this->refund_attributes_method = $value;
@@ -27,7 +27,7 @@ final class SourcesReceiverDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'refund_attributes_method' => is_string($value) ? $this->refund_attributes_method = \StripeSDK\Enums\V1\Sources\Post\Receiver\AttributesMethodEnum::from($value) : parent::assignMember($name, $value),
+            'refund_attributes_method' => is_string($value) ? $this->refund_attributes_method = \StripeSDK\Enums\RefundAttributesMethodEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

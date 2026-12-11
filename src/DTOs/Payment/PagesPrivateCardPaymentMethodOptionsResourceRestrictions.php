@@ -12,9 +12,9 @@ final class PagesPrivateCardPaymentMethodOptionsResourceRestrictions extends \SD
     /**
      * The card brands to block. If a customer enters or selects a card belonging to a blocked brand, they can't complete the payment.
      */
-    public \StripeSDK\Collections\Payment\PagesPrivateCardPaymentMethodOptionsResourceRestrictions\BrandsBlockedCollection $brands_blocked;
+    public \StripeSDK\Collections\BrandsBlockedEnumArray $brands_blocked;
     /**
      * Card funding types to block for this Checkout Session. Supported values are `credit`, `debit`, and `prepaid`.
      */
-    public \StripeSDK\Collections\Payment\PagesPrivateCardPaymentMethodOptionsResourceRestrictions\TypesBlockedCollection $funding_types_blocked;
+    public \StripeSDK\Collections\FundingTypesBlockedEnumArray $funding_types_blocked;
 }

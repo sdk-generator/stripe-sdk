@@ -12,9 +12,9 @@ final class Authorizations extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of Issuing <code>Authorization</code> objects. The objects are sorted in descending order by creation date, with the most recently created object appearing first.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Issuing\Authorizations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Authorizations\Get $query = null): \StripeSDK\Responses\V1\Issuing\Authorizations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Issuing\Authorizations\Get $query = null): \StripeSDK\Responses\V1\Issuing\Authorizations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Authorizations::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Authorizations::class)->get($query);
     }
 
     /** GET /v1/issuing/authorizations/{authorization} [operationId: GetIssuingAuthorizationsAuthorization] */
@@ -23,9 +23,9 @@ final class Authorizations extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves an Issuing <code>Authorization</code> object.</p>
      */
-    public static function getByAuthorization(string $authorization, \StripeSDK\Bodies\Form\V1\Issuing\Authorizations\ByAuthorization\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Authorizations\ByAuthorization\Get $query = null): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
+    public static function getByAuthorization(string $authorization, ?\StripeSDK\Params\Query\V1\Issuing\Authorizations\ByAuthorization\Get $query = null): \StripeSDK\DTOs\Issuing\Authorization|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Authorizations::class)->getByAuthorization($authorization, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Authorizations::class)->getByAuthorization($authorization, $query);
     }
 
     /** POST /v1/issuing/authorizations/{authorization} [operationId: PostIssuingAuthorizationsAuthorization] */

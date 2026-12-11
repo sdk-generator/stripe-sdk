@@ -21,9 +21,6 @@ final class Settlements extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class Settlements extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -53,10 +49,10 @@ final class Settlements extends \StripeSDK\Client
      *
      * <p>Retrieves an Issuing <code>Settlement</code> object.</p>
      */
-    public function getBySettlement(string $settlement, \StripeSDK\Bodies\Form\V1\Issuing\Settlements\BySettlement\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Settlements\BySettlement\Get $query = null): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
+    public function getBySettlement(string $settlement, ?\StripeSDK\Params\Query\V1\Issuing\Settlements\BySettlement\Get $query = null): \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Issuing\Settlement|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_SETTLEMENT), path: ['settlement' => $settlement], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SETTLEMENT), path: ['settlement' => $settlement], query: $query);
         return $result;
     }
 
@@ -74,9 +70,6 @@ final class Settlements extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

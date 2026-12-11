@@ -12,9 +12,9 @@ final class Settings extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves Tax <code>Settings</code> for a merchant.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Tax\Settings\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Settings\Get $query = null): \StripeSDK\DTOs\Tax\Settings|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Tax\Settings\Get $query = null): \StripeSDK\DTOs\Tax\Settings|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Settings::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Settings::class)->get($query);
     }
 
     /** POST /v1/tax/settings [operationId: PostTaxSettings] */

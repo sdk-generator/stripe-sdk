@@ -71,7 +71,7 @@ final class VerifiedOutputs extends \SDKGenerator\Runtime\DTO
     /**
      * The user's verified id number type.
      */
-    public ?\StripeSDK\Enums\Gelato\VerifiedOutputs\NumberTypeEnum $id_number_type;
+    public ?\StripeSDK\Enums\IdNumberTypeEnum $id_number_type;
     /**
      * The user's verified last name.
      */
@@ -93,7 +93,7 @@ final class VerifiedOutputs extends \SDKGenerator\Runtime\DTO
     /**
      * The user's verified sex.
      */
-    public ?\StripeSDK\Enums\Gelato\VerifiedOutputs\SexEnum $sex;
+    public ?\StripeSDK\Enums\SexEnum $sex;
     /**
      * The user's verified place of birth as it appears in the document.
      */
@@ -121,10 +121,10 @@ final class VerifiedOutputs extends \SDKGenerator\Runtime\DTO
             'email' => $value === null || is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
             'first_name' => $value === null || is_string($value) ? $this->first_name = $value : parent::assignMember($name, $value),
             'id_number' => $value === null || is_string($value) ? $this->id_number = $value : parent::assignMember($name, $value),
-            'id_number_type' => $value === null || is_string($value) ? $this->id_number_type = $value === null ? null : \StripeSDK\Enums\Gelato\VerifiedOutputs\NumberTypeEnum::from($value) : parent::assignMember($name, $value),
+            'id_number_type' => $value === null || is_string($value) ? $this->id_number_type = $value === null ? null : \StripeSDK\Enums\IdNumberTypeEnum::from($value) : parent::assignMember($name, $value),
             'last_name' => $value === null || is_string($value) ? $this->last_name = $value : parent::assignMember($name, $value),
             'phone' => $value === null || is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
-            'sex' => $value === null || is_string($value) ? $this->sex = $value === null ? null : \StripeSDK\Enums\Gelato\VerifiedOutputs\SexEnum::from($value) : parent::assignMember($name, $value),
+            'sex' => $value === null || is_string($value) ? $this->sex = $value === null ? null : \StripeSDK\Enums\SexEnum::from($value) : parent::assignMember($name, $value),
             'unparsed_place_of_birth' => $value === null || is_string($value) ? $this->unparsed_place_of_birth = $value : parent::assignMember($name, $value),
             'unparsed_sex' => $value === null || is_string($value) ? $this->unparsed_sex = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

@@ -6,22 +6,7 @@ namespace StripeSDK\Params\Query\V1\Issuing\Cards;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'cardholder' => 'cardholder',
-            'created' => 'created',
-            'ending_before' => 'ending_before',
-            'exp_month' => 'exp_month',
-            'exp_year' => 'exp_year',
-            'expand' => 'expand',
-            'last4' => 'last4',
-            'limit' => 'limit',
-            'personalization_design' => 'personalization_design',
-            'starting_after' => 'starting_after',
-            'status' => 'status',
-            'type' => 'type',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'created' => 'nested',
@@ -61,7 +46,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     }
     public ?int $exp_month;
     public ?int $exp_year;
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public ?string $last4 {
         set {
             $this->assigning('last4', $value);
@@ -81,10 +66,10 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->starting_after = $value;
         }
     }
-    public ?\StripeSDK\Enums\V1\Issuing\Cards\Get\Query\QueryStatusEnum $status;
-    public ?\StripeSDK\Enums\V1\Issuing\Cards\Get\Query\QueryTypeEnum $type;
+    public ?\StripeSDK\Enums\Status\IssuingCardEnum $status;
+    public ?\StripeSDK\Enums\Type\IssuingCardEnum $type;
 
-    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $cardholder = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Issuing\Cards\Get\Query\QueryCreatedDTO|null|\SDKGenerator\Runtime\Omitted $created = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $exp_month = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $exp_year = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $last4 = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $personalization_design = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\V1\Issuing\Cards\Get\Query\QueryStatusEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\V1\Issuing\Cards\Get\Query\QueryTypeEnum|null|\SDKGenerator\Runtime\Omitted $type = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $cardholder = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Issuing\Cards\Get\Query\QueryCreatedDTO|null|\SDKGenerator\Runtime\Omitted $created = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $exp_month = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $exp_year = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $last4 = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $personalization_design = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\Status\IssuingCardEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\Type\IssuingCardEnum|null|\SDKGenerator\Runtime\Omitted $type = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($cardholder !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->cardholder = $cardholder;

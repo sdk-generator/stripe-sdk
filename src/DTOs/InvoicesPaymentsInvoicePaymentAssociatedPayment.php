@@ -28,12 +28,12 @@ final class InvoicesPaymentsInvoicePaymentAssociatedPayment extends \SDKGenerato
     /**
      * Type of payment object associated with this invoice payment.
      */
-    public \StripeSDK\Enums\InvoicesPaymentsInvoicePaymentAssociatedPayment\TypeEnum $type;
+    public \StripeSDK\Enums\Type\AssociatedPaymentEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\InvoicesPaymentsInvoicePaymentAssociatedPayment\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\AssociatedPaymentEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

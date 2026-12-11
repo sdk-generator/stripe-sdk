@@ -28,7 +28,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Contains Features that add FinancialAddresses to the FinancialAccount.
      */
@@ -49,12 +49,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * Contains a Feature and settings related to moving money out of the FinancialAccount into another Account with the same owner.
      */
     public \StripeSDK\DTOs\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features\Post\OutboundTransfersDTO $outbound_transfers;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

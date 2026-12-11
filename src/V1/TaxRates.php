@@ -12,9 +12,9 @@ final class TaxRates extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your tax rates. Tax rates are returned sorted by creation date, with the most recently created tax rates appearing first.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\TaxRates\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TaxRates\Get $query = null): \StripeSDK\Responses\V1\TaxRates\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\TaxRates\Get $query = null): \StripeSDK\Responses\V1\TaxRates\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TaxRates::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\TaxRates::class)->get($query);
     }
 
     /** POST /v1/tax_rates [operationId: PostTaxRates] */
@@ -34,9 +34,9 @@ final class TaxRates extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a tax rate with the given ID</p>
      */
-    public static function getByTaxRate(string $tax_rate, \StripeSDK\Bodies\Form\V1\TaxRates\ByTaxRate\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\TaxRates\ByTaxRate\Get $query = null): \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null
+    public static function getByTaxRate(string $tax_rate, ?\StripeSDK\Params\Query\V1\TaxRates\ByTaxRate\Get $query = null): \StripeSDK\DTOs\TaxRate|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\TaxRates::class)->getByTaxRate($tax_rate, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\TaxRates::class)->getByTaxRate($tax_rate, $query);
     }
 
     /** POST /v1/tax_rates/{tax_rate} [operationId: PostTaxRatesTaxRate] */

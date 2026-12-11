@@ -22,7 +22,7 @@ final class SecretServiceResourceScope extends \SDKGenerator\Runtime\DTO
     /**
      * The secret scope type.
      */
-    public \StripeSDK\Enums\SecretServiceResourceScope\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ResourceScopeEnum $type;
     /**
      * The user ID, if type is set to "user"
      */
@@ -36,7 +36,7 @@ final class SecretServiceResourceScope extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\SecretServiceResourceScope\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ResourceScopeEnum::from($value) : parent::assignMember($name, $value),
             'user' => is_string($value) ? $this->user = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

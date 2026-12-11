@@ -45,7 +45,7 @@ final class AccountHolderDTO extends \SDKGenerator\Runtime\DTO
             $this->customer_account = $value;
         }
     }
-    public \StripeSDK\Enums\V1\FinancialConnections\Sessions\Post\AccountHolder\HolderTypeEnum $type;
+    public \StripeSDK\Enums\Type\ResourceAccountholderEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -53,7 +53,7 @@ final class AccountHolderDTO extends \SDKGenerator\Runtime\DTO
             'account' => is_string($value) ? $this->account = $value : parent::assignMember($name, $value),
             'customer' => is_string($value) ? $this->customer = $value : parent::assignMember($name, $value),
             'customer_account' => is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\FinancialConnections\Sessions\Post\AccountHolder\HolderTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ResourceAccountholderEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

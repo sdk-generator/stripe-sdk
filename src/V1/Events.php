@@ -12,9 +12,9 @@ final class Events extends \StripeSDK\StripeAPISDK
      *
      * <p>List events, going back up to 30 days. Each event data is rendered according to Stripe API version at its creation time, specified in <a href="https://docs.stripe.com/api/events/object">event object</a> <code>api_version</code> attribute (not according to your current Stripe API version or <code>Stripe-Version</code> header).</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Events\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Events\Get $query = null): \StripeSDK\Responses\V1\Events\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Events\Get $query = null): \StripeSDK\Responses\V1\Events\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Events::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Events::class)->get($query);
     }
 
     /** GET /v1/events/{id} [operationId: GetEventsId] */
@@ -23,8 +23,8 @@ final class Events extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an event if it was created in the last 30 days. Supply the unique identifier of the event, which you might have received in a webhook.</p>
      */
-    public static function getById(string $id, \StripeSDK\Bodies\Form\V1\Events\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Events\ById\Get $query = null): \StripeSDK\DTOs\Event|\StripeSDK\DTOs\Error|null
+    public static function getById(string $id, ?\StripeSDK\Params\Query\V1\Events\ById\Get $query = null): \StripeSDK\DTOs\Event|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Events::class)->getById($id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Events::class)->getById($id, $query);
     }
 }

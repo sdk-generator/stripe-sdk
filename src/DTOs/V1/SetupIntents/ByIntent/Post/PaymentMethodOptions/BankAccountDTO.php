@@ -12,12 +12,12 @@ final class BankAccountDTO extends \SDKGenerator\Runtime\DTO
     public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\FinancialConnectionsDTO $financial_connections;
     public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\MandateOptionsDTO $mandate_options;
     public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\AccountNetworksDTO $networks;
-    public \StripeSDK\Enums\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\VerificationMethodEnum $verification_method;
+    public \StripeSDK\Enums\VerificationMethod\DebitPaymentMethodOptionsEnum $verification_method;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'verification_method' => is_string($value) ? $this->verification_method = \StripeSDK\Enums\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\VerificationMethodEnum::from($value) : parent::assignMember($name, $value),
+            'verification_method' => is_string($value) ? $this->verification_method = \StripeSDK\Enums\VerificationMethod\DebitPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

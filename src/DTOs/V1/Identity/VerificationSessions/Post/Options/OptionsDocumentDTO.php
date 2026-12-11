@@ -4,24 +4,23 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Identity\VerificationSessions\Post\Options;
 
-final class OptionsDocumentDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * document_options
+ */
+final class OptionsDocumentDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\DocumentDTOVariant1DTO::class, \StripeSDK\Enums\DocumentDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\Collections\Type\DocumentReportEnumArray $allowed_types;
+    public bool $require_id_number;
+    public bool $require_live_capture;
+    public bool $require_matching_selfie;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'require_id_number' => is_bool($value) ? $this->require_id_number = $value : parent::assignMember($name, $value),
+            'require_live_capture' => is_bool($value) ? $this->require_live_capture = $value : parent::assignMember($name, $value),
+            'require_matching_selfie' => is_bool($value) ? $this->require_matching_selfie = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

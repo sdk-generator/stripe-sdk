@@ -11,18 +11,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'end_time',
         'start_time',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'customer' => 'customer',
-            'end_time' => 'end_time',
-            'ending_before' => 'ending_before',
-            'expand' => 'expand',
-            'limit' => 'limit',
-            'start_time' => 'start_time',
-            'starting_after' => 'starting_after',
-            'value_grouping_window' => 'value_grouping_window',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'expand' => 'nested',
@@ -53,7 +43,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->ending_before = $value;
         }
     }
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public ?int $limit;
     public int $start_time;
     public ?string $starting_after {
@@ -62,9 +52,9 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->starting_after = $value;
         }
     }
-    public ?\StripeSDK\Enums\V1\Billing\Meters\ById\EventSummaries\Get\Query\GroupingWindowEnum $value_grouping_window;
+    public ?\StripeSDK\Enums\EventTimeWindowEnum $value_grouping_window;
 
-    public function __construct(string $customer, int $end_time, int $start_time, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\V1\Billing\Meters\ById\EventSummaries\Get\Query\GroupingWindowEnum|null|\SDKGenerator\Runtime\Omitted $value_grouping_window = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string $customer, int $end_time, int $start_time, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\EventTimeWindowEnum|null|\SDKGenerator\Runtime\Omitted $value_grouping_window = \SDKGenerator\Runtime\Omitted::Value)
     {
         $this->customer = $customer;
         $this->end_time = $end_time;

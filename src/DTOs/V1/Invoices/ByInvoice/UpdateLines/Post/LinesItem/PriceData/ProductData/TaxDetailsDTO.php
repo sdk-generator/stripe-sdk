@@ -21,12 +21,13 @@ final class TaxDetailsDTO extends \SDKGenerator\Runtime\DTO
             $this->performance_location = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\UpdateLines\Post\LinesItem\PriceData\ProductData\TaxDetails\TaxCodeDTO $tax_code;
+    public string|\SDKGenerator\Runtime\Clear $tax_code;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'performance_location' => is_string($value) ? $this->performance_location = $value : parent::assignMember($name, $value),
+            'tax_code' => $value === '' ? $this->tax_code = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->tax_code = $value : parent::assignMember($name, $value)),
             default => parent::assignMember($name, $value),
         };
     }

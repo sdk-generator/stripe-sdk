@@ -30,16 +30,9 @@ final class Request extends \SDKGenerator\Runtime\DTO
         'created',
         'id',
         'livemode',
-        'object_',
+        'object',
         'payment_method',
         'replacements',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -79,7 +72,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Forwarding\Request\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ForwardingRequestEnum $object;
     /**
      * The PaymentMethod to insert into the forwarded request. Forwarding previously consumed PaymentMethods is allowed.
      */
@@ -92,7 +85,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
     /**
      * The field kinds to be replaced in the forwarded request.
      */
-    public \StripeSDK\Collections\Forwarding\Request\ReplacementsCollection $replacements;
+    public \StripeSDK\Collections\ReplacementsEnumArray $replacements;
     /**
      * Context about the request from Stripe's servers to the destination endpoint.
      */
@@ -121,7 +114,8 @@ final class Request extends \SDKGenerator\Runtime\DTO
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Forwarding\Request\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Forwarding\Request\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ForwardingRequestEnum::from($value) : parent::assignMember($name, $value),
             'payment_method' => is_string($value) ? $this->payment_method = $value : parent::assignMember($name, $value),
             'request_context' => $value === null || $value instanceof \stdClass ? $this->request_context = $value === null ? null : new \StripeSDK\DTOs\ForwardedRequest\Context($value) : parent::assignMember($name, $value),
             'request_details' => $value === null || $value instanceof \stdClass ? $this->request_details = $value === null ? null : new \StripeSDK\DTOs\ForwardedRequest\Details($value) : parent::assignMember($name, $value),

@@ -12,9 +12,9 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      *
      * <p>By default, returns a list of subscriptions that have not been canceled. In order to list canceled subscriptions, specify <code>status=canceled</code>.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Subscriptions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Subscriptions\Get $query = null): \StripeSDK\Responses\V1\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Subscriptions\Get $query = null): \StripeSDK\Responses\V1\Subscriptions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->get($query);
     }
 
     /** POST /v1/subscriptions [operationId: PostSubscriptions] */
@@ -55,9 +55,9 @@ final class Subscriptions extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the subscription with the given ID.</p>
      */
-    public static function getBySubscriptionExposedId(string $subscription_exposed_id, \StripeSDK\Bodies\Form\V1\Subscriptions\BySubscriptionExposedId\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Subscriptions\BySubscriptionExposedId\Get $query = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
+    public static function getBySubscriptionExposedId(string $subscription_exposed_id, ?\StripeSDK\Params\Query\V1\Subscriptions\BySubscriptionExposedId\Get $query = null): \StripeSDK\DTOs\Subscription|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->getBySubscriptionExposedId($subscription_exposed_id, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Subscriptions::class)->getBySubscriptionExposedId($subscription_exposed_id, $query);
     }
 
     /** POST /v1/subscriptions/{subscription_exposed_id} [operationId: PostSubscriptionsSubscriptionExposedId] */

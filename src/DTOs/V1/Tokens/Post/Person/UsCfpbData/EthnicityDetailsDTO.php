@@ -15,7 +15,7 @@ final class EthnicityDetailsDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Collections\V1\Tokens\Post\Person\UsCfpbData\EthnicityDetails\DetailsEthnicityCollection $ethnicity;
+    public \StripeSDK\Collections\EthnicityEnumArray $ethnicity;
     public string $ethnicity_other {
         set {
             $this->assigning('ethnicity_other', $value);

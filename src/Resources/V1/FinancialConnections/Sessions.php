@@ -21,9 +21,6 @@ final class Sessions extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -70,9 +67,6 @@ final class Sessions extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -94,7 +88,6 @@ final class Sessions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -102,10 +95,10 @@ final class Sessions extends \StripeSDK\Client
      *
      * <p>Retrieves the details of a Financial Connections <code>Session</code></p>
      */
-    public function getBySession(string $session, \StripeSDK\Bodies\Form\V1\FinancialConnections\Sessions\BySession\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\FinancialConnections\Sessions\BySession\Get $query = null): \StripeSDK\DTOs\FinancialConnections\Session|\StripeSDK\DTOs\Error|null
+    public function getBySession(string $session, ?\StripeSDK\Params\Query\V1\FinancialConnections\Sessions\BySession\Get $query = null): \StripeSDK\DTOs\FinancialConnections\Session|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\FinancialConnections\Session|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_SESSION), path: ['session' => $session], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SESSION), path: ['session' => $session], query: $query);
         return $result;
     }
 }

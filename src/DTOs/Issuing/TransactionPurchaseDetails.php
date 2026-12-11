@@ -34,7 +34,7 @@ final class TransactionPurchaseDetails extends \SDKGenerator\Runtime\DTO
     /**
      * The line items in the purchase.
      */
-    public ?\StripeSDK\Collections\Issuing\TransactionPurchaseDetails\ReceiptCollection $receipt;
+    public ?\StripeSDK\Collections\Issuing\TransactionReceiptDataArray $receipt;
     /**
      * A merchant-specific order number.
      */
@@ -52,7 +52,7 @@ final class TransactionPurchaseDetails extends \SDKGenerator\Runtime\DTO
             'flight' => $value === null || $value instanceof \stdClass ? $this->flight = $value === null ? null : new \StripeSDK\DTOs\Issuing\TransactionFlightData($value) : parent::assignMember($name, $value),
             'fuel' => $value === null || $value instanceof \stdClass ? $this->fuel = $value === null ? null : new \StripeSDK\DTOs\Issuing\TransactionFuelData($value) : parent::assignMember($name, $value),
             'lodging' => $value === null || $value instanceof \stdClass ? $this->lodging = $value === null ? null : new \StripeSDK\DTOs\Issuing\TransactionLodgingData($value) : parent::assignMember($name, $value),
-            'receipt' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->receipt = $value === null ? null : new \StripeSDK\Collections\Issuing\TransactionPurchaseDetails\ReceiptCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Issuing\TransactionReceiptData::class)) : parent::assignMember($name, $value),
+            'receipt' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->receipt = $value === null ? null : new \StripeSDK\Collections\Issuing\TransactionReceiptDataArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Issuing\TransactionReceiptData::class)) : parent::assignMember($name, $value),
             'reference' => $value === null || is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

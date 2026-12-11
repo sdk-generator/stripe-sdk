@@ -15,13 +15,13 @@ final class PaymentMethodsDTO extends \SDKGenerator\Runtime\DTO
         'enabled',
     ];
 
-    public \StripeSDK\Enums\V1\SetupIntents\Post\AutomaticPaymentMethods\AllowRedirectsEnum $allow_redirects;
+    public \StripeSDK\Enums\AmountIncludesIofEnum $allow_redirects;
     public bool $enabled;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'allow_redirects' => is_string($value) ? $this->allow_redirects = \StripeSDK\Enums\V1\SetupIntents\Post\AutomaticPaymentMethods\AllowRedirectsEnum::from($value) : parent::assignMember($name, $value),
+            'allow_redirects' => is_string($value) ? $this->allow_redirects = \StripeSDK\Enums\AmountIncludesIofEnum::from($value) : parent::assignMember($name, $value),
             'enabled' => is_bool($value) ? $this->enabled = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

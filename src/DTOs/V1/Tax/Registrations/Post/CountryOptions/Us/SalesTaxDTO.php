@@ -13,5 +13,5 @@ final class SalesTaxDTO extends \SDKGenerator\Runtime\DTO
         'elections',
     ];
 
-    public \StripeSDK\Collections\V1\Tax\Registrations\Post\CountryOptions\Us\StateSalesTax\TaxElectionsCollection $elections;
+    public \StripeSDK\Collections\V1\Tax\Registrations\Post\CountryOptions\Us\StateSalesTax\TaxElectionsArray $elections;
 }

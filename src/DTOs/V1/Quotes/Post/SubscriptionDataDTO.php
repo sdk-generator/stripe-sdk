@@ -24,14 +24,16 @@ final class SubscriptionDataDTO extends \SDKGenerator\Runtime\DTO
             $this->description = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\Quotes\Post\SubscriptionData\EffectiveDateDTO $effective_date;
+    public \StripeSDK\DTOs\V1\Quotes\Post\SubscriptionData\EffectiveDateDTO|\SDKGenerator\Runtime\Clear $effective_date;
     public \StripeSDK\DTOs\V1\Quotes\Post\SubscriptionData\DataMetadataMap $metadata;
-    public \StripeSDK\DTOs\V1\Quotes\Post\SubscriptionData\PeriodDaysDTO $trial_period_days;
+    public int|\SDKGenerator\Runtime\Clear $trial_period_days;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\Quotes\Post\SubscriptionData\DataMetadataMap($value) : parent::assignMember($name, $value),
+            'trial_period_days' => $value === '' ? $this->trial_period_days = \SDKGenerator\Runtime\Clear::Value : (is_int($value) ? $this->trial_period_days = $value : parent::assignMember($name, $value)),
             default => parent::assignMember($name, $value),
         };
     }

@@ -21,9 +21,6 @@ final class ReportRuns extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class ReportRuns extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class ReportRuns extends \StripeSDK\Client
      *
      * <p>Returns a list of Report Runs, with the most recent appearing first.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Reporting\ReportRuns\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Reporting\ReportRuns\Get $query = null): \StripeSDK\Responses\V1\Reporting\ReportRuns\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Reporting\ReportRuns\Get $query = null): \StripeSDK\Responses\V1\Reporting\ReportRuns\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Reporting\ReportRuns\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class ReportRuns extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class ReportRuns extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -143,7 +133,6 @@ final class ReportRuns extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -151,10 +140,10 @@ final class ReportRuns extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an existing Report Run.</p>
      */
-    public function getByReportRun(string $report_run, \StripeSDK\Bodies\Form\V1\Reporting\ReportRuns\ByReportRun\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Reporting\ReportRuns\ByReportRun\Get $query = null): \StripeSDK\DTOs\Reporting\ReportRun|\StripeSDK\DTOs\Error|null
+    public function getByReportRun(string $report_run, ?\StripeSDK\Params\Query\V1\Reporting\ReportRuns\ByReportRun\Get $query = null): \StripeSDK\DTOs\Reporting\ReportRun|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Reporting\ReportRun|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_REPORT_RUN), path: ['report_run' => $report_run], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_REPORT_RUN), path: ['report_run' => $report_run], query: $query);
         return $result;
     }
 }

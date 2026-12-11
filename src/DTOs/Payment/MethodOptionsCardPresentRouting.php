@@ -12,12 +12,12 @@ final class MethodOptionsCardPresentRouting extends \SDKGenerator\Runtime\DTO
     /**
      * Requested routing priority
      */
-    public ?\StripeSDK\Enums\Payment\MethodOptionsCardPresentRouting\RequestedPriorityEnum $requested_priority;
+    public ?\StripeSDK\Enums\RequestedPriorityEnum $requested_priority;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'requested_priority' => $value === null || is_string($value) ? $this->requested_priority = $value === null ? null : \StripeSDK\Enums\Payment\MethodOptionsCardPresentRouting\RequestedPriorityEnum::from($value) : parent::assignMember($name, $value),
+            'requested_priority' => $value === null || is_string($value) ? $this->requested_priority = $value === null ? null : \StripeSDK\Enums\RequestedPriorityEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

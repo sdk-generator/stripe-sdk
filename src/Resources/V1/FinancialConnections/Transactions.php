@@ -21,9 +21,6 @@ final class Transactions extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Transactions extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,13 +44,13 @@ final class Transactions extends \StripeSDK\Client
      *
      * <p>Returns a list of Financial Connections <code>Transaction</code> objects.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\FinancialConnections\Transactions\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\FinancialConnections\Transactions\Get $query = null): \StripeSDK\Responses\V1\FinancialConnections\Transactions\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\FinancialConnections\Transactions\Get $query = null): \StripeSDK\Responses\V1\FinancialConnections\Transactions\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
         /** @var \StripeSDK\Responses\V1\FinancialConnections\Transactions\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -72,9 +68,6 @@ final class Transactions extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -97,7 +90,6 @@ final class Transactions extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -105,10 +97,10 @@ final class Transactions extends \StripeSDK\Client
      *
      * <p>Retrieves the details of a Financial Connections <code>Transaction</code></p>
      */
-    public function getByTransaction(string $transaction, \StripeSDK\Bodies\Form\V1\FinancialConnections\Transactions\ByTransaction\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\FinancialConnections\Transactions\ByTransaction\Get $query = null): \StripeSDK\DTOs\FinancialConnections\Transaction|\StripeSDK\DTOs\Error|null
+    public function getByTransaction(string $transaction, ?\StripeSDK\Params\Query\V1\FinancialConnections\Transactions\ByTransaction\Get $query = null): \StripeSDK\DTOs\FinancialConnections\Transaction|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\FinancialConnections\Transaction|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_TRANSACTION), path: ['transaction' => $transaction], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TRANSACTION), path: ['transaction' => $transaction], query: $query);
         return $result;
     }
 }

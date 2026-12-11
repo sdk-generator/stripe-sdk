@@ -21,9 +21,6 @@ final class FileLinks extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class FileLinks extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class FileLinks extends \StripeSDK\Client
      *
      * <p>Returns a list of file links.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\FileLinks\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\FileLinks\Get $query = null): \StripeSDK\Responses\V1\FileLinks\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\FileLinks\Get $query = null): \StripeSDK\Responses\V1\FileLinks\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\FileLinks\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class FileLinks extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class FileLinks extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -138,7 +128,6 @@ final class FileLinks extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -146,10 +135,10 @@ final class FileLinks extends \StripeSDK\Client
      *
      * <p>Retrieves the file link with the given ID.</p>
      */
-    public function getByLink(string $link, \StripeSDK\Bodies\Form\V1\FileLinks\ByLink\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\FileLinks\ByLink\Get $query = null): \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null
+    public function getByLink(string $link, ?\StripeSDK\Params\Query\V1\FileLinks\ByLink\Get $query = null): \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_LINK), path: ['link' => $link], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_LINK), path: ['link' => $link], query: $query);
         return $result;
     }
 
@@ -167,9 +156,6 @@ final class FileLinks extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

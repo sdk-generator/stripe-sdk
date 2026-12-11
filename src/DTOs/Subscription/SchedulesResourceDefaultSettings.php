@@ -28,7 +28,7 @@ final class SchedulesResourceDefaultSettings extends \SDKGenerator\Runtime\DTO
     /**
      * Possible values are `phase_start` or `automatic`. If `phase_start` then billing cycle anchor of the subscription is set to the start of the phase when entering the phase. If `automatic` then the billing cycle anchor is automatically modified as needed when entering the phase. For more information, see the billing cycle [documentation](https://docs.stripe.com/billing/subscriptions/billing-cycle).
      */
-    public \StripeSDK\Enums\Subscription\SchedulesResourceDefaultSettings\CycleAnchorEnum $billing_cycle_anchor;
+    public \StripeSDK\Enums\BillingCycleAnchor\PhaseConfigurationEnum $billing_cycle_anchor;
     /**
      * Define thresholds at which an invoice will be sent, and the subscription advanced to a new billing period
      */
@@ -36,7 +36,7 @@ final class SchedulesResourceDefaultSettings extends \SDKGenerator\Runtime\DTO
     /**
      * Either `charge_automatically`, or `send_invoice`. When charging automatically, Stripe will attempt to pay the underlying subscription at the end of each billing cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as `active`.
      */
-    public ?\StripeSDK\Enums\Subscription\SchedulesResourceDefaultSettings\CollectionMethodEnum $collection_method;
+    public ?\StripeSDK\Enums\CollectionMethod\InvoiceEnum $collection_method;
     /**
      * ID of the default payment method for the subscription schedule. If not set, invoices will use the default payment method in the customer's invoice settings.
      */
@@ -65,9 +65,9 @@ final class SchedulesResourceDefaultSettings extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'application_fee_percent' => $value === null || is_float($value) ? $this->application_fee_percent = $value : parent::assignMember($name, $value),
             'automatic_tax' => $value instanceof \stdClass ? $this->automatic_tax = new \StripeSDK\DTOs\Subscription\SchedulesResourceDefaultSettingsAutomaticTax($value) : parent::assignMember($name, $value),
-            'billing_cycle_anchor' => is_string($value) ? $this->billing_cycle_anchor = \StripeSDK\Enums\Subscription\SchedulesResourceDefaultSettings\CycleAnchorEnum::from($value) : parent::assignMember($name, $value),
+            'billing_cycle_anchor' => is_string($value) ? $this->billing_cycle_anchor = \StripeSDK\Enums\BillingCycleAnchor\PhaseConfigurationEnum::from($value) : parent::assignMember($name, $value),
             'billing_thresholds' => $value === null || $value instanceof \stdClass ? $this->billing_thresholds = $value === null ? null : new \StripeSDK\DTOs\Subscription\BillingThresholds($value) : parent::assignMember($name, $value),
-            'collection_method' => $value === null || is_string($value) ? $this->collection_method = $value === null ? null : \StripeSDK\Enums\Subscription\SchedulesResourceDefaultSettings\CollectionMethodEnum::from($value) : parent::assignMember($name, $value),
+            'collection_method' => $value === null || is_string($value) ? $this->collection_method = $value === null ? null : \StripeSDK\Enums\CollectionMethod\InvoiceEnum::from($value) : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'invoice_settings' => $value instanceof \stdClass ? $this->invoice_settings = new \StripeSDK\DTOs\Invoice\SettingSubscriptionScheduleSetting($value) : parent::assignMember($name, $value),
             'transfer_data' => $value === null || $value instanceof \stdClass ? $this->transfer_data = $value === null ? null : new \StripeSDK\DTOs\Subscription\TransferData($value) : parent::assignMember($name, $value),

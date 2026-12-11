@@ -33,7 +33,7 @@ final class MethodOptionsCardMandateOptions extends \SDKGenerator\Runtime\DTO
     /**
      * One of `fixed` or `maximum`. If `fixed`, the `amount` param refers to the exact amount to be charged in future payments. If `maximum`, the amount charged can be up to the value passed for the `amount` param.
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsCardMandateOptions\AmountTypeEnum $amount_type;
+    public \StripeSDK\Enums\AmountType\OptionsCardEnum $amount_type;
     /**
      * A description of the mandate or subscription that is meant to be displayed to the customer.
      */
@@ -51,7 +51,7 @@ final class MethodOptionsCardMandateOptions extends \SDKGenerator\Runtime\DTO
     /**
      * Specifies payment frequency. One of `day`, `week`, `month`, `year`, or `sporadic`.
      */
-    public \StripeSDK\Enums\Payment\MethodOptionsCardMandateOptions\IntervalEnum $interval;
+    public \StripeSDK\Enums\Interval\MandateOptionsEnum $interval;
     /**
      * The number of intervals between payments. For example, `interval=month` and `interval_count=3` indicates one payment every three months. Maximum of one year interval allowed (1 year, 12 months, or 52 weeks). This parameter is optional when `interval=sporadic`.
      */
@@ -73,16 +73,16 @@ final class MethodOptionsCardMandateOptions extends \SDKGenerator\Runtime\DTO
     /**
      * Specifies the type of mandates supported. Possible values are `india`.
      */
-    public ?\StripeSDK\Collections\Payment\MethodOptionsCardMandateOptions\SupportedTypesCollection $supported_types;
+    public ?\StripeSDK\Collections\SupportedTypesEnumArray $supported_types;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'amount_type' => is_string($value) ? $this->amount_type = \StripeSDK\Enums\Payment\MethodOptionsCardMandateOptions\AmountTypeEnum::from($value) : parent::assignMember($name, $value),
+            'amount_type' => is_string($value) ? $this->amount_type = \StripeSDK\Enums\AmountType\OptionsCardEnum::from($value) : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'end_date' => $value === null || is_int($value) ? $this->end_date = $value : parent::assignMember($name, $value),
-            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\Payment\MethodOptionsCardMandateOptions\IntervalEnum::from($value) : parent::assignMember($name, $value),
+            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\Interval\MandateOptionsEnum::from($value) : parent::assignMember($name, $value),
             'interval_count' => $value === null || is_int($value) ? $this->interval_count = $value : parent::assignMember($name, $value),
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
             'start_date' => is_int($value) ? $this->start_date = $value : parent::assignMember($name, $value),

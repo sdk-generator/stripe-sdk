@@ -15,10 +15,16 @@ final class Post extends \SDKGenerator\Runtime\FormBody
         'platform_restrictions' => 'nested',
     ];
 
+    protected const array VALIDATION = [
+        'nickname' => [
+            'maxLength' => 5000,
+        ],
+    ];
+
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Encodes whether a FinancialAccount has access to a particular feature, with a status enum and associated `status_details`. Stripe or the platform may control features via the requested field.
      */
@@ -34,17 +40,14 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The nickname for the FinancialAccount.
      */
-    public \StripeSDK\DTOs\V1\Treasury\FinancialAccounts\ByFinancialAccount\Post\ByFinancialAccountNicknameDTO $nickname;
+    public string|\SDKGenerator\Runtime\Clear $nickname {
+        set {
+            $this->assigning('nickname', $value);
+            $this->nickname = $value;
+        }
+    }
     /**
      * The set of functionalities that the platform can restrict on the FinancialAccount.
      */
     public \StripeSDK\DTOs\V1\Treasury\FinancialAccounts\ByFinancialAccount\Post\PlatformRestrictionsDTO $platform_restrictions;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

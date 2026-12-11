@@ -21,9 +21,6 @@ final class Tokens extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -71,9 +68,6 @@ final class Tokens extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -95,7 +89,6 @@ final class Tokens extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -103,10 +96,10 @@ final class Tokens extends \StripeSDK\Client
      *
      * <p>Retrieves the token with the given ID.</p>
      */
-    public function getByToken(string $token, \StripeSDK\Bodies\Form\V1\Tokens\ByToken\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tokens\ByToken\Get $query = null): \StripeSDK\DTOs\Token|\StripeSDK\DTOs\Error|null
+    public function getByToken(string $token, ?\StripeSDK\Params\Query\V1\Tokens\ByToken\Get $query = null): \StripeSDK\DTOs\Token|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Token|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_TOKEN), path: ['token' => $token], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TOKEN), path: ['token' => $token], query: $query);
         return $result;
     }
 }

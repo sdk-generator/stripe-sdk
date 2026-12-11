@@ -9,12 +9,12 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
  */
 final class OptionsAlmaDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\Alma\CaptureMethodEnum $capture_method;
+    public \StripeSDK\Enums\CaptureMethod\MethodOptionsEnum $capture_method;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\Alma\CaptureMethodEnum::from($value) : parent::assignMember($name, $value),
+            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\CaptureMethod\MethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

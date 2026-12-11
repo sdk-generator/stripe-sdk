@@ -18,22 +18,22 @@ final class FinancialAccountsResourceTogglesSettingStatusDetails extends \SDKGen
     /**
      * Represents the reason why the status is `pending` or `restricted`.
      */
-    public \StripeSDK\Enums\Treasury\FinancialAccountsResourceTogglesSettingStatusDetails\CodeEnum $code;
+    public \StripeSDK\Enums\Code\StatusDetailsEnum $code;
     /**
      * Represents what the user should do, if anything, to activate the Feature.
      */
-    public ?\StripeSDK\Enums\Treasury\FinancialAccountsResourceTogglesSettingStatusDetails\ResolutionEnum $resolution;
+    public ?\StripeSDK\Enums\Resolution\StatusDetailsEnum $resolution;
     /**
      * The `platform_restrictions` that are restricting this Feature.
      */
-    public \StripeSDK\Enums\Treasury\FinancialAccountsResourceTogglesSettingStatusDetails\RestrictionEnum $restriction;
+    public \StripeSDK\Enums\RestrictionEnum $restriction;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'code' => is_string($value) ? $this->code = \StripeSDK\Enums\Treasury\FinancialAccountsResourceTogglesSettingStatusDetails\CodeEnum::from($value) : parent::assignMember($name, $value),
-            'resolution' => $value === null || is_string($value) ? $this->resolution = $value === null ? null : \StripeSDK\Enums\Treasury\FinancialAccountsResourceTogglesSettingStatusDetails\ResolutionEnum::from($value) : parent::assignMember($name, $value),
-            'restriction' => is_string($value) ? $this->restriction = \StripeSDK\Enums\Treasury\FinancialAccountsResourceTogglesSettingStatusDetails\RestrictionEnum::from($value) : parent::assignMember($name, $value),
+            'code' => is_string($value) ? $this->code = \StripeSDK\Enums\Code\StatusDetailsEnum::from($value) : parent::assignMember($name, $value),
+            'resolution' => $value === null || is_string($value) ? $this->resolution = $value === null ? null : \StripeSDK\Enums\Resolution\StatusDetailsEnum::from($value) : parent::assignMember($name, $value),
+            'restriction' => is_string($value) ? $this->restriction = \StripeSDK\Enums\RestrictionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

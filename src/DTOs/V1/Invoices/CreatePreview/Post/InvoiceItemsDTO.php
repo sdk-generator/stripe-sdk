@@ -33,14 +33,14 @@ final class InvoiceItemsDTO extends \SDKGenerator\Runtime\DTO
         }
     }
     public bool $discountable;
-    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\InvoiceItemsItem\ItemsItemDiscountsDTO $discounts;
+    public \StripeSDK\Collections\V1\Invoices\CreatePreview\Post\InvoiceItemsItem\ItemsItemDiscountsArray|\SDKGenerator\Runtime\Clear $discounts;
     public string $invoiceitem {
         set {
             $this->assigning('invoiceitem', $value);
             $this->invoiceitem = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\InvoiceItemsItem\ItemsItemMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\InvoiceItemsItem\ItemsItemMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\InvoiceItemsItem\ItemsItemPeriodDTO $period;
     public string $price {
         set {
@@ -54,9 +54,9 @@ final class InvoiceItemsDTO extends \SDKGenerator\Runtime\DTO
      * Format: decimal
      */
     public string $quantity_decimal;
-    public \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\InvoiceItemsItem\TaxBehaviorEnum $tax_behavior;
-    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\InvoiceItemsItem\TaxCodeDTO $tax_code;
-    public \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\InvoiceItemsItem\TaxRatesDTO $tax_rates;
+    public \StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum $tax_behavior;
+    public string|\SDKGenerator\Runtime\Clear $tax_code;
+    public \StripeSDK\Collections\StringMaxLength5000Array|\SDKGenerator\Runtime\Clear $tax_rates;
     public int $unit_amount;
     /**
      * Format: decimal
@@ -71,10 +71,13 @@ final class InvoiceItemsDTO extends \SDKGenerator\Runtime\DTO
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'discountable' => is_bool($value) ? $this->discountable = $value : parent::assignMember($name, $value),
             'invoiceitem' => is_string($value) ? $this->invoiceitem = $value : parent::assignMember($name, $value),
+            'metadata' => $value === '' ? $this->metadata = \SDKGenerator\Runtime\Clear::Value : ($value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\InvoiceItemsItem\ItemsItemMetadataMap($value) : parent::assignMember($name, $value)),
             'price' => is_string($value) ? $this->price = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
             'quantity_decimal' => is_string($value) ? $this->quantity_decimal = $value : parent::assignMember($name, $value),
-            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\InvoiceItemsItem\TaxBehaviorEnum::from($value) : parent::assignMember($name, $value),
+            'tax_behavior' => is_string($value) ? $this->tax_behavior = \StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum::from($value) : parent::assignMember($name, $value),
+            'tax_code' => $value === '' ? $this->tax_code = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->tax_code = $value : parent::assignMember($name, $value)),
+            'tax_rates' => $value === '' ? $this->tax_rates = \SDKGenerator\Runtime\Clear::Value : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->tax_rates = $list : parent::assignMember($name, $value)),
             'unit_amount' => is_int($value) ? $this->unit_amount = $value : parent::assignMember($name, $value),
             'unit_amount_decimal' => is_string($value) ? $this->unit_amount_decimal = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

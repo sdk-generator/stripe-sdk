@@ -21,9 +21,6 @@ final class Lines extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class Lines extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -53,10 +49,10 @@ final class Lines extends \StripeSDK\Client
      *
      * <p>When retrieving a credit note, you’ll get a <strong>lines</strong> property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.</p>
      */
-    public function get(string $credit_note, \StripeSDK\Bodies\Form\V1\CreditNotes\ByCreditNote\Lines\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\CreditNotes\ByCreditNote\Lines\Get $query = null): \StripeSDK\Responses\V1\CreditNotes\ByCreditNote\Lines\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $credit_note, ?\StripeSDK\Params\Query\V1\CreditNotes\ByCreditNote\Lines\Get $query = null): \StripeSDK\Responses\V1\CreditNotes\ByCreditNote\Lines\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\CreditNotes\ByCreditNote\Lines\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['credit_note' => $credit_note], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['credit_note' => $credit_note], query: $query);
         return $result;
     }
 }

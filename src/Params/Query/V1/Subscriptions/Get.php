@@ -6,24 +6,7 @@ namespace StripeSDK\Params\Query\V1\Subscriptions;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'automatic_tax' => 'automatic_tax',
-            'collection_method' => 'collection_method',
-            'created' => 'created',
-            'current_period_end' => 'current_period_end',
-            'current_period_start' => 'current_period_start',
-            'customer' => 'customer',
-            'customer_account' => 'customer_account',
-            'ending_before' => 'ending_before',
-            'expand' => 'expand',
-            'limit' => 'limit',
-            'price' => 'price',
-            'starting_after' => 'starting_after',
-            'status' => 'status',
-            'test_clock' => 'test_clock',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'automatic_tax' => 'nested',
@@ -55,7 +38,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     ];
 
     public ?\StripeSDK\DTOs\V1\Subscriptions\Get\Query\AutomaticTaxDTO $automatic_tax;
-    public ?\StripeSDK\Enums\V1\Subscriptions\Get\Query\CollectionMethodEnum $collection_method;
+    public ?\StripeSDK\Enums\CollectionMethod\InvoiceEnum $collection_method;
     public ?\StripeSDK\DTOs\V1\Subscriptions\Get\Query\QueryCreatedDTO $created;
     public ?\StripeSDK\DTOs\V1\Subscriptions\Get\Query\PeriodEndDTO $current_period_end;
     public ?\StripeSDK\DTOs\V1\Subscriptions\Get\Query\PeriodStartDTO $current_period_start;
@@ -77,7 +60,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->ending_before = $value;
         }
     }
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $expand;
     public ?int $limit;
     public ?string $price {
         set {
@@ -91,7 +74,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->starting_after = $value;
         }
     }
-    public ?\StripeSDK\Enums\V1\Subscriptions\Get\Query\QueryStatusEnum $status;
+    public ?\StripeSDK\Enums\Status\V1SubscriptionsEnum $status;
     public ?string $test_clock {
         set {
             $this->assigning('test_clock', $value);
@@ -99,7 +82,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         }
     }
 
-    public function __construct(\StripeSDK\DTOs\V1\Subscriptions\Get\Query\AutomaticTaxDTO|null|\SDKGenerator\Runtime\Omitted $automatic_tax = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\V1\Subscriptions\Get\Query\CollectionMethodEnum|null|\SDKGenerator\Runtime\Omitted $collection_method = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Subscriptions\Get\Query\QueryCreatedDTO|null|\SDKGenerator\Runtime\Omitted $created = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Subscriptions\Get\Query\PeriodEndDTO|null|\SDKGenerator\Runtime\Omitted $current_period_end = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Subscriptions\Get\Query\PeriodStartDTO|null|\SDKGenerator\Runtime\Omitted $current_period_start = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $customer = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $customer_account = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $price = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\V1\Subscriptions\Get\Query\QueryStatusEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $test_clock = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(\StripeSDK\DTOs\V1\Subscriptions\Get\Query\AutomaticTaxDTO|null|\SDKGenerator\Runtime\Omitted $automatic_tax = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\CollectionMethod\InvoiceEnum|null|\SDKGenerator\Runtime\Omitted $collection_method = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Subscriptions\Get\Query\QueryCreatedDTO|null|\SDKGenerator\Runtime\Omitted $created = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Subscriptions\Get\Query\PeriodEndDTO|null|\SDKGenerator\Runtime\Omitted $current_period_end = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\DTOs\V1\Subscriptions\Get\Query\PeriodStartDTO|null|\SDKGenerator\Runtime\Omitted $current_period_start = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $customer = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $customer_account = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ending_before = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Collections\StringMaxLength5000Array|null|\SDKGenerator\Runtime\Omitted $expand = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $price = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $starting_after = \SDKGenerator\Runtime\Omitted::Value, \StripeSDK\Enums\Status\V1SubscriptionsEnum|null|\SDKGenerator\Runtime\Omitted $status = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $test_clock = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($automatic_tax !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->automatic_tax = $automatic_tax;

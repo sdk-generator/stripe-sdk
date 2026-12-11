@@ -14,7 +14,7 @@ final class Refunds extends \StripeSDK\StripeAPISDK
      *
      * <p>You can optionally refund only part of a charge.</p>
      */
-    public static function post(\StripeSDK\Bodies\Form\V1\Terminal\Refunds\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Terminal\Refund|\StripeSDK\DTOs\Error|null
+    public static function post(\StripeSDK\Bodies\Form\V1\Terminal\Refunds\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \stdClass|\StripeSDK\DTOs\Error|null
     {
         return self::client()->resource(\StripeSDK\Resources\V1\Terminal\Refunds::class)->post($body);
     }

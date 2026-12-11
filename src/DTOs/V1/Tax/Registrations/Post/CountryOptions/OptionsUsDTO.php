@@ -39,13 +39,13 @@ final class OptionsUsDTO extends \SDKGenerator\Runtime\DTO
     }
     public \StripeSDK\DTOs\V1\Tax\Registrations\Post\CountryOptions\Us\SalesTaxDTO $state_sales_tax;
     public \StripeSDK\DTOs\V1\Tax\Registrations\Post\CountryOptions\Us\TourismTaxDTO $tourism_tax;
-    public \StripeSDK\Enums\V1\Tax\Registrations\Post\CountryOptions\Us\UsTypeEnum $type;
+    public \StripeSDK\Enums\Type\UnitedStatesEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'state' => is_string($value) ? $this->state = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Tax\Registrations\Post\CountryOptions\Us\UsTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\UnitedStatesEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -12,9 +12,9 @@ final class SubscriptionSchedules extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the list of your subscription schedules.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\SubscriptionSchedules\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SubscriptionSchedules\Get $query = null): \StripeSDK\Responses\V1\SubscriptionSchedules\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\SubscriptionSchedules\Get $query = null): \StripeSDK\Responses\V1\SubscriptionSchedules\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionSchedules::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionSchedules::class)->get($query);
     }
 
     /** POST /v1/subscription_schedules [operationId: PostSubscriptionSchedules] */
@@ -34,9 +34,9 @@ final class SubscriptionSchedules extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing subscription schedule. You only need to supply the unique subscription schedule identifier that was returned upon subscription schedule creation.</p>
      */
-    public static function getBySchedule(string $schedule, \StripeSDK\Bodies\Form\V1\SubscriptionSchedules\BySchedule\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\SubscriptionSchedules\BySchedule\Get $query = null): \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null
+    public static function getBySchedule(string $schedule, ?\StripeSDK\Params\Query\V1\SubscriptionSchedules\BySchedule\Get $query = null): \StripeSDK\DTOs\Subscription\Schedule|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionSchedules::class)->getBySchedule($schedule, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\SubscriptionSchedules::class)->getBySchedule($schedule, $query);
     }
 
     /** POST /v1/subscription_schedules/{schedule} [operationId: PostSubscriptionSchedulesSchedule] */

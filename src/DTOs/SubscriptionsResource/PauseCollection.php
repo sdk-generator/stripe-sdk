@@ -19,7 +19,7 @@ final class PauseCollection extends \SDKGenerator\Runtime\DTO
     /**
      * The payment collection behavior for this subscription while paused.
      */
-    public \StripeSDK\Enums\SubscriptionsResource\PauseCollection\BehaviorEnum $behavior;
+    public \StripeSDK\Enums\Behavior\PauseCollectionEnum $behavior;
     /**
      * The time after which the subscription will resume collecting payments.
      * Format: unix-time
@@ -29,7 +29,7 @@ final class PauseCollection extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'behavior' => is_string($value) ? $this->behavior = \StripeSDK\Enums\SubscriptionsResource\PauseCollection\BehaviorEnum::from($value) : parent::assignMember($name, $value),
+            'behavior' => is_string($value) ? $this->behavior = \StripeSDK\Enums\Behavior\PauseCollectionEnum::from($value) : parent::assignMember($name, $value),
             'resumes_at' => $value === null || is_int($value) ? $this->resumes_at = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

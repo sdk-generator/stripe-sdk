@@ -4,31 +4,19 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions;
 
-final class OptionsPaytoDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * payment_intent_payment_method_options_param
+ */
+final class OptionsPaytoDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\OptionsPaytoDTO6Variant1\DTO6Variant1DTO::class, \StripeSDK\Enums\OptionsPaytoDTO6Variant2\DTO6Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'enum' => [
-                'setup_future_usage' => [
-                    '',
-                    'none',
-                    'off_session',
-                ],
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Payto\MandateOptionsDTO $mandate_options;
+    public \StripeSDK\Enums\SetupFutureUsage\OptionsBlikEnum $setup_future_usage;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\OptionsBlikEnum::from($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

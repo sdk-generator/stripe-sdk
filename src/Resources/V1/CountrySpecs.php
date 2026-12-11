@@ -21,9 +21,6 @@ final class CountrySpecs extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class CountrySpecs extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class CountrySpecs extends \StripeSDK\Client
      *
      * <p>Lists all Country Spec objects available in the API.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\CountrySpecs\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\CountrySpecs\Get $query = null): \StripeSDK\Responses\V1\CountrySpecs\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\CountrySpecs\Get $query = null): \StripeSDK\Responses\V1\CountrySpecs\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\CountrySpecs\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class CountrySpecs extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -94,7 +87,6 @@ final class CountrySpecs extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -102,10 +94,10 @@ final class CountrySpecs extends \StripeSDK\Client
      *
      * <p>Returns a Country Spec for a given Country code.</p>
      */
-    public function getByCountry(string $country, \StripeSDK\Bodies\Form\V1\CountrySpecs\ByCountry\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\CountrySpecs\ByCountry\Get $query = null): \StripeSDK\DTOs\CountrySpec|\StripeSDK\DTOs\Error|null
+    public function getByCountry(string $country, ?\StripeSDK\Params\Query\V1\CountrySpecs\ByCountry\Get $query = null): \StripeSDK\DTOs\CountrySpec|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\CountrySpec|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_COUNTRY), path: ['country' => $country], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_COUNTRY), path: ['country' => $country], query: $query);
         return $result;
     }
 }

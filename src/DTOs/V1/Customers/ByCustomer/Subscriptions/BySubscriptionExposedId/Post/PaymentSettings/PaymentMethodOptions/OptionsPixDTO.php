@@ -4,24 +4,19 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\PaymentSettings\PaymentMethodOptions;
 
-final class OptionsPixDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * subscription_payment_method_options_param
+ */
+final class OptionsPixDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\OptionsPixDTO2Variant1\DTO2Variant1DTO::class, \StripeSDK\Enums\OptionsPixDTO2Variant2\DTO2Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public int $expires_after_seconds;
+    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\PaymentSettings\PaymentMethodOptions\Pix\MandateOptionsDTO $mandate_options;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'expires_after_seconds' => is_int($value) ? $this->expires_after_seconds = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

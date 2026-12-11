@@ -23,7 +23,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Two positive integers, in *cents*, equal to the values of the microdeposits sent to the bank account.
      */
-    public \StripeSDK\Collections\IntegerCollection $amounts;
+    public \TypedArray\IntegerArray $amounts;
     /**
      * The client secret of the PaymentIntent.
      */
@@ -45,16 +45,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amounts' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->amounts = new \StripeSDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
-            'client_secret' => is_string($value) ? $this->client_secret = $value : parent::assignMember($name, $value),
-            'descriptor_code' => is_string($value) ? $this->descriptor_code = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
 }

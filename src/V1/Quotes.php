@@ -12,9 +12,9 @@ final class Quotes extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of your quotes.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Quotes\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Quotes\Get $query = null): \StripeSDK\Responses\V1\Quotes\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Quotes\Get $query = null): \StripeSDK\Responses\V1\Quotes\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Quotes::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Quotes::class)->get($query);
     }
 
     /** POST /v1/quotes [operationId: PostQuotes] */
@@ -34,9 +34,9 @@ final class Quotes extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the quote with the given ID.</p>
      */
-    public static function getByQuote(string $quote, \StripeSDK\Bodies\Form\V1\Quotes\ByQuote\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Quotes\ByQuote\Get $query = null): \StripeSDK\DTOs\Quote|\StripeSDK\DTOs\Error|null
+    public static function getByQuote(string $quote, ?\StripeSDK\Params\Query\V1\Quotes\ByQuote\Get $query = null): \StripeSDK\DTOs\Quote|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Quotes::class)->getByQuote($quote, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Quotes::class)->getByQuote($quote, $query);
     }
 
     /** POST /v1/quotes/{quote} [operationId: PostQuotesQuote] */

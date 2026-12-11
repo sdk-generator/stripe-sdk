@@ -15,8 +15,8 @@ final class Search extends \StripeSDK\StripeAPISDK
      * conditions, data is searchable in less than a minute. Occasionally, propagation of new or updated data can be up
      * to an hour behind during outages. Search functionality is not available to merchants in India.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Customers\Search\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Customers\Search\Get $query = null): \StripeSDK\Responses\V1\Customers\Search\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Customers\Search\Get $query = null): \StripeSDK\Responses\V1\Customers\Search\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Customers\Search::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Customers\Search::class)->get($query);
     }
 }

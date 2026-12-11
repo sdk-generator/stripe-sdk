@@ -4,27 +4,24 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\SubscriptionItems\Post;
 
-final class BillingThresholdsDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * item_billing_thresholds_param
+ *
+ * Define thresholds at which an invoice will be sent, and the subscription advanced to a new billing period. Pass an empty string to remove previously-defined thresholds.
+ */
+final class BillingThresholdsDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\BillingThresholdsDTO8Variant1\DTO8Variant1DTO::class, \StripeSDK\Enums\BillingThresholdsDTO8Variant2\DTO8Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'required' => [
-                'usage_gte',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
+    public const array REQUIRED_FIELDS = [
+        'usage_gte',
     ];
+
+    public int $usage_gte;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'usage_gte' => is_int($value) ? $this->usage_gte = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

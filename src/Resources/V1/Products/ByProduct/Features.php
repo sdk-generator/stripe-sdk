@@ -21,9 +21,6 @@ final class Features extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -45,7 +42,6 @@ final class Features extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -53,10 +49,10 @@ final class Features extends \StripeSDK\Client
      *
      * <p>Retrieve a list of features for a product</p>
      */
-    public function get(string $product, \StripeSDK\Bodies\Form\V1\Products\ByProduct\Features\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Products\ByProduct\Features\Get $query = null): \StripeSDK\Responses\V1\Products\ByProduct\Features\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(string $product, ?\StripeSDK\Params\Query\V1\Products\ByProduct\Features\Get $query = null): \StripeSDK\Responses\V1\Products\ByProduct\Features\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Products\ByProduct\Features\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), path: ['product' => $product], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['product' => $product], query: $query);
         return $result;
     }
 
@@ -74,9 +70,6 @@ final class Features extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -129,9 +122,6 @@ final class Features extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -156,7 +146,6 @@ final class Features extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -164,10 +153,10 @@ final class Features extends \StripeSDK\Client
      *
      * <p>Deletes the feature attachment to a product</p>
      */
-    public function deleteById(\StripeSDK\PathParams\V1\Products\ByProduct\Features\ById $identifier, \StripeSDK\Bodies\Form\V1\Products\ByProduct\Features\ById\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\ProductFeature|\StripeSDK\DTOs\Error|null
+    public function deleteById(\StripeSDK\PathParams\V1\Products\ByProduct\Features\ById $identifier): \StripeSDK\DTOs\Deleted\ProductFeature|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\ProductFeature|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier, body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: $identifier);
         return $result;
     }
 
@@ -185,9 +174,6 @@ final class Features extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -213,7 +199,6 @@ final class Features extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -221,10 +206,10 @@ final class Features extends \StripeSDK\Client
      *
      * <p>Retrieves a product_feature, which represents a feature attachment to a product</p>
      */
-    public function getById(\StripeSDK\PathParams\V1\Products\ByProduct\Features\ById $identifier, \StripeSDK\Bodies\Form\V1\Products\ByProduct\Features\ById\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Products\ByProduct\Features\ById\Get $query = null): \StripeSDK\DTOs\ProductFeature|\StripeSDK\DTOs\Error|null
+    public function getById(\StripeSDK\PathParams\V1\Products\ByProduct\Features\ById $identifier, ?\StripeSDK\Params\Query\V1\Products\ByProduct\Features\ById\Get $query = null): \StripeSDK\DTOs\ProductFeature|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\ProductFeature|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: $identifier, query: $query);
         return $result;
     }
 }

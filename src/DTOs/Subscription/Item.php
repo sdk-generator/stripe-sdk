@@ -19,16 +19,9 @@ final class Item extends \SDKGenerator\Runtime\DTO
         'discounts',
         'id',
         'metadata',
-        'object_',
+        'object',
         'price',
         'subscription',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -70,7 +63,7 @@ final class Item extends \SDKGenerator\Runtime\DTO
     /**
      * The discounts applied to the subscription item. Subscription item discounts are applied before subscription discounts. Use `expand[]=discounts` to expand each discount.
      */
-    public \StripeSDK\Collections\Subscription\Item\DiscountsCollection $discounts;
+    public \StripeSDK\Collections\Subscription\Item\DiscountsArray $discounts;
     /**
      * Unique identifier for the object.
      */
@@ -87,7 +80,7 @@ final class Item extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Subscription\Item\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\SubscriptionItemEnum $object;
     public \StripeSDK\DTOs\Price $price;
     /**
      * The [quantity](https://docs.stripe.com/subscriptions/quantities) of the plan to which the customer should be subscribed.
@@ -105,7 +98,7 @@ final class Item extends \SDKGenerator\Runtime\DTO
     /**
      * The tax rates which apply to this `subscription_item`. When set, the `default_tax_rates` on the subscription do not apply to this `subscription_item`.
      */
-    public ?\StripeSDK\Collections\Credit\NoteLineItem\TaxRatesCollection $tax_rates;
+    public ?\StripeSDK\Collections\TaxRateArray $tax_rates;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -117,11 +110,12 @@ final class Item extends \SDKGenerator\Runtime\DTO
             'current_period_start' => is_int($value) ? $this->current_period_start = $value : parent::assignMember($name, $value),
             'current_trial' => $value === null || $value instanceof \stdClass ? $this->current_trial = $value === null ? null : new \StripeSDK\DTOs\SubscriptionsTrialsResourceCurrentTrial($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Subscription\Item\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Subscription\Item\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\SubscriptionItemEnum::from($value) : parent::assignMember($name, $value),
             'price' => $value instanceof \stdClass ? $this->price = new \StripeSDK\DTOs\Price($value) : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
             'subscription' => is_string($value) ? $this->subscription = $value : parent::assignMember($name, $value),
-            'tax_rates' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->tax_rates = $value === null ? null : new \StripeSDK\Collections\Credit\NoteLineItem\TaxRatesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxRate::class)) : parent::assignMember($name, $value),
+            'tax_rates' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass)) ? $this->tax_rates = $value === null ? null : new \StripeSDK\Collections\TaxRateArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxRate::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -19,7 +19,7 @@ final class IntentNextAction extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\DTOs\Payment\IntentNextActionBlikAuthorize $blik_authorize;
+    public \stdClass $blik_authorize;
     public \StripeSDK\DTOs\Payment\IntentNextActionCashappHandleRedirectOrDisplayQrCode $cashapp_handle_redirect_or_display_qr_code;
     public \StripeSDK\DTOs\Setup\IntentNextActionPixDisplayQrCode $pix_display_qr_code;
     public \StripeSDK\DTOs\Setup\IntentNextActionRedirectToUrl $redirect_to_url;
@@ -36,7 +36,7 @@ final class IntentNextAction extends \SDKGenerator\Runtime\DTO
     /**
      * When confirming a SetupIntent with Stripe.js, Stripe.js depends on the contents of this dictionary to invoke authentication flows. The shape of the contents is subject to change and is only intended to be used by Stripe.js.
      */
-    public \StripeSDK\DTOs\Setup\IntentNextAction\StripeSdkMap $use_stripe_sdk;
+    public \stdClass $use_stripe_sdk;
     public \StripeSDK\DTOs\Setup\IntentNextActionVerifyWithMicrodeposits $verify_with_microdeposits;
 
     protected function assignMember(string $name, mixed $value): void

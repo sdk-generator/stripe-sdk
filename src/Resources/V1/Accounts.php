@@ -21,9 +21,6 @@ final class Accounts extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Accounts extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class Accounts extends \StripeSDK\Client
      *
      * <p>Returns a list of accounts connected to your platform via <a href="/docs/connect">Connect</a>. If you’re not a platform, the list is empty.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\Accounts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\Get $query = null): \StripeSDK\Responses\V1\Accounts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\Accounts\Get $query = null): \StripeSDK\Responses\V1\Accounts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\Accounts\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class Accounts extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -124,9 +117,6 @@ final class Accounts extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -148,7 +138,6 @@ final class Accounts extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -162,10 +151,10 @@ final class Accounts extends \StripeSDK\Client
      *
      * <p>If you want to delete your own account, use the <a href="https://dashboard.stripe.com/settings/account">account information tab in your account settings</a> instead.</p>
      */
-    public function deleteByAccount(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\Account|\StripeSDK\DTOs\Error|null
+    public function deleteByAccount(string $account): \StripeSDK\DTOs\Deleted\Account|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Deleted\Account|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::DELETE_BY_ACCOUNT), path: ['account' => $account], body: $body);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ACCOUNT), path: ['account' => $account]);
         return $result;
     }
 
@@ -183,9 +172,6 @@ final class Accounts extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -208,7 +194,6 @@ final class Accounts extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -216,10 +201,10 @@ final class Accounts extends \StripeSDK\Client
      *
      * <p>Retrieves the details of an account.</p>
      */
-    public function getByAccount(string $account, \StripeSDK\Bodies\Form\V1\Accounts\ByAccount\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\Get $query = null): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
+    public function getByAccount(string $account, ?\StripeSDK\Params\Query\V1\Accounts\ByAccount\Get $query = null): \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\Account|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_ACCOUNT), path: ['account' => $account], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ACCOUNT), path: ['account' => $account], query: $query);
         return $result;
     }
 
@@ -237,9 +222,6 @@ final class Accounts extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

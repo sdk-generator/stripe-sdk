@@ -21,16 +21,9 @@ final class Schedule extends \SDKGenerator\Runtime\DTO
         'end_behavior',
         'id',
         'livemode',
-        'object_',
+        'object',
         'phases',
         'status',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -86,7 +79,7 @@ final class Schedule extends \SDKGenerator\Runtime\DTO
     /**
      * Behavior of the subscription schedule and underlying subscription when it ends. Possible values are `release` or `cancel` with the default being `release`. `release` will end the subscription schedule and keep the underlying subscription running. `cancel` will end the subscription schedule and cancel the underlying subscription.
      */
-    public \StripeSDK\Enums\Subscription\Schedule\EndBehaviorEnum $end_behavior;
+    public \StripeSDK\Enums\EndBehavior\SubscriptionScheduleEnum $end_behavior;
     /**
      * Unique identifier for the object.
      */
@@ -107,15 +100,15 @@ final class Schedule extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Subscription\Schedule\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\SubscriptionScheduleEnum $object;
     /**
      * The pause schedules for this subscription schedule.
      */
-    public \StripeSDK\Collections\Subscription\Schedule\PauseSchedulesCollection $pause_schedules;
+    public \StripeSDK\Collections\Subscription\SchedulesResourcePauseScheduleArray $pause_schedules;
     /**
      * Configuration for the subscription schedule's phases.
      */
-    public \StripeSDK\Collections\Subscription\Schedule\PhasesCollection $phases;
+    public \StripeSDK\Collections\Subscription\SchedulePhaseConfigurationArray $phases;
     /**
      * Time at which the subscription schedule was released. Measured in seconds since the Unix epoch.
      * Format: unix-time
@@ -133,7 +126,7 @@ final class Schedule extends \SDKGenerator\Runtime\DTO
     /**
      * The present status of the subscription schedule. Possible values are `not_started`, `active`, `completed`, `released`, and `canceled`. You can read more about the different states in our [behavior guide](https://docs.stripe.com/billing/subscriptions/subscription-schedules).
      */
-    public \StripeSDK\Enums\Subscription\Schedule\StatusEnum $status;
+    public \StripeSDK\Enums\Status\SubscriptionScheduleEnum $status;
     /**
      * ID of the subscription managed by the subscription schedule.
      */
@@ -153,15 +146,16 @@ final class Schedule extends \SDKGenerator\Runtime\DTO
             'current_phase' => $value === null || $value instanceof \stdClass ? $this->current_phase = $value === null ? null : new \StripeSDK\DTOs\Subscription\ScheduleCurrentPhase($value) : parent::assignMember($name, $value),
             'customer_account' => $value === null || is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
             'default_settings' => $value instanceof \stdClass ? $this->default_settings = new \StripeSDK\DTOs\Subscription\SchedulesResourceDefaultSettings($value) : parent::assignMember($name, $value),
-            'end_behavior' => is_string($value) ? $this->end_behavior = \StripeSDK\Enums\Subscription\Schedule\EndBehaviorEnum::from($value) : parent::assignMember($name, $value),
+            'end_behavior' => is_string($value) ? $this->end_behavior = \StripeSDK\Enums\EndBehavior\SubscriptionScheduleEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Subscription\Schedule\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'pause_schedules' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->pause_schedules = new \StripeSDK\Collections\Subscription\Schedule\PauseSchedulesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Subscription\SchedulesResourcePauseSchedule::class)) : parent::assignMember($name, $value),
-            'phases' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->phases = new \StripeSDK\Collections\Subscription\Schedule\PhasesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Subscription\SchedulePhaseConfiguration::class)) : parent::assignMember($name, $value),
+            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Subscription\Schedule\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\SubscriptionScheduleEnum::from($value) : parent::assignMember($name, $value),
+            'pause_schedules' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->pause_schedules = new \StripeSDK\Collections\Subscription\SchedulesResourcePauseScheduleArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Subscription\SchedulesResourcePauseSchedule::class)) : parent::assignMember($name, $value),
+            'phases' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->phases = new \StripeSDK\Collections\Subscription\SchedulePhaseConfigurationArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Subscription\SchedulePhaseConfiguration::class)) : parent::assignMember($name, $value),
             'released_at' => $value === null || is_int($value) ? $this->released_at = $value : parent::assignMember($name, $value),
             'released_subscription' => $value === null || is_string($value) ? $this->released_subscription = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Subscription\Schedule\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\SubscriptionScheduleEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

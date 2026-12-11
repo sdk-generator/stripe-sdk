@@ -16,12 +16,12 @@ final class ResourceScheduleUpdateAtPeriodEndCondition extends \SDKGenerator\Run
     /**
      * The type of condition.
      */
-    public \StripeSDK\Enums\Portal\ResourceScheduleUpdateAtPeriodEndCondition\TypeEnum $type;
+    public \StripeSDK\Enums\Type\EndConditionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Portal\ResourceScheduleUpdateAtPeriodEndCondition\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\EndConditionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

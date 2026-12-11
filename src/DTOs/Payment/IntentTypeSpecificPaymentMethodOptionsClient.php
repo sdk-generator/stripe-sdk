@@ -12,7 +12,7 @@ final class IntentTypeSpecificPaymentMethodOptionsClient extends \SDKGenerator\R
     /**
      * Controls when the funds will be captured from the customer's account.
      */
-    public \StripeSDK\Enums\Payment\IntentTypeSpecificPaymentMethodOptionsClient\CaptureMethodEnum $capture_method;
+    public \StripeSDK\Enums\CaptureMethod\OptionsClientEnum $capture_method;
     public \StripeSDK\DTOs\Payment\FlowsInstallmentOptions $installments;
     public \StripeSDK\DTOs\Payment\IntentPaymentMethodOptionsMandateOptionsPayto $mandate_options;
     /**
@@ -33,23 +33,23 @@ final class IntentTypeSpecificPaymentMethodOptionsClient extends \SDKGenerator\R
      *
      * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
      */
-    public \StripeSDK\Enums\Payment\IntentTypeSpecificPaymentMethodOptionsClient\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\DebitPaymentMethodOptionsEnum $setup_future_usage;
     /**
      * Bank account verification method. The default value is `automatic`.
      */
-    public \StripeSDK\Enums\Payment\IntentTypeSpecificPaymentMethodOptionsClient\VerificationMethodEnum $verification_method;
+    public \StripeSDK\Enums\VerificationMethod\DebitPaymentMethodOptionsEnum $verification_method;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\Payment\IntentTypeSpecificPaymentMethodOptionsClient\CaptureMethodEnum::from($value) : parent::assignMember($name, $value),
+            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\CaptureMethod\OptionsClientEnum::from($value) : parent::assignMember($name, $value),
             'installments' => $value instanceof \stdClass ? $this->installments = new \StripeSDK\DTOs\Payment\FlowsInstallmentOptions($value) : parent::assignMember($name, $value),
             'mandate_options' => $value instanceof \stdClass ? $this->mandate_options = new \StripeSDK\DTOs\Payment\IntentPaymentMethodOptionsMandateOptionsPayto($value) : parent::assignMember($name, $value),
             'request_incremental_authorization_support' => is_bool($value) ? $this->request_incremental_authorization_support = $value : parent::assignMember($name, $value),
             'require_cvc_recollection' => is_bool($value) ? $this->require_cvc_recollection = $value : parent::assignMember($name, $value),
             'routing' => $value instanceof \stdClass ? $this->routing = new \StripeSDK\DTOs\Payment\MethodOptionsCardPresentRouting($value) : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\Payment\IntentTypeSpecificPaymentMethodOptionsClient\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
-            'verification_method' => is_string($value) ? $this->verification_method = \StripeSDK\Enums\Payment\IntentTypeSpecificPaymentMethodOptionsClient\VerificationMethodEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\DebitPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
+            'verification_method' => is_string($value) ? $this->verification_method = \StripeSDK\Enums\VerificationMethod\DebitPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

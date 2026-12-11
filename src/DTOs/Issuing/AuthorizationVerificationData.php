@@ -25,11 +25,11 @@ final class AuthorizationVerificationData extends \SDKGenerator\Runtime\DTO
     /**
      * Whether the cardholder provided an address first line and if it matched the cardholder’s `billing.address.line1`.
      */
-    public \StripeSDK\Enums\Issuing\AuthorizationVerificationData\Line1CheckEnum $address_line1_check;
+    public \StripeSDK\Enums\AddressLine1Check\VerificationDataEnum $address_line1_check;
     /**
      * Whether the cardholder provided a postal code and if it matched the cardholder’s `billing.address.postal_code`.
      */
-    public \StripeSDK\Enums\Issuing\AuthorizationVerificationData\CodeCheckEnum $address_postal_code_check;
+    public \StripeSDK\Enums\AddressLine1Check\VerificationDataEnum $address_postal_code_check;
     /**
      * The exemption applied to this authorization.
      */
@@ -37,11 +37,11 @@ final class AuthorizationVerificationData extends \SDKGenerator\Runtime\DTO
     /**
      * Whether the cardholder provided a CVC and if it matched Stripe’s record.
      */
-    public \StripeSDK\Enums\Issuing\AuthorizationVerificationData\CvcCheckEnum $cvc_check;
+    public \StripeSDK\Enums\AddressLine1Check\VerificationDataEnum $cvc_check;
     /**
      * Whether the cardholder provided an expiry date and if it matched Stripe’s record.
      */
-    public \StripeSDK\Enums\Issuing\AuthorizationVerificationData\ExpiryCheckEnum $expiry_check;
+    public \StripeSDK\Enums\AddressLine1Check\VerificationDataEnum $expiry_check;
     /**
      * The postal code submitted as part of the authorization used for postal code verification.
      */
@@ -59,11 +59,11 @@ final class AuthorizationVerificationData extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'address_line1_check' => is_string($value) ? $this->address_line1_check = \StripeSDK\Enums\Issuing\AuthorizationVerificationData\Line1CheckEnum::from($value) : parent::assignMember($name, $value),
-            'address_postal_code_check' => is_string($value) ? $this->address_postal_code_check = \StripeSDK\Enums\Issuing\AuthorizationVerificationData\CodeCheckEnum::from($value) : parent::assignMember($name, $value),
+            'address_line1_check' => is_string($value) ? $this->address_line1_check = \StripeSDK\Enums\AddressLine1Check\VerificationDataEnum::from($value) : parent::assignMember($name, $value),
+            'address_postal_code_check' => is_string($value) ? $this->address_postal_code_check = \StripeSDK\Enums\AddressLine1Check\VerificationDataEnum::from($value) : parent::assignMember($name, $value),
             'authentication_exemption' => $value === null || $value instanceof \stdClass ? $this->authentication_exemption = $value === null ? null : new \StripeSDK\DTOs\Issuing\AuthorizationAuthenticationExemption($value) : parent::assignMember($name, $value),
-            'cvc_check' => is_string($value) ? $this->cvc_check = \StripeSDK\Enums\Issuing\AuthorizationVerificationData\CvcCheckEnum::from($value) : parent::assignMember($name, $value),
-            'expiry_check' => is_string($value) ? $this->expiry_check = \StripeSDK\Enums\Issuing\AuthorizationVerificationData\ExpiryCheckEnum::from($value) : parent::assignMember($name, $value),
+            'cvc_check' => is_string($value) ? $this->cvc_check = \StripeSDK\Enums\AddressLine1Check\VerificationDataEnum::from($value) : parent::assignMember($name, $value),
+            'expiry_check' => is_string($value) ? $this->expiry_check = \StripeSDK\Enums\AddressLine1Check\VerificationDataEnum::from($value) : parent::assignMember($name, $value),
             'postal_code' => $value === null || is_string($value) ? $this->postal_code = $value : parent::assignMember($name, $value),
             'three_d_secure' => $value === null || $value instanceof \stdClass ? $this->three_d_secure = $value === null ? null : new \StripeSDK\DTOs\Issuing\AuthorizationThreeDSecure($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

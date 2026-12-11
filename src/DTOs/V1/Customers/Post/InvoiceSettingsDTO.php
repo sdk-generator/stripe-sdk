@@ -20,7 +20,7 @@ final class InvoiceSettingsDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\DTOs\V1\Customers\Post\InvoiceSettings\CustomFieldsDTO $custom_fields;
+    public \StripeSDK\Collections\V1\Customers\Post\InvoiceSettings\CustomFieldsArray|\SDKGenerator\Runtime\Clear $custom_fields;
     public string $default_payment_method {
         set {
             $this->assigning('default_payment_method', $value);
@@ -33,7 +33,7 @@ final class InvoiceSettingsDTO extends \SDKGenerator\Runtime\DTO
             $this->footer = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\Customers\Post\InvoiceSettings\RenderingOptionsDTO $rendering_options;
+    public \StripeSDK\DTOs\V1\Customers\Post\InvoiceSettings\RenderingOptionsDTO|\SDKGenerator\Runtime\Clear $rendering_options;
 
     protected function assignMember(string $name, mixed $value): void
     {

@@ -20,17 +20,10 @@ final class Cardholder extends \SDKGenerator\Runtime\DTO
         'livemode',
         'metadata',
         'name',
-        'object_',
+        'object',
         'requirements',
         'status',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -100,7 +93,7 @@ final class Cardholder extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Issuing\Cardholder\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\IssuingCardholderEnum $object;
     /**
      * The cardholder's phone number. This is required for all cardholders who will be creating EU cards. See the [3D Secure documentation](https://docs.stripe.com/issuing/3d-secure#when-is-3d-secure-applied) for more details.
      */
@@ -114,7 +107,7 @@ final class Cardholder extends \SDKGenerator\Runtime\DTO
      * The cardholder’s preferred locales (languages), ordered by preference. Locales can be `de`, `en`, `es`, `fr`, or `it`.
      *  This changes the language of the [3D Secure flow](https://docs.stripe.com/issuing/3d-secure) and one-time password messages sent to the cardholder.
      */
-    public ?\StripeSDK\Collections\Issuing\Cardholder\PreferredLocalesCollection $preferred_locales;
+    public ?\StripeSDK\Collections\PreferredLocalesEnumArray $preferred_locales;
     public \StripeSDK\DTOs\Issuing\CardholderRequirements $requirements;
     /**
      * Rules that control spending across this cardholder's cards. Refer to our [documentation](https://docs.stripe.com/issuing/controls/spending-controls) for more details.
@@ -123,11 +116,11 @@ final class Cardholder extends \SDKGenerator\Runtime\DTO
     /**
      * Specifies whether to permit authorizations on this cardholder's cards.
      */
-    public \StripeSDK\Enums\Issuing\Cardholder\StatusEnum $status;
+    public \StripeSDK\Enums\Status\IssuingCardholderEnum $status;
     /**
      * One of `individual` or `company`. See [Choose a cardholder type](https://docs.stripe.com/issuing/other/choose-cardholder) for more details.
      */
-    public \StripeSDK\Enums\Issuing\Cardholder\TypeEnum $type;
+    public \StripeSDK\Enums\AccountHolderType\BankAccountEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -139,13 +132,14 @@ final class Cardholder extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'individual' => $value === null || $value instanceof \stdClass ? $this->individual = $value === null ? null : new \StripeSDK\DTOs\Issuing\CardholderIndividual($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Issuing\Cardholder\MetadataMap($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Issuing\Cardholder\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\IssuingCardholderEnum::from($value) : parent::assignMember($name, $value),
             'phone_number' => $value === null || is_string($value) ? $this->phone_number = $value : parent::assignMember($name, $value),
             'requirements' => $value instanceof \stdClass ? $this->requirements = new \StripeSDK\DTOs\Issuing\CardholderRequirements($value) : parent::assignMember($name, $value),
             'spending_controls' => $value === null || $value instanceof \stdClass ? $this->spending_controls = $value === null ? null : new \StripeSDK\DTOs\Issuing\CardholderAuthorizationControls($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Issuing\Cardholder\StatusEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Issuing\Cardholder\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\IssuingCardholderEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\AccountHolderType\BankAccountEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -12,7 +12,7 @@ final class FlowsPrivatePaymentMethodsSamsungPayPaymentMethodOptions extends \SD
     /**
      * Controls when the funds will be captured from the customer's account.
      */
-    public \StripeSDK\Enums\Payment\FlowsPrivatePaymentMethodsSamsungPayPaymentMethodOptions\CaptureMethodEnum $capture_method;
+    public \StripeSDK\Enums\CaptureMethod\MethodOptionsEnum $capture_method;
     /**
      * Indicates that you intend to make future payments with this PaymentIntent's payment method.
      *
@@ -22,13 +22,13 @@ final class FlowsPrivatePaymentMethodsSamsungPayPaymentMethodOptions extends \SD
      *
      * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
      */
-    public \StripeSDK\Enums\Payment\FlowsPrivatePaymentMethodsSamsungPayPaymentMethodOptions\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum $setup_future_usage;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\Payment\FlowsPrivatePaymentMethodsSamsungPayPaymentMethodOptions\CaptureMethodEnum::from($value) : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\Payment\FlowsPrivatePaymentMethodsSamsungPayPaymentMethodOptions\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
+            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\CaptureMethod\MethodOptionsEnum::from($value) : parent::assignMember($name, $value),
+            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\SetupFutureUsage\AffirmPaymentMethodOptionsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -19,18 +19,11 @@ final class ScheduledQueryRun extends \SDKGenerator\Runtime\DTO
         'data_load_time',
         'id',
         'livemode',
-        'object_',
+        'object',
         'result_available_until',
         'sql',
         'status',
         'title',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -79,7 +72,7 @@ final class ScheduledQueryRun extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\ScheduledQueryRun\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\QueryRunEnum $object;
     /**
      * Time at which the result expires and is no longer available for download.
      * Format: unix-time
@@ -122,7 +115,7 @@ final class ScheduledQueryRun extends \SDKGenerator\Runtime\DTO
             'file' => $value === null || $value instanceof \stdClass ? $this->file = $value === null ? null : new \StripeSDK\DTOs\File($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\ScheduledQueryRun\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\QueryRunEnum::from($value) : parent::assignMember($name, $value),
             'result_available_until' => is_int($value) ? $this->result_available_until = $value : parent::assignMember($name, $value),
             'sql' => is_string($value) ? $this->sql = $value : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = $value : parent::assignMember($name, $value),

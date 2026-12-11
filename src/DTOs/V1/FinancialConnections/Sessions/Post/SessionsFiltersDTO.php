@@ -17,20 +17,20 @@ final class SessionsFiltersDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Collections\V1\FinancialConnections\Sessions\Post\Filters\AccountSubcategoriesCollection $account_subcategories;
+    public \StripeSDK\Collections\AccountSubcategoriesEnumArray $account_subcategories;
     public string $country {
         set {
             $this->assigning('country', $value);
             $this->country = $value;
         }
     }
-    public \StripeSDK\Enums\V1\FinancialConnections\Sessions\Post\Filters\MethodSupportEnum $require_payment_method_support;
+    public \StripeSDK\Enums\RequirePaymentMethodSupportEnum $require_payment_method_support;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
-            'require_payment_method_support' => is_string($value) ? $this->require_payment_method_support = \StripeSDK\Enums\V1\FinancialConnections\Sessions\Post\Filters\MethodSupportEnum::from($value) : parent::assignMember($name, $value),
+            'require_payment_method_support' => is_string($value) ? $this->require_payment_method_support = \StripeSDK\Enums\RequirePaymentMethodSupportEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

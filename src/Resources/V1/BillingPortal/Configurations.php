@@ -21,9 +21,6 @@ final class Configurations extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -40,7 +37,6 @@ final class Configurations extends \StripeSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -48,10 +44,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Returns a list of configurations that describe the functionality of the customer portal.</p>
      */
-    public function get(\StripeSDK\Bodies\Form\V1\BillingPortal\Configurations\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\BillingPortal\Configurations\Get $query = null): \StripeSDK\Responses\V1\BillingPortal\Configurations\GetStatus200|\StripeSDK\DTOs\Error|null
+    public function get(?\StripeSDK\Params\Query\V1\BillingPortal\Configurations\Get $query = null): \StripeSDK\Responses\V1\BillingPortal\Configurations\GetStatus200|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\Responses\V1\BillingPortal\Configurations\GetStatus200|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET), body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -69,9 +65,6 @@ final class Configurations extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [
@@ -119,9 +112,6 @@ final class Configurations extends \StripeSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
-        ],
         'errorResponses' => [
             'default' => [
                 'type' => '\\StripeSDK\\DTOs\\Error',
@@ -143,7 +133,6 @@ final class Configurations extends \StripeSDK\Client
                 'maxLength' => 5000,
             ],
         ],
-        'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
@@ -151,10 +140,10 @@ final class Configurations extends \StripeSDK\Client
      *
      * <p>Retrieves a configuration that describes the functionality of the customer portal.</p>
      */
-    public function getByConfiguration(string $configuration, \StripeSDK\Bodies\Form\V1\BillingPortal\Configurations\ByConfiguration\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\BillingPortal\Configurations\ByConfiguration\Get $query = null): \StripeSDK\DTOs\BillingPortal\Configuration|\StripeSDK\DTOs\Error|null
+    public function getByConfiguration(string $configuration, ?\StripeSDK\Params\Query\V1\BillingPortal\Configurations\ByConfiguration\Get $query = null): \StripeSDK\DTOs\BillingPortal\Configuration|\StripeSDK\DTOs\Error|null
     {
         /** @var \StripeSDK\DTOs\BillingPortal\Configuration|\StripeSDK\DTOs\Error|null $result */
-        $result = $this->executeInputs(self::operation(self::GET_BY_CONFIGURATION), path: ['configuration' => $configuration], body: $body, query: $query);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CONFIGURATION), path: ['configuration' => $configuration], query: $query);
         return $result;
     }
 
@@ -172,9 +161,6 @@ final class Configurations extends \StripeSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            'default' => '\\StripeSDK\\DTOs\\Error',
         ],
         'errorResponses' => [
             'default' => [

@@ -21,7 +21,7 @@ final class PurchaseDetailsDTO extends \SDKGenerator\Runtime\DTO
     public \StripeSDK\DTOs\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Capture\Post\PurchaseDetails\DetailsFlightDTO $flight;
     public \StripeSDK\DTOs\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Capture\Post\PurchaseDetails\DetailsFuelDTO $fuel;
     public \StripeSDK\DTOs\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Capture\Post\PurchaseDetails\DetailsLodgingDTO $lodging;
-    public \StripeSDK\Collections\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Capture\Post\PurchaseDetails\DetailsReceiptCollection $receipt;
+    public \StripeSDK\Collections\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Capture\Post\PurchaseDetails\DetailsReceiptArray $receipt;
     public string $reference {
         set {
             $this->assigning('reference', $value);

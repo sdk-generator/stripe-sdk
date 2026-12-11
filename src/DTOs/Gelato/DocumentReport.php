@@ -55,7 +55,7 @@ final class DocumentReport extends \SDKGenerator\Runtime\DTO
     /**
      * Array of [File](https://docs.stripe.com/api/files) ids containing images for this document.
      */
-    public ?\StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $files;
+    public ?\StripeSDK\Collections\StringMaxLength5000Array $files;
     /**
      * First name as it appears in the document.
      */
@@ -99,15 +99,15 @@ final class DocumentReport extends \SDKGenerator\Runtime\DTO
     /**
      * Sex of the person in the document.
      */
-    public ?\StripeSDK\Enums\Gelato\DocumentReport\SexEnum $sex;
+    public ?\StripeSDK\Enums\SexEnum $sex;
     /**
      * Status of this `document` check.
      */
-    public \StripeSDK\Enums\Gelato\DocumentReport\StatusEnum $status;
+    public \StripeSDK\Enums\Status\DocumentReportEnum $status;
     /**
      * Type of the document.
      */
-    public ?\StripeSDK\Enums\Gelato\DocumentReport\TypeEnum $type;
+    public ?\StripeSDK\Enums\Type\DocumentReportEnum $type;
     /**
      * Place of birth as it appears in the document.
      */
@@ -134,15 +134,15 @@ final class DocumentReport extends \SDKGenerator\Runtime\DTO
             'dob' => $value === null || $value instanceof \stdClass ? $this->dob = $value === null ? null : new \StripeSDK\DTOs\Gelato\DataDocumentReportDateOfBirth($value) : parent::assignMember($name, $value),
             'error' => $value === null || $value instanceof \stdClass ? $this->error = $value === null ? null : new \StripeSDK\DTOs\Gelato\DocumentReportError($value) : parent::assignMember($name, $value),
             'expiration_date' => $value === null || $value instanceof \stdClass ? $this->expiration_date = $value === null ? null : new \StripeSDK\DTOs\Gelato\DataDocumentReportExpirationDate($value) : parent::assignMember($name, $value),
-            'files' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item))) ? $this->files = $value === null ? null : new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'files' => $value === null ? $this->files = null : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->files = $list : parent::assignMember($name, $value)),
             'first_name' => $value === null || is_string($value) ? $this->first_name = $value : parent::assignMember($name, $value),
             'issued_date' => $value === null || $value instanceof \stdClass ? $this->issued_date = $value === null ? null : new \StripeSDK\DTOs\Gelato\DataDocumentReportIssuedDate($value) : parent::assignMember($name, $value),
             'issuing_country' => $value === null || is_string($value) ? $this->issuing_country = $value : parent::assignMember($name, $value),
             'last_name' => $value === null || is_string($value) ? $this->last_name = $value : parent::assignMember($name, $value),
             'number' => $value === null || is_string($value) ? $this->number = $value : parent::assignMember($name, $value),
-            'sex' => $value === null || is_string($value) ? $this->sex = $value === null ? null : \StripeSDK\Enums\Gelato\DocumentReport\SexEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Gelato\DocumentReport\StatusEnum::from($value) : parent::assignMember($name, $value),
-            'type' => $value === null || is_string($value) ? $this->type = $value === null ? null : \StripeSDK\Enums\Gelato\DocumentReport\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'sex' => $value === null || is_string($value) ? $this->sex = $value === null ? null : \StripeSDK\Enums\SexEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\DocumentReportEnum::from($value) : parent::assignMember($name, $value),
+            'type' => $value === null || is_string($value) ? $this->type = $value === null ? null : \StripeSDK\Enums\Type\DocumentReportEnum::from($value) : parent::assignMember($name, $value),
             'unparsed_place_of_birth' => $value === null || is_string($value) ? $this->unparsed_place_of_birth = $value : parent::assignMember($name, $value),
             'unparsed_sex' => $value === null || is_string($value) ? $this->unparsed_sex = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

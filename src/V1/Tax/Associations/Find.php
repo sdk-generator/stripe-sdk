@@ -12,8 +12,8 @@ final class Find extends \StripeSDK\StripeAPISDK
      *
      * <p>Finds a tax association object by PaymentIntent id.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Tax\Associations\Find\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Tax\Associations\Find\Get $query = null): \StripeSDK\DTOs\Tax\Association|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Tax\Associations\Find\Get $query = null): \StripeSDK\DTOs\Tax\Association|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Associations\Find::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Tax\Associations\Find::class)->get($query);
     }
 }

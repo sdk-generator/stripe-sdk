@@ -17,4 +17,12 @@ final class BalanceApiResourceCreditBalance extends \SDKGenerator\Runtime\DTO
      * Each value is a integer amount. A positive amount indicates money owed to the account holder. A negative amount indicates money owed by the account holder.
      */
     public ?\StripeSDK\DTOs\BankConnectionsResource\BalanceApiResourceCreditBalance\UsedMap $used;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'used' => $value === null || $value instanceof \stdClass ? $this->used = $value === null ? null : new \StripeSDK\DTOs\BankConnectionsResource\BalanceApiResourceCreditBalance\UsedMap($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

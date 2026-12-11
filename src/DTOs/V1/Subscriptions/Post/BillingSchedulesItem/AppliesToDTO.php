@@ -25,13 +25,13 @@ final class AppliesToDTO extends \SDKGenerator\Runtime\DTO
             $this->price = $value;
         }
     }
-    public \StripeSDK\Enums\V1\Subscriptions\Post\BillingSchedulesItem\AppliesToItem\ToItemTypeEnum $type;
+    public \StripeSDK\Enums\Object\DeletedPriceEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'price' => is_string($value) ? $this->price = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Subscriptions\Post\BillingSchedulesItem\AppliesToItem\ToItemTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Object\DeletedPriceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

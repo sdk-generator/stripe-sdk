@@ -48,7 +48,7 @@ final class DisputeNotReceivedEvidence extends \SDKGenerator\Runtime\DTO
     /**
      * Whether the product was a merchandise or service.
      */
-    public ?\StripeSDK\Enums\Issuing\DisputeNotReceivedEvidence\ProductTypeEnum $product_type;
+    public ?\StripeSDK\Enums\ProductType\CanceledEvidenceEnum $product_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -56,7 +56,7 @@ final class DisputeNotReceivedEvidence extends \SDKGenerator\Runtime\DTO
             'expected_at' => $value === null || is_int($value) ? $this->expected_at = $value : parent::assignMember($name, $value),
             'explanation' => $value === null || is_string($value) ? $this->explanation = $value : parent::assignMember($name, $value),
             'product_description' => $value === null || is_string($value) ? $this->product_description = $value : parent::assignMember($name, $value),
-            'product_type' => $value === null || is_string($value) ? $this->product_type = $value === null ? null : \StripeSDK\Enums\Issuing\DisputeNotReceivedEvidence\ProductTypeEnum::from($value) : parent::assignMember($name, $value),
+            'product_type' => $value === null || is_string($value) ? $this->product_type = $value === null ? null : \StripeSDK\Enums\ProductType\CanceledEvidenceEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -18,19 +18,12 @@ final class Attempt extends \SDKGenerator\Runtime\DTO
         'created',
         'id',
         'livemode',
-        'object_',
+        'object',
         'payment_method',
         'payment_method_details',
         'setup_intent',
         'status',
         'usage',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -81,7 +74,7 @@ final class Attempt extends \SDKGenerator\Runtime\DTO
      *
      * Include `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.
      */
-    public ?\StripeSDK\Collections\Setup\Attempt\FlowDirectionsCollection $flow_directions;
+    public ?\StripeSDK\Collections\FlowDirectionsEnumArray $flow_directions;
     /**
      * Unique identifier for the object.
      */
@@ -98,7 +91,7 @@ final class Attempt extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Setup\Attempt\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\SetupAttemptEnum $object;
     /**
      * The value of [on_behalf_of](https://docs.stripe.com/api/setup_intents/object#setup_intent_object-on_behalf_of) on the SetupIntent at the time of this confirmation.
      */
@@ -143,7 +136,7 @@ final class Attempt extends \SDKGenerator\Runtime\DTO
             'customer_account' => $value === null || is_string($value) ? $this->customer_account = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Setup\Attempt\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\SetupAttemptEnum::from($value) : parent::assignMember($name, $value),
             'payment_method_details' => $value instanceof \stdClass ? $this->payment_method_details = new \StripeSDK\DTOs\Setup\AttemptPaymentMethodDetails($value) : parent::assignMember($name, $value),
             'setup_error' => $value === null || $value instanceof \stdClass ? $this->setup_error = $value === null ? null : new \StripeSDK\DTOs\ApiErrors($value) : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = $value : parent::assignMember($name, $value),

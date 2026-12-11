@@ -21,18 +21,18 @@ final class MethodConfigResourceDisplayPreference extends \SDKGenerator\Runtime\
     /**
      * The account's display preference.
      */
-    public \StripeSDK\Enums\Payment\MethodConfigResourceDisplayPreference\PreferenceEnum $preference;
+    public \StripeSDK\Enums\PreferenceEnum $preference;
     /**
      * The effective display preference value.
      */
-    public \StripeSDK\Enums\Payment\MethodConfigResourceDisplayPreference\ValueEnum $value;
+    public \StripeSDK\Enums\ValueEnum $value;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'overridable' => $value === null || is_bool($value) ? $this->overridable = $value : parent::assignMember($name, $value),
-            'preference' => is_string($value) ? $this->preference = \StripeSDK\Enums\Payment\MethodConfigResourceDisplayPreference\PreferenceEnum::from($value) : parent::assignMember($name, $value),
-            'value' => is_string($value) ? $this->value = \StripeSDK\Enums\Payment\MethodConfigResourceDisplayPreference\ValueEnum::from($value) : parent::assignMember($name, $value),
+            'preference' => is_string($value) ? $this->preference = \StripeSDK\Enums\PreferenceEnum::from($value) : parent::assignMember($name, $value),
+            'value' => is_string($value) ? $this->value = \StripeSDK\Enums\ValueEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

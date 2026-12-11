@@ -18,14 +18,14 @@ final class LinksResourceAfterCompletion extends \SDKGenerator\Runtime\DTO
     /**
      * The specified behavior after the purchase is complete.
      */
-    public \StripeSDK\Enums\Payment\LinksResourceAfterCompletion\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ResourceAfterCompletionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'hosted_confirmation' => $value instanceof \stdClass ? $this->hosted_confirmation = new \StripeSDK\DTOs\Payment\LinksResourceCompletionBehaviorConfirmationPage($value) : parent::assignMember($name, $value),
             'redirect' => $value instanceof \stdClass ? $this->redirect = new \StripeSDK\DTOs\Payment\LinksResourceCompletionBehaviorRedirect($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Payment\LinksResourceAfterCompletion\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ResourceAfterCompletionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

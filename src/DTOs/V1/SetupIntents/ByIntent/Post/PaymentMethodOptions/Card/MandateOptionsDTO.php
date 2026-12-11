@@ -28,7 +28,7 @@ final class MandateOptionsDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public int $amount;
-    public \StripeSDK\Enums\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\Card\MandateOptions\AmountTypeEnum $amount_type;
+    public \StripeSDK\Enums\AmountType\OptionsCardEnum $amount_type;
     /**
      * Format: currency
      */
@@ -43,7 +43,7 @@ final class MandateOptionsDTO extends \SDKGenerator\Runtime\DTO
      * Format: unix-time
      */
     public int $end_date;
-    public \StripeSDK\Enums\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\Card\MandateOptions\OptionsIntervalEnum $interval;
+    public \StripeSDK\Enums\Interval\MandateOptionsEnum $interval;
     public int $interval_count;
     public string $reference {
         set {
@@ -55,17 +55,17 @@ final class MandateOptionsDTO extends \SDKGenerator\Runtime\DTO
      * Format: unix-time
      */
     public int $start_date;
-    public \StripeSDK\Collections\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\Card\MandateOptions\SupportedTypesCollection $supported_types;
+    public \StripeSDK\Collections\SupportedTypesEnumArray $supported_types;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'amount_type' => is_string($value) ? $this->amount_type = \StripeSDK\Enums\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\Card\MandateOptions\AmountTypeEnum::from($value) : parent::assignMember($name, $value),
+            'amount_type' => is_string($value) ? $this->amount_type = \StripeSDK\Enums\AmountType\OptionsCardEnum::from($value) : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'end_date' => is_int($value) ? $this->end_date = $value : parent::assignMember($name, $value),
-            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\Card\MandateOptions\OptionsIntervalEnum::from($value) : parent::assignMember($name, $value),
+            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\Interval\MandateOptionsEnum::from($value) : parent::assignMember($name, $value),
             'interval_count' => is_int($value) ? $this->interval_count = $value : parent::assignMember($name, $value),
             'reference' => is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
             'start_date' => is_int($value) ? $this->start_date = $value : parent::assignMember($name, $value),

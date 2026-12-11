@@ -15,21 +15,14 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * The time when the billing credits created by this credit grant expire. If set to empty, the billing credits never expire.
+     * Format: unix-time
      */
-    public \StripeSDK\DTOs\V1\Billing\CreditGrants\ById\Post\ExpiresAtDTO $expires_at;
+    public int|\SDKGenerator\Runtime\Clear $expires_at;
     /**
      * Set of key-value pairs you can attach to an object. You can use this to store additional information about the object (for example, cost basis) in a structured format.
      */
     public \StripeSDK\DTOs\V1\Billing\CreditGrants\ById\Post\ByIdMetadataMap $metadata;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

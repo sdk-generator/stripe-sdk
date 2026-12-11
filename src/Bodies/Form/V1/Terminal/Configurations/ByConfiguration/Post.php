@@ -33,19 +33,19 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * An object containing device type specific settings for BBPOS WisePad 3 readers.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\BbposWisepad3DTO $bbpos_wisepad3;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\BbposWisepad3DTO|\SDKGenerator\Runtime\Clear $bbpos_wisepad3;
     /**
      * An object containing device type specific settings for BBPOS WisePOS E readers.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\WiseposEDTO $bbpos_wisepos_e;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\WiseposEDTO|\SDKGenerator\Runtime\Clear $bbpos_wisepos_e;
     /**
      * Configuration for cellular connectivity.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\ByConfigurationCellularDTO $cellular;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\ByConfigurationCellularDTO|\SDKGenerator\Runtime\Clear $cellular;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Name of the configuration
      */
@@ -58,54 +58,45 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Configurations for collecting transactions offline.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\ByConfigurationOfflineDTO $offline;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\ByConfigurationOfflineDTO|\SDKGenerator\Runtime\Clear $offline;
     /**
      * Reboot time settings for readers. that support customized reboot time configuration.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\RebootWindowDTO $reboot_window;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\RebootWindowDTO|\SDKGenerator\Runtime\Clear $reboot_window;
     /**
      * An object containing device type specific settings for Stripe S700 readers.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\StripeS700DTO $stripe_s700;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\StripeS700DTO|\SDKGenerator\Runtime\Clear $stripe_s700;
     /**
      * An object containing device type specific settings for Stripe S710 readers.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\StripeS710DTO $stripe_s710;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\StripeS710DTO|\SDKGenerator\Runtime\Clear $stripe_s710;
     /**
      * Tipping configurations for readers that support on-reader tips.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\ByConfigurationTippingDTO $tipping;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\ByConfigurationTippingDTO|\SDKGenerator\Runtime\Clear $tipping;
     /**
      * An object containing device type specific settings for Verifone M425 readers.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\VerifoneM425DTO $verifone_m425;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\VerifoneM425DTO|\SDKGenerator\Runtime\Clear $verifone_m425;
     /**
      * An object containing device type specific settings for Verifone P400 readers.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\VerifoneP400DTO $verifone_p400;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\VerifoneP400DTO|\SDKGenerator\Runtime\Clear $verifone_p400;
     /**
      * An object containing device type specific settings for Verifone P630 readers.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\VerifoneP630DTO $verifone_p630;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\VerifoneP630DTO|\SDKGenerator\Runtime\Clear $verifone_p630;
     /**
      * An object containing device type specific settings for Verifone UX700 readers.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\VerifoneUx700DTO $verifone_ux700;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\VerifoneUx700DTO|\SDKGenerator\Runtime\Clear $verifone_ux700;
     /**
      * An object containing device type specific settings for Verifone V660p readers.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\VerifoneV660pDTO $verifone_v660p;
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\VerifoneV660pDTO|\SDKGenerator\Runtime\Clear $verifone_v660p;
     /**
      * Configurations for connecting to a WiFi network.
      */
-    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\ByConfigurationWifiDTO $wifi;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\ByConfigurationWifiDTO|\SDKGenerator\Runtime\Clear $wifi;
 }

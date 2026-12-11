@@ -32,14 +32,14 @@ final class ItemProrationCreditedItems extends \SDKGenerator\Runtime\DTO
     /**
      * Whether the credit references a pending invoice item or one or more invoice line items on an invoice.
      */
-    public \StripeSDK\Enums\Invoice\ItemProrationCreditedItems\TypeEnum $type;
+    public \StripeSDK\Enums\Type\CreditedItemsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'invoice_item' => is_string($value) ? $this->invoice_item = $value : parent::assignMember($name, $value),
             'invoice_line_item_details' => $value instanceof \stdClass ? $this->invoice_line_item_details = new \StripeSDK\DTOs\CreditedItemsInvoiceLineItems($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Invoice\ItemProrationCreditedItems\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\CreditedItemsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

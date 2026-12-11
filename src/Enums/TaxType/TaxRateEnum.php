@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+namespace StripeSDK\Enums\TaxType;
+
+/**
+ * The high-level tax type, such as `vat` or `sales_tax`.
+ *
+ * Used by:
+ * - tax_rate.Tax_type
+ * - V1.Invoices.ByInvoice.AddLines.Post.LinesItem.Tax_amountsItem.Tax_rate_data.Tax_type
+ * - V1.Invoices.ByInvoice.Lines.ByLineItemId.Post.Tax_amountsItem.Tax_rate_data.Tax_type
+ * - V1.Invoices.ByInvoice.UpdateLines.Post.LinesItem.Tax_amountsItem.Tax_rate_data.Tax_type
+ * - V1.TaxRates.Post.Tax_type
+ * - V1.TaxRates.ByTaxRate.Post.Tax_type
+ */
+enum TaxRateEnum: string
+{
+    case AmusementTax = 'amusement_tax';
+    case CommunicationsTax = 'communications_tax';
+    case DigitalExciseTax = 'digital_excise_tax';
+    case Gst = 'gst';
+    case Hst = 'hst';
+    case Igst = 'igst';
+    case Jct = 'jct';
+    case LeaseTax = 'lease_tax';
+    case MassTransitParkingTax = 'mass_transit_parking_tax';
+    case ParkingTax = 'parking_tax';
+    case Pst = 'pst';
+    case Qst = 'qst';
+    case RetailDeliveryFee = 'retail_delivery_fee';
+    case Rst = 'rst';
+    case SalesTax = 'sales_tax';
+    case ServiceTax = 'service_tax';
+    case UtilityUsersTax = 'utility_users_tax';
+    case Vat = 'vat';
+}

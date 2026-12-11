@@ -26,17 +26,10 @@ final class Install extends \SDKGenerator\Runtime\DTO
         'endpoints_pending',
         'id',
         'livemode',
-        'object_',
+        'object',
         'permissions_granted',
         'permissions_pending',
         'status',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -91,7 +84,7 @@ final class Install extends \SDKGenerator\Runtime\DTO
     /**
      * The distribution channel associated with the app install.
      */
-    public \StripeSDK\Enums\Apps\Install\ChannelEnum $channel;
+    public \StripeSDK\Enums\Channel\AppsInstallEnum $channel;
     public \StripeSDK\DTOs\AppServiceResourceInstallContentSecurityPolicy $content_security_policy_granted;
     public \StripeSDK\DTOs\AppServiceResourceInstallContentSecurityPolicy $content_security_policy_pending;
     /**
@@ -111,11 +104,11 @@ final class Install extends \SDKGenerator\Runtime\DTO
     /**
      * The endpoint URLs authorized by the installer.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $endpoints_granted;
+    public \StripeSDK\Collections\StringMaxLength5000Array $endpoints_granted;
     /**
      * The endpoint URLs requested by the latest app version that the installer has not authorized.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $endpoints_pending;
+    public \StripeSDK\Collections\StringMaxLength5000Array $endpoints_pending;
     /**
      * Unique identifier for the object.
      */
@@ -132,19 +125,19 @@ final class Install extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Apps\Install\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\AppsInstallEnum $object;
     /**
      * The permissions authorized by the installer.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $permissions_granted;
+    public \StripeSDK\Collections\StringMaxLength5000Array $permissions_granted;
     /**
      * The permissions requested by the latest app version that the installer has not authorized.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $permissions_pending;
+    public \StripeSDK\Collections\StringMaxLength5000Array $permissions_pending;
     /**
      * The status of the app install.
      */
-    public \StripeSDK\Enums\Apps\Install\StatusEnum $status;
+    public \StripeSDK\Enums\Status\AppsInstallEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -153,19 +146,19 @@ final class Install extends \SDKGenerator\Runtime\DTO
             'app' => is_string($value) ? $this->app = $value : parent::assignMember($name, $value),
             'approval_required' => is_bool($value) ? $this->approval_required = $value : parent::assignMember($name, $value),
             'auth_code' => $value === null || is_string($value) ? $this->auth_code = $value : parent::assignMember($name, $value),
-            'channel' => is_string($value) ? $this->channel = \StripeSDK\Enums\Apps\Install\ChannelEnum::from($value) : parent::assignMember($name, $value),
+            'channel' => is_string($value) ? $this->channel = \StripeSDK\Enums\Channel\AppsInstallEnum::from($value) : parent::assignMember($name, $value),
             'content_security_policy_granted' => $value instanceof \stdClass ? $this->content_security_policy_granted = new \StripeSDK\DTOs\AppServiceResourceInstallContentSecurityPolicy($value) : parent::assignMember($name, $value),
             'content_security_policy_pending' => $value instanceof \stdClass ? $this->content_security_policy_pending = new \StripeSDK\DTOs\AppServiceResourceInstallContentSecurityPolicy($value) : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'created_by' => $value === null || is_string($value) ? $this->created_by = $value : parent::assignMember($name, $value),
-            'endpoints_granted' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->endpoints_granted = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'endpoints_pending' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->endpoints_pending = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'endpoints_granted' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->endpoints_granted = $list : parent::assignMember($name, $value),
+            'endpoints_pending' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->endpoints_pending = $list : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Apps\Install\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'permissions_granted' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->permissions_granted = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'permissions_pending' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->permissions_pending = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Apps\Install\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\AppsInstallEnum::from($value) : parent::assignMember($name, $value),
+            'permissions_granted' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->permissions_granted = $list : parent::assignMember($name, $value),
+            'permissions_pending' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->permissions_pending = $list : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\AppsInstallEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

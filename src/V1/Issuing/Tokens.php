@@ -12,9 +12,9 @@ final class Tokens extends \StripeSDK\StripeAPISDK
      *
      * <p>Lists all Issuing <code>Token</code> objects for a given card.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Issuing\Tokens\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Tokens\Get $query = null): \StripeSDK\Responses\V1\Issuing\Tokens\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Issuing\Tokens\Get $query = null): \StripeSDK\Responses\V1\Issuing\Tokens\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Tokens::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Tokens::class)->get($query);
     }
 
     /** GET /v1/issuing/tokens/{token} [operationId: GetIssuingTokensToken] */
@@ -23,9 +23,9 @@ final class Tokens extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves an Issuing <code>Token</code> object.</p>
      */
-    public static function getByToken(string $token, \StripeSDK\Bodies\Form\V1\Issuing\Tokens\ByToken\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Issuing\Tokens\ByToken\Get $query = null): \StripeSDK\DTOs\Issuing\Token|\StripeSDK\DTOs\Error|null
+    public static function getByToken(string $token, ?\StripeSDK\Params\Query\V1\Issuing\Tokens\ByToken\Get $query = null): \StripeSDK\DTOs\Issuing\Token|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Tokens::class)->getByToken($token, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Issuing\Tokens::class)->getByToken($token, $query);
     }
 
     /** POST /v1/issuing/tokens/{token} [operationId: PostIssuingTokensToken] */

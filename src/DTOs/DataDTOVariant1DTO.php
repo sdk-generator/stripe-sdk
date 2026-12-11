@@ -5,23 +5,13 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 /**
- * transfer_data_specs
+ * secret_key_param
  */
 final class DataDTOVariant1DTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
-        'destination',
+        'customer_acceptance',
     ];
 
-    public float $amount_percent;
-    public string $destination;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount_percent' => is_float($value) ? $this->amount_percent = $value : parent::assignMember($name, $value),
-            'destination' => is_string($value) ? $this->destination = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public \StripeSDK\DTOs\MandateDataDTOVariant1\CustomerAcceptanceDTO $customer_acceptance;
 }

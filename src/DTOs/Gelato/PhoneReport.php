@@ -37,14 +37,14 @@ final class PhoneReport extends \SDKGenerator\Runtime\DTO
     /**
      * Status of this `phone` check.
      */
-    public \StripeSDK\Enums\Gelato\PhoneReport\StatusEnum $status;
+    public \StripeSDK\Enums\Status\DocumentReportEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'error' => $value === null || $value instanceof \stdClass ? $this->error = $value === null ? null : new \StripeSDK\DTOs\Gelato\PhoneReportError($value) : parent::assignMember($name, $value),
             'phone' => $value === null || is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Gelato\PhoneReport\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\DocumentReportEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

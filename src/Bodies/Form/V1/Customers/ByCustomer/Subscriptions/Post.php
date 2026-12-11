@@ -37,11 +37,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * A list of prices and quantities that will generate invoice items appended to the next invoice for this subscription. You may pass up to 20 items.
      */
-    public \StripeSDK\Collections\V1\Customers\ByCustomer\Subscriptions\Post\InvoiceItemsCollection $add_invoice_items;
+    public \StripeSDK\Collections\V1\Customers\ByCustomer\Subscriptions\Post\InvoiceItemsArray $add_invoice_items;
     /**
      * A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
      */
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\FeePercentDTO $application_fee_percent;
+    public float|\SDKGenerator\Runtime\Clear $application_fee_percent;
     /**
      * Automatic tax settings for this subscription.
      */
@@ -59,7 +59,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Define thresholds at which an invoice will be sent, and the subscription advanced to a new billing period. When updating, pass an empty string to remove previously-defined thresholds.
      */
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\BillingThresholdsDTO $billing_thresholds;
+    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\BillingThresholdsDTO|\SDKGenerator\Runtime\Clear $billing_thresholds;
     /**
      * A timestamp at which the subscription should cancel. If set to a date before the current period ends, this will cause a proration if prorations have been enabled using `proration_behavior`. If set during a future period, this will always cause a proration for that period.
      */
@@ -71,7 +71,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Either `charge_automatically`, or `send_invoice`. When charging automatically, Stripe will attempt to pay this subscription at the end of the cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as `active`. Defaults to `charge_automatically`.
      */
-    public \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\Post\CollectionMethodEnum $collection_method;
+    public \StripeSDK\Enums\CollectionMethod\InvoiceEnum $collection_method;
     /**
      * Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
      * Format: currency
@@ -102,15 +102,15 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The tax rates that will apply to any subscription item that does not have `tax_rates` set. Invoices created will have their `default_tax_rates` populated from the subscription.
      */
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\TaxRatesDTO $default_tax_rates;
+    public \StripeSDK\Collections\StringMaxLength5000Array|\SDKGenerator\Runtime\Clear $default_tax_rates;
     /**
      * The coupons to redeem into discounts for the subscription. If not specified or empty, inherits the discount from the subscription's customer.
      */
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\SubscriptionsDiscountsDTO $discounts;
+    public \StripeSDK\Collections\V1\Customers\ByCustomer\Subscriptions\Post\SubscriptionsDiscountsArray|\SDKGenerator\Runtime\Clear $discounts;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * All invoices will be billed using the specified settings.
      */
@@ -118,11 +118,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * A list of up to 20 subscription items, each with an attached price.
      */
-    public \StripeSDK\Collections\V1\Customers\ByCustomer\Subscriptions\Post\SubscriptionsItemsCollection $items;
+    public \StripeSDK\Collections\V1\Customers\ByCustomer\Subscriptions\Post\SubscriptionsItemsArray $items;
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\SubscriptionsMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\SubscriptionsMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * Indicates if a customer is on or off-session while an invoice payment is attempted. Defaults to `false` (on-session).
      */
@@ -130,7 +130,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Controls how Stripe handles the first invoice when payment is required and `collection_method=charge_automatically`. Subscriptions with `collection_method=send_invoice` are automatically activated regardless of the first Invoice status.
      */
-    public \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\Post\PaymentBehaviorEnum $payment_behavior;
+    public \StripeSDK\Enums\PaymentBehavior\CustomerSubscriptionsEnum $payment_behavior;
     /**
      * Payment settings to pass to invoices created by the subscription.
      */
@@ -138,11 +138,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies an interval for how often to bill for any pending invoice items. It is analogous to calling [Create an invoice](/api/invoices/create) for the given subscription at the specified interval.
      */
-    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\InvoiceIntervalDTO $pending_invoice_item_interval;
+    public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\InvoiceIntervalDTO|\SDKGenerator\Runtime\Clear $pending_invoice_item_interval;
     /**
      * Determines how to handle [prorations](https://docs.stripe.com/billing/subscriptions/prorations) resulting from the `billing_cycle_anchor`. If no value is passed, the default is `create_prorations`.
      */
-    public \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\Post\ProrationBehaviorEnum $proration_behavior;
+    public \StripeSDK\Enums\ProrationBehavior\SubscriptionCancelEnum $proration_behavior;
     /**
      * If specified, the funds from the subscription's invoices will be transferred to the destination and the ID of the resulting transfers will be found on the resulting charges.
      */
@@ -163,25 +163,4 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      * Settings related to subscription trials.
      */
     public \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\TrialSettingsDTO $trial_settings;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'backdate_start_date' => is_int($value) ? $this->backdate_start_date = $value : parent::assignMember($name, $value),
-            'billing_cycle_anchor' => is_int($value) ? $this->billing_cycle_anchor = $value : parent::assignMember($name, $value),
-            'cancel_at_period_end' => is_bool($value) ? $this->cancel_at_period_end = $value : parent::assignMember($name, $value),
-            'collection_method' => is_string($value) ? $this->collection_method = \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\Post\CollectionMethodEnum::from($value) : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'days_until_due' => is_int($value) ? $this->days_until_due = $value : parent::assignMember($name, $value),
-            'default_payment_method' => is_string($value) ? $this->default_payment_method = $value : parent::assignMember($name, $value),
-            'default_source' => is_string($value) ? $this->default_source = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'off_session' => is_bool($value) ? $this->off_session = $value : parent::assignMember($name, $value),
-            'payment_behavior' => is_string($value) ? $this->payment_behavior = \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\Post\PaymentBehaviorEnum::from($value) : parent::assignMember($name, $value),
-            'proration_behavior' => is_string($value) ? $this->proration_behavior = \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\Post\ProrationBehaviorEnum::from($value) : parent::assignMember($name, $value),
-            'trial_from_plan' => is_bool($value) ? $this->trial_from_plan = $value : parent::assignMember($name, $value),
-            'trial_period_days' => is_int($value) ? $this->trial_period_days = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

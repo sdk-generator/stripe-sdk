@@ -9,12 +9,12 @@ namespace StripeSDK\DTOs\V1\Accounts\Post\Controller;
  */
 final class ControllerFeesDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Enums\V1\Accounts\Post\Controller\Fees\FeesPayerEnum $payer;
+    public \StripeSDK\Enums\Type\AccountControllerEnum $payer;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'payer' => is_string($value) ? $this->payer = \StripeSDK\Enums\V1\Accounts\Post\Controller\Fees\FeesPayerEnum::from($value) : parent::assignMember($name, $value),
+            'payer' => is_string($value) ? $this->payer = \StripeSDK\Enums\Type\AccountControllerEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

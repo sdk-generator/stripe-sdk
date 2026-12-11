@@ -18,16 +18,9 @@ final class ValueListItem extends \SDKGenerator\Runtime\DTO
         'created_by',
         'id',
         'livemode',
-        'object_',
+        'object',
         'value',
         'value_list',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -75,7 +68,7 @@ final class ValueListItem extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Radar\ValueListItem\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ListItemEnum $object;
     /**
      * The value of the item.
      */
@@ -102,7 +95,7 @@ final class ValueListItem extends \SDKGenerator\Runtime\DTO
             'created_by' => is_string($value) ? $this->created_by = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Radar\ValueListItem\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ListItemEnum::from($value) : parent::assignMember($name, $value),
             'value' => is_string($value) ? $this->value = $value : parent::assignMember($name, $value),
             'value_list' => is_string($value) ? $this->value_list = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

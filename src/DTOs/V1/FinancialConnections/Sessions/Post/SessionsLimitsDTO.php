@@ -15,5 +15,13 @@ final class SessionsLimitsDTO extends \SDKGenerator\Runtime\DTO
         'accounts',
     ];
 
-    public \StripeSDK\DTOs\V1\FinancialConnections\Sessions\Post\Limits\LimitsAccountsDTO $accounts;
+    public int|\SDKGenerator\Runtime\Clear $accounts;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'accounts' => $value === '' ? $this->accounts = \SDKGenerator\Runtime\Clear::Value : (is_int($value) ? $this->accounts = $value : parent::assignMember($name, $value)),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

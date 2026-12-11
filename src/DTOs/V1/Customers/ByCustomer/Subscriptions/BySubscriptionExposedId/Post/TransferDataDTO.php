@@ -4,27 +4,26 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post;
 
-final class TransferDataDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * transfer_data_specs
+ *
+ * If specified, the funds from the subscription's invoices will be transferred to the destination and the ID of the resulting transfers will be found on the resulting charges. This will be unset if you POST an empty value.
+ */
+final class TransferDataDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\DataDTOVariant1DTO::class, \StripeSDK\Enums\DataDTOVariant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'required' => [
-                'destination',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
+    public const array REQUIRED_FIELDS = [
+        'destination',
     ];
+
+    public float $amount_percent;
+    public string $destination;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'amount_percent' => is_float($value) ? $this->amount_percent = $value : parent::assignMember($name, $value),
+            'destination' => is_string($value) ? $this->destination = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

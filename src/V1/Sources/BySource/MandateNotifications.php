@@ -12,8 +12,8 @@ final class MandateNotifications extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves a new Source MandateNotification.</p>
      */
-    public static function getByMandateNotification(\StripeSDK\PathParams\V1\Sources\BySource\MandateNotifications\ByMandateNotification $identifier, \StripeSDK\Bodies\Form\V1\Sources\BySource\MandateNotifications\ByMandateNotification\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Sources\BySource\MandateNotifications\ByMandateNotification\Get $query = null): \StripeSDK\DTOs\Source\MandateNotification|\StripeSDK\DTOs\Error|null
+    public static function getByMandateNotification(\StripeSDK\PathParams\V1\Sources\BySource\MandateNotifications\ByMandateNotification $identifier, ?\StripeSDK\Params\Query\V1\Sources\BySource\MandateNotifications\ByMandateNotification\Get $query = null): \StripeSDK\DTOs\Source\MandateNotification|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Sources\BySource\MandateNotifications::class)->getByMandateNotification($identifier, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Sources\BySource\MandateNotifications::class)->getByMandateNotification($identifier, $query);
     }
 }

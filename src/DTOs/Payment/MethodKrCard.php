@@ -18,7 +18,7 @@ final class MethodKrCard extends \SDKGenerator\Runtime\DTO
     /**
      * The local credit or debit card brand.
      */
-    public ?\StripeSDK\Enums\Payment\MethodKrCard\BrandEnum $brand;
+    public ?\StripeSDK\Enums\Brand\KrCardEnum $brand;
     /**
      * The last four digits of the card. This may not be present for American Express cards.
      */
@@ -32,7 +32,7 @@ final class MethodKrCard extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'brand' => $value === null || is_string($value) ? $this->brand = $value === null ? null : \StripeSDK\Enums\Payment\MethodKrCard\BrandEnum::from($value) : parent::assignMember($name, $value),
+            'brand' => $value === null || is_string($value) ? $this->brand = $value === null ? null : \StripeSDK\Enums\Brand\KrCardEnum::from($value) : parent::assignMember($name, $value),
             'last4' => $value === null || is_string($value) ? $this->last4 = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

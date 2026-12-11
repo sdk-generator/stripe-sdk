@@ -12,9 +12,9 @@ final class Payouts extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of existing payouts sent to third-party bank accounts or payouts that Stripe sent to you. The payouts return in sorted order, with the most recently created payouts appearing first.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Payouts\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Payouts\Get $query = null): \StripeSDK\Responses\V1\Payouts\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Payouts\Get $query = null): \StripeSDK\Responses\V1\Payouts\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Payouts::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Payouts::class)->get($query);
     }
 
     /** POST /v1/payouts [operationId: PostPayouts] */
@@ -38,9 +38,9 @@ final class Payouts extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing payout. Supply the unique payout ID from either a payout creation request or the payout list. Stripe returns the corresponding payout information.</p>
      */
-    public static function getByPayout(string $payout, \StripeSDK\Bodies\Form\V1\Payouts\ByPayout\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Payouts\ByPayout\Get $query = null): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
+    public static function getByPayout(string $payout, ?\StripeSDK\Params\Query\V1\Payouts\ByPayout\Get $query = null): \StripeSDK\DTOs\Payout|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Payouts::class)->getByPayout($payout, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Payouts::class)->getByPayout($payout, $query);
     }
 
     /** POST /v1/payouts/{payout} [operationId: PostPayoutsPayout] */

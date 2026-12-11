@@ -15,12 +15,12 @@ final class DefaultAggregationDTO extends \SDKGenerator\Runtime\DTO
         'formula',
     ];
 
-    public \StripeSDK\Enums\V1\Billing\Meters\Post\DefaultAggregation\AggregationFormulaEnum $formula;
+    public \StripeSDK\Enums\FormulaEnum $formula;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'formula' => is_string($value) ? $this->formula = \StripeSDK\Enums\V1\Billing\Meters\Post\DefaultAggregation\AggregationFormulaEnum::from($value) : parent::assignMember($name, $value),
+            'formula' => is_string($value) ? $this->formula = \StripeSDK\Enums\FormulaEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

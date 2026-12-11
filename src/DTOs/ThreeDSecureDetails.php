@@ -19,21 +19,21 @@ final class ThreeDSecureDetails extends \SDKGenerator\Runtime\DTO
      * For authenticated transactions: how the customer was authenticated by
      * the issuing bank.
      */
-    public ?\StripeSDK\Enums\ThreeDSecureDetails\AuthenticationFlowEnum $authentication_flow;
+    public ?\StripeSDK\Enums\AuthenticationFlowEnum $authentication_flow;
     /**
      * The Electronic Commerce Indicator (ECI). A protocol-level field
      * indicating what degree of authentication was performed.
      */
-    public ?\StripeSDK\Enums\ThreeDSecureDetails\CommerceIndicatorEnum $electronic_commerce_indicator;
+    public ?\StripeSDK\Enums\ElectronicCommerceIndicator\SecureDetailsEnum $electronic_commerce_indicator;
     /**
      * Indicates the outcome of 3D Secure authentication.
      */
-    public ?\StripeSDK\Enums\ThreeDSecureDetails\ResultEnum $result;
+    public ?\StripeSDK\Enums\Result\ResourceThreeDSecureEnum $result;
     /**
      * Additional information about why 3D Secure succeeded or failed based
      * on the `result`.
      */
-    public ?\StripeSDK\Enums\ThreeDSecureDetails\ResultReasonEnum $result_reason;
+    public ?\StripeSDK\Enums\ResultReasonEnum $result_reason;
     /**
      * The 3D Secure 1 XID or 3D Secure 2 Directory Server Transaction ID
      * (dsTransId) for this payment.
@@ -47,17 +47,17 @@ final class ThreeDSecureDetails extends \SDKGenerator\Runtime\DTO
     /**
      * The version of 3D Secure that was used.
      */
-    public ?\StripeSDK\Enums\ThreeDSecureDetails\VersionEnum $version;
+    public ?\StripeSDK\Enums\VersionEnum $version;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'authentication_flow' => $value === null || is_string($value) ? $this->authentication_flow = $value === null ? null : \StripeSDK\Enums\ThreeDSecureDetails\AuthenticationFlowEnum::from($value) : parent::assignMember($name, $value),
-            'electronic_commerce_indicator' => $value === null || is_string($value) ? $this->electronic_commerce_indicator = $value === null ? null : \StripeSDK\Enums\ThreeDSecureDetails\CommerceIndicatorEnum::from($value) : parent::assignMember($name, $value),
-            'result' => $value === null || is_string($value) ? $this->result = $value === null ? null : \StripeSDK\Enums\ThreeDSecureDetails\ResultEnum::from($value) : parent::assignMember($name, $value),
-            'result_reason' => $value === null || is_string($value) ? $this->result_reason = $value === null ? null : \StripeSDK\Enums\ThreeDSecureDetails\ResultReasonEnum::from($value) : parent::assignMember($name, $value),
+            'authentication_flow' => $value === null || is_string($value) ? $this->authentication_flow = $value === null ? null : \StripeSDK\Enums\AuthenticationFlowEnum::from($value) : parent::assignMember($name, $value),
+            'electronic_commerce_indicator' => $value === null || is_string($value) ? $this->electronic_commerce_indicator = $value === null ? null : \StripeSDK\Enums\ElectronicCommerceIndicator\SecureDetailsEnum::from($value) : parent::assignMember($name, $value),
+            'result' => $value === null || is_string($value) ? $this->result = $value === null ? null : \StripeSDK\Enums\Result\ResourceThreeDSecureEnum::from($value) : parent::assignMember($name, $value),
+            'result_reason' => $value === null || is_string($value) ? $this->result_reason = $value === null ? null : \StripeSDK\Enums\ResultReasonEnum::from($value) : parent::assignMember($name, $value),
             'transaction_id' => $value === null || is_string($value) ? $this->transaction_id = $value : parent::assignMember($name, $value),
-            'version' => $value === null || is_string($value) ? $this->version = $value === null ? null : \StripeSDK\Enums\ThreeDSecureDetails\VersionEnum::from($value) : parent::assignMember($name, $value),
+            'version' => $value === null || is_string($value) ? $this->version = $value === null ? null : \StripeSDK\Enums\VersionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

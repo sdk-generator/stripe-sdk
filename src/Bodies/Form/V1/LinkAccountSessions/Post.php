@@ -34,7 +34,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Filters to restrict the kinds of accounts to collect.
      */
@@ -52,11 +52,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      *
      * Possible values are `balances`, `transactions`, `ownership`, and `payment_method`.
      */
-    public \StripeSDK\Collections\V1\LinkAccountSessions\Post\LinkAccountSessionsPermissionsCollection $permissions;
+    public \StripeSDK\Collections\PermissionsEnumArray $permissions;
     /**
      * List of data features that you would like to retrieve upon account creation.
      */
-    public \StripeSDK\Collections\V1\LinkAccountSessions\Post\LinkAccountSessionsPrefetchCollection $prefetch;
+    public \StripeSDK\Collections\PrefetchEnumArray $prefetch;
     /**
      * For webview integrations only. Upon completing OAuth login in the native browser, the user will be redirected to this URL to return to your app.
      */
@@ -65,14 +65,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
             $this->assigning('return_url', $value);
             $this->return_url = $value;
         }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'return_url' => is_string($value) ? $this->return_url = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
     }
 }

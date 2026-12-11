@@ -12,9 +12,9 @@ final class CreditReversals extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of CreditReversals.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\Treasury\CreditReversals\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\CreditReversals\Get $query = null): \StripeSDK\Responses\V1\Treasury\CreditReversals\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\Treasury\CreditReversals\Get $query = null): \StripeSDK\Responses\V1\Treasury\CreditReversals\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\CreditReversals::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\CreditReversals::class)->get($query);
     }
 
     /** POST /v1/treasury/credit_reversals [operationId: PostTreasuryCreditReversals] */
@@ -34,8 +34,8 @@ final class CreditReversals extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the details of an existing CreditReversal by passing the unique CreditReversal ID from either the CreditReversal creation request or CreditReversal list</p>
      */
-    public static function getByCreditReversal(string $credit_reversal, \StripeSDK\Bodies\Form\V1\Treasury\CreditReversals\ByCreditReversal\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\CreditReversals\ByCreditReversal\Get $query = null): \StripeSDK\DTOs\Treasury\CreditReversal|\StripeSDK\DTOs\Error|null
+    public static function getByCreditReversal(string $credit_reversal, ?\StripeSDK\Params\Query\V1\Treasury\CreditReversals\ByCreditReversal\Get $query = null): \StripeSDK\DTOs\Treasury\CreditReversal|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\CreditReversals::class)->getByCreditReversal($credit_reversal, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\CreditReversals::class)->getByCreditReversal($credit_reversal, $query);
     }
 }

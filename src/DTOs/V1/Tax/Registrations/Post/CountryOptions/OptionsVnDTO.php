@@ -13,12 +13,12 @@ final class OptionsVnDTO extends \SDKGenerator\Runtime\DTO
         'type',
     ];
 
-    public \StripeSDK\Enums\V1\Tax\Registrations\Post\CountryOptions\Vn\VnTypeEnum $type;
+    public \StripeSDK\Enums\Type\OptionsSimplifiedEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\Tax\Registrations\Post\CountryOptions\Vn\VnTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\OptionsSimplifiedEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

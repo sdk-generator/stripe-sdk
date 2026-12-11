@@ -4,30 +4,18 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\Treasury\OutboundTransfers\Post\DestinationPaymentMethodOptions;
 
-final class BankAccountDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * payment_method_options_param
+ */
+final class BankAccountDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\BankAccountDTO24Variant1\DTO24Variant1DTO::class, \StripeSDK\Enums\BankAccountDTO24Variant2\DTO24Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-            'enum' => [
-                'network' => [
-                    'ach',
-                    'us_domestic_wire',
-                ],
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public \StripeSDK\Enums\Network\PaymentsPaymentMethodDetailsUsBankAccountEnum $network;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\PaymentsPaymentMethodDetailsUsBankAccountEnum::from($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

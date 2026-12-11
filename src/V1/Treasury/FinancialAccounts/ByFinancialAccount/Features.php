@@ -12,9 +12,9 @@ final class Features extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves Features information associated with the FinancialAccount.</p>
      */
-    public static function get(string $financial_account, \StripeSDK\Bodies\Form\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features\Get $query = null): \StripeSDK\DTOs\Treasury\FinancialAccountFeatures|\StripeSDK\DTOs\Error|null
+    public static function get(string $financial_account, ?\StripeSDK\Params\Query\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features\Get $query = null): \StripeSDK\DTOs\Treasury\FinancialAccountFeatures|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features::class)->get($financial_account, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features::class)->get($financial_account, $query);
     }
 
     /** POST /v1/treasury/financial_accounts/{financial_account}/features [operationId: PostTreasuryFinancialAccountsFinancialAccountFeatures] */

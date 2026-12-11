@@ -22,12 +22,12 @@ final class FinancialAddress extends \SDKGenerator\Runtime\DTO
     /**
      * The payment networks supported by this FinancialAddress
      */
-    public \StripeSDK\Collections\FundingInstructionsBankTransfer\FinancialAddress\SupportedNetworksCollection $supported_networks;
+    public \StripeSDK\Collections\SupportedNetworksEnumArray $supported_networks;
     public \StripeSDK\DTOs\FundingInstructionsBankTransfer\SwiftRecord $swift;
     /**
      * The type of financial address
      */
-    public \StripeSDK\Enums\FundingInstructionsBankTransfer\FinancialAddress\TypeEnum $type;
+    public \StripeSDK\Enums\Type\TransferFinancialAddressEnum $type;
     public \StripeSDK\DTOs\FundingInstructionsBankTransfer\ZenginRecord $zengin;
 
     protected function assignMember(string $name, mixed $value): void
@@ -38,7 +38,7 @@ final class FinancialAddress extends \SDKGenerator\Runtime\DTO
             'sort_code' => $value instanceof \stdClass ? $this->sort_code = new \StripeSDK\DTOs\FundingInstructionsBankTransfer\SortCodeRecord($value) : parent::assignMember($name, $value),
             'spei' => $value instanceof \stdClass ? $this->spei = new \StripeSDK\DTOs\FundingInstructionsBankTransfer\SpeiRecord($value) : parent::assignMember($name, $value),
             'swift' => $value instanceof \stdClass ? $this->swift = new \StripeSDK\DTOs\FundingInstructionsBankTransfer\SwiftRecord($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\FundingInstructionsBankTransfer\FinancialAddress\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\TransferFinancialAddressEnum::from($value) : parent::assignMember($name, $value),
             'zengin' => $value instanceof \stdClass ? $this->zengin = new \StripeSDK\DTOs\FundingInstructionsBankTransfer\ZenginRecord($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

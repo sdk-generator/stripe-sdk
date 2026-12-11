@@ -17,7 +17,7 @@ final class BalanceCustomerBalanceSettings extends \SDKGenerator\Runtime\DTO
     /**
      * The configuration for how funds that land in the customer cash balance are reconciled.
      */
-    public \StripeSDK\Enums\Customer\BalanceCustomerBalanceSettings\ReconciliationModeEnum $reconciliation_mode;
+    public \StripeSDK\Enums\ReconciliationMode\CustomerBalanceSettingsEnum $reconciliation_mode;
     /**
      * A flag to indicate if reconciliation mode returned is the user's default or is specific to this customer cash balance
      */
@@ -26,7 +26,7 @@ final class BalanceCustomerBalanceSettings extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'reconciliation_mode' => is_string($value) ? $this->reconciliation_mode = \StripeSDK\Enums\Customer\BalanceCustomerBalanceSettings\ReconciliationModeEnum::from($value) : parent::assignMember($name, $value),
+            'reconciliation_mode' => is_string($value) ? $this->reconciliation_mode = \StripeSDK\Enums\ReconciliationMode\CustomerBalanceSettingsEnum::from($value) : parent::assignMember($name, $value),
             'using_merchant_default' => is_bool($value) ? $this->using_merchant_default = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

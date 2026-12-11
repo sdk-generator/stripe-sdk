@@ -12,12 +12,12 @@ final class RegistrationsResourceCountryOptionsUsStateSalesTax extends \SDKGener
     /**
      * Elections for the state sales tax registration.
      */
-    public \StripeSDK\Collections\TaxProduct\RegistrationsResourceCountryOptionsUsStateSalesTax\ElectionsCollection $elections;
+    public \StripeSDK\Collections\TaxProduct\RegistrationsResourceCountryOptionsUsStateSalesTaxElectionArray $elections;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'elections' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->elections = new \StripeSDK\Collections\TaxProduct\RegistrationsResourceCountryOptionsUsStateSalesTax\ElectionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxProduct\RegistrationsResourceCountryOptionsUsStateSalesTaxElection::class)) : parent::assignMember($name, $value),
+            'elections' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->elections = new \StripeSDK\Collections\TaxProduct\RegistrationsResourceCountryOptionsUsStateSalesTaxElectionArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\TaxProduct\RegistrationsResourceCountryOptionsUsStateSalesTaxElection::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

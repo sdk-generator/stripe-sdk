@@ -16,12 +16,12 @@ final class CouponAppliesTo extends \SDKGenerator\Runtime\DTO
     /**
      * A list of product IDs this coupon applies to
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $products;
+    public \StripeSDK\Collections\StringMaxLength5000Array $products;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'products' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->products = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'products' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->products = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

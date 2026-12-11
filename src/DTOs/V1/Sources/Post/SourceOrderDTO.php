@@ -11,6 +11,6 @@ namespace StripeSDK\DTOs\V1\Sources\Post;
  */
 final class SourceOrderDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\Collections\V1\Sources\Post\SourceOrder\OrderItemsCollection $items;
+    public \StripeSDK\Collections\V1\Sources\Post\SourceOrder\OrderItemsArray $items;
     public \StripeSDK\DTOs\V1\Sources\Post\SourceOrder\OrderShippingDTO $shipping;
 }

@@ -43,15 +43,15 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The coupons, promotion codes & existing discounts which apply to the line item. Item discounts are applied before invoice discounts. Pass an empty string to remove previously-defined discounts.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Lines\ByLineItemId\Post\ByLineItemIdDiscountsDTO $discounts;
+    public \StripeSDK\Collections\V1\Invoices\ByInvoice\Lines\ByLineItemId\Post\ByLineItemIdDiscountsArray|\SDKGenerator\Runtime\Clear $discounts;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`. For [type=subscription](/api/invoices/line_item) line items, the incoming metadata specified on the request is directly used to set this value, in contrast to [type=invoiceitem](/api/invoices/line_item) line items, where any existing metadata on the invoice line is merged with the incoming data.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Lines\ByLineItemId\Post\ByLineItemIdMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Lines\ByLineItemId\Post\ByLineItemIdMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * The period associated with this invoice item. When set to different values, the period will be rendered on the invoice. If you have [Stripe Revenue Recognition](https://docs.stripe.com/revenue-recognition) enabled, the period will be used to recognize and defer revenue. See the [Revenue Recognition documentation](https://docs.stripe.com/revenue-recognition/methodology/subscriptions-and-invoicing) for details.
      */
@@ -76,22 +76,9 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * A list of up to 20 tax amounts for this line item. This can be useful if you calculate taxes on your own or use a third-party to calculate them. You cannot set tax amounts if any line item has [tax_rates](https://docs.stripe.com/api/invoices/line_item#invoice_line_item_object-tax_rates) or if the invoice has [default_tax_rates](https://docs.stripe.com/api/invoices/object#invoice_object-default_tax_rates) or uses [automatic tax](https://docs.stripe.com/tax/invoicing). Pass an empty string to remove previously defined tax amounts.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Lines\ByLineItemId\Post\TaxAmountsDTO $tax_amounts;
+    public \StripeSDK\Collections\V1\Invoices\ByInvoice\Lines\ByLineItemId\Post\TaxAmountsArray|\SDKGenerator\Runtime\Clear $tax_amounts;
     /**
      * The tax rates which apply to the line item. When set, the `default_tax_rates` on the invoice do not apply to this line item. Pass an empty string to remove previously-defined tax rates.
      */
-    public \StripeSDK\DTOs\V1\Invoices\ByInvoice\Lines\ByLineItemId\Post\TaxRatesDTO $tax_rates;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'discountable' => is_bool($value) ? $this->discountable = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
-            'quantity_decimal' => is_string($value) ? $this->quantity_decimal = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public \StripeSDK\Collections\StringMaxLength5000Array|\SDKGenerator\Runtime\Clear $tax_rates;
 }

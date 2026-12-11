@@ -13,12 +13,12 @@ final class PreferenceFrictionlessDTO extends \SDKGenerator\Runtime\DTO
         'type',
     ];
 
-    public \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\FlowPreference\Frictionless\FrictionlessTypeEnum $type;
+    public \StripeSDK\Enums\ExemptionIndicatorEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\FlowPreference\Frictionless\FrictionlessTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\ExemptionIndicatorEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

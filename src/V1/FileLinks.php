@@ -12,9 +12,9 @@ final class FileLinks extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of file links.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\FileLinks\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\FileLinks\Get $query = null): \StripeSDK\Responses\V1\FileLinks\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\FileLinks\Get $query = null): \StripeSDK\Responses\V1\FileLinks\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\FileLinks::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\FileLinks::class)->get($query);
     }
 
     /** POST /v1/file_links [operationId: PostFileLinks] */
@@ -34,9 +34,9 @@ final class FileLinks extends \StripeSDK\StripeAPISDK
      *
      * <p>Retrieves the file link with the given ID.</p>
      */
-    public static function getByLink(string $link, \StripeSDK\Bodies\Form\V1\FileLinks\ByLink\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\FileLinks\ByLink\Get $query = null): \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null
+    public static function getByLink(string $link, ?\StripeSDK\Params\Query\V1\FileLinks\ByLink\Get $query = null): \StripeSDK\DTOs\FileLink|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\FileLinks::class)->getByLink($link, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\FileLinks::class)->getByLink($link, $query);
     }
 
     /** POST /v1/file_links/{link} [operationId: PostFileLinksLink] */

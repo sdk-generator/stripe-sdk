@@ -26,16 +26,9 @@ final class VerificationSession extends \SDKGenerator\Runtime\DTO
         'id',
         'livemode',
         'metadata',
-        'object_',
+        'object',
         'status',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -113,7 +106,7 @@ final class VerificationSession extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Identity\VerificationSession\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\VerificationSessionEnum $object;
     /**
      * A set of options for the session’s verification checks.
      */
@@ -148,11 +141,11 @@ final class VerificationSession extends \SDKGenerator\Runtime\DTO
     /**
      * Status of this VerificationSession. [Learn more about the lifecycle of sessions](https://docs.stripe.com/identity/how-sessions-work).
      */
-    public \StripeSDK\Enums\Identity\VerificationSession\StatusEnum $status;
+    public \StripeSDK\Enums\Status\VerificationSessionEnum $status;
     /**
      * The type of [verification check](https://docs.stripe.com/identity/verification-checks) to be performed.
      */
-    public \StripeSDK\Enums\Identity\VerificationSession\TypeEnum $type;
+    public \StripeSDK\Enums\Type\VerificationReportEnum $type;
     /**
      * The short-lived URL that you use to redirect a user to Stripe to submit their identity information. This URL expires after 48 hours and can only be used once. Don’t store it, log it, send it in emails or expose it to anyone other than the user. Refer to our docs on [verifying identity documents](https://docs.stripe.com/identity/verify-identity-documents?platform=web&type=redirect) to learn how to redirect users to Stripe.
      */
@@ -185,15 +178,16 @@ final class VerificationSession extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'last_error' => $value === null || $value instanceof \stdClass ? $this->last_error = $value === null ? null : new \StripeSDK\DTOs\Gelato\SessionLastError($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Identity\VerificationSession\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\Identity\VerificationSession\MetadataMap($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\VerificationSessionEnum::from($value) : parent::assignMember($name, $value),
             'options' => $value === null || $value instanceof \stdClass ? $this->options = $value === null ? null : new \StripeSDK\DTOs\Gelato\VerificationSessionOptions($value) : parent::assignMember($name, $value),
             'provided_details' => $value === null || $value instanceof \stdClass ? $this->provided_details = $value === null ? null : new \StripeSDK\DTOs\Gelato\ProvidedDetails($value) : parent::assignMember($name, $value),
             'redaction' => $value === null || $value instanceof \stdClass ? $this->redaction = $value === null ? null : new \StripeSDK\DTOs\VerificationSessionRedaction($value) : parent::assignMember($name, $value),
             'related_customer' => $value === null || is_string($value) ? $this->related_customer = $value : parent::assignMember($name, $value),
             'related_customer_account' => $value === null || is_string($value) ? $this->related_customer_account = $value : parent::assignMember($name, $value),
             'related_person' => $value instanceof \stdClass ? $this->related_person = new \StripeSDK\DTOs\Gelato\RelatedPerson($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Identity\VerificationSession\StatusEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Identity\VerificationSession\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\VerificationSessionEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\VerificationReportEnum::from($value) : parent::assignMember($name, $value),
             'url' => $value === null || is_string($value) ? $this->url = $value : parent::assignMember($name, $value),
             'verification_flow' => is_string($value) ? $this->verification_flow = $value : parent::assignMember($name, $value),
             'verified_outputs' => $value === null || $value instanceof \stdClass ? $this->verified_outputs = $value === null ? null : new \StripeSDK\DTOs\Gelato\VerifiedOutputs($value) : parent::assignMember($name, $value),

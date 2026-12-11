@@ -74,7 +74,7 @@ final class MethodDetailsPaymentRecordBancontact extends \SDKGenerator\Runtime\D
     /**
      * Preferred language of the Bancontact authorization page that the customer is redirected to. Can be one of `en`, `de`, `fr`, or `nl`
      */
-    public ?\StripeSDK\Enums\Payment\MethodDetailsPaymentRecordBancontact\PreferredLanguageEnum $preferred_language;
+    public ?\StripeSDK\Enums\PreferredLanguage\OptionsBancontactEnum $preferred_language;
     /**
      * Owner's verified full name. Values are verified or provided by Bancontact directly (if supported) at the time of authorization or settlement. They cannot be set or mutated.
      */
@@ -92,7 +92,7 @@ final class MethodDetailsPaymentRecordBancontact extends \SDKGenerator\Runtime\D
             'bank_name' => $value === null || is_string($value) ? $this->bank_name = $value : parent::assignMember($name, $value),
             'bic' => $value === null || is_string($value) ? $this->bic = $value : parent::assignMember($name, $value),
             'iban_last4' => $value === null || is_string($value) ? $this->iban_last4 = $value : parent::assignMember($name, $value),
-            'preferred_language' => $value === null || is_string($value) ? $this->preferred_language = $value === null ? null : \StripeSDK\Enums\Payment\MethodDetailsPaymentRecordBancontact\PreferredLanguageEnum::from($value) : parent::assignMember($name, $value),
+            'preferred_language' => $value === null || is_string($value) ? $this->preferred_language = $value === null ? null : \StripeSDK\Enums\PreferredLanguage\OptionsBancontactEnum::from($value) : parent::assignMember($name, $value),
             'verified_name' => $value === null || is_string($value) ? $this->verified_name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

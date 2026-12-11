@@ -4,24 +4,25 @@ declare(strict_types=1);
 
 namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post;
 
-final class AmountDetailsDTO extends \SDKGenerator\Runtime\AnyOf
+/**
+ * amount_details_param
+ *
+ * Provides industry-specific information about the amount.
+ */
+final class AmountDetailsDTO extends \SDKGenerator\Runtime\DTO
 {
-    protected const array TYPES = [\StripeSDK\DTOs\AmountDetailsDTO3Variant1\DTO3Variant1DTO::class, \StripeSDK\Enums\AmountDetailsDTO3Variant2\DTO3Variant2Enum::class];
-    protected const array SELECTOR = [
-        [
-            'json' => [
-                'object',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
-            ],
-        ],
-    ];
+    public int|\SDKGenerator\Runtime\Clear $discount_amount;
+    public bool $enforce_arithmetic_validation;
+    public \StripeSDK\Collections\V1\PaymentIntents\ByIntent\Confirm\Post\AmountDetails\LineItemsArray|\SDKGenerator\Runtime\Clear $line_items;
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\AmountDetails\DetailsShippingDTO|\SDKGenerator\Runtime\Clear $shipping;
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\AmountDetails\DetailsTaxDTO|\SDKGenerator\Runtime\Clear $tax;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'discount_amount' => $value === '' ? $this->discount_amount = \SDKGenerator\Runtime\Clear::Value : (is_int($value) ? $this->discount_amount = $value : parent::assignMember($name, $value)),
+            'enforce_arithmetic_validation' => is_bool($value) ? $this->enforce_arithmetic_validation = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

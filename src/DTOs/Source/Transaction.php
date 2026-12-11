@@ -20,17 +20,10 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
         'currency',
         'id',
         'livemode',
-        'object_',
+        'object',
         'source',
         'status',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -78,7 +71,7 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Source\Transaction\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\SourceTransactionEnum $object;
     public \StripeSDK\DTOs\Source\TransactionPaperCheckData $paper_check;
     public \StripeSDK\DTOs\Source\TransactionSepaCreditTransferData $sepa_credit_transfer;
     /**
@@ -102,7 +95,7 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
     /**
      * The type of source this transaction is attached to.
      */
-    public \StripeSDK\Enums\Source\Transaction\TypeEnum $type;
+    public \StripeSDK\Enums\Type\SourceTransactionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -115,12 +108,12 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
             'gbp_credit_transfer' => $value instanceof \stdClass ? $this->gbp_credit_transfer = new \StripeSDK\DTOs\Source\TransactionGbpCreditTransferData($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Source\Transaction\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\SourceTransactionEnum::from($value) : parent::assignMember($name, $value),
             'paper_check' => $value instanceof \stdClass ? $this->paper_check = new \StripeSDK\DTOs\Source\TransactionPaperCheckData($value) : parent::assignMember($name, $value),
             'sepa_credit_transfer' => $value instanceof \stdClass ? $this->sepa_credit_transfer = new \StripeSDK\DTOs\Source\TransactionSepaCreditTransferData($value) : parent::assignMember($name, $value),
             'source' => is_string($value) ? $this->source = $value : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Source\Transaction\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\SourceTransactionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

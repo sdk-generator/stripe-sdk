@@ -20,13 +20,13 @@ final class BillResourceInvoiceItemParentsInvoiceItemParent extends \SDKGenerato
     /**
      * The type of parent that generated this invoice item
      */
-    public \StripeSDK\Enums\Billing\BillResourceInvoiceItemParentsInvoiceItemParent\TypeEnum $type;
+    public \StripeSDK\Enums\Type\InvoiceItemParentEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'subscription_details' => $value === null || $value instanceof \stdClass ? $this->subscription_details = $value === null ? null : new \StripeSDK\DTOs\Billing\BillResourceInvoiceItemParentsInvoiceItemSubscriptionParent($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Billing\BillResourceInvoiceItemParentsInvoiceItemParent\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\InvoiceItemParentEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

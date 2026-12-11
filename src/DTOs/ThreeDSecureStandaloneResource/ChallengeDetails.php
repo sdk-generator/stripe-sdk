@@ -16,12 +16,12 @@ final class ChallengeDetails extends \SDKGenerator\Runtime\DTO
     /**
      * Type of challenge flow you requested for this 3DS Authentication.
      */
-    public \StripeSDK\Enums\ThreeDSecureStandaloneResource\ChallengeDetails\TypeEnum $type;
+    public \StripeSDK\Enums\Type\ChallengeDetailsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\ThreeDSecureStandaloneResource\ChallengeDetails\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ChallengeDetailsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

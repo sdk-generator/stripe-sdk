@@ -40,11 +40,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The list of payment method types allowed for use with this payment. Stripe automatically returns compatible payment methods from this list in the `payment_method_types` field of the response, based on the other PaymentIntent parameters, such as `currency`, `amount`, and `customer`.
      */
-    public \StripeSDK\Collections\V1\PaymentIntents\ByIntent\Confirm\Post\MethodTypesCollection $allowed_payment_method_types;
+    public \StripeSDK\Collections\AllowedPaymentMethodTypes\PaymentIntentEnumArray $allowed_payment_method_types;
     /**
      * Provides industry-specific information about the amount.
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\AmountDetailsDTO $amount_details;
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\AmountDetailsDTO|\SDKGenerator\Runtime\Clear $amount_details;
     /**
      * Amount to confirm on the PaymentIntent. Defaults to `amount` if not provided.
      */
@@ -52,7 +52,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Controls when the funds will be captured from the customer's account.
      */
-    public \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\CaptureMethodEnum $capture_method;
+    public \StripeSDK\Enums\CaptureMethod\PaymentIntentEnum $capture_method;
     /**
      * The client secret of the PaymentIntent.
      */
@@ -80,11 +80,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The list of payment method types to exclude from use with this payment.
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\MethodTypesDTO $excluded_payment_method_types;
+    public \StripeSDK\Collections\ExcludedPaymentMethodTypesEnumArray|\SDKGenerator\Runtime\Clear $excluded_payment_method_types;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Automations to be run during the PaymentIntent lifecycle
      */
@@ -98,7 +98,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
             $this->mandate = $value;
         }
     }
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\MandateDataDTO $mandate_data;
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\MandateDataDTO|\SDKGenerator\Runtime\Clear $mandate_data;
     /**
      * Set to `true` to indicate that the customer isn't in your checkout flow during this payment attempt and can't authenticate. Use this parameter in scenarios where you collect payment method details and [charge them later](https://docs.stripe.com/payments/save-during-payment).
      */
@@ -106,7 +106,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Provides industry-specific information about the charge.
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentDetailsDTO $payment_details;
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentDetailsDTO|\SDKGenerator\Runtime\Clear $payment_details;
     /**
      * ID of the payment method (a PaymentMethod, Card, or [compatible Source](https://docs.stripe.com/payments/payment-methods/transitioning#compatibility) object) to attach to this PaymentIntent.
      * If the payment method is attached to a Customer, it must match the [customer](https://docs.stripe.com/api#create_payment_intent-customer) that is set on this PaymentIntent.
@@ -134,7 +134,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Email address that the receipt for the resulting payment will be sent to. If `receipt_email` is specified for a payment in live mode, a receipt will be sent regardless of your [email settings](https://dashboard.stripe.com/account/emails).
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\ReceiptEmailDTO $receipt_email;
+    public string|\SDKGenerator\Runtime\Clear $receipt_email;
     /**
      * The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site.
      * If you'd prefer to redirect to a mobile application, you can alternatively supply an application URI scheme.
@@ -152,31 +152,13 @@ final class Post extends \SDKGenerator\Runtime\FormBody
      *
      * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
      */
-    public \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\FutureUsageEnum $setup_future_usage;
+    public \StripeSDK\Enums\SetupFutureUsage\ByIntentEnum $setup_future_usage;
     /**
      * Shipping information for this PaymentIntent.
      */
-    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\ConfirmShippingDTO $shipping;
+    public \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\ConfirmShippingDTO|\SDKGenerator\Runtime\Clear $shipping;
     /**
      * Set to `true` when confirming server-side and using Stripe.js, iOS, or Android client-side SDKs to handle the next actions.
      */
     public bool $use_stripe_sdk;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount_to_confirm' => is_int($value) ? $this->amount_to_confirm = $value : parent::assignMember($name, $value),
-            'capture_method' => is_string($value) ? $this->capture_method = \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\CaptureMethodEnum::from($value) : parent::assignMember($name, $value),
-            'client_secret' => is_string($value) ? $this->client_secret = $value : parent::assignMember($name, $value),
-            'confirmation_token' => is_string($value) ? $this->confirmation_token = $value : parent::assignMember($name, $value),
-            'error_on_requires_action' => is_bool($value) ? $this->error_on_requires_action = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'mandate' => is_string($value) ? $this->mandate = $value : parent::assignMember($name, $value),
-            'payment_method' => is_string($value) ? $this->payment_method = $value : parent::assignMember($name, $value),
-            'return_url' => is_string($value) ? $this->return_url = $value : parent::assignMember($name, $value),
-            'setup_future_usage' => is_string($value) ? $this->setup_future_usage = \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\FutureUsageEnum::from($value) : parent::assignMember($name, $value),
-            'use_stripe_sdk' => is_bool($value) ? $this->use_stripe_sdk = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

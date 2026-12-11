@@ -21,13 +21,13 @@ final class Blik extends \SDKGenerator\Runtime\DTO
     /**
      * Type of the mandate.
      */
-    public \StripeSDK\Enums\Mandate\Blik\TypeEnum $type;
+    public \StripeSDK\Enums\Type\MandateBlikEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'expires_at' => $value === null || is_int($value) ? $this->expires_at = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Mandate\Blik\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\MandateBlikEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

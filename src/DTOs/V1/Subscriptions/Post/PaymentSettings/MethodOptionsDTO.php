@@ -9,16 +9,16 @@ namespace StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings;
  */
 final class MethodOptionsDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\AcssDebitDTO $acss_debit;
-    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsBancontactDTO $bancontact;
-    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsBillieDTO $billie;
-    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsBlikDTO $blik;
-    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsCardDTO $card;
-    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\CustomerBalanceDTO $customer_balance;
-    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsKonbiniDTO $konbini;
-    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsPaytoDTO $payto;
-    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsPixDTO $pix;
-    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\SepaDebitDTO $sepa_debit;
-    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsUpiDTO $upi;
-    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\BankAccountDTO $us_bank_account;
+    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\AcssDebitDTO|\SDKGenerator\Runtime\Clear $acss_debit;
+    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsBancontactDTO|\SDKGenerator\Runtime\Clear $bancontact;
+    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsBillieDTO|\SDKGenerator\Runtime\Clear $billie;
+    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsBlikDTO|\SDKGenerator\Runtime\Clear $blik;
+    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsCardDTO|\SDKGenerator\Runtime\Clear $card;
+    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\CustomerBalanceDTO|\SDKGenerator\Runtime\Clear $customer_balance;
+    public \stdClass|\SDKGenerator\Runtime\Clear $konbini;
+    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsPaytoDTO|\SDKGenerator\Runtime\Clear $payto;
+    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsPixDTO|\SDKGenerator\Runtime\Clear $pix;
+    public \stdClass|\SDKGenerator\Runtime\Clear $sepa_debit;
+    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\OptionsUpiDTO|\SDKGenerator\Runtime\Clear $upi;
+    public \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\BankAccountDTO|\SDKGenerator\Runtime\Clear $us_bank_account;
 }

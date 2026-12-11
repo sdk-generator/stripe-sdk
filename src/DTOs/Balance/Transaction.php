@@ -24,17 +24,10 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
         'fee_details',
         'id',
         'net',
-        'object_',
+        'object',
         'reporting_category',
         'status',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -64,7 +57,7 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
     /**
      * The balance that this transaction impacts.
      */
-    public \StripeSDK\Enums\Balance\Transaction\BalanceTypeEnum $balance_type;
+    public \StripeSDK\Enums\BalanceTypeEnum $balance_type;
     /**
      * Time at which the object was created. Measured in seconds since the Unix epoch.
      * Format: unix-time
@@ -95,7 +88,7 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
     /**
      * Detailed breakdown of fees (in cents (or local equivalent)) paid for this transaction.
      */
-    public \StripeSDK\Collections\Balance\Transaction\FeeDetailsCollection $fee_details;
+    public \StripeSDK\Collections\FeeArray $fee_details;
     /**
      * Unique identifier for the object.
      */
@@ -112,7 +105,7 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Balance\Transaction\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\BalanceTransactionEnum $object;
     /**
      * Learn more about how [reporting categories](https://stripe.com/docs/reports/reporting-categories) can help you understand balance transactions from an accounting perspective.
      */
@@ -138,26 +131,26 @@ final class Transaction extends \SDKGenerator\Runtime\DTO
     /**
      * Transaction type: `tax_fund`, `adjustment`, `advance`, `advance_funding`, `anticipation_repayment`, `application_fee`, `application_fee_refund`, `charge`, `climate_order_purchase`, `climate_order_refund`, `connect_collection_transfer`, `contribution`, `inbound_transfer`, `inbound_transfer_reversal`, `issuing_authorization_hold`, `issuing_authorization_release`, `issuing_dispute`, `issuing_dispute_provisional_credit`, `issuing_dispute_provisional_credit_reversal`, `issuing_transaction`, `obligation_outbound`, `obligation_reversal_inbound`, `payment`, `payment_failure_refund`, `payment_network_reserve_hold`, `payment_network_reserve_release`, `payment_refund`, `payment_reversal`, `payment_unreconciled`, `payout`, `payout_cancel`, `payout_failure`, `payout_minimum_balance_hold`, `payout_minimum_balance_release`, `refund`, `refund_failure`, `reserve_transaction`, `reserved_funds`, `reserve_hold`, `reserve_release`, `stripe_fee`, `stripe_fx_fee`, `stripe_balance_payment_debit`, `stripe_balance_payment_debit_reversal`, `tax_fee`, `topup`, `topup_reversal`, `transfer`, `transfer_cancel`, `transfer_failure`, `transfer_refund`, or `fee_credit_funding`. Learn more about [balance transaction types and what they represent](https://stripe.com/docs/reports/balance-transaction-types). To classify transactions for accounting purposes, consider `reporting_category` instead.
      */
-    public \StripeSDK\Enums\Balance\Transaction\TypeEnum $type;
+    public \StripeSDK\Enums\Type\BalanceTransactionEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
             'available_on' => is_int($value) ? $this->available_on = $value : parent::assignMember($name, $value),
-            'balance_type' => is_string($value) ? $this->balance_type = \StripeSDK\Enums\Balance\Transaction\BalanceTypeEnum::from($value) : parent::assignMember($name, $value),
+            'balance_type' => is_string($value) ? $this->balance_type = \StripeSDK\Enums\BalanceTypeEnum::from($value) : parent::assignMember($name, $value),
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'description' => $value === null || is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
             'exchange_rate' => $value === null || is_float($value) ? $this->exchange_rate = $value : parent::assignMember($name, $value),
             'fee' => is_int($value) ? $this->fee = $value : parent::assignMember($name, $value),
-            'fee_details' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->fee_details = new \StripeSDK\Collections\Balance\Transaction\FeeDetailsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Fee::class)) : parent::assignMember($name, $value),
+            'fee_details' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->fee_details = new \StripeSDK\Collections\FeeArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Fee::class)) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'net' => is_int($value) ? $this->net = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Balance\Transaction\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\BalanceTransactionEnum::from($value) : parent::assignMember($name, $value),
             'reporting_category' => is_string($value) ? $this->reporting_category = $value : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Balance\Transaction\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\BalanceTransactionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

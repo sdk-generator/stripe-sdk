@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Plans\Post\TiersItem;
 
 final class UpToDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\Enums\ToDTOVariant1Enum::class, 'int'];
+    protected const array TYPES = [\StripeSDK\Enums\UpToDTOVariant1Enum::class, 'int'];
     protected const array SELECTOR = [
         [
             'json' => [

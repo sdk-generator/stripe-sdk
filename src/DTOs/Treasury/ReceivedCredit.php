@@ -21,15 +21,8 @@ final class ReceivedCredit extends \SDKGenerator\Runtime\DTO
         'linked_flows',
         'livemode',
         'network',
-        'object_',
+        'object',
         'status',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -73,7 +66,7 @@ final class ReceivedCredit extends \SDKGenerator\Runtime\DTO
     /**
      * Reason for the failure. A ReceivedCredit might fail because the receiving FinancialAccount is closed or frozen.
      */
-    public ?\StripeSDK\Enums\Treasury\ReceivedCredit\FailureCodeEnum $failure_code;
+    public ?\StripeSDK\Enums\FailureCode\ReceivedCreditEnum $failure_code;
     /**
      * The FinancialAccount that received the funds.
      */
@@ -110,11 +103,11 @@ final class ReceivedCredit extends \SDKGenerator\Runtime\DTO
     /**
      * The rails used to send the funds.
      */
-    public \StripeSDK\Enums\Treasury\ReceivedCredit\NetworkEnum $network;
+    public \StripeSDK\Enums\Network\ReceivedCreditEnum $network;
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Treasury\ReceivedCredit\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\ReceivedCreditEnum $object;
     /**
      * Details describing when a ReceivedCredit may be reversed.
      */
@@ -122,7 +115,7 @@ final class ReceivedCredit extends \SDKGenerator\Runtime\DTO
     /**
      * Status of the ReceivedCredit. ReceivedCredits are created either `succeeded` (approved) or `failed` (declined). If a ReceivedCredit is declined, the failure reason can be found in the `failure_code` field.
      */
-    public \StripeSDK\Enums\Treasury\ReceivedCredit\StatusEnum $status;
+    public \StripeSDK\Enums\Status\ReceivedCreditEnum $status;
     /**
      * The Transaction associated with this object.
      */
@@ -135,17 +128,17 @@ final class ReceivedCredit extends \SDKGenerator\Runtime\DTO
             'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'failure_code' => $value === null || is_string($value) ? $this->failure_code = $value === null ? null : \StripeSDK\Enums\Treasury\ReceivedCredit\FailureCodeEnum::from($value) : parent::assignMember($name, $value),
+            'failure_code' => $value === null || is_string($value) ? $this->failure_code = $value === null ? null : \StripeSDK\Enums\FailureCode\ReceivedCreditEnum::from($value) : parent::assignMember($name, $value),
             'financial_account' => $value === null || is_string($value) ? $this->financial_account = $value : parent::assignMember($name, $value),
             'hosted_regulatory_receipt_url' => $value === null || is_string($value) ? $this->hosted_regulatory_receipt_url = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'initiating_payment_method_details' => $value instanceof \stdClass ? $this->initiating_payment_method_details = new \StripeSDK\DTOs\Treasury\SharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails($value) : parent::assignMember($name, $value),
             'linked_flows' => $value instanceof \stdClass ? $this->linked_flows = new \StripeSDK\DTOs\Treasury\ReceivedCreditsResourceLinkedFlows($value) : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Treasury\ReceivedCredit\NetworkEnum::from($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Treasury\ReceivedCredit\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\ReceivedCreditEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ReceivedCreditEnum::from($value) : parent::assignMember($name, $value),
             'reversal_details' => $value === null || $value instanceof \stdClass ? $this->reversal_details = $value === null ? null : new \StripeSDK\DTOs\Treasury\ReceivedCreditsResourceReversalDetails($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Treasury\ReceivedCredit\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\ReceivedCreditEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -23,7 +23,7 @@ final class DisputeEvidence extends \SDKGenerator\Runtime\DTO
     /**
      * The reason for filing the dispute. Its value will match the field containing the evidence.
      */
-    public \StripeSDK\Enums\Issuing\DisputeEvidence\ReasonEnum $reason;
+    public \StripeSDK\Enums\Reason\DisputeEvidenceEnum $reason;
     public \StripeSDK\DTOs\Issuing\DisputeServiceNotAsDescribedEvidence $service_not_as_described;
 
     protected function assignMember(string $name, mixed $value): void
@@ -36,7 +36,7 @@ final class DisputeEvidence extends \SDKGenerator\Runtime\DTO
             'no_valid_authorization' => $value instanceof \stdClass ? $this->no_valid_authorization = new \StripeSDK\DTOs\Issuing\DisputeNoValidAuthorizationEvidence($value) : parent::assignMember($name, $value),
             'not_received' => $value instanceof \stdClass ? $this->not_received = new \StripeSDK\DTOs\Issuing\DisputeNotReceivedEvidence($value) : parent::assignMember($name, $value),
             'other' => $value instanceof \stdClass ? $this->other = new \StripeSDK\DTOs\Issuing\DisputeOtherEvidence($value) : parent::assignMember($name, $value),
-            'reason' => is_string($value) ? $this->reason = \StripeSDK\Enums\Issuing\DisputeEvidence\ReasonEnum::from($value) : parent::assignMember($name, $value),
+            'reason' => is_string($value) ? $this->reason = \StripeSDK\Enums\Reason\DisputeEvidenceEnum::from($value) : parent::assignMember($name, $value),
             'service_not_as_described' => $value instanceof \stdClass ? $this->service_not_as_described = new \StripeSDK\DTOs\Issuing\DisputeServiceNotAsDescribedEvidence($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

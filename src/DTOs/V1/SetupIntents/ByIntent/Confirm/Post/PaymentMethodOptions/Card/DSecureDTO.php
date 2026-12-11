@@ -21,14 +21,14 @@ final class DSecureDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\ThreeDSecure\TransStatusEnum $ares_trans_status;
+    public \StripeSDK\Enums\AresTransStatus\DSecureEnum $ares_trans_status;
     public string $cryptogram {
         set {
             $this->assigning('cryptogram', $value);
             $this->cryptogram = $value;
         }
     }
-    public \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\ThreeDSecure\CommerceIndicatorEnum $electronic_commerce_indicator;
+    public \StripeSDK\Enums\ElectronicCommerceIndicator\SecureDetailsEnum $electronic_commerce_indicator;
     public \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\ThreeDSecure\NetworkOptionsDTO $network_options;
     public string $requestor_challenge_indicator {
         set {
@@ -42,17 +42,17 @@ final class DSecureDTO extends \SDKGenerator\Runtime\DTO
             $this->transaction_id = $value;
         }
     }
-    public \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\ThreeDSecure\SecureVersionEnum $version;
+    public \StripeSDK\Enums\VersionEnum $version;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'ares_trans_status' => is_string($value) ? $this->ares_trans_status = \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\ThreeDSecure\TransStatusEnum::from($value) : parent::assignMember($name, $value),
+            'ares_trans_status' => is_string($value) ? $this->ares_trans_status = \StripeSDK\Enums\AresTransStatus\DSecureEnum::from($value) : parent::assignMember($name, $value),
             'cryptogram' => is_string($value) ? $this->cryptogram = $value : parent::assignMember($name, $value),
-            'electronic_commerce_indicator' => is_string($value) ? $this->electronic_commerce_indicator = \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\ThreeDSecure\CommerceIndicatorEnum::from($value) : parent::assignMember($name, $value),
+            'electronic_commerce_indicator' => is_string($value) ? $this->electronic_commerce_indicator = \StripeSDK\Enums\ElectronicCommerceIndicator\SecureDetailsEnum::from($value) : parent::assignMember($name, $value),
             'requestor_challenge_indicator' => is_string($value) ? $this->requestor_challenge_indicator = $value : parent::assignMember($name, $value),
             'transaction_id' => is_string($value) ? $this->transaction_id = $value : parent::assignMember($name, $value),
-            'version' => is_string($value) ? $this->version = \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\ThreeDSecure\SecureVersionEnum::from($value) : parent::assignMember($name, $value),
+            'version' => is_string($value) ? $this->version = \StripeSDK\Enums\VersionEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

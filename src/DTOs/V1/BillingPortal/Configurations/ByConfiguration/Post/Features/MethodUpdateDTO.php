@@ -13,13 +13,25 @@ final class MethodUpdateDTO extends \SDKGenerator\Runtime\DTO
         'enabled',
     ];
 
+    protected const array VALIDATION = [
+        'payment_method_configuration' => [
+            'maxLength' => 5000,
+        ],
+    ];
+
     public bool $enabled;
-    public \StripeSDK\DTOs\V1\BillingPortal\Configurations\ByConfiguration\Post\Features\PaymentMethodUpdate\MethodConfigurationDTO $payment_method_configuration;
+    public string|\SDKGenerator\Runtime\Clear $payment_method_configuration {
+        set {
+            $this->assigning('payment_method_configuration', $value);
+            $this->payment_method_configuration = $value;
+        }
+    }
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'enabled' => is_bool($value) ? $this->enabled = $value : parent::assignMember($name, $value),
+            'payment_method_configuration' => $value === '' ? $this->payment_method_configuration = \SDKGenerator\Runtime\Clear::Value : (is_string($value) ? $this->payment_method_configuration = $value : parent::assignMember($name, $value)),
             default => parent::assignMember($name, $value),
         };
     }

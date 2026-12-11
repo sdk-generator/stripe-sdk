@@ -172,7 +172,7 @@ final class MethodDetailsCard extends \SDKGenerator\Runtime\DTO
     /**
      * Status of a card based on the card issuer.
      */
-    public ?\StripeSDK\Enums\Payment\MethodDetailsCard\RegulatedStatusEnum $regulated_status;
+    public ?\StripeSDK\Enums\RegulatedStatusEnum $regulated_status;
     /**
      * Populated if this transaction used 3D Secure authentication.
      */
@@ -214,7 +214,7 @@ final class MethodDetailsCard extends \SDKGenerator\Runtime\DTO
             'network_token' => $value === null || $value instanceof \stdClass ? $this->network_token = $value === null ? null : new \StripeSDK\DTOs\Payment\MethodDetailsCardNetworkToken($value) : parent::assignMember($name, $value),
             'network_transaction_id' => $value === null || is_string($value) ? $this->network_transaction_id = $value : parent::assignMember($name, $value),
             'overcapture' => $value instanceof \stdClass ? $this->overcapture = new \StripeSDK\DTOs\Payment\FlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesOvercaptureOvercapture($value) : parent::assignMember($name, $value),
-            'regulated_status' => $value === null || is_string($value) ? $this->regulated_status = $value === null ? null : \StripeSDK\Enums\Payment\MethodDetailsCard\RegulatedStatusEnum::from($value) : parent::assignMember($name, $value),
+            'regulated_status' => $value === null || is_string($value) ? $this->regulated_status = $value === null ? null : \StripeSDK\Enums\RegulatedStatusEnum::from($value) : parent::assignMember($name, $value),
             'three_d_secure' => $value === null || $value instanceof \stdClass ? $this->three_d_secure = $value === null ? null : new \StripeSDK\DTOs\ThreeDSecureDetailsCharge($value) : parent::assignMember($name, $value),
             'transaction_link_id' => $value === null || is_string($value) ? $this->transaction_link_id = $value : parent::assignMember($name, $value),
             'wallet' => $value === null || $value instanceof \stdClass ? $this->wallet = $value === null ? null : new \StripeSDK\DTOs\Payment\MethodDetailsCardWallet($value) : parent::assignMember($name, $value),

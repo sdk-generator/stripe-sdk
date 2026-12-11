@@ -43,11 +43,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Type of email to send to the customer, one of `credit_note` or `none` and the default is `credit_note`.
      */
-    public \StripeSDK\Enums\V1\CreditNotes\Post\EmailTypeEnum $email_type;
+    public \StripeSDK\Enums\EmailTypeEnum $email_type;
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * ID of the invoice.
      */
@@ -60,7 +60,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Line items that make up the credit note. One of `amount`, `lines`, or `shipping_cost` must be provided.
      */
-    public \StripeSDK\Collections\V1\CreditNotes\Post\CreditNotesLinesCollection $lines;
+    public \StripeSDK\Collections\V1\CreditNotes\Post\CreditNotesLinesArray $lines;
     /**
      * The credit note's memo appears on the credit note PDF.
      */
@@ -81,7 +81,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Reason for issuing this credit note, one of `duplicate`, `fraudulent`, `order_change`, or `product_unsatisfactory`
      */
-    public \StripeSDK\Enums\V1\CreditNotes\Post\CreditNotesReasonEnum $reason;
+    public \StripeSDK\Enums\Reason\CreditNoteEnum $reason;
     /**
      * The integer amount in cents (or local equivalent) representing the amount to refund. If set, a refund will be created for the charge associated with the invoice.
      */
@@ -89,26 +89,9 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Refunds to link to this credit note.
      */
-    public \StripeSDK\Collections\V1\CreditNotes\Post\CreditNotesRefundsCollection $refunds;
+    public \StripeSDK\Collections\V1\CreditNotes\Post\CreditNotesRefundsArray $refunds;
     /**
      * When shipping_cost contains the shipping_rate from the invoice, the shipping_cost is included in the credit note. One of `amount`, `lines`, or `shipping_cost` must be provided.
      */
     public \StripeSDK\DTOs\V1\CreditNotes\Post\ShippingCostDTO $shipping_cost;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'credit_amount' => is_int($value) ? $this->credit_amount = $value : parent::assignMember($name, $value),
-            'effective_at' => is_int($value) ? $this->effective_at = $value : parent::assignMember($name, $value),
-            'email_type' => is_string($value) ? $this->email_type = \StripeSDK\Enums\V1\CreditNotes\Post\EmailTypeEnum::from($value) : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'invoice' => is_string($value) ? $this->invoice = $value : parent::assignMember($name, $value),
-            'memo' => is_string($value) ? $this->memo = $value : parent::assignMember($name, $value),
-            'out_of_band_amount' => is_int($value) ? $this->out_of_band_amount = $value : parent::assignMember($name, $value),
-            'reason' => is_string($value) ? $this->reason = \StripeSDK\Enums\V1\CreditNotes\Post\CreditNotesReasonEnum::from($value) : parent::assignMember($name, $value),
-            'refund_amount' => is_int($value) ? $this->refund_amount = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

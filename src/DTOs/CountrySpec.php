@@ -19,19 +19,12 @@ final class CountrySpec extends \SDKGenerator\Runtime\DTO
     public const array REQUIRED_FIELDS = [
         'default_currency',
         'id',
-        'object_',
+        'object',
         'supported_bank_account_currencies',
         'supported_payment_currencies',
         'supported_payment_methods',
         'supported_transfer_countries',
         'verification_fields',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -64,7 +57,7 @@ final class CountrySpec extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\CountrySpec\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\CountrySpecEnum $object;
     /**
      * Currencies that can be accepted in the specific country (for transfers).
      */
@@ -72,15 +65,15 @@ final class CountrySpec extends \SDKGenerator\Runtime\DTO
     /**
      * Currencies that can be accepted in the specified country (for payments).
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $supported_payment_currencies;
+    public \StripeSDK\Collections\StringMaxLength5000Array $supported_payment_currencies;
     /**
      * Payment methods available in the specified country. You may need to enable some payment methods (e.g., [ACH](https://stripe.com/docs/ach)) on your account before they appear in this list. The `stripe` payment method refers to [charging through your platform](https://stripe.com/docs/connect/destination-charges).
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $supported_payment_methods;
+    public \StripeSDK\Collections\StringMaxLength5000Array $supported_payment_methods;
     /**
      * Countries that can accept transfers from the specified country.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $supported_transfer_countries;
+    public \StripeSDK\Collections\StringMaxLength5000Array $supported_transfer_countries;
     public \StripeSDK\DTOs\CountrySpec\VerificationFields $verification_fields;
 
     protected function assignMember(string $name, mixed $value): void
@@ -88,10 +81,11 @@ final class CountrySpec extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'default_currency' => is_string($value) ? $this->default_currency = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\CountrySpec\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'supported_payment_currencies' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->supported_payment_currencies = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'supported_payment_methods' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->supported_payment_methods = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'supported_transfer_countries' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->supported_transfer_countries = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\CountrySpecEnum::from($value) : parent::assignMember($name, $value),
+            'supported_bank_account_currencies' => $value instanceof \stdClass ? $this->supported_bank_account_currencies = new \StripeSDK\DTOs\CountrySpec\AccountCurrenciesMap($value) : parent::assignMember($name, $value),
+            'supported_payment_currencies' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->supported_payment_currencies = $list : parent::assignMember($name, $value),
+            'supported_payment_methods' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->supported_payment_methods = $list : parent::assignMember($name, $value),
+            'supported_transfer_countries' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \StripeSDK\Collections\StringMaxLength5000Array::class, 'string')) !== null ? $this->supported_transfer_countries = $list : parent::assignMember($name, $value),
             'verification_fields' => $value instanceof \stdClass ? $this->verification_fields = new \StripeSDK\DTOs\CountrySpec\VerificationFields($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -14,15 +14,8 @@ final class AccountOwner extends \SDKGenerator\Runtime\DTO
     public const array REQUIRED_FIELDS = [
         'id',
         'name',
-        'object_',
+        'object',
         'ownership',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -76,7 +69,7 @@ final class AccountOwner extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\FinancialConnections\AccountOwner\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\AccountOwnerEnum $object;
     /**
      * The ownership object that this owner belongs to.
      */
@@ -116,7 +109,7 @@ final class AccountOwner extends \SDKGenerator\Runtime\DTO
             'email' => $value === null || is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\FinancialConnections\AccountOwner\ObjectEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\AccountOwnerEnum::from($value) : parent::assignMember($name, $value),
             'ownership' => is_string($value) ? $this->ownership = $value : parent::assignMember($name, $value),
             'phone' => $value === null || is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
             'raw_address' => $value === null || is_string($value) ? $this->raw_address = $value : parent::assignMember($name, $value),

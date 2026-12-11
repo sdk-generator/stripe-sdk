@@ -10,9 +10,9 @@ final class Domains extends \StripeSDK\StripeAPISDK
     /**
      * <p>List apple pay domains.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\ApplePay\Domains\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ApplePay\Domains\Get $query = null): \StripeSDK\Responses\V1\ApplePay\Domains\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\ApplePay\Domains\Get $query = null): \StripeSDK\Responses\V1\ApplePay\Domains\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ApplePay\Domains::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\ApplePay\Domains::class)->get($query);
     }
 
     /** POST /v1/apple_pay/domains [operationId: PostApplePayDomains] */
@@ -28,17 +28,17 @@ final class Domains extends \StripeSDK\StripeAPISDK
     /**
      * <p>Delete an apple pay domain.</p>
      */
-    public static function deleteByDomain(string $domain, \StripeSDK\Bodies\Form\V1\ApplePay\Domains\ByDomain\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \StripeSDK\DTOs\Deleted\ApplePayDomain|\StripeSDK\DTOs\Error|null
+    public static function deleteByDomain(string $domain): \StripeSDK\DTOs\Deleted\ApplePayDomain|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ApplePay\Domains::class)->deleteByDomain($domain, $body);
+        return self::client()->resource(\StripeSDK\Resources\V1\ApplePay\Domains::class)->deleteByDomain($domain);
     }
 
     /** GET /v1/apple_pay/domains/{domain} [operationId: GetApplePayDomainsDomain] */
     /**
      * <p>Retrieve an apple pay domain.</p>
      */
-    public static function getByDomain(string $domain, \StripeSDK\Bodies\Form\V1\ApplePay\Domains\ByDomain\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ApplePay\Domains\ByDomain\Get $query = null): \StripeSDK\DTOs\ApplePayDomain|\StripeSDK\DTOs\Error|null
+    public static function getByDomain(string $domain, ?\StripeSDK\Params\Query\V1\ApplePay\Domains\ByDomain\Get $query = null): \StripeSDK\DTOs\ApplePayDomain|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ApplePay\Domains::class)->getByDomain($domain, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\ApplePay\Domains::class)->getByDomain($domain, $query);
     }
 }

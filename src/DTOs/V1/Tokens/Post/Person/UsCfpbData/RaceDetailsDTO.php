@@ -15,7 +15,7 @@ final class RaceDetailsDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Collections\V1\Tokens\Post\Person\UsCfpbData\RaceDetails\DetailsRaceCollection $race;
+    public \StripeSDK\Collections\RaceEnumArray $race;
     public string $race_other {
         set {
             $this->assigning('race_other', $value);

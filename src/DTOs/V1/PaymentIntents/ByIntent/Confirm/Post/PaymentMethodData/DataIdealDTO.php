@@ -15,7 +15,7 @@ final class DataIdealDTO extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodData\Ideal\IdealBankEnum $bank {
+    public \StripeSDK\Enums\Bank\DetailsIdealEnum $bank {
         set {
             $this->assigning('bank', $value);
             $this->bank = $value;
@@ -25,7 +25,7 @@ final class DataIdealDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'bank' => is_string($value) ? $this->bank = \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodData\Ideal\IdealBankEnum::from($value) : parent::assignMember($name, $value),
+            'bank' => is_string($value) ? $this->bank = \StripeSDK\Enums\Bank\DetailsIdealEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

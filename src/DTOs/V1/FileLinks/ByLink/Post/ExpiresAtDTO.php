@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\FileLinks\ByLink\Post;
 
 final class ExpiresAtDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\StripeSDK\Enums\ExpiresAtDTO2Variant1\DTO2Variant1Enum::class, 'int', \StripeSDK\Enums\ExpiresAtDTO2Variant3\DTO2Variant3Enum::class];
+    protected const array TYPES = [\StripeSDK\Enums\TrialEndDTOVariant1Enum::class, 'int'];
     protected const array SELECTOR = [
         [
             'json' => [
@@ -22,16 +22,6 @@ final class ExpiresAtDTO extends \SDKGenerator\Runtime\AnyOf
         [
             'json' => [
                 'integer',
-            ],
-        ],
-        [
-            'json' => [
-                'string',
-            ],
-            'rules' => [
-                'enum' => [
-                    '',
-                ],
             ],
         ],
     ];

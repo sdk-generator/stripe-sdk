@@ -63,7 +63,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The type of entity that holds the account. This can be either `individual` or `company`.
      */
-    public \StripeSDK\Enums\V1\Accounts\ByAccount\BankAccounts\ById\Post\HolderTypeEnum $account_holder_type {
+    public \StripeSDK\Enums\AccountHolderType\ByIdEnum $account_holder_type {
         set {
             $this->assigning('account_holder_type', $value);
             $this->account_holder_type = $value;
@@ -72,7 +72,7 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * The bank account type. This can only be `checking` or `savings` in most countries. In Japan, this can only be `futsu` or `toza`.
      */
-    public \StripeSDK\Enums\V1\Accounts\ByAccount\BankAccounts\ById\Post\AccountTypeEnum $account_type {
+    public \StripeSDK\Enums\AccountType\DTO4Variant1Enum $account_type {
         set {
             $this->assigning('account_type', $value);
             $this->account_type = $value;
@@ -161,11 +161,11 @@ final class Post extends \SDKGenerator\Runtime\FormBody
     /**
      * Specifies which fields in the response should be expanded.
      */
-    public \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection $expand;
+    public \StripeSDK\Collections\StringMaxLength5000Array $expand;
     /**
      * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
      */
-    public \StripeSDK\DTOs\V1\Accounts\ByAccount\BankAccounts\ById\Post\ByIdMetadataDTO $metadata;
+    public \StripeSDK\DTOs\V1\Accounts\ByAccount\BankAccounts\ById\Post\ByIdMetadataMap|\SDKGenerator\Runtime\Clear $metadata;
     /**
      * Cardholder name.
      */
@@ -174,26 +174,5 @@ final class Post extends \SDKGenerator\Runtime\FormBody
             $this->assigning('name', $value);
             $this->name = $value;
         }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'account_holder_name' => is_string($value) ? $this->account_holder_name = $value : parent::assignMember($name, $value),
-            'account_holder_type' => is_string($value) ? $this->account_holder_type = \StripeSDK\Enums\V1\Accounts\ByAccount\BankAccounts\ById\Post\HolderTypeEnum::from($value) : parent::assignMember($name, $value),
-            'account_type' => is_string($value) ? $this->account_type = \StripeSDK\Enums\V1\Accounts\ByAccount\BankAccounts\ById\Post\AccountTypeEnum::from($value) : parent::assignMember($name, $value),
-            'address_city' => is_string($value) ? $this->address_city = $value : parent::assignMember($name, $value),
-            'address_country' => is_string($value) ? $this->address_country = $value : parent::assignMember($name, $value),
-            'address_line1' => is_string($value) ? $this->address_line1 = $value : parent::assignMember($name, $value),
-            'address_line2' => is_string($value) ? $this->address_line2 = $value : parent::assignMember($name, $value),
-            'address_state' => is_string($value) ? $this->address_state = $value : parent::assignMember($name, $value),
-            'address_zip' => is_string($value) ? $this->address_zip = $value : parent::assignMember($name, $value),
-            'default_for_currency' => is_bool($value) ? $this->default_for_currency = $value : parent::assignMember($name, $value),
-            'exp_month' => is_string($value) ? $this->exp_month = $value : parent::assignMember($name, $value),
-            'exp_year' => is_string($value) ? $this->exp_year = $value : parent::assignMember($name, $value),
-            'expand' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->expand = new \StripeSDK\Collections\Account\CapabilityFutureRequirements\CurrentlyDueCollection($value) : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
     }
 }

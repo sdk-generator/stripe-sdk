@@ -12,9 +12,9 @@ final class Authentications extends \StripeSDK\StripeAPISDK
      *
      * <p>Returns a list of 3D Secure Authentications.</p>
      */
-    public static function get(\StripeSDK\Bodies\Form\V1\ThreeDSecure\Authentications\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ThreeDSecure\Authentications\Get $query = null): \StripeSDK\Responses\V1\ThreeDSecure\Authentications\GetStatus200|\StripeSDK\DTOs\Error|null
+    public static function get(?\StripeSDK\Params\Query\V1\ThreeDSecure\Authentications\Get $query = null): \StripeSDK\Responses\V1\ThreeDSecure\Authentications\GetStatus200|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ThreeDSecure\Authentications::class)->get($body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\ThreeDSecure\Authentications::class)->get($query);
     }
 
     /** POST /v1/three_d_secure/authentications [operationId: PostThreeDSecureAuthentications] */
@@ -36,8 +36,8 @@ final class Authentications extends \StripeSDK\StripeAPISDK
      *
      * <p>This endpoint retrieves a 3DS Authentication.</p>
      */
-    public static function getByAuthentication(string $authentication, \StripeSDK\Bodies\Form\V1\ThreeDSecure\Authentications\ByAuthentication\Get|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\StripeSDK\Params\Query\V1\ThreeDSecure\Authentications\ByAuthentication\Get $query = null): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
+    public static function getByAuthentication(string $authentication, ?\StripeSDK\Params\Query\V1\ThreeDSecure\Authentications\ByAuthentication\Get $query = null): \StripeSDK\DTOs\ThreeDSecure\Authentication|\StripeSDK\DTOs\Error|null
     {
-        return self::client()->resource(\StripeSDK\Resources\V1\ThreeDSecure\Authentications::class)->getByAuthentication($authentication, $body, $query);
+        return self::client()->resource(\StripeSDK\Resources\V1\ThreeDSecure\Authentications::class)->getByAuthentication($authentication, $query);
     }
 }

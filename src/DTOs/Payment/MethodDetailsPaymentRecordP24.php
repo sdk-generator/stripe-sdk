@@ -21,7 +21,7 @@ final class MethodDetailsPaymentRecordP24 extends \SDKGenerator\Runtime\DTO
     /**
      * The customer's bank. Can be one of `ing`, `citi_handlowy`, `tmobile_usbugi_bankowe`, `plus_bank`, `etransfer_pocztowy24`, `banki_spbdzielcze`, `bank_nowy_bfg_sa`, `getin_bank`, `velobank`, `blik`, `noble_pay`, `ideabank`, `envelobank`, `santander_przelew24`, `nest_przelew`, `mbank_mtransfer`, `inteligo`, `pbac_z_ipko`, `bnp_paribas`, `credit_agricole`, `toyota_bank`, `bank_pekao_sa`, `volkswagen_bank`, `bank_millennium`, `alior_bank`, or `boz`.
      */
-    public ?\StripeSDK\Enums\Payment\MethodDetailsPaymentRecordP24\BankEnum $bank;
+    public ?\StripeSDK\Enums\Bank\DetailsP24Enum $bank;
     /**
      * Unique reference for this Przelewy24 payment.
      */
@@ -44,7 +44,7 @@ final class MethodDetailsPaymentRecordP24 extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'bank' => $value === null || is_string($value) ? $this->bank = $value === null ? null : \StripeSDK\Enums\Payment\MethodDetailsPaymentRecordP24\BankEnum::from($value) : parent::assignMember($name, $value),
+            'bank' => $value === null || is_string($value) ? $this->bank = $value === null ? null : \StripeSDK\Enums\Bank\DetailsP24Enum::from($value) : parent::assignMember($name, $value),
             'reference' => $value === null || is_string($value) ? $this->reference = $value : parent::assignMember($name, $value),
             'verified_name' => $value === null || is_string($value) ? $this->verified_name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

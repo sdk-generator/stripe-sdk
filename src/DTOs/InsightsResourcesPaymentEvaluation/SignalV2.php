@@ -24,7 +24,7 @@ final class SignalV2 extends \SDKGenerator\Runtime\DTO
     /**
      * Risk level of this signal, based on the score.
      */
-    public \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\SignalV2\RiskLevelEnum $risk_level;
+    public \StripeSDK\Enums\RiskLevelEnum $risk_level;
     /**
      * Numeric score for this signal, returned with two decimal places. Possible values for evaluated payments are between 0 and 100, where higher scores indicate a higher likelihood of the signal being true.
      */
@@ -34,7 +34,7 @@ final class SignalV2 extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'evaluated_at' => is_int($value) ? $this->evaluated_at = $value : parent::assignMember($name, $value),
-            'risk_level' => is_string($value) ? $this->risk_level = \StripeSDK\Enums\InsightsResourcesPaymentEvaluation\SignalV2\RiskLevelEnum::from($value) : parent::assignMember($name, $value),
+            'risk_level' => is_string($value) ? $this->risk_level = \StripeSDK\Enums\RiskLevelEnum::from($value) : parent::assignMember($name, $value),
             'score' => $value === null || is_float($value) ? $this->score = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -19,39 +19,39 @@ final class RefundDestinationDetails extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $affirm;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $afterpay_clearpay;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $alipay;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $alma;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $amazon_pay;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $au_bank_transfer;
+    public \stdClass $affirm;
+    public \stdClass $afterpay_clearpay;
+    public \stdClass $alipay;
+    public \stdClass $alma;
+    public \stdClass $amazon_pay;
+    public \stdClass $au_bank_transfer;
     public \StripeSDK\DTOs\RefundDestinationDetails\Blik $blik;
     public \StripeSDK\DTOs\RefundDestinationDetails\BrBankTransfer $br_bank_transfer;
     public \StripeSDK\DTOs\RefundDestinationDetails\Card $card;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $cashapp;
+    public \stdClass $cashapp;
     public \StripeSDK\DTOs\RefundDestinationDetails\Crypto $crypto;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $customer_cash_balance;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $eps;
+    public \stdClass $customer_cash_balance;
+    public \stdClass $eps;
     public \StripeSDK\DTOs\RefundDestinationDetails\EuBankTransfer $eu_bank_transfer;
     public \StripeSDK\DTOs\RefundDestinationDetails\GbBankTransfer $gb_bank_transfer;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $giropay;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $grabpay;
+    public \stdClass $giropay;
+    public \stdClass $grabpay;
     public \StripeSDK\DTOs\RefundDestinationDetails\JpBankTransfer $jp_bank_transfer;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $klarna;
+    public \stdClass $klarna;
     public \StripeSDK\DTOs\RefundDestinationDetails\MbWay $mb_way;
     public \StripeSDK\DTOs\RefundDestinationDetails\Multibanco $multibanco;
     public \StripeSDK\DTOs\RefundDestinationDetails\MxBankTransfer $mx_bank_transfer;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $nz_bank_transfer;
+    public \stdClass $nz_bank_transfer;
     public \StripeSDK\DTOs\RefundDestinationDetails\P24 $p24;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $paynow;
+    public \stdClass $paynow;
     public \StripeSDK\DTOs\RefundDestinationDetails\Paypal $paypal;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $pix;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $revolut;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $scalapay;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $sofort;
+    public \stdClass $pix;
+    public \stdClass $revolut;
+    public \stdClass $scalapay;
+    public \stdClass $sofort;
     public \StripeSDK\DTOs\RefundDestinationDetails\Swish $swish;
     public \StripeSDK\DTOs\RefundDestinationDetails\ThBankTransfer $th_bank_transfer;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $twint;
+    public \stdClass $twint;
     /**
      * The type of transaction-specific details of the payment method used in the refund (e.g., `card`). An additional hash is included on `destination_details` with a name matching this value. It contains information specific to the refund transaction.
      */
@@ -62,8 +62,8 @@ final class RefundDestinationDetails extends \SDKGenerator\Runtime\DTO
         }
     }
     public \StripeSDK\DTOs\RefundDestinationDetails\UsBankTransfer $us_bank_transfer;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $wechat_pay;
-    public \StripeSDK\DTOs\DestinationDetailsUnimplemented $zip;
+    public \stdClass $wechat_pay;
+    public \stdClass $zip;
 
     protected function assignMember(string $name, mixed $value): void
     {

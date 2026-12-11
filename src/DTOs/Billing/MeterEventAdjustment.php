@@ -14,16 +14,9 @@ final class MeterEventAdjustment extends \SDKGenerator\Runtime\DTO
     public const array REQUIRED_FIELDS = [
         'event_name',
         'livemode',
-        'object_',
+        'object',
         'status',
         'type',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'object' => 'object_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'object_' => 'object',
     ];
 
     protected const array VALIDATION = [
@@ -52,15 +45,15 @@ final class MeterEventAdjustment extends \SDKGenerator\Runtime\DTO
     /**
      * String representing the object's type. Objects of the same type share the same value.
      */
-    public \StripeSDK\Enums\Billing\MeterEventAdjustment\ObjectEnum $object_;
+    public \StripeSDK\Enums\Object\EventAdjustmentEnum $object;
     /**
      * The meter event adjustment's status.
      */
-    public \StripeSDK\Enums\Billing\MeterEventAdjustment\StatusEnum $status;
+    public \StripeSDK\Enums\Status\EventAdjustmentEnum $status;
     /**
      * Specifies whether to cancel a single event or a range of events for a time period. Time period cancellation is not supported yet.
      */
-    public \StripeSDK\Enums\Billing\MeterEventAdjustment\TypeEnum $type;
+    public \StripeSDK\Enums\Type\EventAdjustmentEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -68,9 +61,9 @@ final class MeterEventAdjustment extends \SDKGenerator\Runtime\DTO
             'cancel' => $value === null || $value instanceof \stdClass ? $this->cancel = $value === null ? null : new \StripeSDK\DTOs\Billing\MeterResourceBillingMeterEventAdjustmentCancel($value) : parent::assignMember($name, $value),
             'event_name' => is_string($value) ? $this->event_name = $value : parent::assignMember($name, $value),
             'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object_ = \StripeSDK\Enums\Billing\MeterEventAdjustment\ObjectEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Billing\MeterEventAdjustment\StatusEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Billing\MeterEventAdjustment\TypeEnum::from($value) : parent::assignMember($name, $value),
+            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\EventAdjustmentEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\EventAdjustmentEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\EventAdjustmentEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

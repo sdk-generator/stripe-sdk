@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\Post;
 
 final class OffSessionDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = ['bool', \StripeSDK\Enums\SessionDTOVariant2Enum::class];
+    protected const array TYPES = ['bool', \StripeSDK\Enums\OffSessionDTOVariant2Enum::class];
     protected const array SELECTOR = [
         [
             'json' => [

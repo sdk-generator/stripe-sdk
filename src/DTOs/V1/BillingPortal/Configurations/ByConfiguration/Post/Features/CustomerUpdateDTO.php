@@ -9,7 +9,7 @@ namespace StripeSDK\DTOs\V1\BillingPortal\Configurations\ByConfiguration\Post\Fe
  */
 final class CustomerUpdateDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \StripeSDK\DTOs\V1\BillingPortal\Configurations\ByConfiguration\Post\Features\CustomerUpdate\AllowedUpdatesDTO $allowed_updates;
+    public \StripeSDK\Collections\AllowedUpdatesEnumArray|\SDKGenerator\Runtime\Clear $allowed_updates;
     public bool $enabled;
 
     protected function assignMember(string $name, mixed $value): void

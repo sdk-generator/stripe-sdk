@@ -15,15 +15,15 @@
 
 - Every resource of the 2026-09-30 API version: payments, customers, billing, Connect, issuing, terminal, tax and more.
 - Expandable and nested objects are typed, including unions; errors are a typed model.
-- PHPStan-clean at the maximum level across more than 13,000 classes.
+- 7,805 generated PHP files pass PHPStan at its maximum level.
 - **Generated from the contract, never edited by hand.** `src/` is produced from `contract/stripe-spec3.json` by [sdk-generator](https://github.com/sdk-generator/sdk-generator) on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the contract changes you regenerate, you do not patch.
-- **Typed end to end.** 612 operations and 7,635 typed request, answer and model classes. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
+- **Typed end to end.** Requests and responses use generated models. PHP 8.4 property hooks check supported rules on assignment, and typed collections check their own mutations.
 - **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
 - **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
 
 ## Install
 
-PHP 8.4 or later.
+PHP 8.4 or later. This version uses `sdk-generator/sdk-runtime:^3.0` and `sdk-generator/typed-array:^1.5`.
 
 ```bash
 composer require sdk-generator/stripe-sdk
@@ -33,23 +33,32 @@ composer require sdk-generator/stripe-sdk
 
 ```php
 <?php
-use StripeSDK\Configuration;
-use StripeSDK\StripeAPISDK;
-use StripeSDK\Bodies\Form\V1\PaymentIntents\Post as PaymentIntentRequest;
-use StripeSDK\V1\PaymentIntents;
+use SDKGenerator\Runtime\Security\BasicAuthCredentials;
 use SDKGenerator\Runtime\Security\SecurityCredentials;
+use StripeSDK\Bodies\Form\V1\PaymentIntents\Post as PaymentIntentRequest;
+use StripeSDK\Configuration;
+use StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodsDTO;
+use StripeSDK\StripeAPISDK;
+use StripeSDK\V1\PaymentIntents;
+
+require __DIR__ . '/vendor/autoload.php';
+
+$secretKey = getenv('STRIPE_SECRET_KEY');
+if ($secretKey === false || $secretKey === '') {
+    throw new RuntimeException('Set STRIPE_SECRET_KEY to a Stripe test secret key.');
+}
 
 $configuration = new Configuration();
-$configuration->securityCredentials = new SecurityCredentials(['basicAuth' => ['username' => getenv('STRIPE_SECRET_KEY') ?: '', 'password' => '']]);
+$configuration->securityCredentials = new SecurityCredentials(['basicAuth' => new BasicAuthCredentials($secretKey, '')]);
 StripeAPISDK::configure($configuration);
 
 $intent = PaymentIntents::post(new PaymentIntentRequest(
     amount: 2000,
     currency: 'eur',
-    automatic_payment_methods: (object) ['enabled' => true],
+    automatic_payment_methods: new PaymentMethodsDTO((object) ['enabled' => true]),
 ));
 
-echo json_encode($intent), "\n";
+echo json_encode($intent, JSON_THROW_ON_ERROR), "\n";
 ```
 
 The same example is in [examples/quickstart.php](examples/quickstart.php). Every operation is listed in [docs/OPERATIONS.md](docs/OPERATIONS.md).
@@ -98,7 +107,7 @@ try {
 - Stripe publishes an official PHP library, `stripe/stripe-php`, which most projects should use; this package is a generated, typed alternative.
 - Use a test key (`sk_test_…`) while you integrate.
 - The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
-- The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
+- Release checks cover generation, static analysis and request serialization with a local transport.
 
 ## Documentation
 

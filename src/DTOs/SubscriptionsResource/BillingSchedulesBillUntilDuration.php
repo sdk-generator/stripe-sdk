@@ -18,7 +18,7 @@ final class BillingSchedulesBillUntilDuration extends \SDKGenerator\Runtime\DTO
     /**
      * Specifies billing duration. Either `day`, `week`, `month` or `year`.
      */
-    public \StripeSDK\Enums\SubscriptionsResource\BillingSchedulesBillUntilDuration\IntervalEnum $interval;
+    public \StripeSDK\Enums\Interval\PlanEnum $interval;
     /**
      * The multiplier applied to the interval.
      */
@@ -27,7 +27,7 @@ final class BillingSchedulesBillUntilDuration extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\SubscriptionsResource\BillingSchedulesBillUntilDuration\IntervalEnum::from($value) : parent::assignMember($name, $value),
+            'interval' => is_string($value) ? $this->interval = \StripeSDK\Enums\Interval\PlanEnum::from($value) : parent::assignMember($name, $value),
             'interval_count' => $value === null || is_int($value) ? $this->interval_count = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
