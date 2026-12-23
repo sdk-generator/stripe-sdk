@@ -6,15 +6,17 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{AppsSecret, Error, PostAppsSecretsDeleteBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Apps\Secret;
+use \StripeSDK\DTOs\V1\Apps\Secrets\Delete\Post;
 
 final class V1AppsSecretsDeleteApi extends StripeSDK
 {
     public static function post(
-        PostAppsSecretsDeleteBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): AppsSecret|Error|null {
-        /** @var AppsSecret|Error|null $result */
+    ): Secret|Error|null {
+        /** @var Secret|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/apps/secrets/delete',
@@ -28,7 +30,7 @@ final class V1AppsSecretsDeleteApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => AppsSecret::class, 'default' => Error::class],
+            responses: [200 => Secret::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

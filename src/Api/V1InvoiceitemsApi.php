@@ -6,10 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    DeletedInvoiceitem, Error, GetInvoiceitemsResponse200, Invoiceitem, PostInvoiceitemsBody,
-    PostInvoiceitemsInvoiceitemBody
-};
+use \StripeSDK\DTOs\{DeletedInvoiceitem, Error, Invoiceitem};
+use \StripeSDK\DTOs\V1\Invoiceitems\Post;
+use \StripeSDK\DTOs\V1\Invoiceitems\ByInvoiceitem\Post as Post2;
+use \StripeSDK\DTOs\V1\Invoiceitems\Get\Response200;
 use \StripeSDK\Path\InvoiceitemPath;
 use \StripeSDK\Query\{ExpandQuery, GetInvoiceitemsQuery};
 
@@ -18,8 +18,8 @@ final class V1InvoiceitemsApi extends StripeSDK
     public static function get(
         ?GetInvoiceitemsQuery $query = null,
         ?Connector $connector = null,
-    ): GetInvoiceitemsResponse200|Error|null {
-        /** @var GetInvoiceitemsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/invoiceitems',
@@ -32,14 +32,14 @@ final class V1InvoiceitemsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetInvoiceitemsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostInvoiceitemsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Invoiceitem|Error|null {
         /** @var Invoiceitem|Error|null $result */
@@ -112,7 +112,7 @@ final class V1InvoiceitemsApi extends StripeSDK
 
     public static function postByInvoiceitem(
         InvoiceitemPath $path,
-        PostInvoiceitemsInvoiceitemBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Invoiceitem|Error|null {
         /** @var Invoiceitem|Error|null $result */

@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Card\Option1;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\PostPaymentIntentsIntentBodyPaymentMethodOptionsCardOption1MandateOptionsSupportedTypes;
+use \StripeSDK\Enums\{AmountType, Interval4};
+
+final class MandateOptions extends DTO
+{
+    #[Required]
+    public int $amount;
+
+    #[Required]
+    public AmountType $amount_type;
+
+    #[Length(max: 200)]
+    public string $description;
+
+    public int $end_date;
+
+    #[Required]
+    public Interval4 $interval;
+
+    public int $interval_count;
+
+    #[Required, Length(max: 80)]
+    public string $reference;
+
+    #[Required]
+    public int $start_date;
+
+    public PostPaymentIntentsIntentBodyPaymentMethodOptionsCardOption1MandateOptionsSupportedTypes $supported_types;
+}

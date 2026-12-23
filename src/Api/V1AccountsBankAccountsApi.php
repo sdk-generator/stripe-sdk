@@ -7,10 +7,9 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Attributes\Discriminator;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    BankAccount, Card, DeletedBankAccount, DeletedCard, Error, PostAccountsAccountBankAccountsBody,
-    PostAccountsAccountBankAccountsIdBody
-};
+use \StripeSDK\DTOs\{BankAccount, Card, DeletedBankAccount, DeletedCard, Error};
+use \StripeSDK\DTOs\V1\Accounts\ByAccount\BankAccounts\Post;
+use \StripeSDK\DTOs\V1\Accounts\ByAccount\BankAccounts\ById\Post as Post2;
 use \StripeSDK\Path\{AccountIdPath19cbac07, AccountIdPathf1efd4b5, AccountIdPathf48b0140, AccountPath};
 use \StripeSDK\Query\ExpandQuery;
 
@@ -18,7 +17,7 @@ final class V1AccountsBankAccountsApi extends StripeSDK
 {
     public static function postByAccount(
         AccountPath $path,
-        PostAccountsAccountBankAccountsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): BankAccount|Card|Error|null {
         /** @var BankAccount|Card|Error|null $result */
@@ -92,7 +91,7 @@ final class V1AccountsBankAccountsApi extends StripeSDK
 
     public static function postByAccountAndId(
         AccountIdPathf48b0140 $path,
-        PostAccountsAccountBankAccountsIdBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): BankAccount|Card|Error|null {
         /** @var BankAccount|Card|Error|null $result */

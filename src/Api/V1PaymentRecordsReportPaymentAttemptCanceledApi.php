@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PaymentRecord, PostPaymentRecordsIdReportPaymentAttemptCanceledBody};
+use \StripeSDK\DTOs\{Error, PaymentRecord};
+use \StripeSDK\DTOs\V1\PaymentRecords\ById\ReportPaymentAttemptCanceled\Post;
 use \StripeSDK\Path\IdPath88cfcd1d;
 
 final class V1PaymentRecordsReportPaymentAttemptCanceledApi extends StripeSDK
 {
     public static function postById(
         IdPath88cfcd1d $path,
-        PostPaymentRecordsIdReportPaymentAttemptCanceledBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): PaymentRecord|Error|null {
         /** @var PaymentRecord|Error|null $result */

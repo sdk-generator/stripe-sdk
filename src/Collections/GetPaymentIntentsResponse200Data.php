@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PaymentIntent;
+use \StripeSDK\DTOs\PaymentIntent;
 use \TypedArray\TypedCollection;
 
 final class GetPaymentIntentsResponse200Data extends TypedCollection

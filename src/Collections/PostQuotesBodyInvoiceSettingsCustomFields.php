@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostQuotesBodyInvoiceSettingsCustomFieldsItem;
+use \StripeSDK\DTOs\V1\Quotes\Post\InvoiceSettings\CustomFields\Item;
 use \TypedArray\TypedCollection;
 
 final class PostQuotesBodyInvoiceSettingsCustomFields extends TypedCollection
 {
-    protected PostQuotesBodyInvoiceSettingsCustomFieldsItem $type;
+    protected Item $type;
 }

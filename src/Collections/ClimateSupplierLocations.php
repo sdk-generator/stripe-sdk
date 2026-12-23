@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\ClimateRemovalsLocation;
+use \StripeSDK\DTOs\ClimateRemovalsLocation;
 use \TypedArray\TypedCollection;
 
 final class ClimateSupplierLocations extends TypedCollection

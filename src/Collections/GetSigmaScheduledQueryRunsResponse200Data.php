@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\ScheduledQueryRun;
+use \StripeSDK\DTOs\ScheduledQueryRun;
 use \TypedArray\TypedCollection;
 
 final class GetSigmaScheduledQueryRunsResponse200Data extends TypedCollection

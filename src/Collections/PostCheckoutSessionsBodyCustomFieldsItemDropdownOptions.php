@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostCheckoutSessionsBodyCustomFieldsItemDropdownOptionsItem;
+use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\CustomFields\Item\Dropdown\Options\Item;
 use \TypedArray\TypedCollection;
 
 final class PostCheckoutSessionsBodyCustomFieldsItemDropdownOptions extends TypedCollection
 {
-    protected PostCheckoutSessionsBodyCustomFieldsItemDropdownOptionsItem $type;
+    protected Item $type;
 }

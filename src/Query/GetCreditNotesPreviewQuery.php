@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\{GetCreditNotesPreviewQueryLines, GetCreditNotesPreviewQueryRefunds, StringMap};
-use \StripeSDK\DTO\GetCreditNotesPreviewQueryShippingCost;
+use \StripeSDK\DTOs\V1\CreditNotes\Preview\Get\Query\ShippingCost;
 use \StripeSDK\Enums\{EmailType, Reason2};
 
 final class GetCreditNotesPreviewQuery extends QueryParams
@@ -39,5 +39,5 @@ final class GetCreditNotesPreviewQuery extends QueryParams
 
     public GetCreditNotesPreviewQueryRefunds $refunds;
 
-    public GetCreditNotesPreviewQueryShippingCost $shipping_cost;
+    public ShippingCost $shipping_cost;
 }

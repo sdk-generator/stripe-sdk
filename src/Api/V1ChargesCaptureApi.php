@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Charge, Error, PostChargesChargeCaptureBody};
+use \StripeSDK\DTOs\{Charge, Error};
+use \StripeSDK\DTOs\V1\Charges\ByCharge\Capture\Post;
 use \StripeSDK\Path\ChargePath7524d024;
 
 final class V1ChargesCaptureApi extends StripeSDK
 {
     public static function postByCharge(
         ChargePath7524d024 $path,
-        PostChargesChargeCaptureBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Charge|Error|null {
         /** @var Charge|Error|null $result */

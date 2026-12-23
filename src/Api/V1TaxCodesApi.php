@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetTaxCodesResponse200, TaxCode};
+use \StripeSDK\DTOs\{Error, TaxCode};
+use \StripeSDK\DTOs\V1\TaxCodes\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuerybc123874, ExpandQuery};
 
@@ -15,8 +16,8 @@ final class V1TaxCodesApi extends StripeSDK
     public static function get(
         ?EndingBeforeExpandLimitStartingAfterQuerybc123874 $query = null,
         ?Connector $connector = null,
-    ): GetTaxCodesResponse200|Error|null {
-        /** @var GetTaxCodesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/tax_codes',
@@ -29,7 +30,7 @@ final class V1TaxCodesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTaxCodesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

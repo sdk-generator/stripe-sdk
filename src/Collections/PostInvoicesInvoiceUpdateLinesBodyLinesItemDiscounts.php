@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostInvoicesInvoiceUpdateLinesBodyLinesItemDiscountsItem;
+use \StripeSDK\DTOs\V1\Invoices\ByInvoice\UpdateLines\Post\Lines\Item\Discounts\Item;
 use \TypedArray\TypedCollection;
 
 final class PostInvoicesInvoiceUpdateLinesBodyLinesItemDiscounts extends TypedCollection
 {
-    protected PostInvoicesInvoiceUpdateLinesBodyLinesItemDiscountsItem $type;
+    protected Item $type;
 }

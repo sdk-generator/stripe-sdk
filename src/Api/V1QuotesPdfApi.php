@@ -7,7 +7,7 @@ use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\Error;
+use \StripeSDK\DTOs\Error;
 use \StripeSDK\Path\QuotePath;
 use \StripeSDK\Query\ExpandQuery;
 

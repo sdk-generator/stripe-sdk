@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetSetupAttemptsResponse200};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\V1\SetupAttempts\Get\Response200;
 use \StripeSDK\Query\GetSetupAttemptsQuery;
 
 final class V1SetupAttemptsApi extends StripeSDK
@@ -14,8 +15,8 @@ final class V1SetupAttemptsApi extends StripeSDK
     public static function get(
         GetSetupAttemptsQuery $query,
         ?Connector $connector = null,
-    ): GetSetupAttemptsResponse200|Error|null {
-        /** @var GetSetupAttemptsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/setup_attempts',
@@ -28,7 +29,7 @@ final class V1SetupAttemptsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetSetupAttemptsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

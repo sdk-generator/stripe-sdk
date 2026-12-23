@@ -6,9 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    DeletedProductFeature, Error, GetProductsProductFeaturesResponse200, PostProductsProductFeaturesBody, ProductFeature
-};
+use \StripeSDK\DTOs\{DeletedProductFeature, Error, ProductFeature};
+use \StripeSDK\DTOs\V1\Products\ByProduct\Features\Post;
+use \StripeSDK\DTOs\V1\Products\ByProduct\Features\Get\Response200;
 use \StripeSDK\Path\{IdProductPath1da3c3fb, IdProductPathb2c7e6a8, ProductPath};
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuery0407303d, ExpandQuery};
 
@@ -18,8 +18,8 @@ final class V1ProductsFeaturesApi extends StripeSDK
         ProductPath $path,
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetProductsProductFeaturesResponse200|Error|null {
-        /** @var GetProductsProductFeaturesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/products/{product}/features',
@@ -33,7 +33,7 @@ final class V1ProductsFeaturesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetProductsProductFeaturesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -41,7 +41,7 @@ final class V1ProductsFeaturesApi extends StripeSDK
 
     public static function postByProduct(
         ProductPath $path,
-        PostProductsProductFeaturesBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): ProductFeature|Error|null {
         /** @var ProductFeature|Error|null $result */

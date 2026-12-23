@@ -6,10 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, FeeRefund, GetApplicationFeesIdRefundsResponse200, PostApplicationFeesFeeRefundsIdBody,
-    PostApplicationFeesIdRefundsBody
-};
+use \StripeSDK\DTOs\{Error, FeeRefund};
+use \StripeSDK\DTOs\V1\ApplicationFees\ByFee\Refunds\ById\Post;
+use \StripeSDK\DTOs\V1\ApplicationFees\ById\Refunds\Post as Post2;
+use \StripeSDK\DTOs\V1\ApplicationFees\ById\Refunds\Get\Response200;
 use \StripeSDK\Path\{FeeIdPath, IdPathb7a765a9};
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuery0407303d, ExpandQuery};
 
@@ -42,7 +42,7 @@ final class V1ApplicationFeesRefundsApi extends StripeSDK
 
     public static function postByFeeAndId(
         FeeIdPath $path,
-        PostApplicationFeesFeeRefundsIdBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): FeeRefund|Error|null {
         /** @var FeeRefund|Error|null $result */
@@ -70,8 +70,8 @@ final class V1ApplicationFeesRefundsApi extends StripeSDK
         IdPathb7a765a9 $path,
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetApplicationFeesIdRefundsResponse200|Error|null {
-        /** @var GetApplicationFeesIdRefundsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/application_fees/{id}/refunds',
@@ -85,7 +85,7 @@ final class V1ApplicationFeesRefundsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetApplicationFeesIdRefundsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -93,7 +93,7 @@ final class V1ApplicationFeesRefundsApi extends StripeSDK
 
     public static function postById(
         IdPathb7a765a9 $path,
-        PostApplicationFeesIdRefundsBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): FeeRefund|Error|null {
         /** @var FeeRefund|Error|null $result */

@@ -7,10 +7,12 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Attributes\Discriminator;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    DeletedTerminalReader, Error, GetTerminalReadersResponse200, PostTerminalReadersBody, PostTerminalReadersReaderBody,
-    TerminalReader
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\DeletedTerminal\Reader as Reader2;
+use \StripeSDK\DTOs\Terminal\Reader;
+use \StripeSDK\DTOs\V1\Terminal\Readers\Post;
+use \StripeSDK\DTOs\V1\Terminal\Readers\ByReader\Post as Post2;
+use \StripeSDK\DTOs\V1\Terminal\Readers\Get\Response200;
 use \StripeSDK\Path\ReaderPath;
 use \StripeSDK\Query\{ExpandQuery, GetTerminalReadersQuery};
 
@@ -19,8 +21,8 @@ final class V1TerminalReadersApi extends StripeSDK
     public static function get(
         ?GetTerminalReadersQuery $query = null,
         ?Connector $connector = null,
-    ): GetTerminalReadersResponse200|Error|null {
-        /** @var GetTerminalReadersResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/terminal/readers',
@@ -33,17 +35,17 @@ final class V1TerminalReadersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTerminalReadersResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostTerminalReadersBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): TerminalReader|Error|null {
-        /** @var TerminalReader|Error|null $result */
+    ): Reader|Error|null {
+        /** @var Reader|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/terminal/readers',
@@ -57,7 +59,7 @@ final class V1TerminalReadersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TerminalReader::class, 'default' => Error::class],
+            responses: [200 => Reader::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -66,8 +68,8 @@ final class V1TerminalReadersApi extends StripeSDK
     public static function deleteByReader(
         ReaderPath $path,
         ?Connector $connector = null,
-    ): DeletedTerminalReader|Error|null {
-        /** @var DeletedTerminalReader|Error|null $result */
+    ): Reader2|Error|null {
+        /** @var Reader2|Error|null $result */
         $result = self::call(
             method: Methods::DELETE,
             uri: '/v1/terminal/readers/{reader}',
@@ -80,7 +82,7 @@ final class V1TerminalReadersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => DeletedTerminalReader::class, 'default' => Error::class],
+            responses: [200 => Reader2::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -90,8 +92,8 @@ final class V1TerminalReadersApi extends StripeSDK
         ReaderPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): TerminalReader|DeletedTerminalReader|Error|null {
-        /** @var TerminalReader|DeletedTerminalReader|Error|null $result */
+    ): Reader|Reader2|Error|null {
+        /** @var Reader|Reader2|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/terminal/readers/{reader}',
@@ -105,7 +107,7 @@ final class V1TerminalReadersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => new Discriminator('deleted', ['true' => DeletedTerminalReader::class], whenMissing: TerminalReader::class), 'default' => Error::class],
+            responses: [200 => new Discriminator('deleted', ['true' => Reader2::class], whenMissing: Reader::class), 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -113,10 +115,10 @@ final class V1TerminalReadersApi extends StripeSDK
 
     public static function postByReader(
         ReaderPath $path,
-        PostTerminalReadersReaderBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): TerminalReader|DeletedTerminalReader|Error|null {
-        /** @var TerminalReader|DeletedTerminalReader|Error|null $result */
+    ): Reader|Reader2|Error|null {
+        /** @var Reader|Reader2|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/terminal/readers/{reader}',
@@ -131,7 +133,7 @@ final class V1TerminalReadersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => new Discriminator('deleted', ['true' => DeletedTerminalReader::class], whenMissing: TerminalReader::class), 'default' => Error::class],
+            responses: [200 => new Discriminator('deleted', ['true' => Reader2::class], whenMissing: Reader::class), 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

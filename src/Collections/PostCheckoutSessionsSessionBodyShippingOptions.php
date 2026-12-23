@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostCheckoutSessionsSessionBodyShippingOptionsItem;
+use \StripeSDK\DTOs\V1\Checkout\Sessions\BySession\Post\ShippingOptions\Item;
 use \TypedArray\TypedCollection;
 
 final class PostCheckoutSessionsSessionBodyShippingOptions extends TypedCollection
 {
-    protected PostCheckoutSessionsSessionBodyShippingOptionsItem $type;
+    protected Item $type;
 }

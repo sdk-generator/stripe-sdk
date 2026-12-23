@@ -1,0 +1,28 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\PaymentLinks\Post\LineItems\Item;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\DTOs\V1\PaymentLinks\Post\LineItems\Item\PriceData\{ProductData, Recurring};
+use \StripeSDK\Enums\TaxBehavior2;
+
+final class PriceData extends DTO
+{
+    #[Required]
+    public string $currency;
+
+    #[Length(max: 5000)]
+    public string $product;
+
+    public ProductData $product_data;
+
+    public Recurring $recurring;
+
+    public TaxBehavior2 $tax_behavior;
+
+    public int $unit_amount;
+
+    public string $unit_amount_decimal;
+}

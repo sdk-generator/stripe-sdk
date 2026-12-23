@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostPaymentIntentsIntentBodyPaymentMethodOptionsKlarnaOption1SubscriptionsListItem;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Klarna\Option1\Subscriptions\Item;
 use \TypedArray\TypedCollection;
 
 final class PostPaymentIntentsIntentBodyPaymentMethodOptionsKlarnaOption1SubscriptionsList extends TypedCollection
 {
-    protected PostPaymentIntentsIntentBodyPaymentMethodOptionsKlarnaOption1SubscriptionsListItem $type;
+    protected Item $type;
 }

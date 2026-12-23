@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PaymentLinksResourceShippingOption;
+use \StripeSDK\DTOs\PaymentLinksResourceShippingOption;
 use \TypedArray\TypedCollection;
 
 final class PaymentLinkShippingOptions extends TypedCollection

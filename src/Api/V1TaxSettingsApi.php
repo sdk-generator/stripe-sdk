@@ -6,7 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTaxSettingsBody, TaxSettings};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Tax\Settings;
+use \StripeSDK\DTOs\V1\Tax\Settings\Post;
 use \StripeSDK\Query\ExpandQuery;
 
 final class V1TaxSettingsApi extends StripeSDK
@@ -14,8 +16,8 @@ final class V1TaxSettingsApi extends StripeSDK
     public static function get(
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): TaxSettings|Error|null {
-        /** @var TaxSettings|Error|null $result */
+    ): Settings|Error|null {
+        /** @var Settings|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/tax/settings',
@@ -28,17 +30,17 @@ final class V1TaxSettingsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TaxSettings::class, 'default' => Error::class],
+            responses: [200 => Settings::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostTaxSettingsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): TaxSettings|Error|null {
-        /** @var TaxSettings|Error|null $result */
+    ): Settings|Error|null {
+        /** @var Settings|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/tax/settings',
@@ -52,7 +54,7 @@ final class V1TaxSettingsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TaxSettings::class, 'default' => Error::class],
+            responses: [200 => Settings::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

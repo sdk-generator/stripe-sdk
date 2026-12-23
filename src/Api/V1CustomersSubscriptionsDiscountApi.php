@@ -6,7 +6,7 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{DeletedDiscount, Discount, Error};
+use \StripeSDK\DTOs\{DeletedDiscount, Discount, Error};
 use \StripeSDK\Path\CustomerSubscriptionExposedIdPath;
 use \StripeSDK\Query\ExpandQuery;
 

@@ -1,18 +1,27 @@
 # Stripe SDK for PHP (generated): operations
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Both setup intent operations return [`SetupIntent`](../src/DTOs/SetupIntent.php). Import [`Post`](../src/DTOs/V1/SetupIntents/Post.php) for the body of `POST /v1/setup_intents`. For `POST /v1/setup_intents/{intent}` use [`ByIntent\Post`](../src/DTOs/V1/SetupIntents/ByIntent/Post.php).
+
+```php
+use \StripeSDK\DTOs\V1\SetupIntents\Post;
+```
+
 ## Runtime 4 preview
 
 Set `http_errors: true` on the connector. Use a test key with the `basicAuth` scheme and an empty password. The [offline test](../Tests/PaymentIntentExampleTest.php) shows how to configure `$connector` and inspect the submitted form.
 
 ```php
 use \StripeSDK\Api\V1PaymentIntentsApi;
-use \StripeSDK\DTO\{PaymentIntent, PostPaymentIntentsBody, PostPaymentIntentsBodyAutomaticPaymentMethods};
+use \StripeSDK\DTOs\PaymentIntent;
+use \StripeSDK\DTOs\V1\PaymentIntents\{Post, Post\AutomaticPaymentMethods};
 use \StripeSDK\Enums\AllowRedirects;
 
-$body = new PostPaymentIntentsBody();
+$body = new Post();
 $body->amount = 2000;
 $body->currency = 'eur';
-$body->automatic_payment_methods = new PostPaymentIntentsBodyAutomaticPaymentMethods();
+$body->automatic_payment_methods = new AutomaticPaymentMethods();
 $body->automatic_payment_methods->enabled = true;
 $body->automatic_payment_methods->allow_redirects = AllowRedirects::Always;
 

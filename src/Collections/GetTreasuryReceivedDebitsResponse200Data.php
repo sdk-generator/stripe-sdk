@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\TreasuryReceivedDebit;
+use \StripeSDK\DTOs\Treasury\ReceivedDebit;
 use \TypedArray\TypedCollection;
 
 final class GetTreasuryReceivedDebitsResponse200Data extends TypedCollection
 {
-    protected TreasuryReceivedDebit $type;
+    protected ReceivedDebit $type;
 }

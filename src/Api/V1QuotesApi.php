@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetQuotesResponse200, PostQuotesBody, PostQuotesQuoteBody, Quote};
+use \StripeSDK\DTOs\{Error, Quote};
+use \StripeSDK\DTOs\V1\Quotes\Post;
+use \StripeSDK\DTOs\V1\Quotes\ByQuote\Post as Post2;
+use \StripeSDK\DTOs\V1\Quotes\Get\Response200;
 use \StripeSDK\Path\QuotePath;
 use \StripeSDK\Query\{ExpandQuery, GetQuotesQuery};
 
@@ -15,8 +18,8 @@ final class V1QuotesApi extends StripeSDK
     public static function get(
         ?GetQuotesQuery $query = null,
         ?Connector $connector = null,
-    ): GetQuotesResponse200|Error|null {
-        /** @var GetQuotesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/quotes',
@@ -29,14 +32,14 @@ final class V1QuotesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetQuotesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostQuotesBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Quote|Error|null {
         /** @var Quote|Error|null $result */
@@ -86,7 +89,7 @@ final class V1QuotesApi extends StripeSDK
 
     public static function postByQuote(
         QuotePath $path,
-        PostQuotesQuoteBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Quote|Error|null {
         /** @var Quote|Error|null $result */

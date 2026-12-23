@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{BillingAlert, Error, PostBillingAlertsIdArchiveBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Billing\Alert;
+use \StripeSDK\DTOs\V1\Billing\Alerts\ById\Archive\Post;
 use \StripeSDK\Path\IdPathb7a765a9;
 
 final class V1BillingAlertsArchiveApi extends StripeSDK
 {
     public static function postById(
         IdPathb7a765a9 $path,
-        PostBillingAlertsIdArchiveBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): BillingAlert|Error|null {
-        /** @var BillingAlert|Error|null $result */
+    ): Alert|Error|null {
+        /** @var Alert|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/billing/alerts/{id}/archive',
@@ -31,7 +33,7 @@ final class V1BillingAlertsArchiveApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingAlert::class, 'default' => Error::class],
+            responses: [200 => Alert::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostSourcesSourceBodySourceOrderItemsItem;
+use \StripeSDK\DTOs\V1\Sources\BySource\Post\SourceOrder\Items\Item;
 use \TypedArray\TypedCollection;
 
 final class PostSourcesSourceBodySourceOrderItems extends TypedCollection
 {
-    protected PostSourcesSourceBodySourceOrderItemsItem $type;
+    protected Item $type;
 }

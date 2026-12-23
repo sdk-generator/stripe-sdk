@@ -6,12 +6,13 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{ConfirmationToken, Error, PostTestHelpersConfirmationTokensBody};
+use \StripeSDK\DTOs\{ConfirmationToken, Error};
+use \StripeSDK\DTOs\V1\TestHelpers\ConfirmationTokens\Post;
 
 final class V1TestHelpersConfirmationTokensApi extends StripeSDK
 {
     public static function post(
-        PostTestHelpersConfirmationTokensBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): ConfirmationToken|Error|null {
         /** @var ConfirmationToken|Error|null $result */

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\FinancialConnectionsAccount;
+use \StripeSDK\DTOs\FinancialConnections\Account;
 use \TypedArray\TypedCollection;
 
 final class FinancialConnectionsSessionAccountsData extends TypedCollection
 {
-    protected FinancialConnectionsAccount $type;
+    protected Account $type;
 }

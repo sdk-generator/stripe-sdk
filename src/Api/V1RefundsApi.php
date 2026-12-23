@@ -7,7 +7,10 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetRefundsResponse200, PostRefundsBody, PostRefundsRefundBody, Refund};
+use \StripeSDK\DTOs\{Error, Refund};
+use \StripeSDK\DTOs\V1\Refunds\Post;
+use \StripeSDK\DTOs\V1\Refunds\ByRefund\Post as Post2;
+use \StripeSDK\DTOs\V1\Refunds\Get\Response200;
 use \StripeSDK\Query\{ExpandQuery, GetRefundsQuery};
 
 final class V1RefundsApi extends StripeSDK
@@ -15,8 +18,8 @@ final class V1RefundsApi extends StripeSDK
     public static function get(
         ?GetRefundsQuery $query = null,
         ?Connector $connector = null,
-    ): GetRefundsResponse200|Error|null {
-        /** @var GetRefundsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/refunds',
@@ -29,14 +32,14 @@ final class V1RefundsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetRefundsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostRefundsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Refund|Error|null {
         /** @var Refund|Error|null $result */
@@ -86,7 +89,7 @@ final class V1RefundsApi extends StripeSDK
 
     public static function postByRefund(
         string $refund,
-        PostRefundsRefundBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Refund|Error|null {
         /** @var Refund|Error|null $result */

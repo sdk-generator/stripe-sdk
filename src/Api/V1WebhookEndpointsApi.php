@@ -6,10 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    DeletedWebhookEndpoint, Error, GetWebhookEndpointsResponse200, PostWebhookEndpointsBody,
-    PostWebhookEndpointsWebhookEndpointBody, WebhookEndpoint
-};
+use \StripeSDK\DTOs\{DeletedWebhookEndpoint, Error, WebhookEndpoint};
+use \StripeSDK\DTOs\V1\WebhookEndpoints\Post;
+use \StripeSDK\DTOs\V1\WebhookEndpoints\ByWebhookEndpoint\Post as Post2;
+use \StripeSDK\DTOs\V1\WebhookEndpoints\Get\Response200;
 use \StripeSDK\Path\WebhookEndpointPath;
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuery0407303d, ExpandQuery};
 
@@ -18,8 +18,8 @@ final class V1WebhookEndpointsApi extends StripeSDK
     public static function get(
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetWebhookEndpointsResponse200|Error|null {
-        /** @var GetWebhookEndpointsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/webhook_endpoints',
@@ -32,14 +32,14 @@ final class V1WebhookEndpointsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetWebhookEndpointsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostWebhookEndpointsBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): WebhookEndpoint|Error|null {
         /** @var WebhookEndpoint|Error|null $result */
@@ -112,7 +112,7 @@ final class V1WebhookEndpointsApi extends StripeSDK
 
     public static function postByWebhookEndpoint(
         WebhookEndpointPath $path,
-        PostWebhookEndpointsWebhookEndpointBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): WebhookEndpoint|Error|null {
         /** @var WebhookEndpoint|Error|null $result */

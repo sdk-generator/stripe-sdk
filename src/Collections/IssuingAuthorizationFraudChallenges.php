@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\IssuingAuthorizationFraudChallenge;
+use \StripeSDK\DTOs\IssuingAuthorizationFraudChallenge;
 use \TypedArray\TypedCollection;
 
 final class IssuingAuthorizationFraudChallenges extends TypedCollection

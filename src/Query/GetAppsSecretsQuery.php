@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetAppsSecretsQueryScope;
+use \StripeSDK\DTOs\V1\Apps\Secrets\Get\Query\Scope;
 
 final class GetAppsSecretsQuery extends QueryParams
 {
@@ -18,7 +18,7 @@ final class GetAppsSecretsQuery extends QueryParams
     public int $limit;
 
     #[Required]
-    public GetAppsSecretsQueryScope $scope;
+    public Scope $scope;
 
     #[Length(max: 5000)]
     public string $starting_after;

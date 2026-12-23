@@ -6,10 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    DeletedPerson, Error, GetAccountsAccountPeopleResponse200, Person, PostAccountsAccountPeopleBody,
-    PostAccountsAccountPeoplePersonBody
-};
+use \StripeSDK\DTOs\{DeletedPerson, Error, Person};
+use \StripeSDK\DTOs\V1\Accounts\ByAccount\People\Post;
+use \StripeSDK\DTOs\V1\Accounts\ByAccount\People\ByPerson\Post as Post2;
+use \StripeSDK\DTOs\V1\Accounts\ByAccount\People\Get\Response200;
 use \StripeSDK\Path\{AccountPath, AccountPersonPath};
 use \StripeSDK\Query\{EndingBeforeExpandLimitRelationshipStartingAfterQuery, ExpandQuery};
 
@@ -19,8 +19,8 @@ final class V1AccountsPeopleApi extends StripeSDK
         AccountPath $path,
         ?EndingBeforeExpandLimitRelationshipStartingAfterQuery $query = null,
         ?Connector $connector = null,
-    ): GetAccountsAccountPeopleResponse200|Error|null {
-        /** @var GetAccountsAccountPeopleResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/accounts/{account}/people',
@@ -34,7 +34,7 @@ final class V1AccountsPeopleApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetAccountsAccountPeopleResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -42,7 +42,7 @@ final class V1AccountsPeopleApi extends StripeSDK
 
     public static function postByAccount(
         AccountPath $path,
-        PostAccountsAccountPeopleBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Person|Error|null {
         /** @var Person|Error|null $result */
@@ -116,7 +116,7 @@ final class V1AccountsPeopleApi extends StripeSDK
 
     public static function postByAccountAndPerson(
         AccountPersonPath $path,
-        PostAccountsAccountPeoplePersonBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Person|Error|null {
         /** @var Person|Error|null $result */

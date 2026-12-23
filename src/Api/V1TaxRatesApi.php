@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetTaxRatesResponse200, PostTaxRatesBody, PostTaxRatesTaxRateBody, TaxRate};
+use \StripeSDK\DTOs\{Error, TaxRate};
+use \StripeSDK\DTOs\V1\TaxRates\Post;
+use \StripeSDK\DTOs\V1\TaxRates\ByTaxRate\Post as Post2;
+use \StripeSDK\DTOs\V1\TaxRates\Get\Response200;
 use \StripeSDK\Path\TaxRatePath;
 use \StripeSDK\Query\{ExpandQuery, GetTaxRatesQuery};
 
@@ -15,8 +18,8 @@ final class V1TaxRatesApi extends StripeSDK
     public static function get(
         ?GetTaxRatesQuery $query = null,
         ?Connector $connector = null,
-    ): GetTaxRatesResponse200|Error|null {
-        /** @var GetTaxRatesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/tax_rates',
@@ -29,14 +32,14 @@ final class V1TaxRatesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTaxRatesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostTaxRatesBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): TaxRate|Error|null {
         /** @var TaxRate|Error|null $result */
@@ -86,7 +89,7 @@ final class V1TaxRatesApi extends StripeSDK
 
     public static function postByTaxRate(
         TaxRatePath $path,
-        PostTaxRatesTaxRateBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): TaxRate|Error|null {
         /** @var TaxRate|Error|null $result */

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostSubscriptionsSubscriptionExposedIdBodyBillingSchedulesItem;
+use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\BillingSchedules\Item;
 use \TypedArray\TypedCollection;
 
 final class PostSubscriptionsSubscriptionExposedIdBodyBillingSchedules extends TypedCollection
 {
-    protected PostSubscriptionsSubscriptionExposedIdBodyBillingSchedulesItem $type;
+    protected Item $type;
 }

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostBillingPortalConfigurationsBodyFeaturesSubscriptionUpdateScheduleAtPeriodEndConditionsItem;
+use \StripeSDK\DTOs\V1\BillingPortal\Configurations\Post\Features\SubscriptionUpdate\ScheduleAtPeriodEnd\Conditions\Item;
 use \TypedArray\TypedCollection;
 
 final class PostBillingPortalConfigurationsBodyFeaturesSubscriptionUpdateScheduleAtPeriodEndConditions extends TypedCollection
 {
-    protected PostBillingPortalConfigurationsBodyFeaturesSubscriptionUpdateScheduleAtPeriodEndConditionsItem $type;
+    protected Item $type;
 }

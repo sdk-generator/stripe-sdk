@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\ShippingRate;
+use \StripeSDK\DTOs\ShippingRate;
 use \TypedArray\TypedCollection;
 
 final class GetShippingRatesResponse200Data extends TypedCollection

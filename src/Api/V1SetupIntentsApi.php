@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetSetupIntentsResponse200, PostSetupIntentsBody, PostSetupIntentsIntentBody, SetupIntent};
+use \StripeSDK\DTOs\{Error, SetupIntent};
+use \StripeSDK\DTOs\V1\SetupIntents\Post;
+use \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post as Post2;
+use \StripeSDK\DTOs\V1\SetupIntents\Get\Response200;
 use \StripeSDK\Path\IntentPath;
 use \StripeSDK\Query\{GetSetupIntentsIntentQuery, GetSetupIntentsQuery};
 
@@ -15,8 +18,8 @@ final class V1SetupIntentsApi extends StripeSDK
     public static function get(
         ?GetSetupIntentsQuery $query = null,
         ?Connector $connector = null,
-    ): GetSetupIntentsResponse200|Error|null {
-        /** @var GetSetupIntentsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/setup_intents',
@@ -29,14 +32,14 @@ final class V1SetupIntentsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetSetupIntentsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostSetupIntentsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): SetupIntent|Error|null {
         /** @var SetupIntent|Error|null $result */
@@ -86,7 +89,7 @@ final class V1SetupIntentsApi extends StripeSDK
 
     public static function postByIntent(
         IntentPath $path,
-        PostSetupIntentsIntentBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): SetupIntent|Error|null {
         /** @var SetupIntent|Error|null $result */

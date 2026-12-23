@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostInvoicesInvoiceLinesLineItemIdBodyTaxAmountsItem;
+use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Lines\ByLineItemId\Post\TaxAmounts\Item;
 use \TypedArray\TypedCollection;
 
 final class PostInvoicesInvoiceLinesLineItemIdBodyTaxAmounts extends TypedCollection
 {
-    protected PostInvoicesInvoiceLinesLineItemIdBodyTaxAmountsItem $type;
+    protected Item $type;
 }

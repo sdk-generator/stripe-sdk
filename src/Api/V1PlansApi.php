@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{DeletedPlan, Error, GetPlansResponse200, Plan, PostPlansBody, PostPlansPlanBody};
+use \StripeSDK\DTOs\{DeletedPlan, Error, Plan};
+use \StripeSDK\DTOs\V1\Plans\Post;
+use \StripeSDK\DTOs\V1\Plans\ByPlan\Post as Post2;
+use \StripeSDK\DTOs\V1\Plans\Get\Response200;
 use \StripeSDK\Path\PlanPath;
 use \StripeSDK\Query\{ExpandQuery, GetPlansQuery};
 
@@ -15,8 +18,8 @@ final class V1PlansApi extends StripeSDK
     public static function get(
         ?GetPlansQuery $query = null,
         ?Connector $connector = null,
-    ): GetPlansResponse200|Error|null {
-        /** @var GetPlansResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/plans',
@@ -29,14 +32,14 @@ final class V1PlansApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetPlansResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostPlansBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): Plan|Error|null {
         /** @var Plan|Error|null $result */
@@ -109,7 +112,7 @@ final class V1PlansApi extends StripeSDK
 
     public static function postByPlan(
         PlanPath $path,
-        PostPlansPlanBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Plan|Error|null {
         /** @var Plan|Error|null $result */

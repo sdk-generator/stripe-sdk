@@ -6,10 +6,11 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetIssuingCardholdersResponse200, IssuingCardholder, PostIssuingCardholdersBody,
-    PostIssuingCardholdersCardholderBody
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Issuing\Cardholder;
+use \StripeSDK\DTOs\V1\Issuing\Cardholders\Post;
+use \StripeSDK\DTOs\V1\Issuing\Cardholders\ByCardholder\Post as Post2;
+use \StripeSDK\DTOs\V1\Issuing\Cardholders\Get\Response200;
 use \StripeSDK\Path\CardholderPath;
 use \StripeSDK\Query\{ExpandQuery, GetIssuingCardholdersQuery};
 
@@ -18,8 +19,8 @@ final class V1IssuingCardholdersApi extends StripeSDK
     public static function get(
         ?GetIssuingCardholdersQuery $query = null,
         ?Connector $connector = null,
-    ): GetIssuingCardholdersResponse200|Error|null {
-        /** @var GetIssuingCardholdersResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/cardholders',
@@ -32,17 +33,17 @@ final class V1IssuingCardholdersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetIssuingCardholdersResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostIssuingCardholdersBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): IssuingCardholder|Error|null {
-        /** @var IssuingCardholder|Error|null $result */
+    ): Cardholder|Error|null {
+        /** @var Cardholder|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/issuing/cardholders',
@@ -56,7 +57,7 @@ final class V1IssuingCardholdersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingCardholder::class, 'default' => Error::class],
+            responses: [200 => Cardholder::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -66,8 +67,8 @@ final class V1IssuingCardholdersApi extends StripeSDK
         CardholderPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): IssuingCardholder|Error|null {
-        /** @var IssuingCardholder|Error|null $result */
+    ): Cardholder|Error|null {
+        /** @var Cardholder|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/cardholders/{cardholder}',
@@ -81,7 +82,7 @@ final class V1IssuingCardholdersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingCardholder::class, 'default' => Error::class],
+            responses: [200 => Cardholder::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -89,10 +90,10 @@ final class V1IssuingCardholdersApi extends StripeSDK
 
     public static function postByCardholder(
         CardholderPath $path,
-        PostIssuingCardholdersCardholderBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): IssuingCardholder|Error|null {
-        /** @var IssuingCardholder|Error|null $result */
+    ): Cardholder|Error|null {
+        /** @var Cardholder|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/issuing/cardholders/{cardholder}',
@@ -107,7 +108,7 @@ final class V1IssuingCardholdersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingCardholder::class, 'default' => Error::class],
+            responses: [200 => Cardholder::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

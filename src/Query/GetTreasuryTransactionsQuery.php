@@ -6,12 +6,13 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\{GetTreasuryTransactionsQueryCreatedOption1, GetTreasuryTransactionsQueryStatusTransitions};
+use \StripeSDK\DTOs\V1\Treasury\Transactions\Get\Query\StatusTransitions;
+use \StripeSDK\DTOs\V1\Treasury\Transactions\Get\Query\Created\Option1;
 use \StripeSDK\Enums\{OrderBy2, Status53};
 
 final class GetTreasuryTransactionsQuery extends QueryParams
 {
-    public int|GetTreasuryTransactionsQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     #[Length(max: 5000)]
     public string $ending_before;
@@ -30,5 +31,5 @@ final class GetTreasuryTransactionsQuery extends QueryParams
 
     public Status53 $status;
 
-    public GetTreasuryTransactionsQueryStatusTransitions $status_transitions;
+    public StatusTransitions $status_transitions;
 }

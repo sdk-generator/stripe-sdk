@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetInvoiceRenderingTemplatesResponse200, InvoiceRenderingTemplate};
+use \StripeSDK\DTOs\{Error, InvoiceRenderingTemplate};
+use \StripeSDK\DTOs\V1\InvoiceRenderingTemplates\Get\Response200;
 use \StripeSDK\Path\TemplatePath;
 use \StripeSDK\Query\{GetInvoiceRenderingTemplatesQuery, GetInvoiceRenderingTemplatesTemplateQuery};
 
@@ -15,8 +16,8 @@ final class V1InvoiceRenderingTemplatesApi extends StripeSDK
     public static function get(
         ?GetInvoiceRenderingTemplatesQuery $query = null,
         ?Connector $connector = null,
-    ): GetInvoiceRenderingTemplatesResponse200|Error|null {
-        /** @var GetInvoiceRenderingTemplatesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/invoice_rendering_templates',
@@ -29,7 +30,7 @@ final class V1InvoiceRenderingTemplatesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetInvoiceRenderingTemplatesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

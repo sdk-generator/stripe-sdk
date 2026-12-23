@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostIssuingCardholdersBodySpendingControlsSpendingLimitsItem;
+use \StripeSDK\DTOs\V1\Issuing\Cardholders\Post\SpendingControls\SpendingLimits\Item;
 use \TypedArray\TypedCollection;
 
 final class PostIssuingCardholdersBodySpendingControlsSpendingLimits extends TypedCollection
 {
-    protected PostIssuingCardholdersBodySpendingControlsSpendingLimitsItem $type;
+    protected Item $type;
 }

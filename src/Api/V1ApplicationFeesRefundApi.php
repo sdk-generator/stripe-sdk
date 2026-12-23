@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{ApplicationFee, Error, PostApplicationFeesIdRefundBody};
+use \StripeSDK\DTOs\{ApplicationFee, Error};
+use \StripeSDK\DTOs\V1\ApplicationFees\ById\Refund\Post;
 use \StripeSDK\Path\IdPathb7a765a9;
 
 final class V1ApplicationFeesRefundApi extends StripeSDK
 {
     public static function postById(
         IdPathb7a765a9 $path,
-        PostApplicationFeesIdRefundBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): ApplicationFee|Error|null {
         /** @var ApplicationFee|Error|null $result */

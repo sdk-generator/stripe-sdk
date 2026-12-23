@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetSigmaScheduledQueryRunsResponse200, ScheduledQueryRun};
+use \StripeSDK\DTOs\{Error, ScheduledQueryRun};
+use \StripeSDK\DTOs\V1\Sigma\ScheduledQueryRuns\Get\Response200;
 use \StripeSDK\Path\ScheduledQueryRunPath;
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuery0407303d, ExpandQuery};
 
@@ -15,8 +16,8 @@ final class V1SigmaScheduledQueryRunsApi extends StripeSDK
     public static function get(
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetSigmaScheduledQueryRunsResponse200|Error|null {
-        /** @var GetSigmaScheduledQueryRunsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/sigma/scheduled_query_runs',
@@ -29,7 +30,7 @@ final class V1SigmaScheduledQueryRunsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetSigmaScheduledQueryRunsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

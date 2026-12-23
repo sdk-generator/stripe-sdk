@@ -6,13 +6,13 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetProductCatalogTrialOffersQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\ProductCatalog\TrialOffers\Get\Query\Created\Option1;
 
 final class GetProductCatalogTrialOffersQuery extends QueryParams
 {
     public bool $active;
 
-    public int|GetProductCatalogTrialOffersQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     #[Length(max: 5000)]
     public string $ending_before;

@@ -6,23 +6,23 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\{
-    GetSubscriptionsQueryAutomaticTax, GetSubscriptionsQueryCreatedOption1,
-    GetSubscriptionsQueryCurrentPeriodEndOption1, GetSubscriptionsQueryCurrentPeriodStartOption1
-};
+use \StripeSDK\DTOs\V1\Subscriptions\Get\Query\AutomaticTax;
+use \StripeSDK\DTOs\V1\Subscriptions\Get\Query\Created\Option1;
+use \StripeSDK\DTOs\V1\Subscriptions\Get\Query\CurrentPeriodEnd\Option1 as Option12;
+use \StripeSDK\DTOs\V1\Subscriptions\Get\Query\CurrentPeriodStart\Option1 as Option13;
 use \StripeSDK\Enums\{CollectionMethod, Status58};
 
 final class GetSubscriptionsQuery extends QueryParams
 {
-    public GetSubscriptionsQueryAutomaticTax $automatic_tax;
+    public AutomaticTax $automatic_tax;
 
     public CollectionMethod $collection_method;
 
-    public int|GetSubscriptionsQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
-    public int|GetSubscriptionsQueryCurrentPeriodEndOption1 $current_period_end;
+    public int|Option12 $current_period_end;
 
-    public int|GetSubscriptionsQueryCurrentPeriodStartOption1 $current_period_start;
+    public int|Option13 $current_period_start;
 
     #[Length(max: 5000)]
     public string $customer;

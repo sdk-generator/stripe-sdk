@@ -6,12 +6,12 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetIssuingCardholdersQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\Issuing\Cardholders\Get\Query\Created\Option1;
 use \StripeSDK\Enums\{Status24, Type38};
 
 final class GetIssuingCardholdersQuery extends QueryParams
 {
-    public int|GetIssuingCardholdersQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     public string $email;
 

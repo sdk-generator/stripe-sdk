@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostCheckoutSessionsSessionBodyShippingOptionsItemShippingRateDataFixedAmountCurrencyOptionsItem;
+use \StripeSDK\DTOs\V1\Checkout\Sessions\BySession\Post\ShippingOptions\Item\ShippingRateData\FixedAmount\CurrencyOptions\Item;
 use \TypedArray\TypedMap;
 
 final class PostCheckoutSessionsSessionBodyShippingOptionsItemShippingRateDataFixedAmountCurrencyOptions extends TypedMap
 {
-    protected PostCheckoutSessionsSessionBodyShippingOptionsItemShippingRateDataFixedAmountCurrencyOptionsItem $type;
+    protected Item $type;
 }

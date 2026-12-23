@@ -6,9 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetTreasuryInboundTransfersResponse200, PostTreasuryInboundTransfersBody, TreasuryInboundTransfer
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Treasury\InboundTransfer;
+use \StripeSDK\DTOs\V1\Treasury\InboundTransfers\Post;
+use \StripeSDK\DTOs\V1\Treasury\InboundTransfers\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{ExpandQuery, GetTreasuryInboundTransfersQuery};
 
@@ -17,8 +18,8 @@ final class V1TreasuryInboundTransfersApi extends StripeSDK
     public static function get(
         GetTreasuryInboundTransfersQuery $query,
         ?Connector $connector = null,
-    ): GetTreasuryInboundTransfersResponse200|Error|null {
-        /** @var GetTreasuryInboundTransfersResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/treasury/inbound_transfers',
@@ -31,17 +32,17 @@ final class V1TreasuryInboundTransfersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTreasuryInboundTransfersResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostTreasuryInboundTransfersBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): TreasuryInboundTransfer|Error|null {
-        /** @var TreasuryInboundTransfer|Error|null $result */
+    ): InboundTransfer|Error|null {
+        /** @var InboundTransfer|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/treasury/inbound_transfers',
@@ -55,7 +56,7 @@ final class V1TreasuryInboundTransfersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TreasuryInboundTransfer::class, 'default' => Error::class],
+            responses: [200 => InboundTransfer::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -65,8 +66,8 @@ final class V1TreasuryInboundTransfersApi extends StripeSDK
         IdPathb7a765a9 $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): TreasuryInboundTransfer|Error|null {
-        /** @var TreasuryInboundTransfer|Error|null $result */
+    ): InboundTransfer|Error|null {
+        /** @var InboundTransfer|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/treasury/inbound_transfers/{id}',
@@ -80,7 +81,7 @@ final class V1TreasuryInboundTransfersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TreasuryInboundTransfer::class, 'default' => Error::class],
+            responses: [200 => InboundTransfer::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

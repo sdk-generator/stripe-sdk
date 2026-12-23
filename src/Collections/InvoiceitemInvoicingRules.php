@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\InvoicingRule;
+use \StripeSDK\DTOs\InvoicingRule;
 use \TypedArray\TypedCollection;
 
 final class InvoiceitemInvoicingRules extends TypedCollection

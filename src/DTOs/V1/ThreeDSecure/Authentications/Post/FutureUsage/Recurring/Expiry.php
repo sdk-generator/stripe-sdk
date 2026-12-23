@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\FutureUsage\Recurring;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\Type89;
+
+final class Expiry extends DTO
+{
+    #[Length(max: 5000)]
+    public string $date;
+
+    #[Required]
+    public Type89 $type;
+}

@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetCheckoutSessionsSessionLineItemsResponse200};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\V1\Checkout\Sessions\BySession\LineItems\Get\Response200;
 use \StripeSDK\Path\SessionPath1ca558d2;
 use \StripeSDK\Query\EndingBeforeExpandLimitStartingAfterQuery0407303d;
 
@@ -16,8 +17,8 @@ final class V1CheckoutSessionsLineItemsApi extends StripeSDK
         SessionPath1ca558d2 $path,
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetCheckoutSessionsSessionLineItemsResponse200|Error|null {
-        /** @var GetCheckoutSessionsSessionLineItemsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/checkout/sessions/{session}/line_items',
@@ -31,7 +32,7 @@ final class V1CheckoutSessionsLineItemsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetCheckoutSessionsSessionLineItemsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

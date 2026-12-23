@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{ApplicationFee, Error, GetApplicationFeesResponse200};
+use \StripeSDK\DTOs\{ApplicationFee, Error};
+use \StripeSDK\DTOs\V1\ApplicationFees\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{ExpandQuery, GetApplicationFeesQuery};
 
@@ -15,8 +16,8 @@ final class V1ApplicationFeesApi extends StripeSDK
     public static function get(
         ?GetApplicationFeesQuery $query = null,
         ?Connector $connector = null,
-    ): GetApplicationFeesResponse200|Error|null {
-        /** @var GetApplicationFeesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/application_fees',
@@ -29,7 +30,7 @@ final class V1ApplicationFeesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetApplicationFeesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

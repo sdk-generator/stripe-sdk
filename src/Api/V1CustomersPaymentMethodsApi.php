@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetCustomersCustomerPaymentMethodsResponse200, PaymentMethod};
+use \StripeSDK\DTOs\{Error, PaymentMethod};
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\PaymentMethods\Get\Response200;
 use \StripeSDK\Path\{CustomerPath, CustomerPaymentMethodPath};
 use \StripeSDK\Query\{ExpandQuery, GetCustomersCustomerPaymentMethodsQuery};
 
@@ -16,8 +17,8 @@ final class V1CustomersPaymentMethodsApi extends StripeSDK
         CustomerPath $path,
         ?GetCustomersCustomerPaymentMethodsQuery $query = null,
         ?Connector $connector = null,
-    ): GetCustomersCustomerPaymentMethodsResponse200|Error|null {
-        /** @var GetCustomersCustomerPaymentMethodsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/customers/{customer}/payment_methods',
@@ -31,7 +32,7 @@ final class V1CustomersPaymentMethodsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetCustomersCustomerPaymentMethodsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

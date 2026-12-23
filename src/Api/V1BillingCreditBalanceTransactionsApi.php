@@ -6,7 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{BillingCreditBalanceTransaction, Error, GetBillingCreditBalanceTransactionsResponse200};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Billing\CreditBalanceTransaction;
+use \StripeSDK\DTOs\V1\Billing\CreditBalanceTransactions\Get\Response200;
 use \StripeSDK\Path\IdPath2ea17097;
 use \StripeSDK\Query\{ExpandQuery, GetBillingCreditBalanceTransactionsQuery};
 
@@ -15,8 +17,8 @@ final class V1BillingCreditBalanceTransactionsApi extends StripeSDK
     public static function get(
         ?GetBillingCreditBalanceTransactionsQuery $query = null,
         ?Connector $connector = null,
-    ): GetBillingCreditBalanceTransactionsResponse200|Error|null {
-        /** @var GetBillingCreditBalanceTransactionsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/billing/credit_balance_transactions',
@@ -29,7 +31,7 @@ final class V1BillingCreditBalanceTransactionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetBillingCreditBalanceTransactionsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -39,8 +41,8 @@ final class V1BillingCreditBalanceTransactionsApi extends StripeSDK
         IdPath2ea17097 $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): BillingCreditBalanceTransaction|Error|null {
-        /** @var BillingCreditBalanceTransaction|Error|null $result */
+    ): CreditBalanceTransaction|Error|null {
+        /** @var CreditBalanceTransaction|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/billing/credit_balance_transactions/{id}',
@@ -54,7 +56,7 @@ final class V1BillingCreditBalanceTransactionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingCreditBalanceTransaction::class, 'default' => Error::class],
+            responses: [200 => CreditBalanceTransaction::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

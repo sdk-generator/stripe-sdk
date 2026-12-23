@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\DiscountsResourceStackableDiscountWithDiscountEnd;
+use \StripeSDK\DTOs\DiscountsResourceStackableDiscountWithDiscountEnd;
 use \TypedArray\TypedCollection;
 
 final class SubscriptionScheduleAddInvoiceItemDiscounts extends TypedCollection

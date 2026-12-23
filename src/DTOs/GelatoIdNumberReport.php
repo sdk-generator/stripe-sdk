@@ -1,0 +1,29 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs;
+
+use \SDKRuntime\Attributes\{Length, NullableField, Required};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\{IdNumberType, Status18};
+
+final class GelatoIdNumberReport extends DTO
+{
+    public ?GelatoDataIdNumberReportDate $dob;
+
+    public ?GelatoIdNumberReportError $error;
+
+    #[Length(max: 5000), NullableField]
+    public ?string $first_name;
+
+    #[Length(max: 5000), NullableField]
+    public ?string $id_number;
+
+    public ?IdNumberType $id_number_type;
+
+    #[Length(max: 5000), NullableField]
+    public ?string $last_name;
+
+    #[Required]
+    public Status18 $status;
+}

@@ -6,9 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetTreasuryCreditReversalsResponse200, PostTreasuryCreditReversalsBody, TreasuryCreditReversal
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Treasury\CreditReversal;
+use \StripeSDK\DTOs\V1\Treasury\CreditReversals\Post;
+use \StripeSDK\DTOs\V1\Treasury\CreditReversals\Get\Response200;
 use \StripeSDK\Path\CreditReversalPath;
 use \StripeSDK\Query\{ExpandQuery, GetTreasuryCreditReversalsQuery};
 
@@ -17,8 +18,8 @@ final class V1TreasuryCreditReversalsApi extends StripeSDK
     public static function get(
         GetTreasuryCreditReversalsQuery $query,
         ?Connector $connector = null,
-    ): GetTreasuryCreditReversalsResponse200|Error|null {
-        /** @var GetTreasuryCreditReversalsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/treasury/credit_reversals',
@@ -31,17 +32,17 @@ final class V1TreasuryCreditReversalsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTreasuryCreditReversalsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostTreasuryCreditReversalsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): TreasuryCreditReversal|Error|null {
-        /** @var TreasuryCreditReversal|Error|null $result */
+    ): CreditReversal|Error|null {
+        /** @var CreditReversal|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/treasury/credit_reversals',
@@ -55,7 +56,7 @@ final class V1TreasuryCreditReversalsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TreasuryCreditReversal::class, 'default' => Error::class],
+            responses: [200 => CreditReversal::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -65,8 +66,8 @@ final class V1TreasuryCreditReversalsApi extends StripeSDK
         CreditReversalPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): TreasuryCreditReversal|Error|null {
-        /** @var TreasuryCreditReversal|Error|null $result */
+    ): CreditReversal|Error|null {
+        /** @var CreditReversal|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/treasury/credit_reversals/{credit_reversal}',
@@ -80,7 +81,7 @@ final class V1TreasuryCreditReversalsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TreasuryCreditReversal::class, 'default' => Error::class],
+            responses: [200 => CreditReversal::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

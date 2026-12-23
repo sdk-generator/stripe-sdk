@@ -6,15 +6,17 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTerminalOnboardingLinksBody, TerminalOnboardingLink};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Terminal\OnboardingLink;
+use \StripeSDK\DTOs\V1\Terminal\OnboardingLinks\Post;
 
 final class V1TerminalOnboardingLinksApi extends StripeSDK
 {
     public static function post(
-        PostTerminalOnboardingLinksBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): TerminalOnboardingLink|Error|null {
-        /** @var TerminalOnboardingLink|Error|null $result */
+    ): OnboardingLink|Error|null {
+        /** @var OnboardingLink|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/terminal/onboarding_links',
@@ -28,7 +30,7 @@ final class V1TerminalOnboardingLinksApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TerminalOnboardingLink::class, 'default' => Error::class],
+            responses: [200 => OnboardingLink::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

@@ -6,11 +6,11 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetFileLinksQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\FileLinks\Get\Query\Created\Option1;
 
 final class GetFileLinksQuery extends QueryParams
 {
-    public int|GetFileLinksQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     public string $ending_before;
 

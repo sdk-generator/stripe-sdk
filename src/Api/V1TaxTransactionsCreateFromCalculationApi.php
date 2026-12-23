@@ -6,15 +6,17 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTaxTransactionsCreateFromCalculationBody, TaxTransaction};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Tax\Transaction;
+use \StripeSDK\DTOs\V1\Tax\Transactions\CreateFromCalculation\Post;
 
 final class V1TaxTransactionsCreateFromCalculationApi extends StripeSDK
 {
     public static function post(
-        PostTaxTransactionsCreateFromCalculationBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): TaxTransaction|Error|null {
-        /** @var TaxTransaction|Error|null $result */
+    ): Transaction|Error|null {
+        /** @var Transaction|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/tax/transactions/create_from_calculation',
@@ -28,7 +30,7 @@ final class V1TaxTransactionsCreateFromCalculationApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TaxTransaction::class, 'default' => Error::class],
+            responses: [200 => Transaction::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

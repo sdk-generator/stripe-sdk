@@ -6,7 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{ClimateSupplier, Error, GetClimateSuppliersResponse200};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Climate\Supplier;
+use \StripeSDK\DTOs\V1\Climate\Suppliers\Get\Response200;
 use \StripeSDK\Path\SupplierPath;
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuery0407303d, ExpandQuery};
 
@@ -15,8 +17,8 @@ final class V1ClimateSuppliersApi extends StripeSDK
     public static function get(
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetClimateSuppliersResponse200|Error|null {
-        /** @var GetClimateSuppliersResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/climate/suppliers',
@@ -29,7 +31,7 @@ final class V1ClimateSuppliersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetClimateSuppliersResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -39,8 +41,8 @@ final class V1ClimateSuppliersApi extends StripeSDK
         SupplierPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): ClimateSupplier|Error|null {
-        /** @var ClimateSupplier|Error|null $result */
+    ): Supplier|Error|null {
+        /** @var Supplier|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/climate/suppliers/{supplier}',
@@ -54,7 +56,7 @@ final class V1ClimateSuppliersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ClimateSupplier::class, 'default' => Error::class],
+            responses: [200 => Supplier::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\ReportingReportType;
+use \StripeSDK\DTOs\Reporting\ReportType;
 use \TypedArray\TypedCollection;
 
 final class GetReportingReportTypesResponse200Data extends TypedCollection
 {
-    protected ReportingReportType $type;
+    protected ReportType $type;
 }

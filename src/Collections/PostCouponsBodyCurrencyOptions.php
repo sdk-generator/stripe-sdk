@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostCouponsBodyCurrencyOptionsItem;
+use \StripeSDK\DTOs\V1\Coupons\Post\CurrencyOptions\Item;
 use \TypedArray\TypedMap;
 
 final class PostCouponsBodyCurrencyOptions extends TypedMap
 {
-    protected PostCouponsBodyCurrencyOptionsItem $type;
+    protected Item $type;
 }

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\IssuingDispute;
+use \StripeSDK\DTOs\Issuing\Dispute;
 use \TypedArray\TypedCollection;
 
 final class GetIssuingDisputesResponse200Data extends TypedCollection
 {
-    protected IssuingDispute $type;
+    protected Dispute $type;
 }

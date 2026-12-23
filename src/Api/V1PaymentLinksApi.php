@@ -6,9 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetPaymentLinksResponse200, PaymentLink, PostPaymentLinksBody, PostPaymentLinksPaymentLinkBody
-};
+use \StripeSDK\DTOs\{Error, PaymentLink};
+use \StripeSDK\DTOs\V1\PaymentLinks\Post;
+use \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post as Post2;
+use \StripeSDK\DTOs\V1\PaymentLinks\Get\Response200;
 use \StripeSDK\Path\PaymentLinkPath;
 use \StripeSDK\Query\{ExpandQuery, GetPaymentLinksQuery};
 
@@ -17,8 +18,8 @@ final class V1PaymentLinksApi extends StripeSDK
     public static function get(
         ?GetPaymentLinksQuery $query = null,
         ?Connector $connector = null,
-    ): GetPaymentLinksResponse200|Error|null {
-        /** @var GetPaymentLinksResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/payment_links',
@@ -31,14 +32,14 @@ final class V1PaymentLinksApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetPaymentLinksResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostPaymentLinksBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): PaymentLink|Error|null {
         /** @var PaymentLink|Error|null $result */
@@ -88,7 +89,7 @@ final class V1PaymentLinksApi extends StripeSDK
 
     public static function postByPaymentLink(
         PaymentLinkPath $path,
-        PostPaymentLinksPaymentLinkBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): PaymentLink|Error|null {
         /** @var PaymentLink|Error|null $result */

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\CustomerCashBalanceTransaction;
+use \StripeSDK\DTOs\CustomerCashBalanceTransaction;
 use \TypedArray\TypedCollection;
 
 final class GetCustomersCustomerCashBalanceTransactionsResponse200Data extends TypedCollection

@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{CustomerCashBalanceTransaction, Error, PostTestHelpersCustomersCustomerFundCashBalanceBody};
+use \StripeSDK\DTOs\{CustomerCashBalanceTransaction, Error};
+use \StripeSDK\DTOs\V1\TestHelpers\Customers\ByCustomer\FundCashBalance\Post;
 use \StripeSDK\Path\CustomerPath;
 
 final class V1TestHelpersCustomersFundCashBalanceApi extends StripeSDK
 {
     public static function postByCustomer(
         CustomerPath $path,
-        PostTestHelpersCustomersCustomerFundCashBalanceBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): CustomerCashBalanceTransaction|Error|null {
         /** @var CustomerCashBalanceTransaction|Error|null $result */

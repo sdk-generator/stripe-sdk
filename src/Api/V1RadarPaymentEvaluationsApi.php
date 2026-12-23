@@ -6,15 +6,17 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostRadarPaymentEvaluationsBody, RadarPaymentEvaluation};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Radar\PaymentEvaluation;
+use \StripeSDK\DTOs\V1\Radar\PaymentEvaluations\Post;
 
 final class V1RadarPaymentEvaluationsApi extends StripeSDK
 {
     public static function post(
-        PostRadarPaymentEvaluationsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): RadarPaymentEvaluation|Error|null {
-        /** @var RadarPaymentEvaluation|Error|null $result */
+    ): PaymentEvaluation|Error|null {
+        /** @var PaymentEvaluation|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/radar/payment_evaluations',
@@ -28,7 +30,7 @@ final class V1RadarPaymentEvaluationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => RadarPaymentEvaluation::class, 'default' => Error::class],
+            responses: [200 => PaymentEvaluation::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

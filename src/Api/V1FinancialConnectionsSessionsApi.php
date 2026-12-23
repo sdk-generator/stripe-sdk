@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, FinancialConnectionsSession, PostFinancialConnectionsSessionsBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\FinancialConnections\Session;
+use \StripeSDK\DTOs\V1\FinancialConnections\Sessions\Post;
 use \StripeSDK\Path\SessionPath1ca558d2;
 use \StripeSDK\Query\ExpandQuery;
 
 final class V1FinancialConnectionsSessionsApi extends StripeSDK
 {
     public static function post(
-        PostFinancialConnectionsSessionsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): FinancialConnectionsSession|Error|null {
-        /** @var FinancialConnectionsSession|Error|null $result */
+    ): Session|Error|null {
+        /** @var Session|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/financial_connections/sessions',
@@ -30,7 +32,7 @@ final class V1FinancialConnectionsSessionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => FinancialConnectionsSession::class, 'default' => Error::class],
+            responses: [200 => Session::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -40,8 +42,8 @@ final class V1FinancialConnectionsSessionsApi extends StripeSDK
         SessionPath1ca558d2 $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): FinancialConnectionsSession|Error|null {
-        /** @var FinancialConnectionsSession|Error|null $result */
+    ): Session|Error|null {
+        /** @var Session|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/financial_connections/sessions/{session}',
@@ -55,7 +57,7 @@ final class V1FinancialConnectionsSessionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => FinancialConnectionsSession::class, 'default' => Error::class],
+            responses: [200 => Session::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

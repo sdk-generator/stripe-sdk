@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{CustomerCashBalanceTransaction, Error, GetCustomersCustomerCashBalanceTransactionsResponse200};
+use \StripeSDK\DTOs\{CustomerCashBalanceTransaction, Error};
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\CashBalanceTransactions\Get\Response200;
 use \StripeSDK\Path\{CustomerPath, CustomerTransactionPath044e861e};
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuery0407303d, ExpandQuery};
 
@@ -16,8 +17,8 @@ final class V1CustomersCashBalanceTransactionsApi extends StripeSDK
         CustomerPath $path,
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetCustomersCustomerCashBalanceTransactionsResponse200|Error|null {
-        /** @var GetCustomersCustomerCashBalanceTransactionsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/customers/{customer}/cash_balance_transactions',
@@ -31,7 +32,7 @@ final class V1CustomersCashBalanceTransactionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetCustomersCustomerCashBalanceTransactionsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

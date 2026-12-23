@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\Fee;
+use \StripeSDK\DTOs\Fee;
 use \TypedArray\TypedCollection;
 
 final class BalanceTransactionFeeDetails extends TypedCollection

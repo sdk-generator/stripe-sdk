@@ -6,7 +6,7 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Account, Error};
+use \StripeSDK\DTOs\{Account, Error};
 use \StripeSDK\Query\ExpandQuery;
 
 final class V1AccountApi extends StripeSDK

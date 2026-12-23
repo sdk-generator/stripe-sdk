@@ -6,12 +6,12 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetIssuingDisputesQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\Issuing\Disputes\Get\Query\Created\Option1;
 use \StripeSDK\Enums\Status25;
 
 final class GetIssuingDisputesQuery extends QueryParams
 {
-    public int|GetIssuingDisputesQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     #[Length(max: 5000)]
     public string $ending_before;

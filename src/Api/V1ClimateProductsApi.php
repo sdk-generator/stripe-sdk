@@ -6,7 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{ClimateProduct, Error, GetClimateProductsResponse200};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Climate\Product;
+use \StripeSDK\DTOs\V1\Climate\Products\Get\Response200;
 use \StripeSDK\Path\ProductPath;
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuery0407303d, ExpandQuery};
 
@@ -15,8 +17,8 @@ final class V1ClimateProductsApi extends StripeSDK
     public static function get(
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetClimateProductsResponse200|Error|null {
-        /** @var GetClimateProductsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/climate/products',
@@ -29,7 +31,7 @@ final class V1ClimateProductsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetClimateProductsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -39,8 +41,8 @@ final class V1ClimateProductsApi extends StripeSDK
         ProductPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): ClimateProduct|Error|null {
-        /** @var ClimateProduct|Error|null $result */
+    ): Product|Error|null {
+        /** @var Product|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/climate/products/{product}',
@@ -54,7 +56,7 @@ final class V1ClimateProductsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ClimateProduct::class, 'default' => Error::class],
+            responses: [200 => Product::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

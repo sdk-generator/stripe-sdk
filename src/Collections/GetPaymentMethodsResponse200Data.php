@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PaymentMethod;
+use \StripeSDK\DTOs\PaymentMethod;
 use \TypedArray\TypedCollection;
 
 final class GetPaymentMethodsResponse200Data extends TypedCollection

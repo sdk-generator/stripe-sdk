@@ -6,14 +6,15 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\{GetInvoicesQueryCreatedOption1, GetInvoicesQueryDueDateOption1};
+use \StripeSDK\DTOs\V1\Invoices\Get\Query\Created\Option1;
+use \StripeSDK\DTOs\V1\Invoices\Get\Query\DueDate\Option1 as Option12;
 use \StripeSDK\Enums\{CollectionMethod, Status20};
 
 final class GetInvoicesQuery extends QueryParams
 {
     public CollectionMethod $collection_method;
 
-    public int|GetInvoicesQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     #[Length(max: 5000)]
     public string $customer;
@@ -21,7 +22,7 @@ final class GetInvoicesQuery extends QueryParams
     #[Length(max: 5000)]
     public string $customer_account;
 
-    public int|GetInvoicesQueryDueDateOption1 $due_date;
+    public int|Option12 $due_date;
 
     #[Length(max: 5000)]
     public string $ending_before;

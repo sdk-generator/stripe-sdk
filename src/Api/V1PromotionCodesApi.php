@@ -6,9 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetPromotionCodesResponse200, PostPromotionCodesBody, PostPromotionCodesPromotionCodeBody, PromotionCode
-};
+use \StripeSDK\DTOs\{Error, PromotionCode};
+use \StripeSDK\DTOs\V1\PromotionCodes\Post;
+use \StripeSDK\DTOs\V1\PromotionCodes\ByPromotionCode\Post as Post2;
+use \StripeSDK\DTOs\V1\PromotionCodes\Get\Response200;
 use \StripeSDK\Path\PromotionCodePath;
 use \StripeSDK\Query\{ExpandQuery, GetPromotionCodesQuery};
 
@@ -17,8 +18,8 @@ final class V1PromotionCodesApi extends StripeSDK
     public static function get(
         ?GetPromotionCodesQuery $query = null,
         ?Connector $connector = null,
-    ): GetPromotionCodesResponse200|Error|null {
-        /** @var GetPromotionCodesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/promotion_codes',
@@ -31,14 +32,14 @@ final class V1PromotionCodesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetPromotionCodesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostPromotionCodesBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): PromotionCode|Error|null {
         /** @var PromotionCode|Error|null $result */
@@ -88,7 +89,7 @@ final class V1PromotionCodesApi extends StripeSDK
 
     public static function postByPromotionCode(
         PromotionCodePath $path,
-        PostPromotionCodesPromotionCodeBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): PromotionCode|Error|null {
         /** @var PromotionCode|Error|null $result */

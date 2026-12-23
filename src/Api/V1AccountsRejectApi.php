@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Account, Error, PostAccountsAccountRejectBody};
+use \StripeSDK\DTOs\{Account, Error};
+use \StripeSDK\DTOs\V1\Accounts\ByAccount\Reject\Post;
 use \StripeSDK\Path\AccountPath;
 
 final class V1AccountsRejectApi extends StripeSDK
 {
     public static function postByAccount(
         AccountPath $path,
-        PostAccountsAccountRejectBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): Account|Error|null {
         /** @var Account|Error|null $result */

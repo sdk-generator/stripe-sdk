@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PaymentMethodDetailsCardInstallmentsPlan;
+use \StripeSDK\DTOs\PaymentMethodDetailsCardInstallmentsPlan;
 use \TypedArray\TypedCollection;
 
 final class PaymentMethodOptionsCardInstallmentsAvailablePlans extends TypedCollection

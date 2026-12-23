@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostCustomersCustomerSubscriptionsBodyItemsItemDiscountsItem;
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\Items\Item\Discounts\Item;
 use \TypedArray\TypedCollection;
 
 final class PostCustomersCustomerSubscriptionsBodyItemsItemDiscounts extends TypedCollection
 {
-    protected PostCustomersCustomerSubscriptionsBodyItemsItemDiscountsItem $type;
+    protected Item $type;
 }

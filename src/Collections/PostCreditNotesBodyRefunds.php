@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostCreditNotesBodyRefundsItem;
+use \StripeSDK\DTOs\V1\CreditNotes\Post\Refunds\Item;
 use \TypedArray\TypedCollection;
 
 final class PostCreditNotesBodyRefunds extends TypedCollection
 {
-    protected PostCreditNotesBodyRefundsItem $type;
+    protected Item $type;
 }

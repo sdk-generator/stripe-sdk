@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\TaxCalculationLineItem;
+use \StripeSDK\DTOs\Tax\CalculationLineItem;
 use \TypedArray\TypedCollection;
 
 final class TaxCalculationLineItemsData extends TypedCollection
 {
-    protected TaxCalculationLineItem $type;
+    protected CalculationLineItem $type;
 }

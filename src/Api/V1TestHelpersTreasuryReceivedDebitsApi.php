@@ -6,15 +6,17 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTestHelpersTreasuryReceivedDebitsBody, TreasuryReceivedDebit};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Treasury\ReceivedDebit;
+use \StripeSDK\DTOs\V1\TestHelpers\Treasury\ReceivedDebits\Post;
 
 final class V1TestHelpersTreasuryReceivedDebitsApi extends StripeSDK
 {
     public static function post(
-        PostTestHelpersTreasuryReceivedDebitsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): TreasuryReceivedDebit|Error|null {
-        /** @var TreasuryReceivedDebit|Error|null $result */
+    ): ReceivedDebit|Error|null {
+        /** @var ReceivedDebit|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/test_helpers/treasury/received_debits',
@@ -28,7 +30,7 @@ final class V1TestHelpersTreasuryReceivedDebitsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TreasuryReceivedDebit::class, 'default' => Error::class],
+            responses: [200 => ReceivedDebit::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

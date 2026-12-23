@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostTaxTransactionsCreateReversalBodyLineItemsItem;
+use \StripeSDK\DTOs\V1\Tax\Transactions\CreateReversal\Post\LineItems\Item;
 use \TypedArray\TypedCollection;
 
 final class PostTaxTransactionsCreateReversalBodyLineItems extends TypedCollection
 {
-    protected PostTaxTransactionsCreateReversalBodyLineItemsItem $type;
+    protected Item $type;
 }

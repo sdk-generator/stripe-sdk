@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, IssuingCard, PostTestHelpersIssuingCardsCardShippingFailBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Issuing\Card;
+use \StripeSDK\DTOs\V1\TestHelpers\Issuing\Cards\ByCard\Shipping\Fail\Post;
 use \StripeSDK\Path\CardPath;
 
 final class V1TestHelpersIssuingCardsShippingFailApi extends StripeSDK
 {
     public static function postByCard(
         CardPath $path,
-        PostTestHelpersIssuingCardsCardShippingFailBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): IssuingCard|Error|null {
-        /** @var IssuingCard|Error|null $result */
+    ): Card|Error|null {
+        /** @var Card|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/test_helpers/issuing/cards/{card}/shipping/fail',
@@ -31,7 +33,7 @@ final class V1TestHelpersIssuingCardsShippingFailApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingCard::class, 'default' => Error::class],
+            responses: [200 => Card::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

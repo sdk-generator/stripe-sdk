@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetRadarValueListsQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\Radar\ValueLists\Get\Query\Created\Option1;
 
 final class GetRadarValueListsQuery extends QueryParams
 {
@@ -16,7 +16,7 @@ final class GetRadarValueListsQuery extends QueryParams
     #[Length(max: 800)]
     public string $contains;
 
-    public int|GetRadarValueListsQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     #[Length(max: 5000)]
     public string $ending_before;

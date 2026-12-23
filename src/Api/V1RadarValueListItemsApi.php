@@ -6,9 +6,11 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    DeletedRadarValueListItem, Error, GetRadarValueListItemsResponse200, PostRadarValueListItemsBody, RadarValueListItem
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\DeletedRadar\ValueListItem as ValueListItem2;
+use \StripeSDK\DTOs\Radar\ValueListItem;
+use \StripeSDK\DTOs\V1\Radar\ValueListItems\Post;
+use \StripeSDK\DTOs\V1\Radar\ValueListItems\Get\Response200;
 use \StripeSDK\Path\ItemPath;
 use \StripeSDK\Query\{ExpandQuery, GetRadarValueListItemsQuery};
 
@@ -17,8 +19,8 @@ final class V1RadarValueListItemsApi extends StripeSDK
     public static function get(
         GetRadarValueListItemsQuery $query,
         ?Connector $connector = null,
-    ): GetRadarValueListItemsResponse200|Error|null {
-        /** @var GetRadarValueListItemsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/radar/value_list_items',
@@ -31,17 +33,17 @@ final class V1RadarValueListItemsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetRadarValueListItemsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostRadarValueListItemsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): RadarValueListItem|Error|null {
-        /** @var RadarValueListItem|Error|null $result */
+    ): ValueListItem|Error|null {
+        /** @var ValueListItem|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/radar/value_list_items',
@@ -55,7 +57,7 @@ final class V1RadarValueListItemsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => RadarValueListItem::class, 'default' => Error::class],
+            responses: [200 => ValueListItem::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -64,8 +66,8 @@ final class V1RadarValueListItemsApi extends StripeSDK
     public static function deleteByItem(
         ItemPath $path,
         ?Connector $connector = null,
-    ): DeletedRadarValueListItem|Error|null {
-        /** @var DeletedRadarValueListItem|Error|null $result */
+    ): ValueListItem2|Error|null {
+        /** @var ValueListItem2|Error|null $result */
         $result = self::call(
             method: Methods::DELETE,
             uri: '/v1/radar/value_list_items/{item}',
@@ -78,7 +80,7 @@ final class V1RadarValueListItemsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => DeletedRadarValueListItem::class, 'default' => Error::class],
+            responses: [200 => ValueListItem2::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -88,8 +90,8 @@ final class V1RadarValueListItemsApi extends StripeSDK
         ItemPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): RadarValueListItem|Error|null {
-        /** @var RadarValueListItem|Error|null $result */
+    ): ValueListItem|Error|null {
+        /** @var ValueListItem|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/radar/value_list_items/{item}',
@@ -103,7 +105,7 @@ final class V1RadarValueListItemsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => RadarValueListItem::class, 'default' => Error::class],
+            responses: [200 => ValueListItem::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

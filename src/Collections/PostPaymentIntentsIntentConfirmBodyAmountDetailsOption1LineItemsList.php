@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostPaymentIntentsIntentConfirmBodyAmountDetailsOption1LineItemsListItem;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\AmountDetails\Option1\LineItems\Item;
 use \TypedArray\TypedCollection;
 
 final class PostPaymentIntentsIntentConfirmBodyAmountDetailsOption1LineItemsList extends TypedCollection
 {
-    protected PostPaymentIntentsIntentConfirmBodyAmountDetailsOption1LineItemsListItem $type;
+    protected Item $type;
 }

@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostReviewsReviewApproveBody, Review};
+use \StripeSDK\DTOs\{Error, Review};
+use \StripeSDK\DTOs\V1\Reviews\ByReview\Approve\Post;
 use \StripeSDK\Path\ReviewPath;
 
 final class V1ReviewsApproveApi extends StripeSDK
 {
     public static function postByReview(
         ReviewPath $path,
-        PostReviewsReviewApproveBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Review|Error|null {
         /** @var Review|Error|null $result */

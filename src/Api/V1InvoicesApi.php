@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{DeletedInvoice, Error, GetInvoicesResponse200, Invoice, PostInvoicesBody, PostInvoicesInvoiceBody};
+use \StripeSDK\DTOs\{DeletedInvoice, Error, Invoice};
+use \StripeSDK\DTOs\V1\Invoices\Post;
+use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post as Post2;
+use \StripeSDK\DTOs\V1\Invoices\Get\Response200;
 use \StripeSDK\Path\InvoicePath;
 use \StripeSDK\Query\{ExpandQuery, GetInvoicesQuery};
 
@@ -15,8 +18,8 @@ final class V1InvoicesApi extends StripeSDK
     public static function get(
         ?GetInvoicesQuery $query = null,
         ?Connector $connector = null,
-    ): GetInvoicesResponse200|Error|null {
-        /** @var GetInvoicesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/invoices',
@@ -29,14 +32,14 @@ final class V1InvoicesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetInvoicesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostInvoicesBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Invoice|Error|null {
         /** @var Invoice|Error|null $result */
@@ -109,7 +112,7 @@ final class V1InvoicesApi extends StripeSDK
 
     public static function postByInvoice(
         InvoicePath $path,
-        PostInvoicesInvoiceBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Invoice|Error|null {
         /** @var Invoice|Error|null $result */

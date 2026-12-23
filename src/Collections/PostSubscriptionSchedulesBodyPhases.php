@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostSubscriptionSchedulesBodyPhasesItem;
+use \StripeSDK\DTOs\V1\SubscriptionSchedules\Post\Phases\Item;
 use \TypedArray\TypedCollection;
 
 final class PostSubscriptionSchedulesBodyPhases extends TypedCollection
 {
-    protected PostSubscriptionSchedulesBodyPhasesItem $type;
+    protected Item $type;
 }

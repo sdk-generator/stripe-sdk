@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\DisputeVisaCompellingEvidence3PriorUndisputedTransaction;
+use \StripeSDK\DTOs\DisputeVisaCompellingEvidence3PriorUndisputedTransaction;
 use \TypedArray\TypedCollection;
 
 final class DisputeEnhancedEvidenceVisaCompellingEvidence3PriorUndisputedTransactions extends TypedCollection

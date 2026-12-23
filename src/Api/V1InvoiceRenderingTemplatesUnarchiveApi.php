@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, InvoiceRenderingTemplate, PostInvoiceRenderingTemplatesTemplateUnarchiveBody};
+use \StripeSDK\DTOs\{Error, InvoiceRenderingTemplate};
+use \StripeSDK\DTOs\V1\InvoiceRenderingTemplates\ByTemplate\Unarchive\Post;
 use \StripeSDK\Path\TemplatePath;
 
 final class V1InvoiceRenderingTemplatesUnarchiveApi extends StripeSDK
 {
     public static function postByTemplate(
         TemplatePath $path,
-        PostInvoiceRenderingTemplatesTemplateUnarchiveBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): InvoiceRenderingTemplate|Error|null {
         /** @var InvoiceRenderingTemplate|Error|null $result */

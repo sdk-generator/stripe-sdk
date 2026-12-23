@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetTaxIdsQueryOwner;
+use \StripeSDK\DTOs\V1\TaxIds\Get\Query\Owner;
 
 final class GetTaxIdsQuery extends QueryParams
 {
@@ -17,7 +17,7 @@ final class GetTaxIdsQuery extends QueryParams
 
     public int $limit;
 
-    public GetTaxIdsQueryOwner $owner;
+    public Owner $owner;
 
     #[Length(max: 5000)]
     public string $starting_after;

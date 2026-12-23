@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, IssuingDispute, PostIssuingDisputesDisputeSubmitBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Issuing\Dispute;
+use \StripeSDK\DTOs\V1\Issuing\Disputes\ByDispute\Submit\Post;
 use \StripeSDK\Path\DisputePath;
 
 final class V1IssuingDisputesSubmitApi extends StripeSDK
 {
     public static function postByDispute(
         DisputePath $path,
-        PostIssuingDisputesDisputeSubmitBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): IssuingDispute|Error|null {
-        /** @var IssuingDispute|Error|null $result */
+    ): Dispute|Error|null {
+        /** @var Dispute|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/issuing/disputes/{dispute}/submit',
@@ -31,7 +33,7 @@ final class V1IssuingDisputesSubmitApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingDispute::class, 'default' => Error::class],
+            responses: [200 => Dispute::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

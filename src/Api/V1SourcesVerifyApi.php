@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostSourcesSourceVerifyBody, Source};
+use \StripeSDK\DTOs\{Error, Source};
+use \StripeSDK\DTOs\V1\Sources\BySource\Verify\Post;
 use \StripeSDK\Path\SourcePath;
 
 final class V1SourcesVerifyApi extends StripeSDK
 {
     public static function postBySource(
         SourcePath $path,
-        PostSourcesSourceVerifyBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): Source|Error|null {
         /** @var Source|Error|null $result */

@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetIssuingPersonalizationDesignsQueryPreferences;
+use \StripeSDK\DTOs\V1\Issuing\PersonalizationDesigns\Get\Query\Preferences;
 use \StripeSDK\Enums\Status26;
 
 final class GetIssuingPersonalizationDesignsQuery extends QueryParams
@@ -20,7 +20,7 @@ final class GetIssuingPersonalizationDesignsQuery extends QueryParams
 
     public StringMap $lookup_keys;
 
-    public GetIssuingPersonalizationDesignsQueryPreferences $preferences;
+    public Preferences $preferences;
 
     #[Length(max: 5000)]
     public string $starting_after;

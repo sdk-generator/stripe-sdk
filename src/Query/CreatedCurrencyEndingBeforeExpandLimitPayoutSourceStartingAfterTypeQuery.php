@@ -6,11 +6,11 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\CreatedCurrencyEndingBeforeExpandLimitPayoutSourceStartingAfterTypeQueryCreatedOption1;
+use \StripeSDK\DTOs\CreatedCurrencyEndingBeforeExpandLimitPayoutSourceStartingAfterTypeQuery\Created\Option1;
 
 final class CreatedCurrencyEndingBeforeExpandLimitPayoutSourceStartingAfterTypeQuery extends QueryParams
 {
-    public int|CreatedCurrencyEndingBeforeExpandLimitPayoutSourceStartingAfterTypeQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     public string $currency;
 

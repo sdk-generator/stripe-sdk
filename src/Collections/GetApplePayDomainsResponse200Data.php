@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\ApplePayDomain;
+use \StripeSDK\DTOs\ApplePayDomain;
 use \TypedArray\TypedCollection;
 
 final class GetApplePayDomainsResponse200Data extends TypedCollection

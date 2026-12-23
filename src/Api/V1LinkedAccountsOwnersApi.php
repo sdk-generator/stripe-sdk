@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetLinkedAccountsAccountOwnersResponse200};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\V1\LinkedAccounts\ByAccount\Owners\Get\Response200;
 use \StripeSDK\Path\AccountPath;
 use \StripeSDK\Query\EndingBeforeExpandLimitOwnershipStartingAfterQuery;
 
@@ -16,8 +17,8 @@ final class V1LinkedAccountsOwnersApi extends StripeSDK
         AccountPath $path,
         EndingBeforeExpandLimitOwnershipStartingAfterQuery $query,
         ?Connector $connector = null,
-    ): GetLinkedAccountsAccountOwnersResponse200|Error|null {
-        /** @var GetLinkedAccountsAccountOwnersResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/linked_accounts/{account}/owners',
@@ -31,7 +32,7 @@ final class V1LinkedAccountsOwnersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetLinkedAccountsAccountOwnersResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

@@ -6,10 +6,11 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    DeletedTestHelpersTestClock, Error, GetTestHelpersTestClocksResponse200, PostTestHelpersTestClocksBody,
-    TestHelpersTestClock
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\DeletedTestHelpers\TestClock as TestClock2;
+use \StripeSDK\DTOs\TestHelpers\TestClock;
+use \StripeSDK\DTOs\V1\TestHelpers\TestClocks\Post;
+use \StripeSDK\DTOs\V1\TestHelpers\TestClocks\Get\Response200;
 use \StripeSDK\Path\TestClockPath;
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuery0407303d, ExpandQuery};
 
@@ -18,8 +19,8 @@ final class V1TestHelpersTestClocksApi extends StripeSDK
     public static function get(
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetTestHelpersTestClocksResponse200|Error|null {
-        /** @var GetTestHelpersTestClocksResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/test_helpers/test_clocks',
@@ -32,17 +33,17 @@ final class V1TestHelpersTestClocksApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTestHelpersTestClocksResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostTestHelpersTestClocksBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): TestHelpersTestClock|Error|null {
-        /** @var TestHelpersTestClock|Error|null $result */
+    ): TestClock|Error|null {
+        /** @var TestClock|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/test_helpers/test_clocks',
@@ -56,7 +57,7 @@ final class V1TestHelpersTestClocksApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TestHelpersTestClock::class, 'default' => Error::class],
+            responses: [200 => TestClock::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -65,8 +66,8 @@ final class V1TestHelpersTestClocksApi extends StripeSDK
     public static function deleteByTestClock(
         TestClockPath $path,
         ?Connector $connector = null,
-    ): DeletedTestHelpersTestClock|Error|null {
-        /** @var DeletedTestHelpersTestClock|Error|null $result */
+    ): TestClock2|Error|null {
+        /** @var TestClock2|Error|null $result */
         $result = self::call(
             method: Methods::DELETE,
             uri: '/v1/test_helpers/test_clocks/{test_clock}',
@@ -79,7 +80,7 @@ final class V1TestHelpersTestClocksApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => DeletedTestHelpersTestClock::class, 'default' => Error::class],
+            responses: [200 => TestClock2::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -89,8 +90,8 @@ final class V1TestHelpersTestClocksApi extends StripeSDK
         TestClockPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): TestHelpersTestClock|Error|null {
-        /** @var TestHelpersTestClock|Error|null $result */
+    ): TestClock|Error|null {
+        /** @var TestClock|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/test_helpers/test_clocks/{test_clock}',
@@ -104,7 +105,7 @@ final class V1TestHelpersTestClocksApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TestHelpersTestClock::class, 'default' => Error::class],
+            responses: [200 => TestClock::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

@@ -7,10 +7,10 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Attributes\Discriminator;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    BankAccount, Card, DeletedBankAccount, DeletedCard, Error, GetAccountsAccountExternalAccountsResponse200,
-    PostAccountsAccountExternalAccountsBody, PostAccountsAccountExternalAccountsIdBody
-};
+use \StripeSDK\DTOs\{BankAccount, Card, DeletedBankAccount, DeletedCard, Error};
+use \StripeSDK\DTOs\V1\Accounts\ByAccount\ExternalAccounts\Post;
+use \StripeSDK\DTOs\V1\Accounts\ByAccount\ExternalAccounts\ById\Post as Post2;
+use \StripeSDK\DTOs\V1\Accounts\ByAccount\ExternalAccounts\Get\Response200;
 use \StripeSDK\Path\{AccountIdPath19cbac07, AccountIdPathf1efd4b5, AccountIdPathf48b0140, AccountPath};
 use \StripeSDK\Query\{ExpandQuery, GetAccountsAccountExternalAccountsQuery};
 
@@ -20,8 +20,8 @@ final class V1AccountsExternalAccountsApi extends StripeSDK
         AccountPath $path,
         ?GetAccountsAccountExternalAccountsQuery $query = null,
         ?Connector $connector = null,
-    ): GetAccountsAccountExternalAccountsResponse200|Error|null {
-        /** @var GetAccountsAccountExternalAccountsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/accounts/{account}/external_accounts',
@@ -35,7 +35,7 @@ final class V1AccountsExternalAccountsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetAccountsAccountExternalAccountsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -43,7 +43,7 @@ final class V1AccountsExternalAccountsApi extends StripeSDK
 
     public static function postByAccount(
         AccountPath $path,
-        PostAccountsAccountExternalAccountsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): BankAccount|Card|Error|null {
         /** @var BankAccount|Card|Error|null $result */
@@ -117,7 +117,7 @@ final class V1AccountsExternalAccountsApi extends StripeSDK
 
     public static function postByAccountAndId(
         AccountIdPathf48b0140 $path,
-        PostAccountsAccountExternalAccountsIdBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): BankAccount|Card|Error|null {
         /** @var BankAccount|Card|Error|null $result */

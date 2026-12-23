@@ -6,7 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetIdentityVerificationReportsResponse200, IdentityVerificationReport};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Identity\VerificationReport;
+use \StripeSDK\DTOs\V1\Identity\VerificationReports\Get\Response200;
 use \StripeSDK\Path\ReportPath;
 use \StripeSDK\Query\{ExpandQuery, GetIdentityVerificationReportsQuery};
 
@@ -15,8 +17,8 @@ final class V1IdentityVerificationReportsApi extends StripeSDK
     public static function get(
         ?GetIdentityVerificationReportsQuery $query = null,
         ?Connector $connector = null,
-    ): GetIdentityVerificationReportsResponse200|Error|null {
-        /** @var GetIdentityVerificationReportsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/identity/verification_reports',
@@ -29,7 +31,7 @@ final class V1IdentityVerificationReportsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetIdentityVerificationReportsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -39,8 +41,8 @@ final class V1IdentityVerificationReportsApi extends StripeSDK
         ReportPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): IdentityVerificationReport|Error|null {
-        /** @var IdentityVerificationReport|Error|null $result */
+    ): VerificationReport|Error|null {
+        /** @var VerificationReport|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/identity/verification_reports/{report}',
@@ -54,7 +56,7 @@ final class V1IdentityVerificationReportsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IdentityVerificationReport::class, 'default' => Error::class],
+            responses: [200 => VerificationReport::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

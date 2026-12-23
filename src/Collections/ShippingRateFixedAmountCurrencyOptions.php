@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\ShippingRateCurrencyOption;
+use \StripeSDK\DTOs\ShippingRateCurrencyOption;
 use \TypedArray\TypedMap;
 
 final class ShippingRateFixedAmountCurrencyOptions extends TypedMap

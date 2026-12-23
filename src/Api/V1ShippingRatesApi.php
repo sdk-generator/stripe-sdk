@@ -6,9 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetShippingRatesResponse200, PostShippingRatesBody, PostShippingRatesShippingRateTokenBody, ShippingRate
-};
+use \StripeSDK\DTOs\{Error, ShippingRate};
+use \StripeSDK\DTOs\V1\ShippingRates\Post;
+use \StripeSDK\DTOs\V1\ShippingRates\ByShippingRateToken\Post as Post2;
+use \StripeSDK\DTOs\V1\ShippingRates\Get\Response200;
 use \StripeSDK\Path\ShippingRateTokenPath;
 use \StripeSDK\Query\{ExpandQuery, GetShippingRatesQuery};
 
@@ -17,8 +18,8 @@ final class V1ShippingRatesApi extends StripeSDK
     public static function get(
         ?GetShippingRatesQuery $query = null,
         ?Connector $connector = null,
-    ): GetShippingRatesResponse200|Error|null {
-        /** @var GetShippingRatesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/shipping_rates',
@@ -31,14 +32,14 @@ final class V1ShippingRatesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetShippingRatesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostShippingRatesBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): ShippingRate|Error|null {
         /** @var ShippingRate|Error|null $result */
@@ -88,7 +89,7 @@ final class V1ShippingRatesApi extends StripeSDK
 
     public static function postByShippingRateToken(
         ShippingRateTokenPath $path,
-        PostShippingRatesShippingRateTokenBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): ShippingRate|Error|null {
         /** @var ShippingRate|Error|null $result */

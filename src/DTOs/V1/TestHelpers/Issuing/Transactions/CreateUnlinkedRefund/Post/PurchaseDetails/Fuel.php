@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefund\Post\PurchaseDetails;
+
+use \SDKRuntime\Attributes\Length;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\{Type42, Unit};
+
+final class Fuel extends DTO
+{
+    #[Length(max: 5000)]
+    public string $industry_product_code;
+
+    public string $quantity_decimal;
+
+    #[Length(max: 5000)]
+    public Type42 $type;
+
+    #[Length(max: 5000)]
+    public Unit $unit;
+
+    public string $unit_cost_decimal;
+}

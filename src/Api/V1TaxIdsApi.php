@@ -6,7 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{DeletedTaxId, Error, GetTaxIdsResponse200, PostTaxIdsBody, TaxId};
+use \StripeSDK\DTOs\{DeletedTaxId, Error, TaxId};
+use \StripeSDK\DTOs\V1\TaxIds\Post;
+use \StripeSDK\DTOs\V1\TaxIds\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{ExpandQuery, GetTaxIdsQuery};
 
@@ -15,8 +17,8 @@ final class V1TaxIdsApi extends StripeSDK
     public static function get(
         ?GetTaxIdsQuery $query = null,
         ?Connector $connector = null,
-    ): GetTaxIdsResponse200|Error|null {
-        /** @var GetTaxIdsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/tax_ids',
@@ -29,14 +31,14 @@ final class V1TaxIdsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTaxIdsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostTaxIdsBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): TaxId|Error|null {
         /** @var TaxId|Error|null $result */

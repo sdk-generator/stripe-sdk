@@ -6,7 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTreasuryFinancialAccountsFinancialAccountFeaturesBody, TreasuryFinancialAccountFeatures};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Treasury\FinancialAccountFeatures;
+use \StripeSDK\DTOs\V1\Treasury\FinancialAccounts\ByFinancialAccount\Features\Post;
 use \StripeSDK\Path\FinancialAccountPath;
 use \StripeSDK\Query\ExpandQuery;
 
@@ -16,8 +18,8 @@ final class V1TreasuryFinancialAccountsFeaturesApi extends StripeSDK
         FinancialAccountPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): TreasuryFinancialAccountFeatures|Error|null {
-        /** @var TreasuryFinancialAccountFeatures|Error|null $result */
+    ): FinancialAccountFeatures|Error|null {
+        /** @var FinancialAccountFeatures|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/treasury/financial_accounts/{financial_account}/features',
@@ -31,7 +33,7 @@ final class V1TreasuryFinancialAccountsFeaturesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TreasuryFinancialAccountFeatures::class, 'default' => Error::class],
+            responses: [200 => FinancialAccountFeatures::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -39,10 +41,10 @@ final class V1TreasuryFinancialAccountsFeaturesApi extends StripeSDK
 
     public static function postByFinancialAccount(
         FinancialAccountPath $path,
-        PostTreasuryFinancialAccountsFinancialAccountFeaturesBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): TreasuryFinancialAccountFeatures|Error|null {
-        /** @var TreasuryFinancialAccountFeatures|Error|null $result */
+    ): FinancialAccountFeatures|Error|null {
+        /** @var FinancialAccountFeatures|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/treasury/financial_accounts/{financial_account}/features',
@@ -57,7 +59,7 @@ final class V1TreasuryFinancialAccountsFeaturesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TreasuryFinancialAccountFeatures::class, 'default' => Error::class],
+            responses: [200 => FinancialAccountFeatures::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

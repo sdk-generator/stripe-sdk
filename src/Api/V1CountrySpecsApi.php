@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{CountrySpec, Error, GetCountrySpecsResponse200};
+use \StripeSDK\DTOs\{CountrySpec, Error};
+use \StripeSDK\DTOs\V1\CountrySpecs\Get\Response200;
 use \StripeSDK\Path\CountryPath;
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuery0407303d, ExpandQuery};
 
@@ -15,8 +16,8 @@ final class V1CountrySpecsApi extends StripeSDK
     public static function get(
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetCountrySpecsResponse200|Error|null {
-        /** @var GetCountrySpecsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/country_specs',
@@ -29,7 +30,7 @@ final class V1CountrySpecsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetCountrySpecsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

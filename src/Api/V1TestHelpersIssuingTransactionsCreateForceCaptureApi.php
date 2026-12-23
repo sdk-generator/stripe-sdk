@@ -6,15 +6,17 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, IssuingTransaction, PostTestHelpersIssuingTransactionsCreateForceCaptureBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Issuing\Transaction;
+use \StripeSDK\DTOs\V1\TestHelpers\Issuing\Transactions\CreateForceCapture\Post;
 
 final class V1TestHelpersIssuingTransactionsCreateForceCaptureApi extends StripeSDK
 {
     public static function post(
-        PostTestHelpersIssuingTransactionsCreateForceCaptureBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): IssuingTransaction|Error|null {
-        /** @var IssuingTransaction|Error|null $result */
+    ): Transaction|Error|null {
+        /** @var Transaction|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/test_helpers/issuing/transactions/create_force_capture',
@@ -28,7 +30,7 @@ final class V1TestHelpersIssuingTransactionsCreateForceCaptureApi extends Stripe
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingTransaction::class, 'default' => Error::class],
+            responses: [200 => Transaction::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

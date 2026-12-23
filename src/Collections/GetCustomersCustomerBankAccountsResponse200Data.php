@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\BankAccount;
+use \StripeSDK\DTOs\BankAccount;
 use \TypedArray\TypedCollection;
 
 final class GetCustomersCustomerBankAccountsResponse200Data extends TypedCollection

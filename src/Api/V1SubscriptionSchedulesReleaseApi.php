@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostSubscriptionSchedulesScheduleReleaseBody, SubscriptionSchedule};
+use \StripeSDK\DTOs\{Error, SubscriptionSchedule};
+use \StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Release\Post;
 use \StripeSDK\Path\SchedulePath;
 
 final class V1SubscriptionSchedulesReleaseApi extends StripeSDK
 {
     public static function postBySchedule(
         SchedulePath $path,
-        PostSubscriptionSchedulesScheduleReleaseBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): SubscriptionSchedule|Error|null {
         /** @var SubscriptionSchedule|Error|null $result */

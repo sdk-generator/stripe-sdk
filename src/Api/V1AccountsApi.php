@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Account, DeletedAccount, Error, GetAccountsResponse200, PostAccountsAccountBody, PostAccountsBody};
+use \StripeSDK\DTOs\{Account, DeletedAccount, Error};
+use \StripeSDK\DTOs\V1\Accounts\Post;
+use \StripeSDK\DTOs\V1\Accounts\ByAccount\Post as Post2;
+use \StripeSDK\DTOs\V1\Accounts\Get\Response200;
 use \StripeSDK\Path\AccountPath;
 use \StripeSDK\Query\{ExpandQuery, GetAccountsQuery};
 
@@ -15,8 +18,8 @@ final class V1AccountsApi extends StripeSDK
     public static function get(
         ?GetAccountsQuery $query = null,
         ?Connector $connector = null,
-    ): GetAccountsResponse200|Error|null {
-        /** @var GetAccountsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/accounts',
@@ -29,14 +32,14 @@ final class V1AccountsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetAccountsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostAccountsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Account|Error|null {
         /** @var Account|Error|null $result */
@@ -109,7 +112,7 @@ final class V1AccountsApi extends StripeSDK
 
     public static function postByAccount(
         AccountPath $path,
-        PostAccountsAccountBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Account|Error|null {
         /** @var Account|Error|null $result */

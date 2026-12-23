@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostPaymentLinksBodyCustomFieldsItem;
+use \StripeSDK\DTOs\V1\PaymentLinks\Post\CustomFields\Item;
 use \TypedArray\TypedCollection;
 
 final class PostPaymentLinksBodyCustomFields extends TypedCollection
 {
-    protected PostPaymentLinksBodyCustomFieldsItem $type;
+    protected Item $type;
 }

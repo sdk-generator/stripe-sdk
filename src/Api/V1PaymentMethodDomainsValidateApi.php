@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PaymentMethodDomain, PostPaymentMethodDomainsPaymentMethodDomainValidateBody};
+use \StripeSDK\DTOs\{Error, PaymentMethodDomain};
+use \StripeSDK\DTOs\V1\PaymentMethodDomains\ByPaymentMethodDomain\Validate\Post;
 use \StripeSDK\Path\PaymentMethodDomainPath;
 
 final class V1PaymentMethodDomainsValidateApi extends StripeSDK
 {
     public static function postByPaymentMethodDomain(
         PaymentMethodDomainPath $path,
-        PostPaymentMethodDomainsPaymentMethodDomainValidateBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): PaymentMethodDomain|Error|null {
         /** @var PaymentMethodDomain|Error|null $result */

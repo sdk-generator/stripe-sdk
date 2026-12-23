@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{CashBalance, Error, PostCustomersCustomerCashBalanceBody};
+use \StripeSDK\DTOs\{CashBalance, Error};
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\CashBalance\Post;
 use \StripeSDK\Path\CustomerPath;
 use \StripeSDK\Query\ExpandQuery;
 
@@ -39,7 +40,7 @@ final class V1CustomersCashBalanceApi extends StripeSDK
 
     public static function postByCustomer(
         CustomerPath $path,
-        PostCustomersCustomerCashBalanceBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): CashBalance|Error|null {
         /** @var CashBalance|Error|null $result */

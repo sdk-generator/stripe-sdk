@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostBillingPortalSessionsBodyFlowDataSubscriptionUpdateConfirmItemsItem;
+use \StripeSDK\DTOs\V1\BillingPortal\Sessions\Post\FlowData\SubscriptionUpdateConfirm\Items\Item;
 use \TypedArray\TypedCollection;
 
 final class PostBillingPortalSessionsBodyFlowDataSubscriptionUpdateConfirmItems extends TypedCollection
 {
-    protected PostBillingPortalSessionsBodyFlowDataSubscriptionUpdateConfirmItemsItem $type;
+    protected Item $type;
 }

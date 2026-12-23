@@ -6,7 +6,7 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{ConfirmationToken, Error};
+use \StripeSDK\DTOs\{ConfirmationToken, Error};
 use \StripeSDK\Path\ConfirmationTokenPath;
 use \StripeSDK\Query\ExpandQuery;
 

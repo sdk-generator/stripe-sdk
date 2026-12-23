@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostSubscriptionsSubscriptionMigrateBody, Subscription};
+use \StripeSDK\DTOs\{Error, Subscription};
+use \StripeSDK\DTOs\V1\Subscriptions\BySubscription\Migrate\Post;
 use \StripeSDK\Path\SubscriptionPath;
 
 final class V1SubscriptionsMigrateApi extends StripeSDK
 {
     public static function postBySubscription(
         SubscriptionPath $path,
-        PostSubscriptionsSubscriptionMigrateBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): Subscription|Error|null {
         /** @var Subscription|Error|null $result */

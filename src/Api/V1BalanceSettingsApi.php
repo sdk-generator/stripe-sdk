@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{BalanceSettings, Error, PostBalanceSettingsBody};
+use \StripeSDK\DTOs\{BalanceSettings, Error};
+use \StripeSDK\DTOs\V1\BalanceSettings\Post;
 use \StripeSDK\Query\ExpandQuery;
 
 final class V1BalanceSettingsApi extends StripeSDK
@@ -35,7 +36,7 @@ final class V1BalanceSettingsApi extends StripeSDK
     }
 
     public static function post(
-        PostBalanceSettingsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): BalanceSettings|Error|null {
         /** @var BalanceSettings|Error|null $result */

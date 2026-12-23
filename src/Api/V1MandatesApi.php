@@ -7,7 +7,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, Mandate};
+use \StripeSDK\DTOs\{Error, Mandate};
 use \StripeSDK\Query\ExpandQuery;
 
 final class V1MandatesApi extends StripeSDK

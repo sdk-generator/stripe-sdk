@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetIssuingTokensResponse200, IssuingToken, PostIssuingTokensTokenBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Issuing\Token;
+use \StripeSDK\DTOs\V1\Issuing\Tokens\ByToken\Post;
+use \StripeSDK\DTOs\V1\Issuing\Tokens\Get\Response200;
 use \StripeSDK\Path\TokenPath;
 use \StripeSDK\Query\{ExpandQuery, GetIssuingTokensQuery};
 
@@ -15,8 +18,8 @@ final class V1IssuingTokensApi extends StripeSDK
     public static function get(
         GetIssuingTokensQuery $query,
         ?Connector $connector = null,
-    ): GetIssuingTokensResponse200|Error|null {
-        /** @var GetIssuingTokensResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/tokens',
@@ -29,7 +32,7 @@ final class V1IssuingTokensApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetIssuingTokensResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -39,8 +42,8 @@ final class V1IssuingTokensApi extends StripeSDK
         TokenPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): IssuingToken|Error|null {
-        /** @var IssuingToken|Error|null $result */
+    ): Token|Error|null {
+        /** @var Token|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/tokens/{token}',
@@ -54,7 +57,7 @@ final class V1IssuingTokensApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingToken::class, 'default' => Error::class],
+            responses: [200 => Token::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -62,10 +65,10 @@ final class V1IssuingTokensApi extends StripeSDK
 
     public static function postByToken(
         TokenPath $path,
-        PostIssuingTokensTokenBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): IssuingToken|Error|null {
-        /** @var IssuingToken|Error|null $result */
+    ): Token|Error|null {
+        /** @var Token|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/issuing/tokens/{token}',
@@ -80,7 +83,7 @@ final class V1IssuingTokensApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingToken::class, 'default' => Error::class],
+            responses: [200 => Token::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

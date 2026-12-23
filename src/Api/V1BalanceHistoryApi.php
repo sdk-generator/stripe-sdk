@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{BalanceTransaction, Error, GetBalanceHistoryResponse200};
+use \StripeSDK\DTOs\{BalanceTransaction, Error};
+use \StripeSDK\DTOs\V1\Balance\History\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{CreatedCurrencyEndingBeforeExpandLimitPayoutSourceStartingAfterTypeQuery, ExpandQuery};
 
@@ -15,8 +16,8 @@ final class V1BalanceHistoryApi extends StripeSDK
     public static function get(
         ?CreatedCurrencyEndingBeforeExpandLimitPayoutSourceStartingAfterTypeQuery $query = null,
         ?Connector $connector = null,
-    ): GetBalanceHistoryResponse200|Error|null {
-        /** @var GetBalanceHistoryResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/balance/history',
@@ -29,7 +30,7 @@ final class V1BalanceHistoryApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetBalanceHistoryResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

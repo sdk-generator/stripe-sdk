@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, ForwardingRequest, GetForwardingRequestsResponse200, PostForwardingRequestsBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Forwarding\Request;
+use \StripeSDK\DTOs\V1\Forwarding\Requests\Post;
+use \StripeSDK\DTOs\V1\Forwarding\Requests\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{ExpandQuery, GetForwardingRequestsQuery};
 
@@ -15,8 +18,8 @@ final class V1ForwardingRequestsApi extends StripeSDK
     public static function get(
         ?GetForwardingRequestsQuery $query = null,
         ?Connector $connector = null,
-    ): GetForwardingRequestsResponse200|Error|null {
-        /** @var GetForwardingRequestsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/forwarding/requests',
@@ -29,17 +32,17 @@ final class V1ForwardingRequestsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetForwardingRequestsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostForwardingRequestsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): ForwardingRequest|Error|null {
-        /** @var ForwardingRequest|Error|null $result */
+    ): Request|Error|null {
+        /** @var Request|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/forwarding/requests',
@@ -53,7 +56,7 @@ final class V1ForwardingRequestsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ForwardingRequest::class, 'default' => Error::class],
+            responses: [200 => Request::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -63,8 +66,8 @@ final class V1ForwardingRequestsApi extends StripeSDK
         IdPathb7a765a9 $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): ForwardingRequest|Error|null {
-        /** @var ForwardingRequest|Error|null $result */
+    ): Request|Error|null {
+        /** @var Request|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/forwarding/requests/{id}',
@@ -78,7 +81,7 @@ final class V1ForwardingRequestsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ForwardingRequest::class, 'default' => Error::class],
+            responses: [200 => Request::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

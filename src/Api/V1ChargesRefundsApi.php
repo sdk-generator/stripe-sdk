@@ -7,9 +7,10 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetChargesChargeRefundsResponse200, PostChargesChargeRefundsBody, PostChargesChargeRefundsRefundBody, Refund
-};
+use \StripeSDK\DTOs\{Error, Refund};
+use \StripeSDK\DTOs\V1\Charges\ByCharge\Refunds\Post;
+use \StripeSDK\DTOs\V1\Charges\ByCharge\Refunds\ByRefund\Post as Post2;
+use \StripeSDK\DTOs\V1\Charges\ByCharge\Refunds\Get\Response200;
 use \StripeSDK\Path\{ChargePath2d7acaf8, ChargeRefundPath};
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuerybc123874, ExpandQuery};
 
@@ -19,8 +20,8 @@ final class V1ChargesRefundsApi extends StripeSDK
         string $charge,
         ?EndingBeforeExpandLimitStartingAfterQuerybc123874 $query = null,
         ?Connector $connector = null,
-    ): GetChargesChargeRefundsResponse200|Error|null {
-        /** @var GetChargesChargeRefundsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/charges/{charge}/refunds',
@@ -34,7 +35,7 @@ final class V1ChargesRefundsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetChargesChargeRefundsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -42,7 +43,7 @@ final class V1ChargesRefundsApi extends StripeSDK
 
     public static function postByCharge(
         ChargePath2d7acaf8 $path,
-        PostChargesChargeRefundsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Refund|Error|null {
         /** @var Refund|Error|null $result */
@@ -93,7 +94,7 @@ final class V1ChargesRefundsApi extends StripeSDK
 
     public static function postByChargeAndRefund(
         ChargeRefundPath $path,
-        PostChargesChargeRefundsRefundBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Refund|Error|null {
         /** @var Refund|Error|null $result */

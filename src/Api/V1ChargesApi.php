@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Charge, Error, GetChargesResponse200, PostChargesBody, PostChargesChargeBody};
+use \StripeSDK\DTOs\{Charge, Error};
+use \StripeSDK\DTOs\V1\Charges\Post;
+use \StripeSDK\DTOs\V1\Charges\ByCharge\Post as Post2;
+use \StripeSDK\DTOs\V1\Charges\Get\Response200;
 use \StripeSDK\Path\ChargePath7524d024;
 use \StripeSDK\Query\{ExpandQuery, GetChargesQuery};
 
@@ -15,8 +18,8 @@ final class V1ChargesApi extends StripeSDK
     public static function get(
         ?GetChargesQuery $query = null,
         ?Connector $connector = null,
-    ): GetChargesResponse200|Error|null {
-        /** @var GetChargesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/charges',
@@ -29,14 +32,14 @@ final class V1ChargesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetChargesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostChargesBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Charge|Error|null {
         /** @var Charge|Error|null $result */
@@ -86,7 +89,7 @@ final class V1ChargesApi extends StripeSDK
 
     public static function postByCharge(
         ChargePath7524d024 $path,
-        PostChargesChargeBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Charge|Error|null {
         /** @var Charge|Error|null $result */

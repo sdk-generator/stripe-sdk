@@ -1,0 +1,15 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\AcssDebit;
+
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\AcssDebit\Option1\MandateOptions;
+use \StripeSDK\Enums\VerificationMethod;
+
+final class Option1 extends DTO
+{
+    public MandateOptions $mandate_options;
+
+    public VerificationMethod $verification_method;
+}

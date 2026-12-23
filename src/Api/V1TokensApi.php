@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTokensBody, Token};
+use \StripeSDK\DTOs\{Error, Token};
+use \StripeSDK\DTOs\V1\Tokens\Post;
 use \StripeSDK\Path\TokenPath;
 use \StripeSDK\Query\ExpandQuery;
 
 final class V1TokensApi extends StripeSDK
 {
     public static function post(
-        PostTokensBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Token|Error|null {
         /** @var Token|Error|null $result */

@@ -6,10 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    DeleteSubscriptionsSubscriptionExposedIdBody, Error, GetSubscriptionsResponse200, PostSubscriptionsBody,
-    PostSubscriptionsSubscriptionExposedIdBody, Subscription
-};
+use \StripeSDK\DTOs\{Error, Subscription};
+use \StripeSDK\DTOs\V1\Subscriptions\Post;
+use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\{Delete, Post as Post2};
+use \StripeSDK\DTOs\V1\Subscriptions\Get\Response200;
 use \StripeSDK\Path\SubscriptionExposedIdPath;
 use \StripeSDK\Query\{ExpandQuery, GetSubscriptionsQuery};
 
@@ -18,8 +18,8 @@ final class V1SubscriptionsApi extends StripeSDK
     public static function get(
         ?GetSubscriptionsQuery $query = null,
         ?Connector $connector = null,
-    ): GetSubscriptionsResponse200|Error|null {
-        /** @var GetSubscriptionsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/subscriptions',
@@ -32,14 +32,14 @@ final class V1SubscriptionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetSubscriptionsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostSubscriptionsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Subscription|Error|null {
         /** @var Subscription|Error|null $result */
@@ -64,7 +64,7 @@ final class V1SubscriptionsApi extends StripeSDK
 
     public static function deleteBySubscriptionExposedId(
         SubscriptionExposedIdPath $path,
-        DeleteSubscriptionsSubscriptionExposedIdBody|null $body = null,
+        Delete|null $body = null,
         ?Connector $connector = null,
     ): Subscription|Error|null {
         /** @var Subscription|Error|null $result */
@@ -115,7 +115,7 @@ final class V1SubscriptionsApi extends StripeSDK
 
     public static function postBySubscriptionExposedId(
         SubscriptionExposedIdPath $path,
-        PostSubscriptionsSubscriptionExposedIdBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Subscription|Error|null {
         /** @var Subscription|Error|null $result */

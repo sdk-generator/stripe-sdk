@@ -6,19 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, IssuingPersonalizationDesign, PostTestHelpersIssuingPersonalizationDesignsPersonalizationDesignRejectBody
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Issuing\PersonalizationDesign;
+use \StripeSDK\DTOs\V1\TestHelpers\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Reject\Post;
 use \StripeSDK\Path\PersonalizationDesignPath;
 
 final class V1TestHelpersIssuingPersonalizationDesignsRejectApi extends StripeSDK
 {
     public static function postByPersonalizationDesign(
         PersonalizationDesignPath $path,
-        PostTestHelpersIssuingPersonalizationDesignsPersonalizationDesignRejectBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): IssuingPersonalizationDesign|Error|null {
-        /** @var IssuingPersonalizationDesign|Error|null $result */
+    ): PersonalizationDesign|Error|null {
+        /** @var PersonalizationDesign|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/test_helpers/issuing/personalization_designs/{personalization_design}/reject',
@@ -33,7 +33,7 @@ final class V1TestHelpersIssuingPersonalizationDesignsRejectApi extends StripeSD
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingPersonalizationDesign::class, 'default' => Error::class],
+            responses: [200 => PersonalizationDesign::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

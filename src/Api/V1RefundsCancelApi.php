@@ -7,13 +7,14 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostRefundsRefundCancelBody, Refund};
+use \StripeSDK\DTOs\{Error, Refund};
+use \StripeSDK\DTOs\V1\Refunds\ByRefund\Cancel\Post;
 
 final class V1RefundsCancelApi extends StripeSDK
 {
     public static function postByRefund(
         string $refund,
-        PostRefundsRefundCancelBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Refund|Error|null {
         /** @var Refund|Error|null $result */

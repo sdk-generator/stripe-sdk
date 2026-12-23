@@ -6,10 +6,11 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetProductCatalogTrialOffersResponse200, PostProductCatalogTrialOffersBody,
-    PostProductCatalogTrialOffersIdBody, ProductCatalogTrialOffer
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\ProductCatalog\TrialOffer;
+use \StripeSDK\DTOs\V1\ProductCatalog\TrialOffers\Post;
+use \StripeSDK\DTOs\V1\ProductCatalog\TrialOffers\ById\Post as Post2;
+use \StripeSDK\DTOs\V1\ProductCatalog\TrialOffers\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{ExpandQuery, GetProductCatalogTrialOffersQuery};
 
@@ -18,8 +19,8 @@ final class V1ProductCatalogTrialOffersApi extends StripeSDK
     public static function get(
         ?GetProductCatalogTrialOffersQuery $query = null,
         ?Connector $connector = null,
-    ): GetProductCatalogTrialOffersResponse200|Error|null {
-        /** @var GetProductCatalogTrialOffersResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/product_catalog/trial_offers',
@@ -32,17 +33,17 @@ final class V1ProductCatalogTrialOffersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetProductCatalogTrialOffersResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostProductCatalogTrialOffersBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): ProductCatalogTrialOffer|Error|null {
-        /** @var ProductCatalogTrialOffer|Error|null $result */
+    ): TrialOffer|Error|null {
+        /** @var TrialOffer|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/product_catalog/trial_offers',
@@ -56,7 +57,7 @@ final class V1ProductCatalogTrialOffersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ProductCatalogTrialOffer::class, 'default' => Error::class],
+            responses: [200 => TrialOffer::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -66,8 +67,8 @@ final class V1ProductCatalogTrialOffersApi extends StripeSDK
         IdPathb7a765a9 $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): ProductCatalogTrialOffer|Error|null {
-        /** @var ProductCatalogTrialOffer|Error|null $result */
+    ): TrialOffer|Error|null {
+        /** @var TrialOffer|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/product_catalog/trial_offers/{id}',
@@ -81,7 +82,7 @@ final class V1ProductCatalogTrialOffersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ProductCatalogTrialOffer::class, 'default' => Error::class],
+            responses: [200 => TrialOffer::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -89,10 +90,10 @@ final class V1ProductCatalogTrialOffersApi extends StripeSDK
 
     public static function postById(
         IdPathb7a765a9 $path,
-        PostProductCatalogTrialOffersIdBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): ProductCatalogTrialOffer|Error|null {
-        /** @var ProductCatalogTrialOffer|Error|null $result */
+    ): TrialOffer|Error|null {
+        /** @var TrialOffer|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/product_catalog/trial_offers/{id}',
@@ -107,7 +108,7 @@ final class V1ProductCatalogTrialOffersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ProductCatalogTrialOffer::class, 'default' => Error::class],
+            responses: [200 => TrialOffer::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\BillingFeedbackOption;
+use \StripeSDK\DTOs\Billing\FeedbackOption;
 use \TypedArray\TypedCollection;
 
 final class GetBillingFeedbackOptionsResponse200Data extends TypedCollection
 {
-    protected BillingFeedbackOption $type;
+    protected FeedbackOption $type;
 }

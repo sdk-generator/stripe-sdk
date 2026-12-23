@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTestHelpersTerminalReadersReaderSucceedInputCollectionBody, TerminalReader};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Terminal\Reader;
+use \StripeSDK\DTOs\V1\TestHelpers\Terminal\Readers\ByReader\SucceedInputCollection\Post;
 use \StripeSDK\Path\ReaderPath;
 
 final class V1TestHelpersTerminalReadersSucceedInputCollectionApi extends StripeSDK
 {
     public static function postByReader(
         ReaderPath $path,
-        PostTestHelpersTerminalReadersReaderSucceedInputCollectionBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): TerminalReader|Error|null {
-        /** @var TerminalReader|Error|null $result */
+    ): Reader|Error|null {
+        /** @var Reader|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/test_helpers/terminal/readers/{reader}/succeed_input_collection',
@@ -31,7 +33,7 @@ final class V1TestHelpersTerminalReadersSucceedInputCollectionApi extends Stripe
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TerminalReader::class, 'default' => Error::class],
+            responses: [200 => Reader::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

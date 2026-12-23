@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\Refund;
+use \StripeSDK\DTOs\Refund;
 use \TypedArray\TypedCollection;
 
 final class GetRefundsResponse200Data extends TypedCollection

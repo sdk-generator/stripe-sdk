@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostSubscriptionsBodyAddInvoiceItemsItem;
+use \StripeSDK\DTOs\V1\Subscriptions\Post\AddInvoiceItems\Item;
 use \TypedArray\TypedCollection;
 
 final class PostSubscriptionsBodyAddInvoiceItems extends TypedCollection
 {
-    protected PostSubscriptionsBodyAddInvoiceItemsItem $type;
+    protected Item $type;
 }

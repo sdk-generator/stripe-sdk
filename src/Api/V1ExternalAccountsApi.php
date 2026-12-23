@@ -8,13 +8,14 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Attributes\Discriminator;
 use \SDKRuntime\Request\UriParams;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{BankAccount, Card, Error, PostExternalAccountsIdBody};
+use \StripeSDK\DTOs\{BankAccount, Card, Error};
+use \StripeSDK\DTOs\V1\ExternalAccounts\ById\Post;
 
 final class V1ExternalAccountsApi extends StripeSDK
 {
     public static function postById(
         string $id,
-        PostExternalAccountsIdBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): BankAccount|Card|Error|null {
         /** @var BankAccount|Card|Error|null $result */

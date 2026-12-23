@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{BillingCreditBalanceSummary, Error};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Billing\CreditBalanceSummary;
 use \StripeSDK\Query\GetBillingCreditBalanceSummaryQuery;
 
 final class V1BillingCreditBalanceSummaryApi extends StripeSDK
@@ -14,8 +15,8 @@ final class V1BillingCreditBalanceSummaryApi extends StripeSDK
     public static function get(
         GetBillingCreditBalanceSummaryQuery $query,
         ?Connector $connector = null,
-    ): BillingCreditBalanceSummary|Error|null {
-        /** @var BillingCreditBalanceSummary|Error|null $result */
+    ): CreditBalanceSummary|Error|null {
+        /** @var CreditBalanceSummary|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/billing/credit_balance_summary',
@@ -28,7 +29,7 @@ final class V1BillingCreditBalanceSummaryApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingCreditBalanceSummary::class, 'default' => Error::class],
+            responses: [200 => CreditBalanceSummary::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

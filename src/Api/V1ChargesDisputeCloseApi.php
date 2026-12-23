@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Dispute, Error, PostChargesChargeDisputeCloseBody};
+use \StripeSDK\DTOs\{Dispute, Error};
+use \StripeSDK\DTOs\V1\Charges\ByCharge\Dispute\Close\Post;
 use \StripeSDK\Path\ChargePath7524d024;
 
 final class V1ChargesDisputeCloseApi extends StripeSDK
 {
     public static function postByCharge(
         ChargePath7524d024 $path,
-        PostChargesChargeDisputeCloseBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Dispute|Error|null {
         /** @var Dispute|Error|null $result */

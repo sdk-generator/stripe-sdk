@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, TaxTransaction};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Tax\Transaction;
 use \StripeSDK\Path\TransactionPath;
 use \StripeSDK\Query\ExpandQuery;
 
@@ -16,8 +17,8 @@ final class V1TaxTransactionsApi extends StripeSDK
         TransactionPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): TaxTransaction|Error|null {
-        /** @var TaxTransaction|Error|null $result */
+    ): Transaction|Error|null {
+        /** @var Transaction|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/tax/transactions/{transaction}',
@@ -31,7 +32,7 @@ final class V1TaxTransactionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TaxTransaction::class, 'default' => Error::class],
+            responses: [200 => Transaction::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

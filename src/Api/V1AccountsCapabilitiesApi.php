@@ -6,9 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Capability, Error, GetAccountsAccountCapabilitiesResponse200, PostAccountsAccountCapabilitiesCapabilityBody
-};
+use \StripeSDK\DTOs\{Capability, Error};
+use \StripeSDK\DTOs\V1\Accounts\ByAccount\Capabilities\ByCapability\Post;
+use \StripeSDK\DTOs\V1\Accounts\ByAccount\Capabilities\Get\Response200;
 use \StripeSDK\Path\{AccountCapabilityPath, AccountPath};
 use \StripeSDK\Query\ExpandQuery;
 
@@ -18,8 +18,8 @@ final class V1AccountsCapabilitiesApi extends StripeSDK
         AccountPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): GetAccountsAccountCapabilitiesResponse200|Error|null {
-        /** @var GetAccountsAccountCapabilitiesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/accounts/{account}/capabilities',
@@ -33,7 +33,7 @@ final class V1AccountsCapabilitiesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetAccountsAccountCapabilitiesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -66,7 +66,7 @@ final class V1AccountsCapabilitiesApi extends StripeSDK
 
     public static function postByAccountAndCapability(
         AccountCapabilityPath $path,
-        PostAccountsAccountCapabilitiesCapabilityBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Capability|Error|null {
         /** @var Capability|Error|null $result */

@@ -7,7 +7,9 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetReportingReportTypesResponse200, ReportingReportType};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Reporting\ReportType;
+use \StripeSDK\DTOs\V1\Reporting\ReportTypes\Get\Response200;
 use \StripeSDK\Query\ExpandQuery;
 
 final class V1ReportingReportTypesApi extends StripeSDK
@@ -15,8 +17,8 @@ final class V1ReportingReportTypesApi extends StripeSDK
     public static function get(
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): GetReportingReportTypesResponse200|Error|null {
-        /** @var GetReportingReportTypesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/reporting/report_types',
@@ -29,7 +31,7 @@ final class V1ReportingReportTypesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetReportingReportTypesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -39,8 +41,8 @@ final class V1ReportingReportTypesApi extends StripeSDK
         string $report_type,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): ReportingReportType|Error|null {
-        /** @var ReportingReportType|Error|null $result */
+    ): ReportType|Error|null {
+        /** @var ReportType|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/reporting/report_types/{report_type}',
@@ -54,7 +56,7 @@ final class V1ReportingReportTypesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ReportingReportType::class, 'default' => Error::class],
+            responses: [200 => ReportType::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

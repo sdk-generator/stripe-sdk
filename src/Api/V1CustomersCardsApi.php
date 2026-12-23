@@ -7,10 +7,10 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Attributes\Discriminator;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Account, BankAccount, Card, DeleteCustomersCustomerCardsIdBody, DeletedBankAccount, DeletedCard, Error,
-    GetCustomersCustomerCardsResponse200, PostCustomersCustomerCardsBody, PostCustomersCustomerCardsIdBody, Source
-};
+use \StripeSDK\DTOs\{Account, BankAccount, Card, DeletedBankAccount, DeletedCard, Error, Source};
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\Cards\Post;
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\Cards\ById\{Delete, Post as Post2};
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\Cards\Get\Response200;
 use \StripeSDK\Path\{CustomerIdPath3ab198a2, CustomerIdPath7068c3bd, CustomerPath};
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuerybc123874, ExpandQuery};
 
@@ -20,8 +20,8 @@ final class V1CustomersCardsApi extends StripeSDK
         CustomerPath $path,
         ?EndingBeforeExpandLimitStartingAfterQuerybc123874 $query = null,
         ?Connector $connector = null,
-    ): GetCustomersCustomerCardsResponse200|Error|null {
-        /** @var GetCustomersCustomerCardsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/customers/{customer}/cards',
@@ -35,7 +35,7 @@ final class V1CustomersCardsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetCustomersCustomerCardsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -43,7 +43,7 @@ final class V1CustomersCardsApi extends StripeSDK
 
     public static function postByCustomer(
         CustomerPath $path,
-        PostCustomersCustomerCardsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Account|BankAccount|Card|Source|Error|null {
         /** @var Account|BankAccount|Card|Source|Error|null $result */
@@ -69,7 +69,7 @@ final class V1CustomersCardsApi extends StripeSDK
 
     public static function deleteByCustomerAndId(
         CustomerIdPath7068c3bd $path,
-        DeleteCustomersCustomerCardsIdBody|null $body = null,
+        Delete|null $body = null,
         ?Connector $connector = null,
     ): Account|BankAccount|Card|Source|DeletedBankAccount|DeletedCard|Error|null {
         /** @var Account|BankAccount|Card|Source|DeletedBankAccount|DeletedCard|Error|null $result */
@@ -120,7 +120,7 @@ final class V1CustomersCardsApi extends StripeSDK
 
     public static function postByCustomerAndId(
         CustomerIdPath3ab198a2 $path,
-        PostCustomersCustomerCardsIdBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Card|BankAccount|Source|Error|null {
         /** @var Card|BankAccount|Source|Error|null $result */

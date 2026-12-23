@@ -6,7 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, IssuingSettlement, PostIssuingSettlementsSettlementBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Issuing\Settlement;
+use \StripeSDK\DTOs\V1\Issuing\Settlements\BySettlement\Post;
 use \StripeSDK\Path\SettlementPath6ffee053;
 use \StripeSDK\Query\ExpandQuery;
 
@@ -16,8 +18,8 @@ final class V1IssuingSettlementsApi extends StripeSDK
         SettlementPath6ffee053 $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): IssuingSettlement|Error|null {
-        /** @var IssuingSettlement|Error|null $result */
+    ): Settlement|Error|null {
+        /** @var Settlement|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/settlements/{settlement}',
@@ -31,7 +33,7 @@ final class V1IssuingSettlementsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingSettlement::class, 'default' => Error::class],
+            responses: [200 => Settlement::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -39,10 +41,10 @@ final class V1IssuingSettlementsApi extends StripeSDK
 
     public static function postBySettlement(
         SettlementPath6ffee053 $path,
-        PostIssuingSettlementsSettlementBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): IssuingSettlement|Error|null {
-        /** @var IssuingSettlement|Error|null $result */
+    ): Settlement|Error|null {
+        /** @var Settlement|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/issuing/settlements/{settlement}',
@@ -57,7 +59,7 @@ final class V1IssuingSettlementsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingSettlement::class, 'default' => Error::class],
+            responses: [200 => Settlement::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

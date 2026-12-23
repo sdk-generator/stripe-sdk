@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTerminalReadersReaderProcessSetupIntentBody, TerminalReader};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Terminal\Reader;
+use \StripeSDK\DTOs\V1\Terminal\Readers\ByReader\ProcessSetupIntent\Post;
 use \StripeSDK\Path\ReaderPath;
 
 final class V1TerminalReadersProcessSetupIntentApi extends StripeSDK
 {
     public static function postByReader(
         ReaderPath $path,
-        PostTerminalReadersReaderProcessSetupIntentBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): TerminalReader|Error|null {
-        /** @var TerminalReader|Error|null $result */
+    ): Reader|Error|null {
+        /** @var Reader|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/terminal/readers/{reader}/process_setup_intent',
@@ -31,7 +33,7 @@ final class V1TerminalReadersProcessSetupIntentApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TerminalReader::class, 'default' => Error::class],
+            responses: [200 => Reader::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

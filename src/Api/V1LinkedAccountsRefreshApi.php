@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, FinancialConnectionsAccount, PostLinkedAccountsAccountRefreshBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\FinancialConnections\Account;
+use \StripeSDK\DTOs\V1\LinkedAccounts\ByAccount\Refresh\Post;
 use \StripeSDK\Path\AccountPath;
 
 final class V1LinkedAccountsRefreshApi extends StripeSDK
 {
     public static function postByAccount(
         AccountPath $path,
-        PostLinkedAccountsAccountRefreshBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): FinancialConnectionsAccount|Error|null {
-        /** @var FinancialConnectionsAccount|Error|null $result */
+    ): Account|Error|null {
+        /** @var Account|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/linked_accounts/{account}/refresh',
@@ -31,7 +33,7 @@ final class V1LinkedAccountsRefreshApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => FinancialConnectionsAccount::class, 'default' => Error::class],
+            responses: [200 => Account::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

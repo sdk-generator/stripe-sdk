@@ -6,10 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    CustomerBalanceTransaction, Error, GetCustomersCustomerBalanceTransactionsResponse200,
-    PostCustomersCustomerBalanceTransactionsBody, PostCustomersCustomerBalanceTransactionsTransactionBody
-};
+use \StripeSDK\DTOs\{CustomerBalanceTransaction, Error};
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\BalanceTransactions\Post;
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\BalanceTransactions\ByTransaction\Post as Post2;
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\BalanceTransactions\Get\Response200;
 use \StripeSDK\Path\{CustomerPath, CustomerTransactionPath044e861e, CustomerTransactionPathe659f6fa};
 use \StripeSDK\Query\{ExpandQuery, GetCustomersCustomerBalanceTransactionsQuery};
 
@@ -19,8 +19,8 @@ final class V1CustomersBalanceTransactionsApi extends StripeSDK
         CustomerPath $path,
         ?GetCustomersCustomerBalanceTransactionsQuery $query = null,
         ?Connector $connector = null,
-    ): GetCustomersCustomerBalanceTransactionsResponse200|Error|null {
-        /** @var GetCustomersCustomerBalanceTransactionsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/customers/{customer}/balance_transactions',
@@ -34,7 +34,7 @@ final class V1CustomersBalanceTransactionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetCustomersCustomerBalanceTransactionsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -42,7 +42,7 @@ final class V1CustomersBalanceTransactionsApi extends StripeSDK
 
     public static function postByCustomer(
         CustomerPath $path,
-        PostCustomersCustomerBalanceTransactionsBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): CustomerBalanceTransaction|Error|null {
         /** @var CustomerBalanceTransaction|Error|null $result */
@@ -93,7 +93,7 @@ final class V1CustomersBalanceTransactionsApi extends StripeSDK
 
     public static function postByCustomerAndTransaction(
         CustomerTransactionPathe659f6fa $path,
-        PostCustomersCustomerBalanceTransactionsTransactionBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): CustomerBalanceTransaction|Error|null {
         /** @var CustomerBalanceTransaction|Error|null $result */

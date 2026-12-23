@@ -6,11 +6,11 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetCustomersQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\Customers\Get\Query\Created\Option1;
 
 final class GetCustomersQuery extends QueryParams
 {
-    public int|GetCustomersQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     #[Length(max: 512)]
     public string $email;

@@ -6,11 +6,11 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\AccountHolderEndingBeforeExpandLimitSessionStartingAfterQueryAccountHolder;
+use \StripeSDK\DTOs\AccountHolderEndingBeforeExpandLimitSessionStartingAfterQuery\AccountHolder;
 
 final class AccountHolderEndingBeforeExpandLimitSessionStartingAfterQuery extends QueryParams
 {
-    public AccountHolderEndingBeforeExpandLimitSessionStartingAfterQueryAccountHolder $account_holder;
+    public AccountHolder $account_holder;
 
     #[Length(max: 5000)]
     public string $ending_before;

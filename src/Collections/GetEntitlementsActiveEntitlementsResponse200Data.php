@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\EntitlementsActiveEntitlement;
+use \StripeSDK\DTOs\Entitlements\ActiveEntitlement;
 use \TypedArray\TypedCollection;
 
 final class GetEntitlementsActiveEntitlementsResponse200Data extends TypedCollection
 {
-    protected EntitlementsActiveEntitlement $type;
+    protected ActiveEntitlement $type;
 }

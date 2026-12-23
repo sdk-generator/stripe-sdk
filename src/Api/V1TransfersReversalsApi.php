@@ -6,10 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetTransfersIdReversalsResponse200, PostTransfersIdReversalsBody, PostTransfersTransferReversalsIdBody,
-    TransferReversal
-};
+use \StripeSDK\DTOs\{Error, TransferReversal};
+use \StripeSDK\DTOs\V1\Transfers\ById\Reversals\Post;
+use \StripeSDK\DTOs\V1\Transfers\ById\Reversals\Get\Response200;
+use \StripeSDK\DTOs\V1\Transfers\ByTransfer\Reversals\ById\Post as Post2;
 use \StripeSDK\Path\{IdPathb7a765a9, IdTransferPath};
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuery0407303d, ExpandQuery};
 
@@ -19,8 +19,8 @@ final class V1TransfersReversalsApi extends StripeSDK
         IdPathb7a765a9 $path,
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetTransfersIdReversalsResponse200|Error|null {
-        /** @var GetTransfersIdReversalsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/transfers/{id}/reversals',
@@ -34,7 +34,7 @@ final class V1TransfersReversalsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTransfersIdReversalsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -42,7 +42,7 @@ final class V1TransfersReversalsApi extends StripeSDK
 
     public static function postById(
         IdPathb7a765a9 $path,
-        PostTransfersIdReversalsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): TransferReversal|Error|null {
         /** @var TransferReversal|Error|null $result */
@@ -93,7 +93,7 @@ final class V1TransfersReversalsApi extends StripeSDK
 
     public static function postByTransferAndId(
         IdTransferPath $path,
-        PostTransfersTransferReversalsIdBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): TransferReversal|Error|null {
         /** @var TransferReversal|Error|null $result */

@@ -6,9 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetPaymentMethodsResponse200, PaymentMethod, PostPaymentMethodsBody, PostPaymentMethodsPaymentMethodBody
-};
+use \StripeSDK\DTOs\{Error, PaymentMethod};
+use \StripeSDK\DTOs\V1\PaymentMethods\Post;
+use \StripeSDK\DTOs\V1\PaymentMethods\ByPaymentMethod\Post as Post2;
+use \StripeSDK\DTOs\V1\PaymentMethods\Get\Response200;
 use \StripeSDK\Path\PaymentMethodPath;
 use \StripeSDK\Query\{ExpandQuery, GetPaymentMethodsQuery};
 
@@ -17,8 +18,8 @@ final class V1PaymentMethodsApi extends StripeSDK
     public static function get(
         ?GetPaymentMethodsQuery $query = null,
         ?Connector $connector = null,
-    ): GetPaymentMethodsResponse200|Error|null {
-        /** @var GetPaymentMethodsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/payment_methods',
@@ -31,14 +32,14 @@ final class V1PaymentMethodsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetPaymentMethodsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostPaymentMethodsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): PaymentMethod|Error|null {
         /** @var PaymentMethod|Error|null $result */
@@ -88,7 +89,7 @@ final class V1PaymentMethodsApi extends StripeSDK
 
     public static function postByPaymentMethod(
         PaymentMethodPath $path,
-        PostPaymentMethodsPaymentMethodBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): PaymentMethod|Error|null {
         /** @var PaymentMethod|Error|null $result */

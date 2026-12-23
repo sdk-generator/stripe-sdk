@@ -6,7 +6,7 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{DeletedDiscount, Error};
+use \StripeSDK\DTOs\{DeletedDiscount, Error};
 use \StripeSDK\Path\SubscriptionExposedIdPath;
 
 final class V1SubscriptionsDiscountApi extends StripeSDK

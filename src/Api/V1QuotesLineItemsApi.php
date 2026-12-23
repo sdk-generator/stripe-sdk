@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetQuotesQuoteLineItemsResponse200};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\V1\Quotes\ByQuote\LineItems\Get\Response200;
 use \StripeSDK\Path\QuotePath;
 use \StripeSDK\Query\EndingBeforeExpandLimitStartingAfterQuery0407303d;
 
@@ -16,8 +17,8 @@ final class V1QuotesLineItemsApi extends StripeSDK
         QuotePath $path,
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetQuotesQuoteLineItemsResponse200|Error|null {
-        /** @var GetQuotesQuoteLineItemsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/quotes/{quote}/line_items',
@@ -31,7 +32,7 @@ final class V1QuotesLineItemsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetQuotesQuoteLineItemsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

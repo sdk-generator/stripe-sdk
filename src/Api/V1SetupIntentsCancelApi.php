@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostSetupIntentsIntentCancelBody, SetupIntent};
+use \StripeSDK\DTOs\{Error, SetupIntent};
+use \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Cancel\Post;
 use \StripeSDK\Path\IntentPath;
 
 final class V1SetupIntentsCancelApi extends StripeSDK
 {
     public static function postByIntent(
         IntentPath $path,
-        PostSetupIntentsIntentCancelBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): SetupIntent|Error|null {
         /** @var SetupIntent|Error|null $result */

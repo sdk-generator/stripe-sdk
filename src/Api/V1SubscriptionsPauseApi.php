@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostSubscriptionsSubscriptionPauseBody, Subscription};
+use \StripeSDK\DTOs\{Error, Subscription};
+use \StripeSDK\DTOs\V1\Subscriptions\BySubscription\Pause\Post;
 use \StripeSDK\Path\SubscriptionPath;
 
 final class V1SubscriptionsPauseApi extends StripeSDK
 {
     public static function postBySubscription(
         SubscriptionPath $path,
-        PostSubscriptionsSubscriptionPauseBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Subscription|Error|null {
         /** @var Subscription|Error|null $result */

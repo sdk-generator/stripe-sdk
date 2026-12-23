@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetIssuingAuthorizationsQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\Issuing\Authorizations\Get\Query\Created\Option1;
 use \StripeSDK\Enums\Status22;
 
 final class GetIssuingAuthorizationsQuery extends QueryParams
@@ -17,7 +17,7 @@ final class GetIssuingAuthorizationsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $cardholder;
 
-    public int|GetIssuingAuthorizationsQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     #[Length(max: 5000)]
     public string $ending_before;

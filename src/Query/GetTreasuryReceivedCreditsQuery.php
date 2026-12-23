@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetTreasuryReceivedCreditsQueryLinkedFlows;
+use \StripeSDK\DTOs\V1\Treasury\ReceivedCredits\Get\Query\LinkedFlows;
 use \StripeSDK\Enums\Status52;
 
 final class GetTreasuryReceivedCreditsQuery extends QueryParams
@@ -21,7 +21,7 @@ final class GetTreasuryReceivedCreditsQuery extends QueryParams
 
     public int $limit;
 
-    public GetTreasuryReceivedCreditsQueryLinkedFlows $linked_flows;
+    public LinkedFlows $linked_flows;
 
     #[Length(max: 5000)]
     public string $starting_after;

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PortalSubscriptionUpdateProduct;
+use \StripeSDK\DTOs\PortalSubscriptionUpdateProduct;
 use \TypedArray\TypedCollection;
 
 final class PortalSubscriptionUpdateProducts extends TypedCollection

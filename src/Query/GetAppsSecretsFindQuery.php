@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetAppsSecretsFindQueryScope;
+use \StripeSDK\DTOs\V1\Apps\Secrets\Find\Get\Query\Scope;
 
 final class GetAppsSecretsFindQuery extends QueryParams
 {
@@ -16,5 +16,5 @@ final class GetAppsSecretsFindQuery extends QueryParams
     public string $name;
 
     #[Required]
-    public GetAppsSecretsFindQueryScope $scope;
+    public Scope $scope;
 }

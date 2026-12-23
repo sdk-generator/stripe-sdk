@@ -6,12 +6,13 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{AccountSession, Error, PostAccountSessionsBody};
+use \StripeSDK\DTOs\{AccountSession, Error};
+use \StripeSDK\DTOs\V1\AccountSessions\Post;
 
 final class V1AccountSessionsApi extends StripeSDK
 {
     public static function post(
-        PostAccountSessionsBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): AccountSession|Error|null {
         /** @var AccountSession|Error|null $result */

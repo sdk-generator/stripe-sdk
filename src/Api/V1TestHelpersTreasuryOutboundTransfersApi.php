@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTestHelpersTreasuryOutboundTransfersOutboundTransferBody, TreasuryOutboundTransfer};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Treasury\OutboundTransfer;
+use \StripeSDK\DTOs\V1\TestHelpers\Treasury\OutboundTransfers\ByOutboundTransfer\Post;
 use \StripeSDK\Path\OutboundTransferPath;
 
 final class V1TestHelpersTreasuryOutboundTransfersApi extends StripeSDK
 {
     public static function postByOutboundTransfer(
         OutboundTransferPath $path,
-        PostTestHelpersTreasuryOutboundTransfersOutboundTransferBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): TreasuryOutboundTransfer|Error|null {
-        /** @var TreasuryOutboundTransfer|Error|null $result */
+    ): OutboundTransfer|Error|null {
+        /** @var OutboundTransfer|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/test_helpers/treasury/outbound_transfers/{outbound_transfer}',
@@ -31,7 +33,7 @@ final class V1TestHelpersTreasuryOutboundTransfersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TreasuryOutboundTransfer::class, 'default' => Error::class],
+            responses: [200 => OutboundTransfer::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

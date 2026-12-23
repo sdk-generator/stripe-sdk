@@ -1,0 +1,20 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\Type58;
+
+final class PlatformEarningFeeSource extends DTO
+{
+    #[Length(max: 5000)]
+    public string $charge;
+
+    #[Length(max: 5000)]
+    public string $payout;
+
+    #[Required]
+    public Type58 $type;
+}

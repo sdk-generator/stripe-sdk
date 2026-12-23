@@ -6,10 +6,8 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\{
-    GetFinancialConnectionsTransactionsQueryTransactedAtOption1,
-    GetFinancialConnectionsTransactionsQueryTransactionRefresh
-};
+use \StripeSDK\DTOs\V1\FinancialConnections\Transactions\Get\Query\TransactionRefresh;
+use \StripeSDK\DTOs\V1\FinancialConnections\Transactions\Get\Query\TransactedAt\Option1;
 
 final class GetFinancialConnectionsTransactionsQuery extends QueryParams
 {
@@ -26,7 +24,7 @@ final class GetFinancialConnectionsTransactionsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public int|GetFinancialConnectionsTransactionsQueryTransactedAtOption1 $transacted_at;
+    public int|Option1 $transacted_at;
 
-    public GetFinancialConnectionsTransactionsQueryTransactionRefresh $transaction_refresh;
+    public TransactionRefresh $transaction_refresh;
 }

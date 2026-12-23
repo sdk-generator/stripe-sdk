@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\Accounts\Post\Settings;
+
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\DTOs\V1\Accounts\Post\Settings\Treasury\TosAcceptance;
+
+final class Treasury extends DTO
+{
+    public TosAcceptance $tos_acceptance;
+}

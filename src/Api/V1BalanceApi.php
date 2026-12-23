@@ -6,7 +6,7 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Balance, Error};
+use \StripeSDK\DTOs\{Balance, Error};
 use \StripeSDK\Query\ExpandQuery;
 
 final class V1BalanceApi extends StripeSDK

@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostSubscriptionSchedulesScheduleCancelBody, SubscriptionSchedule};
+use \StripeSDK\DTOs\{Error, SubscriptionSchedule};
+use \StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Cancel\Post;
 use \StripeSDK\Path\SchedulePath;
 
 final class V1SubscriptionSchedulesCancelApi extends StripeSDK
 {
     public static function postBySchedule(
         SchedulePath $path,
-        PostSubscriptionSchedulesScheduleCancelBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): SubscriptionSchedule|Error|null {
         /** @var SubscriptionSchedule|Error|null $result */

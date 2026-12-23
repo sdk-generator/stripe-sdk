@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\EndingBeforeExpandLimitRelationshipStartingAfterQueryRelationship;
+use \StripeSDK\DTOs\EndingBeforeExpandLimitRelationshipStartingAfterQuery\Relationship;
 
 final class EndingBeforeExpandLimitRelationshipStartingAfterQuery extends QueryParams
 {
@@ -17,7 +17,7 @@ final class EndingBeforeExpandLimitRelationshipStartingAfterQuery extends QueryP
 
     public int $limit;
 
-    public EndingBeforeExpandLimitRelationshipStartingAfterQueryRelationship $relationship;
+    public Relationship $relationship;
 
     #[Length(max: 5000)]
     public string $starting_after;

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostCreditNotesBodyLinesItem;
+use \StripeSDK\DTOs\V1\CreditNotes\Post\Lines\Item;
 use \TypedArray\TypedCollection;
 
 final class PostCreditNotesBodyLines extends TypedCollection
 {
-    protected PostCreditNotesBodyLinesItem $type;
+    protected Item $type;
 }

@@ -6,14 +6,15 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\{GetTopupsQueryAmountOption1, GetTopupsQueryCreatedOption1};
+use \StripeSDK\DTOs\V1\Topups\Get\Query\Amount\Option1;
+use \StripeSDK\DTOs\V1\Topups\Get\Query\Created\Option1 as Option12;
 use \StripeSDK\Enums\Status60;
 
 final class GetTopupsQuery extends QueryParams
 {
-    public int|GetTopupsQueryAmountOption1 $amount;
+    public int|Option1 $amount;
 
-    public int|GetTopupsQueryCreatedOption1 $created;
+    public int|Option12 $created;
 
     #[Length(max: 5000)]
     public string $ending_before;

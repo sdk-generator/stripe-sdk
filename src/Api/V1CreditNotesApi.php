@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{CreditNote, Error, GetCreditNotesResponse200, PostCreditNotesBody, PostCreditNotesIdBody};
+use \StripeSDK\DTOs\{CreditNote, Error};
+use \StripeSDK\DTOs\V1\CreditNotes\Post;
+use \StripeSDK\DTOs\V1\CreditNotes\ById\Post as Post2;
+use \StripeSDK\DTOs\V1\CreditNotes\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{ExpandQuery, GetCreditNotesQuery};
 
@@ -15,8 +18,8 @@ final class V1CreditNotesApi extends StripeSDK
     public static function get(
         ?GetCreditNotesQuery $query = null,
         ?Connector $connector = null,
-    ): GetCreditNotesResponse200|Error|null {
-        /** @var GetCreditNotesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/credit_notes',
@@ -29,14 +32,14 @@ final class V1CreditNotesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetCreditNotesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostCreditNotesBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): CreditNote|Error|null {
         /** @var CreditNote|Error|null $result */
@@ -86,7 +89,7 @@ final class V1CreditNotesApi extends StripeSDK
 
     public static function postById(
         IdPathb7a765a9 $path,
-        PostCreditNotesIdBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): CreditNote|Error|null {
         /** @var CreditNote|Error|null $result */

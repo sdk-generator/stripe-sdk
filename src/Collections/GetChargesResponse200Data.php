@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\Charge;
+use \StripeSDK\DTOs\Charge;
 use \TypedArray\TypedCollection;
 
 final class GetChargesResponse200Data extends TypedCollection

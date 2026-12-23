@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\TransferReversal;
+use \StripeSDK\DTOs\TransferReversal;
 use \TypedArray\TypedCollection;
 
 final class TransferReversalsData extends TypedCollection

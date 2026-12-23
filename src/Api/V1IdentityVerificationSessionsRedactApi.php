@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, IdentityVerificationSession, PostIdentityVerificationSessionsSessionRedactBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Identity\VerificationSession;
+use \StripeSDK\DTOs\V1\Identity\VerificationSessions\BySession\Redact\Post;
 use \StripeSDK\Path\SessionPath1ca558d2;
 
 final class V1IdentityVerificationSessionsRedactApi extends StripeSDK
 {
     public static function postBySession(
         SessionPath1ca558d2 $path,
-        PostIdentityVerificationSessionsSessionRedactBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): IdentityVerificationSession|Error|null {
-        /** @var IdentityVerificationSession|Error|null $result */
+    ): VerificationSession|Error|null {
+        /** @var VerificationSession|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/identity/verification_sessions/{session}/redact',
@@ -31,7 +33,7 @@ final class V1IdentityVerificationSessionsRedactApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IdentityVerificationSession::class, 'default' => Error::class],
+            responses: [200 => VerificationSession::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

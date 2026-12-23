@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\TreasuryInboundTransfer;
+use \StripeSDK\DTOs\Treasury\InboundTransfer;
 use \TypedArray\TypedCollection;
 
 final class GetTreasuryInboundTransfersResponse200Data extends TypedCollection
 {
-    protected TreasuryInboundTransfer $type;
+    protected InboundTransfer $type;
 }

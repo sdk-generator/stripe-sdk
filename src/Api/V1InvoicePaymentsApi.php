@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetInvoicePaymentsResponse200, InvoicePayment};
+use \StripeSDK\DTOs\{Error, InvoicePayment};
+use \StripeSDK\DTOs\V1\InvoicePayments\Get\Response200;
 use \StripeSDK\Path\InvoicePaymentPath;
 use \StripeSDK\Query\{ExpandQuery, GetInvoicePaymentsQuery};
 
@@ -15,8 +16,8 @@ final class V1InvoicePaymentsApi extends StripeSDK
     public static function get(
         ?GetInvoicePaymentsQuery $query = null,
         ?Connector $connector = null,
-    ): GetInvoicePaymentsResponse200|Error|null {
-        /** @var GetInvoicePaymentsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/invoice_payments',
@@ -29,7 +30,7 @@ final class V1InvoicePaymentsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetInvoicePaymentsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

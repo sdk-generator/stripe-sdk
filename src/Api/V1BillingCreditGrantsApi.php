@@ -6,10 +6,11 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    BillingCreditGrant, Error, GetBillingCreditGrantsResponse200, PostBillingCreditGrantsBody,
-    PostBillingCreditGrantsIdBody
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Billing\CreditGrant;
+use \StripeSDK\DTOs\V1\Billing\CreditGrants\Post;
+use \StripeSDK\DTOs\V1\Billing\CreditGrants\ById\Post as Post2;
+use \StripeSDK\DTOs\V1\Billing\CreditGrants\Get\Response200;
 use \StripeSDK\Path\IdPath2ea17097;
 use \StripeSDK\Query\{ExpandQuery, GetBillingCreditGrantsQuery};
 
@@ -18,8 +19,8 @@ final class V1BillingCreditGrantsApi extends StripeSDK
     public static function get(
         ?GetBillingCreditGrantsQuery $query = null,
         ?Connector $connector = null,
-    ): GetBillingCreditGrantsResponse200|Error|null {
-        /** @var GetBillingCreditGrantsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/billing/credit_grants',
@@ -32,17 +33,17 @@ final class V1BillingCreditGrantsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetBillingCreditGrantsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostBillingCreditGrantsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): BillingCreditGrant|Error|null {
-        /** @var BillingCreditGrant|Error|null $result */
+    ): CreditGrant|Error|null {
+        /** @var CreditGrant|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/billing/credit_grants',
@@ -56,7 +57,7 @@ final class V1BillingCreditGrantsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingCreditGrant::class, 'default' => Error::class],
+            responses: [200 => CreditGrant::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -66,8 +67,8 @@ final class V1BillingCreditGrantsApi extends StripeSDK
         IdPath2ea17097 $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): BillingCreditGrant|Error|null {
-        /** @var BillingCreditGrant|Error|null $result */
+    ): CreditGrant|Error|null {
+        /** @var CreditGrant|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/billing/credit_grants/{id}',
@@ -81,7 +82,7 @@ final class V1BillingCreditGrantsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingCreditGrant::class, 'default' => Error::class],
+            responses: [200 => CreditGrant::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -89,10 +90,10 @@ final class V1BillingCreditGrantsApi extends StripeSDK
 
     public static function postById(
         IdPath2ea17097 $path,
-        PostBillingCreditGrantsIdBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): BillingCreditGrant|Error|null {
-        /** @var BillingCreditGrant|Error|null $result */
+    ): CreditGrant|Error|null {
+        /** @var CreditGrant|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/billing/credit_grants/{id}',
@@ -107,7 +108,7 @@ final class V1BillingCreditGrantsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingCreditGrant::class, 'default' => Error::class],
+            responses: [200 => CreditGrant::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

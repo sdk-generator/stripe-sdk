@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, Event, GetEventsResponse200};
+use \StripeSDK\DTOs\{Error, Event};
+use \StripeSDK\DTOs\V1\Events\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{ExpandQuery, GetEventsQuery};
 
@@ -15,8 +16,8 @@ final class V1EventsApi extends StripeSDK
     public static function get(
         ?GetEventsQuery $query = null,
         ?Connector $connector = null,
-    ): GetEventsResponse200|Error|null {
-        /** @var GetEventsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/events',
@@ -29,7 +30,7 @@ final class V1EventsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetEventsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

@@ -6,14 +6,15 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\{GetPricesQueryCreatedOption1, GetPricesQueryRecurring};
+use \StripeSDK\DTOs\V1\Prices\Get\Query\Recurring;
+use \StripeSDK\DTOs\V1\Prices\Get\Query\Created\Option1;
 use \StripeSDK\Enums\Type62;
 
 final class GetPricesQuery extends QueryParams
 {
     public bool $active;
 
-    public int|GetPricesQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     public string $currency;
 
@@ -29,7 +30,7 @@ final class GetPricesQuery extends QueryParams
     #[Length(max: 5000)]
     public string $product;
 
-    public GetPricesQueryRecurring $recurring;
+    public Recurring $recurring;
 
     #[Length(max: 5000)]
     public string $starting_after;

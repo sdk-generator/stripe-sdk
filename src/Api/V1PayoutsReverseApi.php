@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, Payout, PostPayoutsPayoutReverseBody};
+use \StripeSDK\DTOs\{Error, Payout};
+use \StripeSDK\DTOs\V1\Payouts\ByPayout\Reverse\Post;
 use \StripeSDK\Path\PayoutPath;
 
 final class V1PayoutsReverseApi extends StripeSDK
 {
     public static function postByPayout(
         PayoutPath $path,
-        PostPayoutsPayoutReverseBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Payout|Error|null {
         /** @var Payout|Error|null $result */

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\ForwardedRequestHeader;
+use \StripeSDK\DTOs\ForwardedRequestHeader;
 use \TypedArray\TypedCollection;
 
 final class ForwardedRequestDetailsHeaders extends TypedCollection

@@ -7,17 +7,20 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Attributes\Discriminator;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{DeletedTerminalReader, Error, PostTerminalReadersReaderCancelActionBody, TerminalReader};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\DeletedTerminal\Reader as Reader2;
+use \StripeSDK\DTOs\Terminal\Reader;
+use \StripeSDK\DTOs\V1\Terminal\Readers\ByReader\CancelAction\Post;
 use \StripeSDK\Path\ReaderPath;
 
 final class V1TerminalReadersCancelActionApi extends StripeSDK
 {
     public static function postByReader(
         ReaderPath $path,
-        PostTerminalReadersReaderCancelActionBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): TerminalReader|DeletedTerminalReader|Error|null {
-        /** @var TerminalReader|DeletedTerminalReader|Error|null $result */
+    ): Reader|Reader2|Error|null {
+        /** @var Reader|Reader2|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/terminal/readers/{reader}/cancel_action',
@@ -32,7 +35,7 @@ final class V1TerminalReadersCancelActionApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => new Discriminator('deleted', ['true' => DeletedTerminalReader::class], whenMissing: TerminalReader::class), 'default' => Error::class],
+            responses: [200 => new Discriminator('deleted', ['true' => Reader2::class], whenMissing: Reader::class), 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

@@ -6,9 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetPaymentIntentsResponse200, PaymentIntent, PostPaymentIntentsBody, PostPaymentIntentsIntentBody
-};
+use \StripeSDK\DTOs\{Error, PaymentIntent};
+use \StripeSDK\DTOs\V1\PaymentIntents\Post;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post as Post2;
+use \StripeSDK\DTOs\V1\PaymentIntents\Get\Response200;
 use \StripeSDK\Path\IntentPath;
 use \StripeSDK\Query\{GetPaymentIntentsIntentQuery, GetPaymentIntentsQuery};
 
@@ -17,8 +18,8 @@ final class V1PaymentIntentsApi extends StripeSDK
     public static function get(
         ?GetPaymentIntentsQuery $query = null,
         ?Connector $connector = null,
-    ): GetPaymentIntentsResponse200|Error|null {
-        /** @var GetPaymentIntentsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/payment_intents',
@@ -31,14 +32,14 @@ final class V1PaymentIntentsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetPaymentIntentsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostPaymentIntentsBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): PaymentIntent|Error|null {
         /** @var PaymentIntent|Error|null $result */
@@ -88,7 +89,7 @@ final class V1PaymentIntentsApi extends StripeSDK
 
     public static function postByIntent(
         IntentPath $path,
-        PostPaymentIntentsIntentBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): PaymentIntent|Error|null {
         /** @var PaymentIntent|Error|null $result */

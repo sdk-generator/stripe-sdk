@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostPaymentLinksPaymentLinkBodyShippingOptionsItem;
+use \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\ShippingOptions\Item;
 use \TypedArray\TypedCollection;
 
 final class PostPaymentLinksPaymentLinkBodyShippingOptions extends TypedCollection
 {
-    protected PostPaymentLinksPaymentLinkBodyShippingOptionsItem $type;
+    protected Item $type;
 }

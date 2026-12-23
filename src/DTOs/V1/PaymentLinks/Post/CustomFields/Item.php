@@ -1,0 +1,29 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\PaymentLinks\Post\CustomFields;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\DTOs\V1\PaymentLinks\Post\CustomFields\Item\{Dropdown, Label, Numeric, Text};
+use \StripeSDK\Enums\Type52;
+
+final class Item extends DTO
+{
+    public Dropdown $dropdown;
+
+    #[Required, Length(max: 200)]
+    public string $key;
+
+    #[Required]
+    public Label $label;
+
+    public Numeric $numeric;
+
+    public bool $optional;
+
+    public Text $text;
+
+    #[Required]
+    public Type52 $type;
+}

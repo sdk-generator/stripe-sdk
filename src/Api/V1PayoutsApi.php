@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetPayoutsResponse200, Payout, PostPayoutsBody, PostPayoutsPayoutBody};
+use \StripeSDK\DTOs\{Error, Payout};
+use \StripeSDK\DTOs\V1\Payouts\Post;
+use \StripeSDK\DTOs\V1\Payouts\ByPayout\Post as Post2;
+use \StripeSDK\DTOs\V1\Payouts\Get\Response200;
 use \StripeSDK\Path\PayoutPath;
 use \StripeSDK\Query\{ExpandQuery, GetPayoutsQuery};
 
@@ -15,8 +18,8 @@ final class V1PayoutsApi extends StripeSDK
     public static function get(
         ?GetPayoutsQuery $query = null,
         ?Connector $connector = null,
-    ): GetPayoutsResponse200|Error|null {
-        /** @var GetPayoutsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/payouts',
@@ -29,14 +32,14 @@ final class V1PayoutsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetPayoutsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostPayoutsBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): Payout|Error|null {
         /** @var Payout|Error|null $result */
@@ -86,7 +89,7 @@ final class V1PayoutsApi extends StripeSDK
 
     public static function postByPayout(
         PayoutPath $path,
-        PostPayoutsPayoutBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Payout|Error|null {
         /** @var Payout|Error|null $result */

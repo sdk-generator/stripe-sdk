@@ -6,9 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetIssuingTransactionsResponse200, IssuingTransaction, PostIssuingTransactionsTransactionBody
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Issuing\Transaction;
+use \StripeSDK\DTOs\V1\Issuing\Transactions\ByTransaction\Post;
+use \StripeSDK\DTOs\V1\Issuing\Transactions\Get\Response200;
 use \StripeSDK\Path\TransactionPath;
 use \StripeSDK\Query\{ExpandQuery, GetIssuingTransactionsQuery};
 
@@ -17,8 +18,8 @@ final class V1IssuingTransactionsApi extends StripeSDK
     public static function get(
         ?GetIssuingTransactionsQuery $query = null,
         ?Connector $connector = null,
-    ): GetIssuingTransactionsResponse200|Error|null {
-        /** @var GetIssuingTransactionsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/transactions',
@@ -31,7 +32,7 @@ final class V1IssuingTransactionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetIssuingTransactionsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -41,8 +42,8 @@ final class V1IssuingTransactionsApi extends StripeSDK
         TransactionPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): IssuingTransaction|Error|null {
-        /** @var IssuingTransaction|Error|null $result */
+    ): Transaction|Error|null {
+        /** @var Transaction|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/transactions/{transaction}',
@@ -56,7 +57,7 @@ final class V1IssuingTransactionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingTransaction::class, 'default' => Error::class],
+            responses: [200 => Transaction::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -64,10 +65,10 @@ final class V1IssuingTransactionsApi extends StripeSDK
 
     public static function postByTransaction(
         TransactionPath $path,
-        PostIssuingTransactionsTransactionBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): IssuingTransaction|Error|null {
-        /** @var IssuingTransaction|Error|null $result */
+    ): Transaction|Error|null {
+        /** @var Transaction|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/issuing/transactions/{transaction}',
@@ -82,7 +83,7 @@ final class V1IssuingTransactionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingTransaction::class, 'default' => Error::class],
+            responses: [200 => Transaction::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

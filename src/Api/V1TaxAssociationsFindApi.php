@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, TaxAssociation};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Tax\Association;
 use \StripeSDK\Query\GetTaxAssociationsFindQuery;
 
 final class V1TaxAssociationsFindApi extends StripeSDK
@@ -14,8 +15,8 @@ final class V1TaxAssociationsFindApi extends StripeSDK
     public static function get(
         GetTaxAssociationsFindQuery $query,
         ?Connector $connector = null,
-    ): TaxAssociation|Error|null {
-        /** @var TaxAssociation|Error|null $result */
+    ): Association|Error|null {
+        /** @var Association|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/tax/associations/find',
@@ -28,7 +29,7 @@ final class V1TaxAssociationsFindApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TaxAssociation::class, 'default' => Error::class],
+            responses: [200 => Association::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

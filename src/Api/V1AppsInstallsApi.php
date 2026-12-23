@@ -6,7 +6,11 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{AppsInstall, Error, GetAppsInstallsResponse200, PostAppsInstallsBody, PostAppsInstallsIdBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Apps\Install;
+use \StripeSDK\DTOs\V1\Apps\Installs\Post;
+use \StripeSDK\DTOs\V1\Apps\Installs\ById\Post as Post2;
+use \StripeSDK\DTOs\V1\Apps\Installs\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{ExpandQuery, GetAppsInstallsQuery};
 
@@ -15,8 +19,8 @@ final class V1AppsInstallsApi extends StripeSDK
     public static function get(
         ?GetAppsInstallsQuery $query = null,
         ?Connector $connector = null,
-    ): GetAppsInstallsResponse200|Error|null {
-        /** @var GetAppsInstallsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/apps/installs',
@@ -29,17 +33,17 @@ final class V1AppsInstallsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetAppsInstallsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostAppsInstallsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): AppsInstall|Error|null {
-        /** @var AppsInstall|Error|null $result */
+    ): Install|Error|null {
+        /** @var Install|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/apps/installs',
@@ -53,7 +57,7 @@ final class V1AppsInstallsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => AppsInstall::class, 'default' => Error::class],
+            responses: [200 => Install::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -63,8 +67,8 @@ final class V1AppsInstallsApi extends StripeSDK
         IdPathb7a765a9 $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): AppsInstall|Error|null {
-        /** @var AppsInstall|Error|null $result */
+    ): Install|Error|null {
+        /** @var Install|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/apps/installs/{id}',
@@ -78,7 +82,7 @@ final class V1AppsInstallsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => AppsInstall::class, 'default' => Error::class],
+            responses: [200 => Install::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -86,10 +90,10 @@ final class V1AppsInstallsApi extends StripeSDK
 
     public static function postById(
         IdPathb7a765a9 $path,
-        PostAppsInstallsIdBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): AppsInstall|Error|null {
-        /** @var AppsInstall|Error|null $result */
+    ): Install|Error|null {
+        /** @var Install|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/apps/installs/{id}',
@@ -104,7 +108,7 @@ final class V1AppsInstallsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => AppsInstall::class, 'default' => Error::class],
+            responses: [200 => Install::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

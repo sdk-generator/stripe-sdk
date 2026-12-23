@@ -6,14 +6,16 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostSourcesBody, PostSourcesSourceBody, Source};
+use \StripeSDK\DTOs\{Error, Source};
+use \StripeSDK\DTOs\V1\Sources\Post;
+use \StripeSDK\DTOs\V1\Sources\BySource\Post as Post2;
 use \StripeSDK\Path\SourcePath;
 use \StripeSDK\Query\GetSourcesSourceQuery;
 
 final class V1SourcesApi extends StripeSDK
 {
     public static function post(
-        PostSourcesBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Source|Error|null {
         /** @var Source|Error|null $result */
@@ -63,7 +65,7 @@ final class V1SourcesApi extends StripeSDK
 
     public static function postBySource(
         SourcePath $path,
-        PostSourcesSourceBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Source|Error|null {
         /** @var Source|Error|null $result */

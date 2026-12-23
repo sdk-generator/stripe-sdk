@@ -6,7 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Dispute, Error, GetDisputesResponse200, PostDisputesDisputeBody};
+use \StripeSDK\DTOs\{Dispute, Error};
+use \StripeSDK\DTOs\V1\Disputes\ByDispute\Post;
+use \StripeSDK\DTOs\V1\Disputes\Get\Response200;
 use \StripeSDK\Path\DisputePath;
 use \StripeSDK\Query\{ExpandQuery, GetDisputesQuery};
 
@@ -15,8 +17,8 @@ final class V1DisputesApi extends StripeSDK
     public static function get(
         ?GetDisputesQuery $query = null,
         ?Connector $connector = null,
-    ): GetDisputesResponse200|Error|null {
-        /** @var GetDisputesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/disputes',
@@ -29,7 +31,7 @@ final class V1DisputesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetDisputesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -62,7 +64,7 @@ final class V1DisputesApi extends StripeSDK
 
     public static function postByDispute(
         DisputePath $path,
-        PostDisputesDisputeBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Dispute|Error|null {
         /** @var Dispute|Error|null $result */

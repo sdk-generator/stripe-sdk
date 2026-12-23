@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{DeletedProduct, Error, GetProductsResponse200, PostProductsBody, PostProductsIdBody, Product};
+use \StripeSDK\DTOs\{DeletedProduct, Error, Product};
+use \StripeSDK\DTOs\V1\Products\Post;
+use \StripeSDK\DTOs\V1\Products\ById\Post as Post2;
+use \StripeSDK\DTOs\V1\Products\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{ExpandQuery, GetProductsQuery};
 
@@ -15,8 +18,8 @@ final class V1ProductsApi extends StripeSDK
     public static function get(
         ?GetProductsQuery $query = null,
         ?Connector $connector = null,
-    ): GetProductsResponse200|Error|null {
-        /** @var GetProductsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/products',
@@ -29,14 +32,14 @@ final class V1ProductsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetProductsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostProductsBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): Product|Error|null {
         /** @var Product|Error|null $result */
@@ -109,7 +112,7 @@ final class V1ProductsApi extends StripeSDK
 
     public static function postById(
         IdPathb7a765a9 $path,
-        PostProductsIdBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Product|Error|null {
         /** @var Product|Error|null $result */

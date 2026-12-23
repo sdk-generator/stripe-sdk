@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetPaymentAttemptRecordsResponse200, PaymentAttemptRecord};
+use \StripeSDK\DTOs\{Error, PaymentAttemptRecord};
+use \StripeSDK\DTOs\V1\PaymentAttemptRecords\Get\Response200;
 use \StripeSDK\Path\IdPathacd74ebc;
 use \StripeSDK\Query\{ExpandQuery, GetPaymentAttemptRecordsQuery};
 
@@ -15,8 +16,8 @@ final class V1PaymentAttemptRecordsApi extends StripeSDK
     public static function get(
         GetPaymentAttemptRecordsQuery $query,
         ?Connector $connector = null,
-    ): GetPaymentAttemptRecordsResponse200|Error|null {
-        /** @var GetPaymentAttemptRecordsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/payment_attempt_records',
@@ -29,7 +30,7 @@ final class V1PaymentAttemptRecordsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetPaymentAttemptRecordsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

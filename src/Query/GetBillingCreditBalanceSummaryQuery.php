@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetBillingCreditBalanceSummaryQueryFilter;
+use \StripeSDK\DTOs\V1\Billing\CreditBalanceSummary\Get\Query\Filter;
 
 final class GetBillingCreditBalanceSummaryQuery extends QueryParams
 {
@@ -19,5 +19,5 @@ final class GetBillingCreditBalanceSummaryQuery extends QueryParams
     public StringMap $expand;
 
     #[Required]
-    public GetBillingCreditBalanceSummaryQueryFilter $filter;
+    public Filter $filter;
 }

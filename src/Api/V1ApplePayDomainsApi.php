@@ -6,9 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    ApplePayDomain, DeletedApplePayDomain, Error, GetApplePayDomainsResponse200, PostApplePayDomainsBody
-};
+use \StripeSDK\DTOs\{ApplePayDomain, DeletedApplePayDomain, Error};
+use \StripeSDK\DTOs\V1\ApplePay\Domains\Post;
+use \StripeSDK\DTOs\V1\ApplePay\Domains\Get\Response200;
 use \StripeSDK\Path\DomainPath;
 use \StripeSDK\Query\{ExpandQuery, GetApplePayDomainsQuery};
 
@@ -17,8 +17,8 @@ final class V1ApplePayDomainsApi extends StripeSDK
     public static function get(
         ?GetApplePayDomainsQuery $query = null,
         ?Connector $connector = null,
-    ): GetApplePayDomainsResponse200|Error|null {
-        /** @var GetApplePayDomainsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/apple_pay/domains',
@@ -31,14 +31,14 @@ final class V1ApplePayDomainsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetApplePayDomainsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostApplePayDomainsBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): ApplePayDomain|Error|null {
         /** @var ApplePayDomain|Error|null $result */

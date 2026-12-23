@@ -6,13 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{DeleteEphemeralKeysKeyBody, EphemeralKey, Error, PostEphemeralKeysBody};
+use \StripeSDK\DTOs\{EphemeralKey, Error};
+use \StripeSDK\DTOs\V1\EphemeralKeys\Post;
+use \StripeSDK\DTOs\V1\EphemeralKeys\ByKey\Delete;
 use \StripeSDK\Path\KeyPath;
 
 final class V1EphemeralKeysApi extends StripeSDK
 {
     public static function post(
-        PostEphemeralKeysBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): EphemeralKey|Error|null {
         /** @var EphemeralKey|Error|null $result */
@@ -37,7 +39,7 @@ final class V1EphemeralKeysApi extends StripeSDK
 
     public static function deleteByKey(
         KeyPath $path,
-        DeleteEphemeralKeysKeyBody|null $body = null,
+        Delete|null $body = null,
         ?Connector $connector = null,
     ): EphemeralKey|Error|null {
         /** @var EphemeralKey|Error|null $result */

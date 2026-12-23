@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\ClimateProduct;
+use \StripeSDK\DTOs\Climate\Product;
 use \TypedArray\TypedCollection;
 
 final class GetClimateProductsResponse200Data extends TypedCollection
 {
-    protected ClimateProduct $type;
+    protected Product $type;
 }

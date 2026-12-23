@@ -6,7 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, File, GetFilesResponse200, PostFilesBody};
+use \StripeSDK\DTOs\{Error, File};
+use \StripeSDK\DTOs\V1\Files\Post;
+use \StripeSDK\DTOs\V1\Files\Get\Response200;
 use \StripeSDK\Path\FilePath;
 use \StripeSDK\Query\{ExpandQuery, GetFilesQuery};
 
@@ -15,8 +17,8 @@ final class V1FilesApi extends StripeSDK
     public static function get(
         ?GetFilesQuery $query = null,
         ?Connector $connector = null,
-    ): GetFilesResponse200|Error|null {
-        /** @var GetFilesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/files',
@@ -29,14 +31,14 @@ final class V1FilesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetFilesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostFilesBody $body,
+        Post $body,
         ?Connector $connector = null,
         string|int|null $server = 'https://files.stripe.com',
     ): File|Error|null {

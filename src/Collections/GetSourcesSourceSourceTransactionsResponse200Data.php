@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\SourceTransaction;
+use \StripeSDK\DTOs\SourceTransaction;
 use \TypedArray\TypedCollection;
 
 final class GetSourcesSourceSourceTransactionsResponse200Data extends TypedCollection

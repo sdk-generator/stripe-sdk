@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\IssuingCardholder;
+use \StripeSDK\DTOs\Issuing\Cardholder;
 use \TypedArray\TypedCollection;
 
 final class GetIssuingCardholdersResponse200Data extends TypedCollection
 {
-    protected IssuingCardholder $type;
+    protected Cardholder $type;
 }

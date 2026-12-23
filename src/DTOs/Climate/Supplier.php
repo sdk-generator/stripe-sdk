@@ -1,0 +1,33 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\Climate;
+
+use \SDKRuntime\Attributes\{Length, Required, Wire};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\ClimateSupplierLocations;
+use \StripeSDK\Enums\RemovalPathway;
+
+final class Supplier extends DTO
+{
+    #[Required, Length(max: 5000)]
+    public string $id;
+
+    #[Required, Length(max: 5000)]
+    public string $info_url;
+
+    #[Required]
+    public bool $livemode;
+
+    #[Required]
+    public ClimateSupplierLocations $locations;
+
+    #[Required, Length(max: 5000)]
+    public string $name;
+
+    #[Wire('object')]
+    public const string OBJECT = 'climate.supplier';
+
+    #[Required]
+    public RemovalPathway $removal_pathway;
+}

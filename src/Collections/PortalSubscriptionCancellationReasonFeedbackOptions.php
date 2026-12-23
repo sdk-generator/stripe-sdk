@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\BillingFeedbackOption;
+use \StripeSDK\DTOs\Billing\FeedbackOption;
 use \TypedArray\TypedCollection;
 
 final class PortalSubscriptionCancellationReasonFeedbackOptions extends TypedCollection
 {
-    protected string|BillingFeedbackOption $type;
+    protected string|FeedbackOption $type;
 }

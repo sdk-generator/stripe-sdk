@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostInvoicesCreatePreviewBodyScheduleDetailsPhasesItemAddInvoiceItemsItem;
+use \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\ScheduleDetails\Phases\Item\AddInvoiceItems\Item;
 use \TypedArray\TypedCollection;
 
 final class PostInvoicesCreatePreviewBodyScheduleDetailsPhasesItemAddInvoiceItems extends TypedCollection
 {
-    protected PostInvoicesCreatePreviewBodyScheduleDetailsPhasesItemAddInvoiceItemsItem $type;
+    protected Item $type;
 }

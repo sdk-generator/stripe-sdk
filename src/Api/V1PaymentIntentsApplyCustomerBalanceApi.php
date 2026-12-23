@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PaymentIntent, PostPaymentIntentsIntentApplyCustomerBalanceBody};
+use \StripeSDK\DTOs\{Error, PaymentIntent};
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\ApplyCustomerBalance\Post;
 use \StripeSDK\Path\IntentPath;
 
 final class V1PaymentIntentsApplyCustomerBalanceApi extends StripeSDK
 {
     public static function postByIntent(
         IntentPath $path,
-        PostPaymentIntentsIntentApplyCustomerBalanceBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): PaymentIntent|Error|null {
         /** @var PaymentIntent|Error|null $result */

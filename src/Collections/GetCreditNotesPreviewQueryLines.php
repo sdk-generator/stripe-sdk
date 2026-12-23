@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\GetCreditNotesPreviewQueryLinesItem;
+use \StripeSDK\DTOs\V1\CreditNotes\Preview\Get\Query\Lines\Item;
 use \TypedArray\TypedCollection;
 
 final class GetCreditNotesPreviewQueryLines extends TypedCollection
 {
-    protected GetCreditNotesPreviewQueryLinesItem $type;
+    protected Item $type;
 }

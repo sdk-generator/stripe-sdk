@@ -6,7 +6,11 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetIssuingCardsResponse200, IssuingCard, PostIssuingCardsBody, PostIssuingCardsCardBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Issuing\Card;
+use \StripeSDK\DTOs\V1\Issuing\Cards\Post;
+use \StripeSDK\DTOs\V1\Issuing\Cards\ByCard\Post as Post2;
+use \StripeSDK\DTOs\V1\Issuing\Cards\Get\Response200;
 use \StripeSDK\Path\CardPath;
 use \StripeSDK\Query\{ExpandQuery, GetIssuingCardsQuery};
 
@@ -15,8 +19,8 @@ final class V1IssuingCardsApi extends StripeSDK
     public static function get(
         ?GetIssuingCardsQuery $query = null,
         ?Connector $connector = null,
-    ): GetIssuingCardsResponse200|Error|null {
-        /** @var GetIssuingCardsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/cards',
@@ -29,17 +33,17 @@ final class V1IssuingCardsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetIssuingCardsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostIssuingCardsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): IssuingCard|Error|null {
-        /** @var IssuingCard|Error|null $result */
+    ): Card|Error|null {
+        /** @var Card|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/issuing/cards',
@@ -53,7 +57,7 @@ final class V1IssuingCardsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingCard::class, 'default' => Error::class],
+            responses: [200 => Card::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -63,8 +67,8 @@ final class V1IssuingCardsApi extends StripeSDK
         CardPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): IssuingCard|Error|null {
-        /** @var IssuingCard|Error|null $result */
+    ): Card|Error|null {
+        /** @var Card|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/cards/{card}',
@@ -78,7 +82,7 @@ final class V1IssuingCardsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingCard::class, 'default' => Error::class],
+            responses: [200 => Card::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -86,10 +90,10 @@ final class V1IssuingCardsApi extends StripeSDK
 
     public static function postByCard(
         CardPath $path,
-        PostIssuingCardsCardBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): IssuingCard|Error|null {
-        /** @var IssuingCard|Error|null $result */
+    ): Card|Error|null {
+        /** @var Card|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/issuing/cards/{card}',
@@ -104,7 +108,7 @@ final class V1IssuingCardsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingCard::class, 'default' => Error::class],
+            responses: [200 => Card::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

@@ -6,15 +6,17 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTerminalConnectionTokensBody, TerminalConnectionToken};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Terminal\ConnectionToken;
+use \StripeSDK\DTOs\V1\Terminal\ConnectionTokens\Post;
 
 final class V1TerminalConnectionTokensApi extends StripeSDK
 {
     public static function post(
-        PostTerminalConnectionTokensBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): TerminalConnectionToken|Error|null {
-        /** @var TerminalConnectionToken|Error|null $result */
+    ): ConnectionToken|Error|null {
+        /** @var ConnectionToken|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/terminal/connection_tokens',
@@ -28,7 +30,7 @@ final class V1TerminalConnectionTokensApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TerminalConnectionToken::class, 'default' => Error::class],
+            responses: [200 => ConnectionToken::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

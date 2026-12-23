@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostPaymentLinksBodyInvoiceCreationInvoiceDataCustomFieldsItem;
+use \StripeSDK\DTOs\V1\PaymentLinks\Post\InvoiceCreation\InvoiceData\CustomFields\Item;
 use \TypedArray\TypedCollection;
 
 final class PostPaymentLinksBodyInvoiceCreationInvoiceDataCustomFields extends TypedCollection
 {
-    protected PostPaymentLinksBodyInvoiceCreationInvoiceDataCustomFieldsItem $type;
+    protected Item $type;
 }

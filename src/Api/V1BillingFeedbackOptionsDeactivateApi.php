@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{BillingFeedbackOption, Error, PostBillingFeedbackOptionsIdDeactivateBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Billing\FeedbackOption;
+use \StripeSDK\DTOs\V1\Billing\FeedbackOptions\ById\Deactivate\Post;
 use \StripeSDK\Path\IdPath90ed4c3b;
 
 final class V1BillingFeedbackOptionsDeactivateApi extends StripeSDK
 {
     public static function postById(
         IdPath90ed4c3b $path,
-        PostBillingFeedbackOptionsIdDeactivateBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): BillingFeedbackOption|Error|null {
-        /** @var BillingFeedbackOption|Error|null $result */
+    ): FeedbackOption|Error|null {
+        /** @var FeedbackOption|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/billing/feedback_options/{id}/deactivate',
@@ -31,7 +33,7 @@ final class V1BillingFeedbackOptionsDeactivateApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingFeedbackOption::class, 'default' => Error::class],
+            responses: [200 => FeedbackOption::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

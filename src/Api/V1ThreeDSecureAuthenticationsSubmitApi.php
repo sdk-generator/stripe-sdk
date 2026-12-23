@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostThreeDSecureAuthenticationsAuthenticationSubmitBody, ThreeDSecureAuthentication};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\ThreeDSecure\Authentication;
+use \StripeSDK\DTOs\V1\ThreeDSecure\Authentications\ByAuthentication\Submit\Post;
 use \StripeSDK\Path\AuthenticationPath;
 
 final class V1ThreeDSecureAuthenticationsSubmitApi extends StripeSDK
 {
     public static function postByAuthentication(
         AuthenticationPath $path,
-        PostThreeDSecureAuthenticationsAuthenticationSubmitBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): ThreeDSecureAuthentication|Error|null {
-        /** @var ThreeDSecureAuthentication|Error|null $result */
+    ): Authentication|Error|null {
+        /** @var Authentication|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/three_d_secure/authentications/{authentication}/submit',
@@ -31,7 +33,7 @@ final class V1ThreeDSecureAuthenticationsSubmitApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ThreeDSecureAuthentication::class, 'default' => Error::class],
+            responses: [200 => Authentication::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

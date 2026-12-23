@@ -6,10 +6,11 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    BillingPortalConfiguration, Error, GetBillingPortalConfigurationsResponse200, PostBillingPortalConfigurationsBody,
-    PostBillingPortalConfigurationsConfigurationBody
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\BillingPortal\Configuration;
+use \StripeSDK\DTOs\V1\BillingPortal\Configurations\Post;
+use \StripeSDK\DTOs\V1\BillingPortal\Configurations\ByConfiguration\Post as Post2;
+use \StripeSDK\DTOs\V1\BillingPortal\Configurations\Get\Response200;
 use \StripeSDK\Path\ConfigurationPath;
 use \StripeSDK\Query\{ExpandQuery, GetBillingPortalConfigurationsQuery};
 
@@ -18,8 +19,8 @@ final class V1BillingPortalConfigurationsApi extends StripeSDK
     public static function get(
         ?GetBillingPortalConfigurationsQuery $query = null,
         ?Connector $connector = null,
-    ): GetBillingPortalConfigurationsResponse200|Error|null {
-        /** @var GetBillingPortalConfigurationsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/billing_portal/configurations',
@@ -32,17 +33,17 @@ final class V1BillingPortalConfigurationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetBillingPortalConfigurationsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostBillingPortalConfigurationsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): BillingPortalConfiguration|Error|null {
-        /** @var BillingPortalConfiguration|Error|null $result */
+    ): Configuration|Error|null {
+        /** @var Configuration|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/billing_portal/configurations',
@@ -56,7 +57,7 @@ final class V1BillingPortalConfigurationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingPortalConfiguration::class, 'default' => Error::class],
+            responses: [200 => Configuration::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -66,8 +67,8 @@ final class V1BillingPortalConfigurationsApi extends StripeSDK
         ConfigurationPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): BillingPortalConfiguration|Error|null {
-        /** @var BillingPortalConfiguration|Error|null $result */
+    ): Configuration|Error|null {
+        /** @var Configuration|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/billing_portal/configurations/{configuration}',
@@ -81,7 +82,7 @@ final class V1BillingPortalConfigurationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingPortalConfiguration::class, 'default' => Error::class],
+            responses: [200 => Configuration::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -89,10 +90,10 @@ final class V1BillingPortalConfigurationsApi extends StripeSDK
 
     public static function postByConfiguration(
         ConfigurationPath $path,
-        PostBillingPortalConfigurationsConfigurationBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): BillingPortalConfiguration|Error|null {
-        /** @var BillingPortalConfiguration|Error|null $result */
+    ): Configuration|Error|null {
+        /** @var Configuration|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/billing_portal/configurations/{configuration}',
@@ -107,7 +108,7 @@ final class V1BillingPortalConfigurationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingPortalConfiguration::class, 'default' => Error::class],
+            responses: [200 => Configuration::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

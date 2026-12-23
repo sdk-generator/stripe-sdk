@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\SubscriptionSchedulePhaseConfiguration;
+use \StripeSDK\DTOs\SubscriptionSchedulePhaseConfiguration;
 use \TypedArray\TypedCollection;
 
 final class SubscriptionSchedulePhases extends TypedCollection

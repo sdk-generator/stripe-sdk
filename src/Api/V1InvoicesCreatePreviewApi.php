@@ -6,12 +6,13 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, Invoice, PostInvoicesCreatePreviewBody};
+use \StripeSDK\DTOs\{Error, Invoice};
+use \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post;
 
 final class V1InvoicesCreatePreviewApi extends StripeSDK
 {
     public static function post(
-        PostInvoicesCreatePreviewBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Invoice|Error|null {
         /** @var Invoice|Error|null $result */

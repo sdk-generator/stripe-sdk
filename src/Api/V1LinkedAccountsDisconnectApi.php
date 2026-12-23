@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, FinancialConnectionsAccount, PostLinkedAccountsAccountDisconnectBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\FinancialConnections\Account;
+use \StripeSDK\DTOs\V1\LinkedAccounts\ByAccount\Disconnect\Post;
 use \StripeSDK\Path\AccountPath;
 
 final class V1LinkedAccountsDisconnectApi extends StripeSDK
 {
     public static function postByAccount(
         AccountPath $path,
-        PostLinkedAccountsAccountDisconnectBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): FinancialConnectionsAccount|Error|null {
-        /** @var FinancialConnectionsAccount|Error|null $result */
+    ): Account|Error|null {
+        /** @var Account|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/linked_accounts/{account}/disconnect',
@@ -31,7 +33,7 @@ final class V1LinkedAccountsDisconnectApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => FinancialConnectionsAccount::class, 'default' => Error::class],
+            responses: [200 => Account::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

@@ -6,11 +6,11 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetReportingReportRunsQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\Reporting\ReportRuns\Get\Query\Created\Option1;
 
 final class GetReportingReportRunsQuery extends QueryParams
 {
-    public int|GetReportingReportRunsQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     #[Length(max: 5000)]
     public string $ending_before;

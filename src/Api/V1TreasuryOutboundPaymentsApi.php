@@ -6,9 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetTreasuryOutboundPaymentsResponse200, PostTreasuryOutboundPaymentsBody, TreasuryOutboundPayment
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Treasury\OutboundPayment;
+use \StripeSDK\DTOs\V1\Treasury\OutboundPayments\Post;
+use \StripeSDK\DTOs\V1\Treasury\OutboundPayments\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{ExpandQuery, GetTreasuryOutboundPaymentsQuery};
 
@@ -17,8 +18,8 @@ final class V1TreasuryOutboundPaymentsApi extends StripeSDK
     public static function get(
         GetTreasuryOutboundPaymentsQuery $query,
         ?Connector $connector = null,
-    ): GetTreasuryOutboundPaymentsResponse200|Error|null {
-        /** @var GetTreasuryOutboundPaymentsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/treasury/outbound_payments',
@@ -31,17 +32,17 @@ final class V1TreasuryOutboundPaymentsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTreasuryOutboundPaymentsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostTreasuryOutboundPaymentsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): TreasuryOutboundPayment|Error|null {
-        /** @var TreasuryOutboundPayment|Error|null $result */
+    ): OutboundPayment|Error|null {
+        /** @var OutboundPayment|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/treasury/outbound_payments',
@@ -55,7 +56,7 @@ final class V1TreasuryOutboundPaymentsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TreasuryOutboundPayment::class, 'default' => Error::class],
+            responses: [200 => OutboundPayment::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -65,8 +66,8 @@ final class V1TreasuryOutboundPaymentsApi extends StripeSDK
         IdPathb7a765a9 $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): TreasuryOutboundPayment|Error|null {
-        /** @var TreasuryOutboundPayment|Error|null $result */
+    ): OutboundPayment|Error|null {
+        /** @var OutboundPayment|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/treasury/outbound_payments/{id}',
@@ -80,7 +81,7 @@ final class V1TreasuryOutboundPaymentsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TreasuryOutboundPayment::class, 'default' => Error::class],
+            responses: [200 => OutboundPayment::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

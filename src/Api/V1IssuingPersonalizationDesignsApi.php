@@ -6,10 +6,11 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetIssuingPersonalizationDesignsResponse200, IssuingPersonalizationDesign,
-    PostIssuingPersonalizationDesignsBody, PostIssuingPersonalizationDesignsPersonalizationDesignBody
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Issuing\PersonalizationDesign;
+use \StripeSDK\DTOs\V1\Issuing\PersonalizationDesigns\Post;
+use \StripeSDK\DTOs\V1\Issuing\PersonalizationDesigns\ByPersonalizationDesign\Post as Post2;
+use \StripeSDK\DTOs\V1\Issuing\PersonalizationDesigns\Get\Response200;
 use \StripeSDK\Path\PersonalizationDesignPath;
 use \StripeSDK\Query\{ExpandQuery, GetIssuingPersonalizationDesignsQuery};
 
@@ -18,8 +19,8 @@ final class V1IssuingPersonalizationDesignsApi extends StripeSDK
     public static function get(
         ?GetIssuingPersonalizationDesignsQuery $query = null,
         ?Connector $connector = null,
-    ): GetIssuingPersonalizationDesignsResponse200|Error|null {
-        /** @var GetIssuingPersonalizationDesignsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/personalization_designs',
@@ -32,17 +33,17 @@ final class V1IssuingPersonalizationDesignsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetIssuingPersonalizationDesignsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostIssuingPersonalizationDesignsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): IssuingPersonalizationDesign|Error|null {
-        /** @var IssuingPersonalizationDesign|Error|null $result */
+    ): PersonalizationDesign|Error|null {
+        /** @var PersonalizationDesign|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/issuing/personalization_designs',
@@ -56,7 +57,7 @@ final class V1IssuingPersonalizationDesignsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingPersonalizationDesign::class, 'default' => Error::class],
+            responses: [200 => PersonalizationDesign::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -66,8 +67,8 @@ final class V1IssuingPersonalizationDesignsApi extends StripeSDK
         PersonalizationDesignPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): IssuingPersonalizationDesign|Error|null {
-        /** @var IssuingPersonalizationDesign|Error|null $result */
+    ): PersonalizationDesign|Error|null {
+        /** @var PersonalizationDesign|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/personalization_designs/{personalization_design}',
@@ -81,7 +82,7 @@ final class V1IssuingPersonalizationDesignsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingPersonalizationDesign::class, 'default' => Error::class],
+            responses: [200 => PersonalizationDesign::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -89,10 +90,10 @@ final class V1IssuingPersonalizationDesignsApi extends StripeSDK
 
     public static function postByPersonalizationDesign(
         PersonalizationDesignPath $path,
-        PostIssuingPersonalizationDesignsPersonalizationDesignBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): IssuingPersonalizationDesign|Error|null {
-        /** @var IssuingPersonalizationDesign|Error|null $result */
+    ): PersonalizationDesign|Error|null {
+        /** @var PersonalizationDesign|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/issuing/personalization_designs/{personalization_design}',
@@ -107,7 +108,7 @@ final class V1IssuingPersonalizationDesignsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingPersonalizationDesign::class, 'default' => Error::class],
+            responses: [200 => PersonalizationDesign::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

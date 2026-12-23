@@ -11,7 +11,8 @@ use \SDKClient\Authentication\{Basic, Security};
 use \SDKClient\Transport\Transport;
 use \SDKRuntime\Connector;
 use \StripeSDK\Api\V1PaymentIntentsApi;
-use \StripeSDK\DTO\{PaymentIntent, PostPaymentIntentsBody, PostPaymentIntentsBodyAutomaticPaymentMethods};
+use \StripeSDK\DTOs\PaymentIntent;
+use \StripeSDK\DTOs\V1\PaymentIntents\{Post, Post\AutomaticPaymentMethods};
 use \StripeSDK\Enums\AllowRedirects;
 
 final class PaymentIntentExampleTest extends TestCase
@@ -41,10 +42,10 @@ final class PaymentIntentExampleTest extends TestCase
             transport: $transport,
             security: new Security(['basicAuth' => new Basic('example-secret', '')]),
         );
-        $body = new PostPaymentIntentsBody();
+        $body = new Post();
         $body->amount = 2000;
         $body->currency = 'eur';
-        $body->automatic_payment_methods = new PostPaymentIntentsBodyAutomaticPaymentMethods();
+        $body->automatic_payment_methods = new AutomaticPaymentMethods();
         $body->automatic_payment_methods->enabled = true;
         $body->automatic_payment_methods->allow_redirects = AllowRedirects::Always;
 

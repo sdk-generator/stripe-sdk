@@ -7,10 +7,12 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Attributes\Discriminator;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    DeletedTerminalConfiguration, Error, GetTerminalConfigurationsResponse200, PostTerminalConfigurationsBody,
-    PostTerminalConfigurationsConfigurationBody, TerminalConfiguration
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\DeletedTerminal\Configuration as Configuration2;
+use \StripeSDK\DTOs\Terminal\Configuration;
+use \StripeSDK\DTOs\V1\Terminal\Configurations\Post;
+use \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post as Post2;
+use \StripeSDK\DTOs\V1\Terminal\Configurations\Get\Response200;
 use \StripeSDK\Path\ConfigurationPath;
 use \StripeSDK\Query\{ExpandQuery, GetTerminalConfigurationsQuery};
 
@@ -19,8 +21,8 @@ final class V1TerminalConfigurationsApi extends StripeSDK
     public static function get(
         ?GetTerminalConfigurationsQuery $query = null,
         ?Connector $connector = null,
-    ): GetTerminalConfigurationsResponse200|Error|null {
-        /** @var GetTerminalConfigurationsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/terminal/configurations',
@@ -33,17 +35,17 @@ final class V1TerminalConfigurationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTerminalConfigurationsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostTerminalConfigurationsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): TerminalConfiguration|Error|null {
-        /** @var TerminalConfiguration|Error|null $result */
+    ): Configuration|Error|null {
+        /** @var Configuration|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/terminal/configurations',
@@ -57,7 +59,7 @@ final class V1TerminalConfigurationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TerminalConfiguration::class, 'default' => Error::class],
+            responses: [200 => Configuration::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -66,8 +68,8 @@ final class V1TerminalConfigurationsApi extends StripeSDK
     public static function deleteByConfiguration(
         ConfigurationPath $path,
         ?Connector $connector = null,
-    ): DeletedTerminalConfiguration|Error|null {
-        /** @var DeletedTerminalConfiguration|Error|null $result */
+    ): Configuration2|Error|null {
+        /** @var Configuration2|Error|null $result */
         $result = self::call(
             method: Methods::DELETE,
             uri: '/v1/terminal/configurations/{configuration}',
@@ -80,7 +82,7 @@ final class V1TerminalConfigurationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => DeletedTerminalConfiguration::class, 'default' => Error::class],
+            responses: [200 => Configuration2::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -90,8 +92,8 @@ final class V1TerminalConfigurationsApi extends StripeSDK
         ConfigurationPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): TerminalConfiguration|DeletedTerminalConfiguration|Error|null {
-        /** @var TerminalConfiguration|DeletedTerminalConfiguration|Error|null $result */
+    ): Configuration|Configuration2|Error|null {
+        /** @var Configuration|Configuration2|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/terminal/configurations/{configuration}',
@@ -105,7 +107,7 @@ final class V1TerminalConfigurationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => new Discriminator('deleted', ['true' => DeletedTerminalConfiguration::class], whenMissing: TerminalConfiguration::class), 'default' => Error::class],
+            responses: [200 => new Discriminator('deleted', ['true' => Configuration2::class], whenMissing: Configuration::class), 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -113,10 +115,10 @@ final class V1TerminalConfigurationsApi extends StripeSDK
 
     public static function postByConfiguration(
         ConfigurationPath $path,
-        PostTerminalConfigurationsConfigurationBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): TerminalConfiguration|DeletedTerminalConfiguration|Error|null {
-        /** @var TerminalConfiguration|DeletedTerminalConfiguration|Error|null $result */
+    ): Configuration|Configuration2|Error|null {
+        /** @var Configuration|Configuration2|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/terminal/configurations/{configuration}',
@@ -131,7 +133,7 @@ final class V1TerminalConfigurationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => new Discriminator('deleted', ['true' => DeletedTerminalConfiguration::class], whenMissing: TerminalConfiguration::class), 'default' => Error::class],
+            responses: [200 => new Discriminator('deleted', ['true' => Configuration2::class], whenMissing: Configuration::class), 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

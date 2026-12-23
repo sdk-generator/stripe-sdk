@@ -6,10 +6,11 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    BillingFeedbackOption, Error, GetBillingFeedbackOptionsResponse200, PostBillingFeedbackOptionsBody,
-    PostBillingFeedbackOptionsIdBody
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Billing\FeedbackOption;
+use \StripeSDK\DTOs\V1\Billing\FeedbackOptions\Post;
+use \StripeSDK\DTOs\V1\Billing\FeedbackOptions\ById\Post as Post2;
+use \StripeSDK\DTOs\V1\Billing\FeedbackOptions\Get\Response200;
 use \StripeSDK\Path\{IdPath9443ca6a, IdPathb464a5a9};
 use \StripeSDK\Query\{ExpandQuery, GetBillingFeedbackOptionsQuery};
 
@@ -18,8 +19,8 @@ final class V1BillingFeedbackOptionsApi extends StripeSDK
     public static function get(
         ?GetBillingFeedbackOptionsQuery $query = null,
         ?Connector $connector = null,
-    ): GetBillingFeedbackOptionsResponse200|Error|null {
-        /** @var GetBillingFeedbackOptionsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/billing/feedback_options',
@@ -32,17 +33,17 @@ final class V1BillingFeedbackOptionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetBillingFeedbackOptionsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostBillingFeedbackOptionsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): BillingFeedbackOption|Error|null {
-        /** @var BillingFeedbackOption|Error|null $result */
+    ): FeedbackOption|Error|null {
+        /** @var FeedbackOption|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/billing/feedback_options',
@@ -56,7 +57,7 @@ final class V1BillingFeedbackOptionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingFeedbackOption::class, 'default' => Error::class],
+            responses: [200 => FeedbackOption::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -66,8 +67,8 @@ final class V1BillingFeedbackOptionsApi extends StripeSDK
         IdPath9443ca6a $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): BillingFeedbackOption|Error|null {
-        /** @var BillingFeedbackOption|Error|null $result */
+    ): FeedbackOption|Error|null {
+        /** @var FeedbackOption|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/billing/feedback_options/{id}',
@@ -81,7 +82,7 @@ final class V1BillingFeedbackOptionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingFeedbackOption::class, 'default' => Error::class],
+            responses: [200 => FeedbackOption::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -89,10 +90,10 @@ final class V1BillingFeedbackOptionsApi extends StripeSDK
 
     public static function postById(
         IdPathb464a5a9 $path,
-        PostBillingFeedbackOptionsIdBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): BillingFeedbackOption|Error|null {
-        /** @var BillingFeedbackOption|Error|null $result */
+    ): FeedbackOption|Error|null {
+        /** @var FeedbackOption|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/billing/feedback_options/{id}',
@@ -107,7 +108,7 @@ final class V1BillingFeedbackOptionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingFeedbackOption::class, 'default' => Error::class],
+            responses: [200 => FeedbackOption::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

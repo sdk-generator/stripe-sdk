@@ -6,9 +6,11 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    CheckoutSession, Error, GetCheckoutSessionsResponse200, PostCheckoutSessionsBody, PostCheckoutSessionsSessionBody
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Checkout\Session;
+use \StripeSDK\DTOs\V1\Checkout\Sessions\Post;
+use \StripeSDK\DTOs\V1\Checkout\Sessions\BySession\Post as Post2;
+use \StripeSDK\DTOs\V1\Checkout\Sessions\Get\Response200;
 use \StripeSDK\Path\{SessionPath1ca558d2, SessionPath7465e03c};
 use \StripeSDK\Query\{ExpandQuery, GetCheckoutSessionsQuery};
 
@@ -17,8 +19,8 @@ final class V1CheckoutSessionsApi extends StripeSDK
     public static function get(
         ?GetCheckoutSessionsQuery $query = null,
         ?Connector $connector = null,
-    ): GetCheckoutSessionsResponse200|Error|null {
-        /** @var GetCheckoutSessionsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/checkout/sessions',
@@ -31,17 +33,17 @@ final class V1CheckoutSessionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetCheckoutSessionsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostCheckoutSessionsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): CheckoutSession|Error|null {
-        /** @var CheckoutSession|Error|null $result */
+    ): Session|Error|null {
+        /** @var Session|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/checkout/sessions',
@@ -55,7 +57,7 @@ final class V1CheckoutSessionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CheckoutSession::class, 'default' => Error::class],
+            responses: [200 => Session::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -65,8 +67,8 @@ final class V1CheckoutSessionsApi extends StripeSDK
         SessionPath7465e03c $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): CheckoutSession|Error|null {
-        /** @var CheckoutSession|Error|null $result */
+    ): Session|Error|null {
+        /** @var Session|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/checkout/sessions/{session}',
@@ -80,7 +82,7 @@ final class V1CheckoutSessionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CheckoutSession::class, 'default' => Error::class],
+            responses: [200 => Session::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -88,10 +90,10 @@ final class V1CheckoutSessionsApi extends StripeSDK
 
     public static function postBySession(
         SessionPath1ca558d2 $path,
-        PostCheckoutSessionsSessionBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): CheckoutSession|Error|null {
-        /** @var CheckoutSession|Error|null $result */
+    ): Session|Error|null {
+        /** @var Session|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/checkout/sessions/{session}',
@@ -106,7 +108,7 @@ final class V1CheckoutSessionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CheckoutSession::class, 'default' => Error::class],
+            responses: [200 => Session::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

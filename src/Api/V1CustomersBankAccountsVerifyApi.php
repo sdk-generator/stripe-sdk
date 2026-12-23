@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{BankAccount, Error, PostCustomersCustomerBankAccountsIdVerifyBody};
+use \StripeSDK\DTOs\{BankAccount, Error};
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\BankAccounts\ById\Verify\Post;
 use \StripeSDK\Path\CustomerIdPath3ab198a2;
 
 final class V1CustomersBankAccountsVerifyApi extends StripeSDK
 {
     public static function postByCustomerAndId(
         CustomerIdPath3ab198a2 $path,
-        PostCustomersCustomerBankAccountsIdVerifyBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): BankAccount|Error|null {
         /** @var BankAccount|Error|null $result */

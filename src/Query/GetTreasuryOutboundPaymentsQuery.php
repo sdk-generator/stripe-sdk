@@ -6,12 +6,12 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetTreasuryOutboundPaymentsQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\Treasury\OutboundPayments\Get\Query\Created\Option1;
 use \StripeSDK\Enums\Status51;
 
 final class GetTreasuryOutboundPaymentsQuery extends QueryParams
 {
-    public int|GetTreasuryOutboundPaymentsQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     #[Length(max: 5000)]
     public string $customer;

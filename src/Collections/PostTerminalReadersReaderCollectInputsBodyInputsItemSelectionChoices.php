@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostTerminalReadersReaderCollectInputsBodyInputsItemSelectionChoicesItem;
+use \StripeSDK\DTOs\V1\Terminal\Readers\ByReader\CollectInputs\Post\Inputs\Item\Selection\Choices\Item;
 use \TypedArray\TypedCollection;
 
 final class PostTerminalReadersReaderCollectInputsBodyInputsItemSelectionChoices extends TypedCollection
 {
-    protected PostTerminalReadersReaderCollectInputsBodyInputsItemSelectionChoicesItem $type;
+    protected Item $type;
 }

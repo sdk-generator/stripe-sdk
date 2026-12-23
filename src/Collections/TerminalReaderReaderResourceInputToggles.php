@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\TerminalReaderReaderResourceToggle;
+use \StripeSDK\DTOs\TerminalReaderReaderResourceToggle;
 use \TypedArray\TypedCollection;
 
 final class TerminalReaderReaderResourceInputToggles extends TypedCollection

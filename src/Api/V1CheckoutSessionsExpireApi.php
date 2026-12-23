@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{CheckoutSession, Error, PostCheckoutSessionsSessionExpireBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Checkout\Session;
+use \StripeSDK\DTOs\V1\Checkout\Sessions\BySession\Expire\Post;
 use \StripeSDK\Path\SessionPath1ca558d2;
 
 final class V1CheckoutSessionsExpireApi extends StripeSDK
 {
     public static function postBySession(
         SessionPath1ca558d2 $path,
-        PostCheckoutSessionsSessionExpireBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): CheckoutSession|Error|null {
-        /** @var CheckoutSession|Error|null $result */
+    ): Session|Error|null {
+        /** @var Session|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/checkout/sessions/{session}/expire',
@@ -31,7 +33,7 @@ final class V1CheckoutSessionsExpireApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => CheckoutSession::class, 'default' => Error::class],
+            responses: [200 => Session::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostTestHelpersIssuingTransactionsCreateForceCaptureBodyPurchaseDetailsReceiptItem;
+use \StripeSDK\DTOs\V1\TestHelpers\Issuing\Transactions\CreateForceCapture\Post\PurchaseDetails\Receipt\Item;
 use \TypedArray\TypedCollection;
 
 final class PostTestHelpersIssuingTransactionsCreateForceCaptureBodyPurchaseDetailsReceipt extends TypedCollection
 {
-    protected PostTestHelpersIssuingTransactionsCreateForceCaptureBodyPurchaseDetailsReceiptItem $type;
+    protected Item $type;
 }

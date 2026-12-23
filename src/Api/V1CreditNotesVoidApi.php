@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{CreditNote, Error, PostCreditNotesIdVoidBody};
+use \StripeSDK\DTOs\{CreditNote, Error};
+use \StripeSDK\DTOs\V1\CreditNotes\ById\VoidModel\Post;
 use \StripeSDK\Path\IdPathb7a765a9;
 
 final class V1CreditNotesVoidApi extends StripeSDK
 {
     public static function postById(
         IdPathb7a765a9 $path,
-        PostCreditNotesIdVoidBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): CreditNote|Error|null {
         /** @var CreditNote|Error|null $result */

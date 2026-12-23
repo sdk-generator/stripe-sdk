@@ -6,9 +6,11 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetIssuingDisputesResponse200, IssuingDispute, PostIssuingDisputesBody, PostIssuingDisputesDisputeBody
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Issuing\Dispute;
+use \StripeSDK\DTOs\V1\Issuing\Disputes\Post;
+use \StripeSDK\DTOs\V1\Issuing\Disputes\ByDispute\Post as Post2;
+use \StripeSDK\DTOs\V1\Issuing\Disputes\Get\Response200;
 use \StripeSDK\Path\DisputePath;
 use \StripeSDK\Query\{ExpandQuery, GetIssuingDisputesQuery};
 
@@ -17,8 +19,8 @@ final class V1IssuingDisputesApi extends StripeSDK
     public static function get(
         ?GetIssuingDisputesQuery $query = null,
         ?Connector $connector = null,
-    ): GetIssuingDisputesResponse200|Error|null {
-        /** @var GetIssuingDisputesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/disputes',
@@ -31,17 +33,17 @@ final class V1IssuingDisputesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetIssuingDisputesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostIssuingDisputesBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): IssuingDispute|Error|null {
-        /** @var IssuingDispute|Error|null $result */
+    ): Dispute|Error|null {
+        /** @var Dispute|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/issuing/disputes',
@@ -55,7 +57,7 @@ final class V1IssuingDisputesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingDispute::class, 'default' => Error::class],
+            responses: [200 => Dispute::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -65,8 +67,8 @@ final class V1IssuingDisputesApi extends StripeSDK
         DisputePath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): IssuingDispute|Error|null {
-        /** @var IssuingDispute|Error|null $result */
+    ): Dispute|Error|null {
+        /** @var Dispute|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/disputes/{dispute}',
@@ -80,7 +82,7 @@ final class V1IssuingDisputesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingDispute::class, 'default' => Error::class],
+            responses: [200 => Dispute::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -88,10 +90,10 @@ final class V1IssuingDisputesApi extends StripeSDK
 
     public static function postByDispute(
         DisputePath $path,
-        PostIssuingDisputesDisputeBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): IssuingDispute|Error|null {
-        /** @var IssuingDispute|Error|null $result */
+    ): Dispute|Error|null {
+        /** @var Dispute|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/issuing/disputes/{dispute}',
@@ -106,7 +108,7 @@ final class V1IssuingDisputesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingDispute::class, 'default' => Error::class],
+            responses: [200 => Dispute::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

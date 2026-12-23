@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetIdentityVerificationSessionsQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\Identity\VerificationSessions\Get\Query\Created\Option1;
 use \StripeSDK\Enums\Status19;
 
 final class GetIdentityVerificationSessionsQuery extends QueryParams
@@ -14,7 +14,7 @@ final class GetIdentityVerificationSessionsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $client_reference_id;
 
-    public int|GetIdentityVerificationSessionsQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     #[Length(max: 5000)]
     public string $ending_before;

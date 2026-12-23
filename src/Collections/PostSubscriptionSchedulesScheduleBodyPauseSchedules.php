@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostSubscriptionSchedulesScheduleBodyPauseSchedulesItem;
+use \StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\PauseSchedules\Item;
 use \TypedArray\TypedCollection;
 
 final class PostSubscriptionSchedulesScheduleBodyPauseSchedules extends TypedCollection
 {
-    protected PostSubscriptionSchedulesScheduleBodyPauseSchedulesItem $type;
+    protected Item $type;
 }

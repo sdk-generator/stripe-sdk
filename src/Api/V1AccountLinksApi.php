@@ -6,12 +6,13 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{AccountLink, Error, PostAccountLinksBody};
+use \StripeSDK\DTOs\{AccountLink, Error};
+use \StripeSDK\DTOs\V1\AccountLinks\Post;
 
 final class V1AccountLinksApi extends StripeSDK
 {
     public static function post(
-        PostAccountLinksBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): AccountLink|Error|null {
         /** @var AccountLink|Error|null $result */

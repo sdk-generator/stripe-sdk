@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetPromotionCodesQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\PromotionCodes\Get\Query\Created\Option1;
 
 final class GetPromotionCodesQuery extends QueryParams
 {
@@ -18,7 +18,7 @@ final class GetPromotionCodesQuery extends QueryParams
     #[Length(max: 5000)]
     public string $coupon;
 
-    public int|GetPromotionCodesQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     #[Length(max: 5000)]
     public string $customer;

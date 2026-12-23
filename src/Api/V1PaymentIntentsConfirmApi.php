@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PaymentIntent, PostPaymentIntentsIntentConfirmBody};
+use \StripeSDK\DTOs\{Error, PaymentIntent};
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post;
 use \StripeSDK\Path\IntentPath;
 
 final class V1PaymentIntentsConfirmApi extends StripeSDK
 {
     public static function postByIntent(
         IntentPath $path,
-        PostPaymentIntentsIntentConfirmBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): PaymentIntent|Error|null {
         /** @var PaymentIntent|Error|null $result */

@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{AppsInstall, Error, PostAppsInstallsIdUninstallBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Apps\Install;
+use \StripeSDK\DTOs\V1\Apps\Installs\ById\Uninstall\Post;
 use \StripeSDK\Path\IdPathb7a765a9;
 
 final class V1AppsInstallsUninstallApi extends StripeSDK
 {
     public static function postById(
         IdPathb7a765a9 $path,
-        PostAppsInstallsIdUninstallBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): AppsInstall|Error|null {
-        /** @var AppsInstall|Error|null $result */
+    ): Install|Error|null {
+        /** @var Install|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/apps/installs/{id}/uninstall',
@@ -31,7 +33,7 @@ final class V1AppsInstallsUninstallApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => AppsInstall::class, 'default' => Error::class],
+            responses: [200 => Install::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

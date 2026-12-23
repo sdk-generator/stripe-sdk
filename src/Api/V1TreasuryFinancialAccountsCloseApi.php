@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTreasuryFinancialAccountsFinancialAccountCloseBody, TreasuryFinancialAccount};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Treasury\FinancialAccount;
+use \StripeSDK\DTOs\V1\Treasury\FinancialAccounts\ByFinancialAccount\Close\Post;
 use \StripeSDK\Path\FinancialAccountPath;
 
 final class V1TreasuryFinancialAccountsCloseApi extends StripeSDK
 {
     public static function postByFinancialAccount(
         FinancialAccountPath $path,
-        PostTreasuryFinancialAccountsFinancialAccountCloseBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): TreasuryFinancialAccount|Error|null {
-        /** @var TreasuryFinancialAccount|Error|null $result */
+    ): FinancialAccount|Error|null {
+        /** @var FinancialAccount|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/treasury/financial_accounts/{financial_account}/close',
@@ -31,7 +33,7 @@ final class V1TreasuryFinancialAccountsCloseApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TreasuryFinancialAccount::class, 'default' => Error::class],
+            responses: [200 => FinancialAccount::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

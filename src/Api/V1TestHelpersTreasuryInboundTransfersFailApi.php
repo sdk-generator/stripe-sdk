@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTestHelpersTreasuryInboundTransfersIdFailBody, TreasuryInboundTransfer};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Treasury\InboundTransfer;
+use \StripeSDK\DTOs\V1\TestHelpers\Treasury\InboundTransfers\ById\Fail\Post;
 use \StripeSDK\Path\IdPathb7a765a9;
 
 final class V1TestHelpersTreasuryInboundTransfersFailApi extends StripeSDK
 {
     public static function postById(
         IdPathb7a765a9 $path,
-        PostTestHelpersTreasuryInboundTransfersIdFailBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): TreasuryInboundTransfer|Error|null {
-        /** @var TreasuryInboundTransfer|Error|null $result */
+    ): InboundTransfer|Error|null {
+        /** @var InboundTransfer|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/test_helpers/treasury/inbound_transfers/{id}/fail',
@@ -31,7 +33,7 @@ final class V1TestHelpersTreasuryInboundTransfersFailApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TreasuryInboundTransfer::class, 'default' => Error::class],
+            responses: [200 => InboundTransfer::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

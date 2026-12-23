@@ -6,9 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetIssuingAuthorizationsResponse200, IssuingAuthorization, PostIssuingAuthorizationsAuthorizationBody
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Issuing\Authorization;
+use \StripeSDK\DTOs\V1\Issuing\Authorizations\ByAuthorization\Post;
+use \StripeSDK\DTOs\V1\Issuing\Authorizations\Get\Response200;
 use \StripeSDK\Path\AuthorizationPath;
 use \StripeSDK\Query\{ExpandQuery, GetIssuingAuthorizationsQuery};
 
@@ -17,8 +18,8 @@ final class V1IssuingAuthorizationsApi extends StripeSDK
     public static function get(
         ?GetIssuingAuthorizationsQuery $query = null,
         ?Connector $connector = null,
-    ): GetIssuingAuthorizationsResponse200|Error|null {
-        /** @var GetIssuingAuthorizationsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/authorizations',
@@ -31,7 +32,7 @@ final class V1IssuingAuthorizationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetIssuingAuthorizationsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -41,8 +42,8 @@ final class V1IssuingAuthorizationsApi extends StripeSDK
         AuthorizationPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): IssuingAuthorization|Error|null {
-        /** @var IssuingAuthorization|Error|null $result */
+    ): Authorization|Error|null {
+        /** @var Authorization|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/authorizations/{authorization}',
@@ -56,7 +57,7 @@ final class V1IssuingAuthorizationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingAuthorization::class, 'default' => Error::class],
+            responses: [200 => Authorization::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -64,10 +65,10 @@ final class V1IssuingAuthorizationsApi extends StripeSDK
 
     public static function postByAuthorization(
         AuthorizationPath $path,
-        PostIssuingAuthorizationsAuthorizationBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): IssuingAuthorization|Error|null {
-        /** @var IssuingAuthorization|Error|null $result */
+    ): Authorization|Error|null {
+        /** @var Authorization|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/issuing/authorizations/{authorization}',
@@ -82,7 +83,7 @@ final class V1IssuingAuthorizationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingAuthorization::class, 'default' => Error::class],
+            responses: [200 => Authorization::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

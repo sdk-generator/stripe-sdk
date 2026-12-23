@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\IssuingPhysicalBundle;
+use \StripeSDK\DTOs\Issuing\PhysicalBundle;
 use \TypedArray\TypedCollection;
 
 final class GetIssuingPhysicalBundlesResponse200Data extends TypedCollection
 {
-    protected IssuingPhysicalBundle $type;
+    protected PhysicalBundle $type;
 }

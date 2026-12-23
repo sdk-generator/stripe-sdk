@@ -6,7 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, FinancialConnectionsTransaction, GetFinancialConnectionsTransactionsResponse200};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\FinancialConnections\Transaction;
+use \StripeSDK\DTOs\V1\FinancialConnections\Transactions\Get\Response200;
 use \StripeSDK\Path\TransactionPath;
 use \StripeSDK\Query\{ExpandQuery, GetFinancialConnectionsTransactionsQuery};
 
@@ -15,8 +17,8 @@ final class V1FinancialConnectionsTransactionsApi extends StripeSDK
     public static function get(
         GetFinancialConnectionsTransactionsQuery $query,
         ?Connector $connector = null,
-    ): GetFinancialConnectionsTransactionsResponse200|Error|null {
-        /** @var GetFinancialConnectionsTransactionsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/financial_connections/transactions',
@@ -29,7 +31,7 @@ final class V1FinancialConnectionsTransactionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetFinancialConnectionsTransactionsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -39,8 +41,8 @@ final class V1FinancialConnectionsTransactionsApi extends StripeSDK
         TransactionPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): FinancialConnectionsTransaction|Error|null {
-        /** @var FinancialConnectionsTransaction|Error|null $result */
+    ): Transaction|Error|null {
+        /** @var Transaction|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/financial_connections/transactions/{transaction}',
@@ -54,7 +56,7 @@ final class V1FinancialConnectionsTransactionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => FinancialConnectionsTransaction::class, 'default' => Error::class],
+            responses: [200 => Transaction::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

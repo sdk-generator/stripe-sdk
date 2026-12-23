@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetReportingReportRunsResponse200, PostReportingReportRunsBody, ReportingReportRun};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Reporting\ReportRun;
+use \StripeSDK\DTOs\V1\Reporting\ReportRuns\Post;
+use \StripeSDK\DTOs\V1\Reporting\ReportRuns\Get\Response200;
 use \StripeSDK\Path\ReportRunPath;
 use \StripeSDK\Query\{ExpandQuery, GetReportingReportRunsQuery};
 
@@ -15,8 +18,8 @@ final class V1ReportingReportRunsApi extends StripeSDK
     public static function get(
         ?GetReportingReportRunsQuery $query = null,
         ?Connector $connector = null,
-    ): GetReportingReportRunsResponse200|Error|null {
-        /** @var GetReportingReportRunsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/reporting/report_runs',
@@ -29,17 +32,17 @@ final class V1ReportingReportRunsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetReportingReportRunsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostReportingReportRunsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): ReportingReportRun|Error|null {
-        /** @var ReportingReportRun|Error|null $result */
+    ): ReportRun|Error|null {
+        /** @var ReportRun|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/reporting/report_runs',
@@ -53,7 +56,7 @@ final class V1ReportingReportRunsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ReportingReportRun::class, 'default' => Error::class],
+            responses: [200 => ReportRun::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -63,8 +66,8 @@ final class V1ReportingReportRunsApi extends StripeSDK
         ReportRunPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): ReportingReportRun|Error|null {
-        /** @var ReportingReportRun|Error|null $result */
+    ): ReportRun|Error|null {
+        /** @var ReportRun|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/reporting/report_runs/{report_run}',
@@ -78,7 +81,7 @@ final class V1ReportingReportRunsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ReportingReportRun::class, 'default' => Error::class],
+            responses: [200 => ReportRun::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

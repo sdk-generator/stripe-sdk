@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostQuotesQuoteFinalizeBody, Quote};
+use \StripeSDK\DTOs\{Error, Quote};
+use \StripeSDK\DTOs\V1\Quotes\ByQuote\Finalize\Post;
 use \StripeSDK\Path\QuotePath;
 
 final class V1QuotesFinalizeApi extends StripeSDK
 {
     public static function postByQuote(
         QuotePath $path,
-        PostQuotesQuoteFinalizeBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Quote|Error|null {
         /** @var Quote|Error|null $result */

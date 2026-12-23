@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetTaxLocationsResponse200, PostTaxLocationsBody, TaxLocation};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Tax\Location;
+use \StripeSDK\DTOs\V1\Tax\Locations\Post;
+use \StripeSDK\DTOs\V1\Tax\Locations\Get\Response200;
 use \StripeSDK\Path\LocationPath;
 use \StripeSDK\Query\{ExpandQuery, GetTaxLocationsQuery};
 
@@ -15,8 +18,8 @@ final class V1TaxLocationsApi extends StripeSDK
     public static function get(
         GetTaxLocationsQuery $query,
         ?Connector $connector = null,
-    ): GetTaxLocationsResponse200|Error|null {
-        /** @var GetTaxLocationsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/tax/locations',
@@ -29,17 +32,17 @@ final class V1TaxLocationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTaxLocationsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostTaxLocationsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): TaxLocation|Error|null {
-        /** @var TaxLocation|Error|null $result */
+    ): Location|Error|null {
+        /** @var Location|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/tax/locations',
@@ -53,7 +56,7 @@ final class V1TaxLocationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TaxLocation::class, 'default' => Error::class],
+            responses: [200 => Location::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -63,8 +66,8 @@ final class V1TaxLocationsApi extends StripeSDK
         LocationPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): TaxLocation|Error|null {
-        /** @var TaxLocation|Error|null $result */
+    ): Location|Error|null {
+        /** @var Location|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/tax/locations/{location}',
@@ -78,7 +81,7 @@ final class V1TaxLocationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TaxLocation::class, 'default' => Error::class],
+            responses: [200 => Location::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

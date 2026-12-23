@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostCustomersBodyTaxIdDataItem;
+use \StripeSDK\DTOs\V1\Customers\Post\TaxIdData\Item;
 use \TypedArray\TypedCollection;
 
 final class PostCustomersBodyTaxIdData extends TypedCollection
 {
-    protected PostCustomersBodyTaxIdDataItem $type;
+    protected Item $type;
 }

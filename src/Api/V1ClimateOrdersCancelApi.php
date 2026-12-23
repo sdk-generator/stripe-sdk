@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{ClimateOrder, Error, PostClimateOrdersOrderCancelBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Climate\Order;
+use \StripeSDK\DTOs\V1\Climate\Orders\ByOrder\Cancel\Post;
 use \StripeSDK\Path\OrderPath;
 
 final class V1ClimateOrdersCancelApi extends StripeSDK
 {
     public static function postByOrder(
         OrderPath $path,
-        PostClimateOrdersOrderCancelBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): ClimateOrder|Error|null {
-        /** @var ClimateOrder|Error|null $result */
+    ): Order|Error|null {
+        /** @var Order|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/climate/orders/{order}/cancel',
@@ -31,7 +33,7 @@ final class V1ClimateOrdersCancelApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => ClimateOrder::class, 'default' => Error::class],
+            responses: [200 => Order::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

@@ -6,12 +6,13 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PaymentRecord, PostPaymentRecordsReportPaymentBody};
+use \StripeSDK\DTOs\{Error, PaymentRecord};
+use \StripeSDK\DTOs\V1\PaymentRecords\ReportPayment\Post;
 
 final class V1PaymentRecordsReportPaymentApi extends StripeSDK
 {
     public static function post(
-        PostPaymentRecordsReportPaymentBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): PaymentRecord|Error|null {
         /** @var PaymentRecord|Error|null $result */

@@ -6,10 +6,11 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    EntitlementsFeature, Error, GetEntitlementsFeaturesResponse200, PostEntitlementsFeaturesBody,
-    PostEntitlementsFeaturesIdBody
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Entitlements\Feature;
+use \StripeSDK\DTOs\V1\Entitlements\Features\Post;
+use \StripeSDK\DTOs\V1\Entitlements\Features\ById\Post as Post2;
+use \StripeSDK\DTOs\V1\Entitlements\Features\Get\Response200;
 use \StripeSDK\Path\{IdPath035188c0, IdPathb7a765a9};
 use \StripeSDK\Query\{ExpandQuery, GetEntitlementsFeaturesQuery};
 
@@ -18,8 +19,8 @@ final class V1EntitlementsFeaturesApi extends StripeSDK
     public static function get(
         ?GetEntitlementsFeaturesQuery $query = null,
         ?Connector $connector = null,
-    ): GetEntitlementsFeaturesResponse200|Error|null {
-        /** @var GetEntitlementsFeaturesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/entitlements/features',
@@ -32,17 +33,17 @@ final class V1EntitlementsFeaturesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetEntitlementsFeaturesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostEntitlementsFeaturesBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): EntitlementsFeature|Error|null {
-        /** @var EntitlementsFeature|Error|null $result */
+    ): Feature|Error|null {
+        /** @var Feature|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/entitlements/features',
@@ -56,7 +57,7 @@ final class V1EntitlementsFeaturesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => EntitlementsFeature::class, 'default' => Error::class],
+            responses: [200 => Feature::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -66,8 +67,8 @@ final class V1EntitlementsFeaturesApi extends StripeSDK
         IdPath035188c0 $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): EntitlementsFeature|Error|null {
-        /** @var EntitlementsFeature|Error|null $result */
+    ): Feature|Error|null {
+        /** @var Feature|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/entitlements/features/{id}',
@@ -81,7 +82,7 @@ final class V1EntitlementsFeaturesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => EntitlementsFeature::class, 'default' => Error::class],
+            responses: [200 => Feature::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -89,10 +90,10 @@ final class V1EntitlementsFeaturesApi extends StripeSDK
 
     public static function postById(
         IdPathb7a765a9 $path,
-        PostEntitlementsFeaturesIdBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): EntitlementsFeature|Error|null {
-        /** @var EntitlementsFeature|Error|null $result */
+    ): Feature|Error|null {
+        /** @var Feature|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/entitlements/features/{id}',
@@ -107,7 +108,7 @@ final class V1EntitlementsFeaturesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => EntitlementsFeature::class, 'default' => Error::class],
+            responses: [200 => Feature::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

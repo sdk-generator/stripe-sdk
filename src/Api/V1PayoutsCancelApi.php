@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, Payout, PostPayoutsPayoutCancelBody};
+use \StripeSDK\DTOs\{Error, Payout};
+use \StripeSDK\DTOs\V1\Payouts\ByPayout\Cancel\Post;
 use \StripeSDK\Path\PayoutPath;
 
 final class V1PayoutsCancelApi extends StripeSDK
 {
     public static function postByPayout(
         PayoutPath $path,
-        PostPayoutsPayoutCancelBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Payout|Error|null {
         /** @var Payout|Error|null $result */

@@ -6,7 +6,7 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{CreditNote, Error};
+use \StripeSDK\DTOs\{CreditNote, Error};
 use \StripeSDK\Query\GetCreditNotesPreviewQuery;
 
 final class V1CreditNotesPreviewApi extends StripeSDK

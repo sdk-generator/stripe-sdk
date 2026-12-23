@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, Invoice, PostInvoicesInvoiceVoidBody};
+use \StripeSDK\DTOs\{Error, Invoice};
+use \StripeSDK\DTOs\V1\Invoices\ByInvoice\VoidModel\Post;
 use \StripeSDK\Path\InvoicePath;
 
 final class V1InvoicesVoidApi extends StripeSDK
 {
     public static function postByInvoice(
         InvoicePath $path,
-        PostInvoicesInvoiceVoidBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Invoice|Error|null {
         /** @var Invoice|Error|null $result */

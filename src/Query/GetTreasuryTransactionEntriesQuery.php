@@ -6,16 +6,15 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\{
-    GetTreasuryTransactionEntriesQueryCreatedOption1, GetTreasuryTransactionEntriesQueryEffectiveAtOption1
-};
+use \StripeSDK\DTOs\V1\Treasury\TransactionEntries\Get\Query\Created\Option1;
+use \StripeSDK\DTOs\V1\Treasury\TransactionEntries\Get\Query\EffectiveAt\Option1 as Option12;
 use \StripeSDK\Enums\OrderBy;
 
 final class GetTreasuryTransactionEntriesQuery extends QueryParams
 {
-    public int|GetTreasuryTransactionEntriesQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
-    public int|GetTreasuryTransactionEntriesQueryEffectiveAtOption1 $effective_at;
+    public int|Option12 $effective_at;
 
     #[Length(max: 5000)]
     public string $ending_before;

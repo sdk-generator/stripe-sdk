@@ -6,12 +6,12 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetFilesQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\Files\Get\Query\Created\Option1;
 use \StripeSDK\Enums\Purpose;
 
 final class GetFilesQuery extends QueryParams
 {
-    public int|GetFilesQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     #[Length(max: 5000)]
     public string $ending_before;

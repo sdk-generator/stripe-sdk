@@ -6,15 +6,17 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{BillingMeterEventAdjustment, Error, PostBillingMeterEventAdjustmentsBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Billing\MeterEventAdjustment;
+use \StripeSDK\DTOs\V1\Billing\MeterEventAdjustments\Post;
 
 final class V1BillingMeterEventAdjustmentsApi extends StripeSDK
 {
     public static function post(
-        PostBillingMeterEventAdjustmentsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): BillingMeterEventAdjustment|Error|null {
-        /** @var BillingMeterEventAdjustment|Error|null $result */
+    ): MeterEventAdjustment|Error|null {
+        /** @var MeterEventAdjustment|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/billing/meter_event_adjustments',
@@ -28,7 +30,7 @@ final class V1BillingMeterEventAdjustmentsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingMeterEventAdjustment::class, 'default' => Error::class],
+            responses: [200 => MeterEventAdjustment::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

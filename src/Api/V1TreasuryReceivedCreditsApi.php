@@ -6,7 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetTreasuryReceivedCreditsResponse200, TreasuryReceivedCredit};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Treasury\ReceivedCredit;
+use \StripeSDK\DTOs\V1\Treasury\ReceivedCredits\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{ExpandQuery, GetTreasuryReceivedCreditsQuery};
 
@@ -15,8 +17,8 @@ final class V1TreasuryReceivedCreditsApi extends StripeSDK
     public static function get(
         GetTreasuryReceivedCreditsQuery $query,
         ?Connector $connector = null,
-    ): GetTreasuryReceivedCreditsResponse200|Error|null {
-        /** @var GetTreasuryReceivedCreditsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/treasury/received_credits',
@@ -29,7 +31,7 @@ final class V1TreasuryReceivedCreditsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTreasuryReceivedCreditsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -39,8 +41,8 @@ final class V1TreasuryReceivedCreditsApi extends StripeSDK
         IdPathb7a765a9 $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): TreasuryReceivedCredit|Error|null {
-        /** @var TreasuryReceivedCredit|Error|null $result */
+    ): ReceivedCredit|Error|null {
+        /** @var ReceivedCredit|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/treasury/received_credits/{id}',
@@ -54,7 +56,7 @@ final class V1TreasuryReceivedCreditsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TreasuryReceivedCredit::class, 'default' => Error::class],
+            responses: [200 => ReceivedCredit::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

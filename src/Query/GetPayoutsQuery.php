@@ -6,13 +6,14 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\{GetPayoutsQueryArrivalDateOption1, GetPayoutsQueryCreatedOption1};
+use \StripeSDK\DTOs\V1\Payouts\Get\Query\ArrivalDate\Option1;
+use \StripeSDK\DTOs\V1\Payouts\Get\Query\Created\Option1 as Option12;
 
 final class GetPayoutsQuery extends QueryParams
 {
-    public int|GetPayoutsQueryArrivalDateOption1 $arrival_date;
+    public int|Option1 $arrival_date;
 
-    public int|GetPayoutsQueryCreatedOption1 $created;
+    public int|Option12 $created;
 
     public string $destination;
 

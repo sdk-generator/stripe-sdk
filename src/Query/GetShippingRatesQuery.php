@@ -6,13 +6,13 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetShippingRatesQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\ShippingRates\Get\Query\Created\Option1;
 
 final class GetShippingRatesQuery extends QueryParams
 {
     public bool $active;
 
-    public int|GetShippingRatesQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     public string $currency;
 

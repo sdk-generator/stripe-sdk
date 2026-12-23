@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\CreditBalance;
+use \StripeSDK\DTOs\CreditBalance;
 use \TypedArray\TypedCollection;
 
 final class BillingCreditBalanceSummaryBalances extends TypedCollection

@@ -6,15 +6,17 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{BillingPortalSession, Error, PostBillingPortalSessionsBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\BillingPortal\Session;
+use \StripeSDK\DTOs\V1\BillingPortal\Sessions\Post;
 
 final class V1BillingPortalSessionsApi extends StripeSDK
 {
     public static function post(
-        PostBillingPortalSessionsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): BillingPortalSession|Error|null {
-        /** @var BillingPortalSession|Error|null $result */
+    ): Session|Error|null {
+        /** @var Session|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/billing_portal/sessions',
@@ -28,7 +30,7 @@ final class V1BillingPortalSessionsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingPortalSession::class, 'default' => Error::class],
+            responses: [200 => Session::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

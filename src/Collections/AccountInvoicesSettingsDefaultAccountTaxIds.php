@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\TaxId;
+use \StripeSDK\DTOs\TaxId;
 use \TypedArray\TypedCollection;
 
 final class AccountInvoicesSettingsDefaultAccountTaxIds extends TypedCollection

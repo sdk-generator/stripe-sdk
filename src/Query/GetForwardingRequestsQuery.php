@@ -6,11 +6,11 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetForwardingRequestsQueryCreated;
+use \StripeSDK\DTOs\V1\Forwarding\Requests\Get\Query\Created;
 
 final class GetForwardingRequestsQuery extends QueryParams
 {
-    public GetForwardingRequestsQueryCreated $created;
+    public Created $created;
 
     #[Length(max: 5000)]
     public string $ending_before;

@@ -6,10 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetPaymentMethodDomainsResponse200, PaymentMethodDomain, PostPaymentMethodDomainsBody,
-    PostPaymentMethodDomainsPaymentMethodDomainBody
-};
+use \StripeSDK\DTOs\{Error, PaymentMethodDomain};
+use \StripeSDK\DTOs\V1\PaymentMethodDomains\Post;
+use \StripeSDK\DTOs\V1\PaymentMethodDomains\ByPaymentMethodDomain\Post as Post2;
+use \StripeSDK\DTOs\V1\PaymentMethodDomains\Get\Response200;
 use \StripeSDK\Path\PaymentMethodDomainPath;
 use \StripeSDK\Query\{ExpandQuery, GetPaymentMethodDomainsQuery};
 
@@ -18,8 +18,8 @@ final class V1PaymentMethodDomainsApi extends StripeSDK
     public static function get(
         ?GetPaymentMethodDomainsQuery $query = null,
         ?Connector $connector = null,
-    ): GetPaymentMethodDomainsResponse200|Error|null {
-        /** @var GetPaymentMethodDomainsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/payment_method_domains',
@@ -32,14 +32,14 @@ final class V1PaymentMethodDomainsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetPaymentMethodDomainsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostPaymentMethodDomainsBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): PaymentMethodDomain|Error|null {
         /** @var PaymentMethodDomain|Error|null $result */
@@ -89,7 +89,7 @@ final class V1PaymentMethodDomainsApi extends StripeSDK
 
     public static function postByPaymentMethodDomain(
         PaymentMethodDomainPath $path,
-        PostPaymentMethodDomainsPaymentMethodDomainBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): PaymentMethodDomain|Error|null {
         /** @var PaymentMethodDomain|Error|null $result */

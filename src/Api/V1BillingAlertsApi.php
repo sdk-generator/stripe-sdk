@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{BillingAlert, Error, GetBillingAlertsResponse200, PostBillingAlertsBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Billing\Alert;
+use \StripeSDK\DTOs\V1\Billing\Alerts\Post;
+use \StripeSDK\DTOs\V1\Billing\Alerts\Get\Response200;
 use \StripeSDK\Path\IdPathb7a765a9;
 use \StripeSDK\Query\{ExpandQuery, GetBillingAlertsQuery};
 
@@ -15,8 +18,8 @@ final class V1BillingAlertsApi extends StripeSDK
     public static function get(
         ?GetBillingAlertsQuery $query = null,
         ?Connector $connector = null,
-    ): GetBillingAlertsResponse200|Error|null {
-        /** @var GetBillingAlertsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/billing/alerts',
@@ -29,17 +32,17 @@ final class V1BillingAlertsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetBillingAlertsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostBillingAlertsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): BillingAlert|Error|null {
-        /** @var BillingAlert|Error|null $result */
+    ): Alert|Error|null {
+        /** @var Alert|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/billing/alerts',
@@ -53,7 +56,7 @@ final class V1BillingAlertsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingAlert::class, 'default' => Error::class],
+            responses: [200 => Alert::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -63,8 +66,8 @@ final class V1BillingAlertsApi extends StripeSDK
         IdPathb7a765a9 $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): BillingAlert|Error|null {
-        /** @var BillingAlert|Error|null $result */
+    ): Alert|Error|null {
+        /** @var Alert|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/billing/alerts/{id}',
@@ -78,7 +81,7 @@ final class V1BillingAlertsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => BillingAlert::class, 'default' => Error::class],
+            responses: [200 => Alert::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

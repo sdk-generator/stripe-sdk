@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostCheckoutSessionsBodyLineItemsItem;
+use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\LineItems\Item;
 use \TypedArray\TypedCollection;
 
 final class PostCheckoutSessionsBodyLineItems extends TypedCollection
 {
-    protected PostCheckoutSessionsBodyLineItemsItem $type;
+    protected Item $type;
 }

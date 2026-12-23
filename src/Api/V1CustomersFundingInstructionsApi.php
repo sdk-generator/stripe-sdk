@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, FundingInstructions, PostCustomersCustomerFundingInstructionsBody};
+use \StripeSDK\DTOs\{Error, FundingInstructions};
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\FundingInstructions\Post;
 use \StripeSDK\Path\CustomerPath;
 
 final class V1CustomersFundingInstructionsApi extends StripeSDK
 {
     public static function postByCustomer(
         CustomerPath $path,
-        PostCustomersCustomerFundingInstructionsBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): FundingInstructions|Error|null {
         /** @var FundingInstructions|Error|null $result */

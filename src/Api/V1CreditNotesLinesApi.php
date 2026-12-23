@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetCreditNotesCreditNoteLinesResponse200};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\V1\CreditNotes\ByCreditNote\Lines\Get\Response200;
 use \StripeSDK\Path\CreditNotePath;
 use \StripeSDK\Query\EndingBeforeExpandLimitStartingAfterQuery0407303d;
 
@@ -16,8 +17,8 @@ final class V1CreditNotesLinesApi extends StripeSDK
         CreditNotePath $path,
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetCreditNotesCreditNoteLinesResponse200|Error|null {
-        /** @var GetCreditNotesCreditNoteLinesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/credit_notes/{credit_note}/lines',
@@ -31,7 +32,7 @@ final class V1CreditNotesLinesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetCreditNotesCreditNoteLinesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

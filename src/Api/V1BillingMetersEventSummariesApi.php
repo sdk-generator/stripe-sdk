@@ -6,7 +6,8 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetBillingMetersIdEventSummariesResponse200};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\V1\Billing\Meters\ById\EventSummaries\Get\Response200;
 use \StripeSDK\Path\IdPath2ea17097;
 use \StripeSDK\Query\GetBillingMetersIdEventSummariesQuery;
 
@@ -16,8 +17,8 @@ final class V1BillingMetersEventSummariesApi extends StripeSDK
         IdPath2ea17097 $path,
         GetBillingMetersIdEventSummariesQuery $query,
         ?Connector $connector = null,
-    ): GetBillingMetersIdEventSummariesResponse200|Error|null {
-        /** @var GetBillingMetersIdEventSummariesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/billing/meters/{id}/event_summaries',
@@ -31,7 +32,7 @@ final class V1BillingMetersEventSummariesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetBillingMetersIdEventSummariesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

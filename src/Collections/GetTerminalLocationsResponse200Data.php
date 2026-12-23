@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\TerminalLocation;
+use \StripeSDK\DTOs\Terminal\Location;
 use \TypedArray\TypedCollection;
 
 final class GetTerminalLocationsResponse200Data extends TypedCollection
 {
-    protected TerminalLocation $type;
+    protected Location $type;
 }

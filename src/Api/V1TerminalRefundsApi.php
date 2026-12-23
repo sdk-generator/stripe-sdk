@@ -7,12 +7,13 @@ use \stdClass;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTerminalRefundsBody};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\V1\Terminal\Refunds\Post;
 
 final class V1TerminalRefundsApi extends StripeSDK
 {
     public static function post(
-        PostTerminalRefundsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): stdClass|Error|null {
         /** @var stdClass|Error|null $result */

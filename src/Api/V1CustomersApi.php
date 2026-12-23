@@ -7,9 +7,10 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Attributes\Discriminator;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Customer, DeletedCustomer, Error, GetCustomersResponse200, PostCustomersBody, PostCustomersCustomerBody
-};
+use \StripeSDK\DTOs\{Customer, DeletedCustomer, Error};
+use \StripeSDK\DTOs\V1\Customers\Post;
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\Post as Post2;
+use \StripeSDK\DTOs\V1\Customers\Get\Response200;
 use \StripeSDK\Path\CustomerPath;
 use \StripeSDK\Query\{ExpandQuery, GetCustomersQuery};
 
@@ -18,8 +19,8 @@ final class V1CustomersApi extends StripeSDK
     public static function get(
         ?GetCustomersQuery $query = null,
         ?Connector $connector = null,
-    ): GetCustomersResponse200|Error|null {
-        /** @var GetCustomersResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/customers',
@@ -32,14 +33,14 @@ final class V1CustomersApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetCustomersResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostCustomersBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Customer|Error|null {
         /** @var Customer|Error|null $result */
@@ -112,7 +113,7 @@ final class V1CustomersApi extends StripeSDK
 
     public static function postByCustomer(
         CustomerPath $path,
-        PostCustomersCustomerBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Customer|Error|null {
         /** @var Customer|Error|null $result */

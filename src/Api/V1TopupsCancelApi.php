@@ -6,14 +6,15 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTopupsTopupCancelBody, Topup};
+use \StripeSDK\DTOs\{Error, Topup};
+use \StripeSDK\DTOs\V1\Topups\ByTopup\Cancel\Post;
 use \StripeSDK\Path\TopupPath;
 
 final class V1TopupsCancelApi extends StripeSDK
 {
     public static function postByTopup(
         TopupPath $path,
-        PostTopupsTopupCancelBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): Topup|Error|null {
         /** @var Topup|Error|null $result */

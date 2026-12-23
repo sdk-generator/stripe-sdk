@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PostPlansBodyTiersItem;
+use \StripeSDK\DTOs\V1\Plans\Post\Tiers\Item;
 use \TypedArray\TypedCollection;
 
 final class PostPlansBodyTiers extends TypedCollection
 {
-    protected PostPlansBodyTiersItem $type;
+    protected Item $type;
 }

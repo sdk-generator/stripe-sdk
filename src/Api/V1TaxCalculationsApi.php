@@ -6,17 +6,19 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, PostTaxCalculationsBody, TaxCalculation};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Tax\Calculation;
+use \StripeSDK\DTOs\V1\Tax\Calculations\Post;
 use \StripeSDK\Path\CalculationPath;
 use \StripeSDK\Query\ExpandQuery;
 
 final class V1TaxCalculationsApi extends StripeSDK
 {
     public static function post(
-        PostTaxCalculationsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): TaxCalculation|Error|null {
-        /** @var TaxCalculation|Error|null $result */
+    ): Calculation|Error|null {
+        /** @var Calculation|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/tax/calculations',
@@ -30,7 +32,7 @@ final class V1TaxCalculationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TaxCalculation::class, 'default' => Error::class],
+            responses: [200 => Calculation::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -40,8 +42,8 @@ final class V1TaxCalculationsApi extends StripeSDK
         CalculationPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): TaxCalculation|Error|null {
-        /** @var TaxCalculation|Error|null $result */
+    ): Calculation|Error|null {
+        /** @var Calculation|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/tax/calculations/{calculation}',
@@ -55,7 +57,7 @@ final class V1TaxCalculationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TaxCalculation::class, 'default' => Error::class],
+            responses: [200 => Calculation::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

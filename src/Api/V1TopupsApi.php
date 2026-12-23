@@ -6,7 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetTopupsResponse200, PostTopupsBody, PostTopupsTopupBody, Topup};
+use \StripeSDK\DTOs\{Error, Topup};
+use \StripeSDK\DTOs\V1\Topups\Post;
+use \StripeSDK\DTOs\V1\Topups\ByTopup\Post as Post2;
+use \StripeSDK\DTOs\V1\Topups\Get\Response200;
 use \StripeSDK\Path\TopupPath;
 use \StripeSDK\Query\{ExpandQuery, GetTopupsQuery};
 
@@ -15,8 +18,8 @@ final class V1TopupsApi extends StripeSDK
     public static function get(
         ?GetTopupsQuery $query = null,
         ?Connector $connector = null,
-    ): GetTopupsResponse200|Error|null {
-        /** @var GetTopupsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/topups',
@@ -29,14 +32,14 @@ final class V1TopupsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTopupsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostTopupsBody $body,
+        Post $body,
         ?Connector $connector = null,
     ): Topup|Error|null {
         /** @var Topup|Error|null $result */
@@ -86,7 +89,7 @@ final class V1TopupsApi extends StripeSDK
 
     public static function postByTopup(
         TopupPath $path,
-        PostTopupsTopupBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): Topup|Error|null {
         /** @var Topup|Error|null $result */

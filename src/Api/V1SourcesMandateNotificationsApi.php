@@ -6,7 +6,7 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, SourceMandateNotification};
+use \StripeSDK\DTOs\{Error, SourceMandateNotification};
 use \StripeSDK\Path\MandateNotificationSourcePath;
 use \StripeSDK\Query\ExpandQuery;
 

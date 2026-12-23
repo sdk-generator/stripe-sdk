@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\DTO\PaymentPagesCheckoutSessionCustomFields;
+use \StripeSDK\DTOs\PaymentPagesCheckoutSessionCustomFields;
 use \TypedArray\TypedCollection;
 
 final class CheckoutSessionCustomFields extends TypedCollection

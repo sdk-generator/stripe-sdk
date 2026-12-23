@@ -7,10 +7,12 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Attributes\Discriminator;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    DeletedTerminalLocation, Error, GetTerminalLocationsResponse200, PostTerminalLocationsBody,
-    PostTerminalLocationsLocationBody, TerminalLocation
-};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\DeletedTerminal\Location as Location2;
+use \StripeSDK\DTOs\Terminal\Location;
+use \StripeSDK\DTOs\V1\Terminal\Locations\Post;
+use \StripeSDK\DTOs\V1\Terminal\Locations\ByLocation\Post as Post2;
+use \StripeSDK\DTOs\V1\Terminal\Locations\Get\Response200;
 use \StripeSDK\Path\LocationPath;
 use \StripeSDK\Query\{EndingBeforeExpandLimitStartingAfterQuery0407303d, ExpandQuery};
 
@@ -19,8 +21,8 @@ final class V1TerminalLocationsApi extends StripeSDK
     public static function get(
         ?EndingBeforeExpandLimitStartingAfterQuery0407303d $query = null,
         ?Connector $connector = null,
-    ): GetTerminalLocationsResponse200|Error|null {
-        /** @var GetTerminalLocationsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/terminal/locations',
@@ -33,17 +35,17 @@ final class V1TerminalLocationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTerminalLocationsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostTerminalLocationsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): TerminalLocation|Error|null {
-        /** @var TerminalLocation|Error|null $result */
+    ): Location|Error|null {
+        /** @var Location|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/terminal/locations',
@@ -57,7 +59,7 @@ final class V1TerminalLocationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => TerminalLocation::class, 'default' => Error::class],
+            responses: [200 => Location::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -66,8 +68,8 @@ final class V1TerminalLocationsApi extends StripeSDK
     public static function deleteByLocation(
         LocationPath $path,
         ?Connector $connector = null,
-    ): DeletedTerminalLocation|Error|null {
-        /** @var DeletedTerminalLocation|Error|null $result */
+    ): Location2|Error|null {
+        /** @var Location2|Error|null $result */
         $result = self::call(
             method: Methods::DELETE,
             uri: '/v1/terminal/locations/{location}',
@@ -80,7 +82,7 @@ final class V1TerminalLocationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => DeletedTerminalLocation::class, 'default' => Error::class],
+            responses: [200 => Location2::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -90,8 +92,8 @@ final class V1TerminalLocationsApi extends StripeSDK
         LocationPath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): TerminalLocation|DeletedTerminalLocation|Error|null {
-        /** @var TerminalLocation|DeletedTerminalLocation|Error|null $result */
+    ): Location|Location2|Error|null {
+        /** @var Location|Location2|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/terminal/locations/{location}',
@@ -105,7 +107,7 @@ final class V1TerminalLocationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => new Discriminator('deleted', ['true' => DeletedTerminalLocation::class], whenMissing: TerminalLocation::class), 'default' => Error::class],
+            responses: [200 => new Discriminator('deleted', ['true' => Location2::class], whenMissing: Location::class), 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -113,10 +115,10 @@ final class V1TerminalLocationsApi extends StripeSDK
 
     public static function postByLocation(
         LocationPath $path,
-        PostTerminalLocationsLocationBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
-    ): TerminalLocation|DeletedTerminalLocation|Error|null {
-        /** @var TerminalLocation|DeletedTerminalLocation|Error|null $result */
+    ): Location|Location2|Error|null {
+        /** @var Location|Location2|Error|null $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v1/terminal/locations/{location}',
@@ -131,7 +133,7 @@ final class V1TerminalLocationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => new Discriminator('deleted', ['true' => DeletedTerminalLocation::class], whenMissing: TerminalLocation::class), 'default' => Error::class],
+            responses: [200 => new Discriminator('deleted', ['true' => Location2::class], whenMissing: Location::class), 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

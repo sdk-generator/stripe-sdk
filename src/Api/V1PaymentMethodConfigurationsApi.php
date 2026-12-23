@@ -6,10 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetPaymentMethodConfigurationsResponse200, PaymentMethodConfiguration, PostPaymentMethodConfigurationsBody,
-    PostPaymentMethodConfigurationsConfigurationBody
-};
+use \StripeSDK\DTOs\{Error, PaymentMethodConfiguration};
+use \StripeSDK\DTOs\V1\PaymentMethodConfigurations\Post;
+use \StripeSDK\DTOs\V1\PaymentMethodConfigurations\ByConfiguration\Post as Post2;
+use \StripeSDK\DTOs\V1\PaymentMethodConfigurations\Get\Response200;
 use \StripeSDK\Path\ConfigurationPath;
 use \StripeSDK\Query\{ExpandQuery, GetPaymentMethodConfigurationsQuery};
 
@@ -18,8 +18,8 @@ final class V1PaymentMethodConfigurationsApi extends StripeSDK
     public static function get(
         ?GetPaymentMethodConfigurationsQuery $query = null,
         ?Connector $connector = null,
-    ): GetPaymentMethodConfigurationsResponse200|Error|null {
-        /** @var GetPaymentMethodConfigurationsResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/payment_method_configurations',
@@ -32,14 +32,14 @@ final class V1PaymentMethodConfigurationsApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetPaymentMethodConfigurationsResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostPaymentMethodConfigurationsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): PaymentMethodConfiguration|Error|null {
         /** @var PaymentMethodConfiguration|Error|null $result */
@@ -89,7 +89,7 @@ final class V1PaymentMethodConfigurationsApi extends StripeSDK
 
     public static function postByConfiguration(
         ConfigurationPath $path,
-        PostPaymentMethodConfigurationsConfigurationBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): PaymentMethodConfiguration|Error|null {
         /** @var PaymentMethodConfiguration|Error|null $result */

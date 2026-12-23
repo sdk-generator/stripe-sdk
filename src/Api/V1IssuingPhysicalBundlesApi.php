@@ -6,7 +6,9 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{Error, GetIssuingPhysicalBundlesResponse200, IssuingPhysicalBundle};
+use \StripeSDK\DTOs\Error;
+use \StripeSDK\DTOs\Issuing\PhysicalBundle;
+use \StripeSDK\DTOs\V1\Issuing\PhysicalBundles\Get\Response200;
 use \StripeSDK\Path\PhysicalBundlePath;
 use \StripeSDK\Query\{ExpandQuery, GetIssuingPhysicalBundlesQuery};
 
@@ -15,8 +17,8 @@ final class V1IssuingPhysicalBundlesApi extends StripeSDK
     public static function get(
         ?GetIssuingPhysicalBundlesQuery $query = null,
         ?Connector $connector = null,
-    ): GetIssuingPhysicalBundlesResponse200|Error|null {
-        /** @var GetIssuingPhysicalBundlesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/physical_bundles',
@@ -29,7 +31,7 @@ final class V1IssuingPhysicalBundlesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetIssuingPhysicalBundlesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
@@ -39,8 +41,8 @@ final class V1IssuingPhysicalBundlesApi extends StripeSDK
         PhysicalBundlePath $path,
         ?ExpandQuery $query = null,
         ?Connector $connector = null,
-    ): IssuingPhysicalBundle|Error|null {
-        /** @var IssuingPhysicalBundle|Error|null $result */
+    ): PhysicalBundle|Error|null {
+        /** @var PhysicalBundle|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/issuing/physical_bundles/{physical_bundle}',
@@ -54,7 +56,7 @@ final class V1IssuingPhysicalBundlesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => IssuingPhysicalBundle::class, 'default' => Error::class],
+            responses: [200 => PhysicalBundle::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;

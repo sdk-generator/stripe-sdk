@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\ShippingRates\Post\DeliveryEstimate;
+
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\Unit2;
+
+final class Minimum extends DTO
+{
+    #[Required]
+    public Unit2 $unit;
+
+    #[Required]
+    public int $value;
+}

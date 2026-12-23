@@ -6,11 +6,11 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\DTO\GetCreditNotesQueryCreatedOption1;
+use \StripeSDK\DTOs\V1\CreditNotes\Get\Query\Created\Option1;
 
 final class GetCreditNotesQuery extends QueryParams
 {
-    public int|GetCreditNotesQueryCreatedOption1 $created;
+    public int|Option1 $created;
 
     #[Length(max: 5000)]
     public string $customer;

@@ -6,10 +6,10 @@ namespace StripeSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \StripeSDK\StripeSDK;
-use \StripeSDK\DTO\{
-    Error, GetSubscriptionSchedulesResponse200, PostSubscriptionSchedulesBody, PostSubscriptionSchedulesScheduleBody,
-    SubscriptionSchedule
-};
+use \StripeSDK\DTOs\{Error, SubscriptionSchedule};
+use \StripeSDK\DTOs\V1\SubscriptionSchedules\Post;
+use \StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post as Post2;
+use \StripeSDK\DTOs\V1\SubscriptionSchedules\Get\Response200;
 use \StripeSDK\Path\SchedulePath;
 use \StripeSDK\Query\{ExpandQuery, GetSubscriptionSchedulesQuery};
 
@@ -18,8 +18,8 @@ final class V1SubscriptionSchedulesApi extends StripeSDK
     public static function get(
         ?GetSubscriptionSchedulesQuery $query = null,
         ?Connector $connector = null,
-    ): GetSubscriptionSchedulesResponse200|Error|null {
-        /** @var GetSubscriptionSchedulesResponse200|Error|null $result */
+    ): Response200|Error|null {
+        /** @var Response200|Error|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v1/subscription_schedules',
@@ -32,14 +32,14 @@ final class V1SubscriptionSchedulesApi extends StripeSDK
                     'bearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetSubscriptionSchedulesResponse200::class, 'default' => Error::class],
+            responses: [200 => Response200::class, 'default' => Error::class],
             connector: self::connection($connector),
         );
         return $result;
     }
 
     public static function post(
-        PostSubscriptionSchedulesBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
     ): SubscriptionSchedule|Error|null {
         /** @var SubscriptionSchedule|Error|null $result */
@@ -89,7 +89,7 @@ final class V1SubscriptionSchedulesApi extends StripeSDK
 
     public static function postBySchedule(
         SchedulePath $path,
-        PostSubscriptionSchedulesScheduleBody|null $body = null,
+        Post2|null $body = null,
         ?Connector $connector = null,
     ): SubscriptionSchedule|Error|null {
         /** @var SubscriptionSchedule|Error|null $result */
