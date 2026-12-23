@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\{ClaimedBy, Type40};
+
+final class IssuingAuthorizationAuthenticationExemption extends DTO
+{
+    #[Required]
+    public ClaimedBy $claimed_by;
+
+    #[Required]
+    public Type40 $type;
+}

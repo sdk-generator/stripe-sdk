@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\{Integers, TransferScheduleWeeklyPayoutDays};
+
+final class TransferSchedule extends DTO
+{
+    #[Required]
+    public int $delay_days;
+
+    #[Required, Length(max: 5000)]
+    public string $interval;
+
+    public int $monthly_anchor;
+
+    public Integers $monthly_payout_days;
+
+    #[Length(max: 5000)]
+    public string $weekly_anchor;
+
+    public TransferScheduleWeeklyPayoutDays $weekly_payout_days;
+}

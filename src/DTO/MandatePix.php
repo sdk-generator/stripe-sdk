@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\Length;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\{AmountIncludesIof, AmountType, PaymentSchedule3};
+
+final class MandatePix extends DTO
+{
+    public AmountIncludesIof $amount_includes_iof;
+
+    public AmountType $amount_type;
+
+    #[Length(max: 5000)]
+    public string $end_date;
+
+    public PaymentSchedule3 $payment_schedule;
+
+    #[Length(max: 5000)]
+    public string $reference;
+
+    #[Length(max: 5000)]
+    public string $start_date;
+}

@@ -1,0 +1,27 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Enums\{TaxBehavior2, Type99};
+
+final class PostInvoicesBodyShippingCostShippingRateData extends DTO
+{
+    public PostInvoicesBodyShippingCostShippingRateDataDeliveryEstimate $delivery_estimate;
+
+    #[Required, Length(max: 100)]
+    public string $display_name;
+
+    public PostInvoicesBodyShippingCostShippingRateDataFixedAmount $fixed_amount;
+
+    public StringMap $metadata;
+
+    public TaxBehavior2 $tax_behavior;
+
+    public string $tax_code;
+
+    public Type99 $type;
+}

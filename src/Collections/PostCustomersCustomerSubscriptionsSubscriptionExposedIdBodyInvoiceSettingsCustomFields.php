@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Collections;
+
+use \StripeSDK\DTO\PostCustomersCustomerSubscriptionsSubscriptionExposedIdBodyInvoiceSettingsCustomFieldsItem;
+use \TypedArray\TypedCollection;
+
+final class PostCustomersCustomerSubscriptionsSubscriptionExposedIdBodyInvoiceSettingsCustomFields extends TypedCollection
+{
+    protected PostCustomersCustomerSubscriptionsSubscriptionExposedIdBodyInvoiceSettingsCustomFieldsItem $type;
+}

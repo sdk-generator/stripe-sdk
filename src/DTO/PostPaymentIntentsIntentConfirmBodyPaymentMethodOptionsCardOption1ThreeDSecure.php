@@ -1,0 +1,31 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\{AresTransStatus2, ElectronicCommerceIndicator2, ExemptionIndicator, Version};
+
+final class PostPaymentIntentsIntentConfirmBodyPaymentMethodOptionsCardOption1ThreeDSecure extends DTO
+{
+    public AresTransStatus2 $ares_trans_status;
+
+    #[Required, Length(max: 5000)]
+    public string $cryptogram;
+
+    public ElectronicCommerceIndicator2 $electronic_commerce_indicator;
+
+    public ExemptionIndicator $exemption_indicator;
+
+    public PostPaymentIntentsIntentConfirmBodyPaymentMethodOptionsCardOption1ThreeDSecureNetworkOptions $network_options;
+
+    #[Length(max: 2)]
+    public string $requestor_challenge_indicator;
+
+    #[Required, Length(max: 5000)]
+    public string $transaction_id;
+
+    #[Required]
+    public Version $version;
+}

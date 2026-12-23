@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Collections;
+
+use \StripeSDK\DTO\PostChargesChargeDisputeBodyEvidenceEnhancedEvidenceOption1VisaCompellingEvidence3PriorUndispute96da9f7501472837;
+use \TypedArray\TypedCollection;
+
+final class PostChargesChargeDisputeBodyEvidenceEnhancedEvidenceOption1VisaCompellingEvidence3PriorUndisputedTransactions extends TypedCollection
+{
+    protected PostChargesChargeDisputeBodyEvidenceEnhancedEvidenceOption1VisaCompellingEvidence3PriorUndispute96da9f7501472837 $type;
+}

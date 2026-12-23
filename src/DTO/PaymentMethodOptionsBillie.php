@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\{Length, NullableField};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\CaptureMethod;
+
+final class PaymentMethodOptionsBillie extends DTO
+{
+    public CaptureMethod $capture_method;
+
+    public PaymentFlowsPrivatePaymentMethodsBilliePaymentMethodOptionsResourceCompanyDetails $company_details;
+
+    #[Length(max: 5000), NullableField]
+    public ?string $reference;
+}

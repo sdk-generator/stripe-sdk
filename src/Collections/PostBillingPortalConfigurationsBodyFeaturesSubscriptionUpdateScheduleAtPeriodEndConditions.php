@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Collections;
+
+use \StripeSDK\DTO\PostBillingPortalConfigurationsBodyFeaturesSubscriptionUpdateScheduleAtPeriodEndConditionsItem;
+use \TypedArray\TypedCollection;
+
+final class PostBillingPortalConfigurationsBodyFeaturesSubscriptionUpdateScheduleAtPeriodEndConditions extends TypedCollection
+{
+    protected PostBillingPortalConfigurationsBodyFeaturesSubscriptionUpdateScheduleAtPeriodEndConditionsItem $type;
+}

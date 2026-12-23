@@ -1,0 +1,13 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Enums;
+
+enum SubmitType: string
+{
+    case Auto = 'auto';
+    case Book = 'book';
+    case Donate = 'donate';
+    case Pay = 'pay';
+    case Subscribe = 'subscribe';
+}

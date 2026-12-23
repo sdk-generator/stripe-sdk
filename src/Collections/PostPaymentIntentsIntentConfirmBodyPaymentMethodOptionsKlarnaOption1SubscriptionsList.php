@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Collections;
+
+use \StripeSDK\DTO\PostPaymentIntentsIntentConfirmBodyPaymentMethodOptionsKlarnaOption1SubscriptionsListItem;
+use \TypedArray\TypedCollection;
+
+final class PostPaymentIntentsIntentConfirmBodyPaymentMethodOptionsKlarnaOption1SubscriptionsList extends TypedCollection
+{
+    protected PostPaymentIntentsIntentConfirmBodyPaymentMethodOptionsKlarnaOption1SubscriptionsListItem $type;
+}

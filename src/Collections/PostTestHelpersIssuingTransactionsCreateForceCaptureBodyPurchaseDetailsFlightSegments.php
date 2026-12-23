@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Collections;
+
+use \StripeSDK\DTO\PostTestHelpersIssuingTransactionsCreateForceCaptureBodyPurchaseDetailsFlightSegmentsItem;
+use \TypedArray\TypedCollection;
+
+final class PostTestHelpersIssuingTransactionsCreateForceCaptureBodyPurchaseDetailsFlightSegments extends TypedCollection
+{
+    protected PostTestHelpersIssuingTransactionsCreateForceCaptureBodyPurchaseDetailsFlightSegmentsItem $type;
+}

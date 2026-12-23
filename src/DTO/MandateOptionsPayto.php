@@ -1,0 +1,27 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\{Length, NullableField};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\{AmountType, PaymentSchedule2, Purpose2};
+
+final class MandateOptionsPayto extends DTO
+{
+    public ?int $amount;
+
+    public ?AmountType $amount_type;
+
+    #[Length(max: 5000), NullableField]
+    public ?string $end_date;
+
+    public ?PaymentSchedule2 $payment_schedule;
+
+    public ?int $payments_per_period;
+
+    public ?Purpose2 $purpose;
+
+    #[Length(max: 5000), NullableField]
+    public ?string $start_date;
+}

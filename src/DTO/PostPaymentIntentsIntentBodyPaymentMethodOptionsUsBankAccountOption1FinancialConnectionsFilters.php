@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\PostPaymentIntentsIntentBodyPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsFiltersA60fb45dae8d11fdf;
+
+final class PostPaymentIntentsIntentBodyPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsFilters extends DTO
+{
+    public PostPaymentIntentsIntentBodyPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsFiltersA60fb45dae8d11fdf $account_subcategories;
+}

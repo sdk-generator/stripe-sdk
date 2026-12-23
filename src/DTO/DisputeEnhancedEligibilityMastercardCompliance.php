@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\Status14;
+
+final class DisputeEnhancedEligibilityMastercardCompliance extends DTO
+{
+    #[Required]
+    public Status14 $status;
+}

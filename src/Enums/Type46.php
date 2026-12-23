@@ -1,0 +1,10 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Enums;
+
+enum Type46: string
+{
+    case FinancialAccount = 'financial_account';
+    case UsBankAccount = 'us_bank_account';
+}

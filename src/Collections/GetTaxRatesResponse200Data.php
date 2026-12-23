@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Collections;
+
+use \StripeSDK\DTO\TaxRate;
+use \TypedArray\TypedCollection;
+
+final class GetTaxRatesResponse200Data extends TypedCollection
+{
+    protected TaxRate $type;
+}

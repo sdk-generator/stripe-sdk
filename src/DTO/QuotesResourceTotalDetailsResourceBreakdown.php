@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\{
+    QuotesResourceTotalDetailsResourceBreakdownDiscounts, QuotesResourceTotalDetailsResourceBreakdownTaxes
+};
+
+final class QuotesResourceTotalDetailsResourceBreakdown extends DTO
+{
+    #[Required]
+    public QuotesResourceTotalDetailsResourceBreakdownDiscounts $discounts;
+
+    #[Required]
+    public QuotesResourceTotalDetailsResourceBreakdownTaxes $taxes;
+}

@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\{
+    PostSubscriptionsBodyPaymentSettingsPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsPermissions,
+    PostSubscriptionsBodyPaymentSettingsPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsPrefetch
+};
+
+final class PostSubscriptionsBodyPaymentSettingsPaymentMethodOptionsUsBankAccountOption1FinancialConnections extends DTO
+{
+    public PostSubscriptionsBodyPaymentSettingsPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsFilters $filters;
+
+    public PostSubscriptionsBodyPaymentSettingsPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsPermissions $permissions;
+
+    public PostSubscriptionsBodyPaymentSettingsPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsPrefetch $prefetch;
+}

@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Collections;
+
+use \StripeSDK\DTO\Charge;
+use \TypedArray\TypedCollection;
+
+final class GetChargesResponse200Data extends TypedCollection
+{
+    protected Charge $type;
+}

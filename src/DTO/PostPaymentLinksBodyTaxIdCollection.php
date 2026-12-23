@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\Required as Required2;
+
+final class PostPaymentLinksBodyTaxIdCollection extends DTO
+{
+    #[Required]
+    public bool $enabled;
+
+    public Required2 $required;
+}

@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Collections;
+
+use \StripeSDK\DTO\PostTestHelpersIssuingTransactionsCreateUnlinkedRefundBodyPurchaseDetailsFlightSegmentsItem;
+use \TypedArray\TypedCollection;
+
+final class PostTestHelpersIssuingTransactionsCreateUnlinkedRefundBodyPurchaseDetailsFlightSegments extends TypedCollection
+{
+    protected PostTestHelpersIssuingTransactionsCreateUnlinkedRefundBodyPurchaseDetailsFlightSegmentsItem $type;
+}

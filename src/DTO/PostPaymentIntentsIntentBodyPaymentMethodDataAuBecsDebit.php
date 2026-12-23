@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+
+final class PostPaymentIntentsIntentBodyPaymentMethodDataAuBecsDebit extends DTO
+{
+    #[Required, Length(max: 5000)]
+    public string $account_number;
+
+    #[Required, Length(max: 5000)]
+    public string $bsb_number;
+}

@@ -1,0 +1,15 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\{Length, NullableField};
+use \SDKRuntime\Models\DTO;
+
+final class PaymentMethodDetailsAmazonPay extends DTO
+{
+    public AmazonPayUnderlyingPaymentMethodFundingDetails $funding;
+
+    #[Length(max: 5000), NullableField]
+    public ?string $transaction_id;
+}

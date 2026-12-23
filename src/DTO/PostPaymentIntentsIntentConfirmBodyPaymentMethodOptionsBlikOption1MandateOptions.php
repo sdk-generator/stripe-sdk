@@ -1,0 +1,11 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Models\DTO;
+
+final class PostPaymentIntentsIntentConfirmBodyPaymentMethodOptionsBlikOption1MandateOptions extends DTO
+{
+    public int $expires_at;
+}

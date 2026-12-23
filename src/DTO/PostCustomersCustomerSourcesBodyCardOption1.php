@@ -1,0 +1,58 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Enums\Type5;
+
+final class PostCustomersCustomerSourcesBodyCardOption1 extends DTO
+{
+    #[Length(max: 5000)]
+    public string $address_city;
+
+    #[Length(max: 5000)]
+    public string $address_country;
+
+    #[Length(max: 5000)]
+    public string $address_line1;
+
+    #[Length(max: 5000)]
+    public string $address_line2;
+
+    #[Length(max: 5000)]
+    public string $address_state;
+
+    #[Length(max: 5000)]
+    public string $address_zip;
+
+    #[Length(max: 5000)]
+    public string $cvc;
+
+    #[Length(max: 5000)]
+    public string $encrypted;
+
+    #[Required]
+    public int $exp_month;
+
+    #[Required]
+    public int $exp_year;
+
+    public StringMap $metadata;
+
+    #[Length(max: 5000)]
+    public string $name;
+
+    public PostCustomersCustomerSourcesBodyCardOption1NetworkToken $network_token;
+
+    #[Required, Length(max: 5000)]
+    public string $number;
+
+    #[Length(max: 5000)]
+    public Type5 $object;
+
+    #[Length(max: 5000)]
+    public string $swipe_data;
+}

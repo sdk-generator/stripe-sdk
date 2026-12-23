@@ -1,0 +1,11 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Enums;
+
+enum ProtocolVersion: string
+{
+    case N210 = '2.1.0';
+    case N220 = '2.2.0';
+    case N231 = '2.3.1';
+}

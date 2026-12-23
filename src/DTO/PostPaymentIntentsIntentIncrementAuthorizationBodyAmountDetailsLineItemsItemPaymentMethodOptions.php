@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Models\DTO;
+
+final class PostPaymentIntentsIntentIncrementAuthorizationBodyAmountDetailsLineItemsItemPaymentMethodOptions extends DTO
+{
+    public PostPaymentIntentsIntentIncrementAuthorizationBodyAmountDetailsLineItemsItemPaymentMethodOptionsCard $card;
+
+    public PostPaymentIntentsIntentIncrementAuthorizationBodyAmountDetailsLineItemsItemPaymentMethodOptionsCardPresent $card_present;
+
+    public PostPaymentIntentsIntentIncrementAuthorizationBodyAmountDetailsLineItemsItemPaymentMethodOptionsKlarna $klarna;
+
+    public PostPaymentIntentsIntentIncrementAuthorizationBodyAmountDetailsLineItemsItemPaymentMethodOptionsPaypal $paypal;
+}

@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\TaxBehavior;
+
+final class TaxProductResourceTaxTransactionShippingCost extends DTO
+{
+    #[Required]
+    public int $amount;
+
+    #[Required]
+    public int $amount_tax;
+
+    #[Length(max: 5000)]
+    public string $shipping_rate;
+
+    #[Required]
+    public TaxBehavior $tax_behavior;
+
+    #[Required, Length(max: 5000)]
+    public string $tax_code;
+}

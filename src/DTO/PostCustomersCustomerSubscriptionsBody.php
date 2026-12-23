@@ -1,0 +1,76 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \stdClass;
+use \SDKRuntime\Attributes\Length;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\{
+    PostCustomersCustomerSubscriptionsBodyAddInvoiceItems, PostCustomersCustomerSubscriptionsBodyDiscounts,
+    PostCustomersCustomerSubscriptionsBodyItems, StringMap
+};
+use \StripeSDK\Enums\{CollectionMethod, PaymentBehavior2, ProrationBehavior};
+
+final class PostCustomersCustomerSubscriptionsBody extends DTO
+{
+    public PostCustomersCustomerSubscriptionsBodyAddInvoiceItems $add_invoice_items;
+
+    public float|string $application_fee_percent;
+
+    public PostCustomersCustomerSubscriptionsBodyAutomaticTax $automatic_tax;
+
+    public int $backdate_start_date;
+
+    public int $billing_cycle_anchor;
+
+    public string|PostCustomersCustomerSubscriptionsBodyBillingThresholdsOption1 $billing_thresholds;
+
+    public int|string $cancel_at;
+
+    public bool $cancel_at_period_end;
+
+    public CollectionMethod $collection_method;
+
+    public string $currency;
+
+    public int $days_until_due;
+
+    #[Length(max: 5000)]
+    public string $default_payment_method;
+
+    #[Length(max: 5000)]
+    public string $default_source;
+
+    public StringMap|string $default_tax_rates;
+
+    public PostCustomersCustomerSubscriptionsBodyDiscounts|string $discounts;
+
+    public StringMap $expand;
+
+    public PostCustomersCustomerSubscriptionsBodyInvoiceSettings $invoice_settings;
+
+    public PostCustomersCustomerSubscriptionsBodyItems $items;
+
+    public string|stdClass $metadata;
+
+    public bool $off_session;
+
+    public PaymentBehavior2 $payment_behavior;
+
+    public PostCustomersCustomerSubscriptionsBodyPaymentSettings $payment_settings;
+
+    public string|PostCustomersCustomerSubscriptionsBodyPendingInvoiceItemIntervalOption1 $pending_invoice_item_interval;
+
+    public ProrationBehavior $proration_behavior;
+
+    public PostCustomersCustomerSubscriptionsBodyTransferData $transfer_data;
+
+    public string|int $trial_end;
+
+    public bool $trial_from_plan;
+
+    public int $trial_period_days;
+
+    public PostCustomersCustomerSubscriptionsBodyTrialSettings $trial_settings;
+}

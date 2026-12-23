@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\PostSubscriptionsBodyPaymentSettingsPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsae566356cabceb7b;
+
+final class PostSubscriptionsBodyPaymentSettingsPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsFilters extends DTO
+{
+    public PostSubscriptionsBodyPaymentSettingsPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsae566356cabceb7b $account_subcategories;
+}

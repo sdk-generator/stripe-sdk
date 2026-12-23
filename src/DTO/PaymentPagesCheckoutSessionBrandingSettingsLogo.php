@@ -1,0 +1,20 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\Type54;
+
+final class PaymentPagesCheckoutSessionBrandingSettingsLogo extends DTO
+{
+    #[Length(max: 5000)]
+    public string $file;
+
+    #[Required]
+    public Type54 $type;
+
+    #[Length(max: 5000)]
+    public string $url;
+}

@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTO;
+
+use \stdClass;
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\{PostWebhookEndpointsBodyEnabledEvents, StringMap};
+use \StripeSDK\Enums\ApiVersion;
+
+final class PostWebhookEndpointsBody extends DTO
+{
+    #[Length(max: 5000)]
+    public ApiVersion $api_version;
+
+    public bool $connect;
+
+    public string $description;
+
+    #[Required]
+    public PostWebhookEndpointsBodyEnabledEvents $enabled_events;
+
+    public StringMap $expand;
+
+    public string|stdClass $metadata;
+
+    #[Required]
+    public string $url;
+}
