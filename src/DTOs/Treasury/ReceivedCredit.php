@@ -9,7 +9,7 @@ use \StripeSDK\DTOs\{
     TreasuryReceivedCreditsResourceLinkedFlows, TreasuryReceivedCreditsResourceReversalDetails,
     TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails
 };
-use \StripeSDK\Enums\{FailureCode, Network10, Status52};
+use \StripeSDK\Enums\Treasury\{ReceivedCreditFailureCode, ReceivedCreditNetwork, ReceivedCreditStatus};
 
 final class ReceivedCredit extends DTO
 {
@@ -25,7 +25,7 @@ final class ReceivedCredit extends DTO
     #[Required, Length(max: 5000)]
     public string $description;
 
-    public ?FailureCode $failure_code;
+    public ?ReceivedCreditFailureCode $failure_code;
 
     #[Length(max: 5000), NullableField]
     public ?string $financial_account;
@@ -46,7 +46,7 @@ final class ReceivedCredit extends DTO
     public bool $livemode;
 
     #[Required]
-    public Network10 $network;
+    public ReceivedCreditNetwork $network;
 
     #[Wire('object')]
     public const string OBJECT = 'treasury.received_credit';
@@ -54,7 +54,7 @@ final class ReceivedCredit extends DTO
     public ?TreasuryReceivedCreditsResourceReversalDetails $reversal_details;
 
     #[Required]
-    public Status52 $status;
+    public ReceivedCreditStatus $status;
 
     public string|Transaction|null $transaction;
 }

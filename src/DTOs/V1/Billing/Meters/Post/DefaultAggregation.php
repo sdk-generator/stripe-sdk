@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\Billing\Meters\Post;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Formula;
+use \StripeSDK\Enums\V1\Billing\Meters\Post\DefaultAggregationFormula;
 
 final class DefaultAggregation extends DTO
 {
     #[Required]
-    public Formula $formula;
+    public DefaultAggregationFormula $formula;
 }

@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\SubscriptionData\Tri
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\MissingPaymentMethod;
+use \StripeSDK\Enums\V1\PaymentLinks\ByPaymentLink\Post\SubscriptionData\TrialSettings\Option1\EndBehaviorMissingPaymentMethod;
 
 final class EndBehavior extends DTO
 {
     #[Required]
-    public MissingPaymentMethod $missing_payment_method;
+    public EndBehaviorMissingPaymentMethod $missing_payment_method;
 }

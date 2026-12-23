@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type48;
+use \StripeSDK\Enums\OutboundPaymentsPaymentMethodDetailsType;
 
 final class OutboundPaymentsPaymentMethodDetails extends DTO
 {
@@ -15,7 +15,7 @@ final class OutboundPaymentsPaymentMethodDetails extends DTO
     public OutboundPaymentsPaymentMethodDetailsFinancialAccount $financial_account;
 
     #[Required]
-    public Type48 $type;
+    public OutboundPaymentsPaymentMethodDetailsType $type;
 
     public OutboundPaymentsPaymentMethodDetailsUsBankAccount $us_bank_account;
 }

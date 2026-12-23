@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type14;
+use \StripeSDK\Enums\BillingCreditGrantsResourceBalanceCreditType;
 
 final class BillingCreditGrantsResourceBalanceCredit extends DTO
 {
@@ -15,5 +15,5 @@ final class BillingCreditGrantsResourceBalanceCredit extends DTO
     public ?BillingCreditGrantsResourceBalanceCreditsApplicationInvoiceVoided $credits_application_invoice_voided;
 
     #[Required]
-    public Type14 $type;
+    public BillingCreditGrantsResourceBalanceCreditType $type;
 }

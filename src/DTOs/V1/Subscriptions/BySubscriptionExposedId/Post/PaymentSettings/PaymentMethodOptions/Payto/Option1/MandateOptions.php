@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PaymentSettings\PaymentMethodOptions\Payto\Option1;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Purpose2;
+use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\PaymentSettings\PaymentMethodOptions\Payto\Option1\MandateOptionsPurpose;
 
 final class MandateOptions extends DTO
 {
     public int $amount;
 
-    public Purpose2 $purpose;
+    public MandateOptionsPurpose $purpose;
 }

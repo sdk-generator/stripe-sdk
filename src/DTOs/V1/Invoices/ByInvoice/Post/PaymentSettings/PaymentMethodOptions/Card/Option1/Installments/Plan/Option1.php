@@ -5,14 +5,16 @@ namespace StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\PaymentSettings\PaymentMetho
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Interval3, Type54};
+use \StripeSDK\Enums\V1\Invoices\ByInvoice\Post\PaymentSettings\PaymentMethodOptions\Card\Option1\Installments\Plan\{
+    Option1Interval, Option1Type
+};
 
 final class Option1 extends DTO
 {
     public int $count;
 
-    public Interval3 $interval;
+    public Option1Interval $interval;
 
     #[Required]
-    public Type54 $type;
+    public Option1Type $type;
 }

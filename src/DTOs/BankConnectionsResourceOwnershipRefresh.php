@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Status5;
+use \StripeSDK\Enums\BankConnectionsResourceOwnershipRefreshStatus;
 
 final class BankConnectionsResourceOwnershipRefresh extends DTO
 {
@@ -15,5 +15,5 @@ final class BankConnectionsResourceOwnershipRefresh extends DTO
     public ?int $next_refresh_available_at;
 
     #[Required]
-    public Status5 $status;
+    public BankConnectionsResourceOwnershipRefreshStatus $status;
 }

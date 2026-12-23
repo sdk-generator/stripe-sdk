@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type90;
+use \StripeSDK\Enums\ThreeDSecureStandaloneResourceFlowPreferenceType;
 
 final class ThreeDSecureStandaloneResourceFlowPreference extends DTO
 {
@@ -16,5 +16,5 @@ final class ThreeDSecureStandaloneResourceFlowPreference extends DTO
     public ThreeDSecureStandaloneResourceFrictionlessDetails $frictionless;
 
     #[Required]
-    public Type90 $type;
+    public ThreeDSecureStandaloneResourceFlowPreferenceType $type;
 }

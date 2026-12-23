@@ -8,7 +8,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PostInvoicesCreatePreviewBodyInvoiceItemsItemDiscounts, StringMap};
 use \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\InvoiceItems\Item\{Period, PriceData};
-use \StripeSDK\Enums\TaxBehavior2;
+use \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\InvoiceItems\ItemTaxBehavior;
 
 final class Item extends DTO
 {
@@ -39,7 +39,7 @@ final class Item extends DTO
 
     public string $quantity_decimal;
 
-    public TaxBehavior2 $tax_behavior;
+    public ItemTaxBehavior $tax_behavior;
 
     public string $tax_code;
 

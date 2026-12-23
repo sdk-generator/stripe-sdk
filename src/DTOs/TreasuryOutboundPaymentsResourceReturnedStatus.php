@@ -6,12 +6,12 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\Treasury\Transaction;
-use \StripeSDK\Enums\Code11;
+use \StripeSDK\Enums\TreasuryOutboundPaymentsResourceReturnedStatusCode;
 
 final class TreasuryOutboundPaymentsResourceReturnedStatus extends DTO
 {
     #[Required]
-    public Code11 $code;
+    public TreasuryOutboundPaymentsResourceReturnedStatusCode $code;
 
     #[Required]
     public string|Transaction $transaction;

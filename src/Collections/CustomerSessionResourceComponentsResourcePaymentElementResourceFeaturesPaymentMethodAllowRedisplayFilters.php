@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\PaymentMethodAllowRedisplayFilters;
+use \StripeSDK\Enums\CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodAllowRedisplayFilters as CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodAllowRedisplayFilters2;
 use \TypedArray\TypedCollection;
 
 final class CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodAllowRedisplayFilters extends TypedCollection
 {
-    protected PaymentMethodAllowRedisplayFilters $type;
+    protected CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodAllowRedisplayFilters2 $type;
 }

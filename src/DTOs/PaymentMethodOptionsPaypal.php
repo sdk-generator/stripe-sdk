@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{CaptureMethod, SetupFutureUsage3};
+use \StripeSDK\Enums\{PaymentMethodOptionsPaypalCaptureMethod, PaymentMethodOptionsPaypalSetupFutureUsage};
 
 final class PaymentMethodOptionsPaypal extends DTO
 {
-    public CaptureMethod $capture_method;
+    public PaymentMethodOptionsPaypalCaptureMethod $capture_method;
 
     #[Length(max: 5000), NullableField]
     public ?string $preferred_locale;
@@ -17,5 +17,5 @@ final class PaymentMethodOptionsPaypal extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $reference;
 
-    public SetupFutureUsage3 $setup_future_usage;
+    public PaymentMethodOptionsPaypalSetupFutureUsage $setup_future_usage;
 }

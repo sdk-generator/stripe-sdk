@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type75;
+use \StripeSDK\Enums\SubscriptionsResourceBillingSchedulesBillUntilType;
 
 final class SubscriptionsResourceBillingSchedulesBillUntil extends DTO
 {
@@ -17,5 +17,5 @@ final class SubscriptionsResourceBillingSchedulesBillUntil extends DTO
     public ?int $timestamp;
 
     #[Required]
-    public Type75 $type;
+    public SubscriptionsResourceBillingSchedulesBillUntilType $type;
 }

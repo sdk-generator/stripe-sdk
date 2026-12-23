@@ -11,7 +11,7 @@ use \StripeSDK\Collections\{
     PostInvoicesCreatePreviewBodySubscriptionDetailsItems, StringMap
 };
 use \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\SubscriptionDetails\{BillingCycleAnchor, BillingMode, Pause};
-use \StripeSDK\Enums\{ProrationBehavior, ResumeAt};
+use \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\{SubscriptionDetailsProrationBehavior, SubscriptionDetailsResumeAt};
 
 final class SubscriptionDetails extends DTO
 {
@@ -35,12 +35,12 @@ final class SubscriptionDetails extends DTO
 
     public Pause $pause;
 
-    public ProrationBehavior $proration_behavior;
+    public SubscriptionDetailsProrationBehavior $proration_behavior;
 
     public int $proration_date;
 
     #[Length(max: 5000)]
-    public ResumeAt $resume_at;
+    public SubscriptionDetailsResumeAt $resume_at;
 
     public int $start_date;
 

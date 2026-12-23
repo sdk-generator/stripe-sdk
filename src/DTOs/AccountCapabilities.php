@@ -5,157 +5,170 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    AcssDebitPayments, AffirmPayments, AfterpayClearpayPayments, AlmaPayments, AmazonPayPayments, AppDistribution,
-    AuBecsDebitPayments, BacsDebitPayments, BancontactPayments, BankTransferPayments, BilliePayments, BizumPayments,
-    BlikPayments, BlikRecurringPayments, BoletoPayments, CardIssuing, CardPayments, CartesBancairesPayments,
-    CashappPayments, CryptoPayments, EpsPayments, FpxPayments, GbBankTransferPayments, GiropayPayments, GrabpayPayments,
-    IdealPayments, IndiaInternationalPayments, JcbPayments, JpBankTransferPayments, KakaoPayPayments, KlarnaPayments,
-    KonbiniPayments, KrCardPayments, LegacyPayments, LinkPayments, MbWayPayments, MobilepayPayments, MultibancoPayments,
-    MxBankTransferPayments, NaverPayPayments, NzBankAccountBecsDebitPayments, OxxoPayments, P24Payments,
-    PayByBankPayments, PaycoPayments, PaynowPayments, PaypayPayments, PaytoPayments, PixPayments, PromptpayPayments,
-    RevolutPayPayments, SamsungPayPayments, SatispayPayments, ScalapayPayments, SepaBankTransferPayments,
-    SepaDebitPayments, SequraPayments, SofortPayments, SunbitPayments, SwishPayments, TaxReportingUs1099K,
-    TaxReportingUs1099Misc, Transfers, Treasury, TwintPayments, UpiPayments, UsBankAccountAchPayments,
-    UsBankTransferPayments, ZipPayments
+    AccountCapabilitiesAcssDebitPayments, AccountCapabilitiesAffirmPayments,
+    AccountCapabilitiesAfterpayClearpayPayments, AccountCapabilitiesAlmaPayments, AccountCapabilitiesAmazonPayPayments,
+    AccountCapabilitiesAppDistribution, AccountCapabilitiesAuBecsDebitPayments, AccountCapabilitiesBacsDebitPayments,
+    AccountCapabilitiesBancontactPayments, AccountCapabilitiesBankTransferPayments, AccountCapabilitiesBilliePayments,
+    AccountCapabilitiesBizumPayments, AccountCapabilitiesBlikPayments, AccountCapabilitiesBlikRecurringPayments,
+    AccountCapabilitiesBoletoPayments, AccountCapabilitiesCardIssuing, AccountCapabilitiesCardPayments,
+    AccountCapabilitiesCartesBancairesPayments, AccountCapabilitiesCashappPayments, AccountCapabilitiesCryptoPayments,
+    AccountCapabilitiesEpsPayments, AccountCapabilitiesFpxPayments, AccountCapabilitiesGbBankTransferPayments,
+    AccountCapabilitiesGiropayPayments, AccountCapabilitiesGrabpayPayments, AccountCapabilitiesIdealPayments,
+    AccountCapabilitiesIndiaInternationalPayments, AccountCapabilitiesJcbPayments,
+    AccountCapabilitiesJpBankTransferPayments, AccountCapabilitiesKakaoPayPayments, AccountCapabilitiesKlarnaPayments,
+    AccountCapabilitiesKonbiniPayments, AccountCapabilitiesKrCardPayments, AccountCapabilitiesLegacyPayments,
+    AccountCapabilitiesLinkPayments, AccountCapabilitiesMbWayPayments, AccountCapabilitiesMobilepayPayments,
+    AccountCapabilitiesMultibancoPayments, AccountCapabilitiesMxBankTransferPayments,
+    AccountCapabilitiesNaverPayPayments, AccountCapabilitiesNzBankAccountBecsDebitPayments,
+    AccountCapabilitiesOxxoPayments, AccountCapabilitiesP24Payments, AccountCapabilitiesPayByBankPayments,
+    AccountCapabilitiesPaycoPayments, AccountCapabilitiesPaynowPayments, AccountCapabilitiesPaypayPayments,
+    AccountCapabilitiesPaytoPayments, AccountCapabilitiesPixPayments, AccountCapabilitiesPromptpayPayments,
+    AccountCapabilitiesRevolutPayPayments, AccountCapabilitiesSamsungPayPayments, AccountCapabilitiesSatispayPayments,
+    AccountCapabilitiesScalapayPayments, AccountCapabilitiesSepaBankTransferPayments,
+    AccountCapabilitiesSepaDebitPayments, AccountCapabilitiesSequraPayments, AccountCapabilitiesSofortPayments,
+    AccountCapabilitiesSunbitPayments, AccountCapabilitiesSwishPayments, AccountCapabilitiesTaxReportingUs1099K,
+    AccountCapabilitiesTaxReportingUs1099Misc, AccountCapabilitiesTransfers, AccountCapabilitiesTreasury,
+    AccountCapabilitiesTwintPayments, AccountCapabilitiesUpiPayments, AccountCapabilitiesUsBankAccountAchPayments,
+    AccountCapabilitiesUsBankTransferPayments, AccountCapabilitiesZipPayments
 };
 
 final class AccountCapabilities extends DTO
 {
-    public AcssDebitPayments $acss_debit_payments;
+    public AccountCapabilitiesAcssDebitPayments $acss_debit_payments;
 
-    public AffirmPayments $affirm_payments;
+    public AccountCapabilitiesAffirmPayments $affirm_payments;
 
-    public AfterpayClearpayPayments $afterpay_clearpay_payments;
+    public AccountCapabilitiesAfterpayClearpayPayments $afterpay_clearpay_payments;
 
-    public AlmaPayments $alma_payments;
+    public AccountCapabilitiesAlmaPayments $alma_payments;
 
-    public AmazonPayPayments $amazon_pay_payments;
+    public AccountCapabilitiesAmazonPayPayments $amazon_pay_payments;
 
-    public AppDistribution $app_distribution;
+    public AccountCapabilitiesAppDistribution $app_distribution;
 
-    public AuBecsDebitPayments $au_becs_debit_payments;
+    public AccountCapabilitiesAuBecsDebitPayments $au_becs_debit_payments;
 
-    public BacsDebitPayments $bacs_debit_payments;
+    public AccountCapabilitiesBacsDebitPayments $bacs_debit_payments;
 
-    public BancontactPayments $bancontact_payments;
+    public AccountCapabilitiesBancontactPayments $bancontact_payments;
 
-    public BankTransferPayments $bank_transfer_payments;
+    public AccountCapabilitiesBankTransferPayments $bank_transfer_payments;
 
-    public BilliePayments $billie_payments;
+    public AccountCapabilitiesBilliePayments $billie_payments;
 
-    public BizumPayments $bizum_payments;
+    public AccountCapabilitiesBizumPayments $bizum_payments;
 
-    public BlikPayments $blik_payments;
+    public AccountCapabilitiesBlikPayments $blik_payments;
 
-    public BlikRecurringPayments $blik_recurring_payments;
+    public AccountCapabilitiesBlikRecurringPayments $blik_recurring_payments;
 
-    public BoletoPayments $boleto_payments;
+    public AccountCapabilitiesBoletoPayments $boleto_payments;
 
-    public CardIssuing $card_issuing;
+    public AccountCapabilitiesCardIssuing $card_issuing;
 
-    public CardPayments $card_payments;
+    public AccountCapabilitiesCardPayments $card_payments;
 
-    public CartesBancairesPayments $cartes_bancaires_payments;
+    public AccountCapabilitiesCartesBancairesPayments $cartes_bancaires_payments;
 
-    public CashappPayments $cashapp_payments;
+    public AccountCapabilitiesCashappPayments $cashapp_payments;
 
-    public CryptoPayments $crypto_payments;
+    public AccountCapabilitiesCryptoPayments $crypto_payments;
 
-    public EpsPayments $eps_payments;
+    public AccountCapabilitiesEpsPayments $eps_payments;
 
-    public FpxPayments $fpx_payments;
+    public AccountCapabilitiesFpxPayments $fpx_payments;
 
-    public GbBankTransferPayments $gb_bank_transfer_payments;
+    public AccountCapabilitiesGbBankTransferPayments $gb_bank_transfer_payments;
 
-    public GiropayPayments $giropay_payments;
+    public AccountCapabilitiesGiropayPayments $giropay_payments;
 
-    public GrabpayPayments $grabpay_payments;
+    public AccountCapabilitiesGrabpayPayments $grabpay_payments;
 
-    public IdealPayments $ideal_payments;
+    public AccountCapabilitiesIdealPayments $ideal_payments;
 
-    public IndiaInternationalPayments $india_international_payments;
+    public AccountCapabilitiesIndiaInternationalPayments $india_international_payments;
 
-    public JcbPayments $jcb_payments;
+    public AccountCapabilitiesJcbPayments $jcb_payments;
 
-    public JpBankTransferPayments $jp_bank_transfer_payments;
+    public AccountCapabilitiesJpBankTransferPayments $jp_bank_transfer_payments;
 
-    public KakaoPayPayments $kakao_pay_payments;
+    public AccountCapabilitiesKakaoPayPayments $kakao_pay_payments;
 
-    public KlarnaPayments $klarna_payments;
+    public AccountCapabilitiesKlarnaPayments $klarna_payments;
 
-    public KonbiniPayments $konbini_payments;
+    public AccountCapabilitiesKonbiniPayments $konbini_payments;
 
-    public KrCardPayments $kr_card_payments;
+    public AccountCapabilitiesKrCardPayments $kr_card_payments;
 
-    public LegacyPayments $legacy_payments;
+    public AccountCapabilitiesLegacyPayments $legacy_payments;
 
-    public LinkPayments $link_payments;
+    public AccountCapabilitiesLinkPayments $link_payments;
 
-    public MbWayPayments $mb_way_payments;
+    public AccountCapabilitiesMbWayPayments $mb_way_payments;
 
-    public MobilepayPayments $mobilepay_payments;
+    public AccountCapabilitiesMobilepayPayments $mobilepay_payments;
 
-    public MultibancoPayments $multibanco_payments;
+    public AccountCapabilitiesMultibancoPayments $multibanco_payments;
 
-    public MxBankTransferPayments $mx_bank_transfer_payments;
+    public AccountCapabilitiesMxBankTransferPayments $mx_bank_transfer_payments;
 
-    public NaverPayPayments $naver_pay_payments;
+    public AccountCapabilitiesNaverPayPayments $naver_pay_payments;
 
-    public NzBankAccountBecsDebitPayments $nz_bank_account_becs_debit_payments;
+    public AccountCapabilitiesNzBankAccountBecsDebitPayments $nz_bank_account_becs_debit_payments;
 
-    public OxxoPayments $oxxo_payments;
+    public AccountCapabilitiesOxxoPayments $oxxo_payments;
 
-    public P24Payments $p24_payments;
+    public AccountCapabilitiesP24Payments $p24_payments;
 
-    public PayByBankPayments $pay_by_bank_payments;
+    public AccountCapabilitiesPayByBankPayments $pay_by_bank_payments;
 
-    public PaycoPayments $payco_payments;
+    public AccountCapabilitiesPaycoPayments $payco_payments;
 
-    public PaynowPayments $paynow_payments;
+    public AccountCapabilitiesPaynowPayments $paynow_payments;
 
-    public PaypayPayments $paypay_payments;
+    public AccountCapabilitiesPaypayPayments $paypay_payments;
 
-    public PaytoPayments $payto_payments;
+    public AccountCapabilitiesPaytoPayments $payto_payments;
 
-    public PixPayments $pix_payments;
+    public AccountCapabilitiesPixPayments $pix_payments;
 
-    public PromptpayPayments $promptpay_payments;
+    public AccountCapabilitiesPromptpayPayments $promptpay_payments;
 
-    public RevolutPayPayments $revolut_pay_payments;
+    public AccountCapabilitiesRevolutPayPayments $revolut_pay_payments;
 
-    public SamsungPayPayments $samsung_pay_payments;
+    public AccountCapabilitiesSamsungPayPayments $samsung_pay_payments;
 
-    public SatispayPayments $satispay_payments;
+    public AccountCapabilitiesSatispayPayments $satispay_payments;
 
-    public ScalapayPayments $scalapay_payments;
+    public AccountCapabilitiesScalapayPayments $scalapay_payments;
 
-    public SepaBankTransferPayments $sepa_bank_transfer_payments;
+    public AccountCapabilitiesSepaBankTransferPayments $sepa_bank_transfer_payments;
 
-    public SepaDebitPayments $sepa_debit_payments;
+    public AccountCapabilitiesSepaDebitPayments $sepa_debit_payments;
 
-    public SequraPayments $sequra_payments;
+    public AccountCapabilitiesSequraPayments $sequra_payments;
 
-    public SofortPayments $sofort_payments;
+    public AccountCapabilitiesSofortPayments $sofort_payments;
 
-    public SunbitPayments $sunbit_payments;
+    public AccountCapabilitiesSunbitPayments $sunbit_payments;
 
-    public SwishPayments $swish_payments;
+    public AccountCapabilitiesSwishPayments $swish_payments;
 
-    public TaxReportingUs1099K $tax_reporting_us_1099_k;
+    public AccountCapabilitiesTaxReportingUs1099K $tax_reporting_us_1099_k;
 
-    public TaxReportingUs1099Misc $tax_reporting_us_1099_misc;
+    public AccountCapabilitiesTaxReportingUs1099Misc $tax_reporting_us_1099_misc;
 
-    public Transfers $transfers;
+    public AccountCapabilitiesTransfers $transfers;
 
-    public Treasury $treasury;
+    public AccountCapabilitiesTreasury $treasury;
 
-    public TwintPayments $twint_payments;
+    public AccountCapabilitiesTwintPayments $twint_payments;
 
-    public UpiPayments $upi_payments;
+    public AccountCapabilitiesUpiPayments $upi_payments;
 
-    public UsBankAccountAchPayments $us_bank_account_ach_payments;
+    public AccountCapabilitiesUsBankAccountAchPayments $us_bank_account_ach_payments;
 
-    public UsBankTransferPayments $us_bank_transfer_payments;
+    public AccountCapabilitiesUsBankTransferPayments $us_bank_transfer_payments;
 
-    public ZipPayments $zip_payments;
+    public AccountCapabilitiesZipPayments $zip_payments;
 }

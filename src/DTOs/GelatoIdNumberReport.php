@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{IdNumberType, Status18};
+use \StripeSDK\Enums\{GelatoIdNumberReportIdNumberType, GelatoIdNumberReportStatus};
 
 final class GelatoIdNumberReport extends DTO
 {
@@ -19,11 +19,11 @@ final class GelatoIdNumberReport extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $id_number;
 
-    public ?IdNumberType $id_number_type;
+    public ?GelatoIdNumberReportIdNumberType $id_number_type;
 
     #[Length(max: 5000), NullableField]
     public ?string $last_name;
 
     #[Required]
-    public Status18 $status;
+    public GelatoIdNumberReportStatus $status;
 }

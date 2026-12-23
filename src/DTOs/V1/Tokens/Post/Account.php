@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\Tokens\Post;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Tokens\Post\Account\{Company, Individual};
-use \StripeSDK\Enums\BusinessType;
+use \StripeSDK\Enums\V1\Tokens\Post\AccountBusinessType;
 
 final class Account extends DTO
 {
-    public BusinessType $business_type;
+    public AccountBusinessType $business_type;
 
     public Company $company;
 

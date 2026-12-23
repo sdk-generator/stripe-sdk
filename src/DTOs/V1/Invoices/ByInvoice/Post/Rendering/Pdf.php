@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\Rendering;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PageSize;
+use \StripeSDK\Enums\V1\Invoices\ByInvoice\Post\Rendering\PdfPageSize;
 
 final class Pdf extends DTO
 {
-    public PageSize $page_size;
+    public PdfPageSize $page_size;
 }

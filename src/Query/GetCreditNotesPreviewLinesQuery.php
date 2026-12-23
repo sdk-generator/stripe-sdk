@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\{GetCreditNotesPreviewLinesQueryLines, GetCreditNotesPreviewLinesQueryRefunds, StringMap};
 use \StripeSDK\DTOs\V1\CreditNotes\Preview\Lines\Get\Query\ShippingCost;
-use \StripeSDK\Enums\{EmailType, Reason2};
+use \StripeSDK\Enums\V1\CreditNotes\Preview\Lines\Get\{QueryEmailType, QueryReason};
 
 final class GetCreditNotesPreviewLinesQuery extends QueryParams
 {
@@ -17,7 +17,7 @@ final class GetCreditNotesPreviewLinesQuery extends QueryParams
 
     public int $effective_at;
 
-    public EmailType $email_type;
+    public QueryEmailType $email_type;
 
     #[Length(max: 5000)]
     public string $ending_before;
@@ -38,7 +38,7 @@ final class GetCreditNotesPreviewLinesQuery extends QueryParams
 
     public int $out_of_band_amount;
 
-    public Reason2 $reason;
+    public QueryReason $reason;
 
     public int $refund_amount;
 

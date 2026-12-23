@@ -5,13 +5,13 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Bank3, Bic};
+use \StripeSDK\Enums\{PaymentMethodDetailsPaymentRecordIdealBank, PaymentMethodDetailsPaymentRecordIdealBic};
 
 final class PaymentMethodDetailsPaymentRecordIdeal extends DTO
 {
-    public ?Bank3 $bank;
+    public ?PaymentMethodDetailsPaymentRecordIdealBank $bank;
 
-    public ?Bic $bic;
+    public ?PaymentMethodDetailsPaymentRecordIdealBic $bic;
 
     public string|PaymentMethod|null $generated_sepa_debit;
 

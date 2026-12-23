@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\MerchandiseNotAsDescribed;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\ReturnStatus2;
+use \StripeSDK\Enums\V1\Issuing\Disputes\Post\Evidence\MerchandiseNotAsDescribed\Option1ReturnStatus;
 
 final class Option1 extends DTO
 {
@@ -16,7 +16,7 @@ final class Option1 extends DTO
 
     public string $return_description;
 
-    public ReturnStatus2 $return_status;
+    public Option1ReturnStatus $return_status;
 
     public int|string $returned_at;
 }

@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\CollectionMethod2;
+use \StripeSDK\Enums\PaymentMethodOptionsUsBankAccountMandateOptionsCollectionMethod;
 
 final class PaymentMethodOptionsUsBankAccountMandateOptions extends DTO
 {
-    public CollectionMethod2 $collection_method;
+    public PaymentMethodOptionsUsBankAccountMandateOptionsCollectionMethod $collection_method;
 }

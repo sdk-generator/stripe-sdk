@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Status59;
+use \StripeSDK\Enums\V1\Tax\Registrations\Get\QueryStatus;
 
 final class GetTaxRegistrationsQuery extends QueryParams
 {
@@ -20,5 +20,5 @@ final class GetTaxRegistrationsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status59 $status;
+    public QueryStatus $status;
 }

@@ -10,7 +10,7 @@ use \StripeSDK\Collections\{PostCustomersBodyTaxIdData, StringMap};
 use \StripeSDK\DTOs\V1\Customers\Post\{CashBalance, InvoiceSettings, Tax};
 use \StripeSDK\DTOs\V1\Customers\Post\Address\Option1;
 use \StripeSDK\DTOs\V1\Customers\Post\Shipping\Option1 as Option12;
-use \StripeSDK\Enums\TaxExempt2;
+use \StripeSDK\Enums\V1\Customers\PostTaxExempt;
 
 final class Post extends DTO
 {
@@ -59,7 +59,7 @@ final class Post extends DTO
 
     public Tax $tax;
 
-    public TaxExempt2 $tax_exempt;
+    public PostTaxExempt $tax_exempt;
 
     public PostCustomersBodyTaxIdData $tax_id_data;
 

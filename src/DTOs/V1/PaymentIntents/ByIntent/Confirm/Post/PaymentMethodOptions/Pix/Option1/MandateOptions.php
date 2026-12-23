@@ -5,22 +5,24 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOp
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AmountIncludesIof, AmountType, PaymentSchedule3};
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Pix\Option1\{
+    MandateOptionsAmountIncludesIof, MandateOptionsAmountType, MandateOptionsPaymentSchedule
+};
 
 final class MandateOptions extends DTO
 {
     public int $amount;
 
-    public AmountIncludesIof $amount_includes_iof;
+    public MandateOptionsAmountIncludesIof $amount_includes_iof;
 
-    public AmountType $amount_type;
+    public MandateOptionsAmountType $amount_type;
 
     public string $currency;
 
     #[Length(max: 5000)]
     public string $end_date;
 
-    public PaymentSchedule3 $payment_schedule;
+    public MandateOptionsPaymentSchedule $payment_schedule;
 
     #[Length(max: 35)]
     public string $reference;

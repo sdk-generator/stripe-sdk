@@ -14,7 +14,9 @@ use \StripeSDK\DTOs\V1\PaymentLinks\Post\{
     PaymentIntentData, PaymentMethodOptions, PhoneNumberCollection, Restrictions, ShippingAddressCollection,
     SubscriptionData, TaxIdCollection, TransferData
 };
-use \StripeSDK\Enums\{BillingAddressCollection, CustomerCreation, PaymentMethodCollection, SubmitType};
+use \StripeSDK\Enums\V1\PaymentLinks\{
+    PostBillingAddressCollection, PostCustomerCreation, PostPaymentMethodCollection, PostSubmitType
+};
 
 final class Post extends DTO
 {
@@ -28,7 +30,7 @@ final class Post extends DTO
 
     public AutomaticTax $automatic_tax;
 
-    public BillingAddressCollection $billing_address_collection;
+    public PostBillingAddressCollection $billing_address_collection;
 
     public ConsentCollection $consent_collection;
 
@@ -38,7 +40,7 @@ final class Post extends DTO
 
     public CustomText $custom_text;
 
-    public CustomerCreation $customer_creation;
+    public PostCustomerCreation $customer_creation;
 
     public StringMap $expand;
 
@@ -62,7 +64,7 @@ final class Post extends DTO
 
     public PaymentIntentData $payment_intent_data;
 
-    public PaymentMethodCollection $payment_method_collection;
+    public PostPaymentMethodCollection $payment_method_collection;
 
     public PaymentMethodOptions $payment_method_options;
 
@@ -76,7 +78,7 @@ final class Post extends DTO
 
     public PostPaymentLinksBodyShippingOptions $shipping_options;
 
-    public SubmitType $submit_type;
+    public PostSubmitType $submit_type;
 
     public SubscriptionData $subscription_data;
 

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\PaymentMethodTypes2;
+use \StripeSDK\Enums\V1\PaymentLinks\PostPaymentMethodTypes;
 use \TypedArray\TypedMap;
 
 final class PostPaymentLinksBodyPaymentMethodTypes extends TypedMap
 {
-    protected PaymentMethodTypes2 $type;
+    protected PostPaymentMethodTypes $type;
 }

@@ -8,7 +8,7 @@ use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\TestHelpers\Terminal\Readers\ByReader\PresentPaymentMethod\Post\{
     Card, CardPresent, InteracPresent
 };
-use \StripeSDK\Enums\Type107;
+use \StripeSDK\Enums\V1\TestHelpers\Terminal\Readers\ByReader\PresentPaymentMethod\PostType;
 
 final class Post extends DTO
 {
@@ -22,5 +22,5 @@ final class Post extends DTO
 
     public InteracPresent $interac_present;
 
-    public Type107 $type;
+    public PostType $type;
 }

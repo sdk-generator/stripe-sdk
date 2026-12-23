@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\Billing\CreditBalanceTransaction;
-use \StripeSDK\Enums\Type22;
+use \StripeSDK\Enums\InvoicesResourcePretaxCreditAmountType;
 
 final class InvoicesResourcePretaxCreditAmount extends DTO
 {
@@ -19,5 +19,5 @@ final class InvoicesResourcePretaxCreditAmount extends DTO
     public string|Discount|DeletedDiscount $discount;
 
     #[Required]
-    public Type22 $type;
+    public InvoicesResourcePretaxCreditAmountType $type;
 }

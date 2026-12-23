@@ -6,13 +6,15 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\TaxProductResourceCustomerDetailsTaxIds;
-use \StripeSDK\Enums\{AddressSource, TaxabilityOverride};
+use \StripeSDK\Enums\{
+    TaxProductResourceCustomerDetailsAddressSource, TaxProductResourceCustomerDetailsTaxabilityOverride
+};
 
 final class TaxProductResourceCustomerDetails extends DTO
 {
     public ?TaxProductResourcePostalAddress $address;
 
-    public ?AddressSource $address_source;
+    public ?TaxProductResourceCustomerDetailsAddressSource $address_source;
 
     #[Length(max: 5000), NullableField]
     public ?string $ip_address;
@@ -21,5 +23,5 @@ final class TaxProductResourceCustomerDetails extends DTO
     public TaxProductResourceCustomerDetailsTaxIds $tax_ids;
 
     #[Required]
-    public TaxabilityOverride $taxability_override;
+    public TaxProductResourceCustomerDetailsTaxabilityOverride $taxability_override;
 }

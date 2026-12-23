@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Radar\ValueLists;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\ItemType;
+use \StripeSDK\Enums\V1\Radar\ValueLists\PostItemType;
 
 final class Post extends DTO
 {
@@ -16,7 +16,7 @@ final class Post extends DTO
     public StringMap $expand;
 
     #[Length(max: 5000)]
-    public ItemType $item_type;
+    public PostItemType $item_type;
 
     public StringMap $metadata;
 

@@ -1,0 +1,10 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Enums\V1\Issuing\Cards\ByCard\Post;
+
+enum SpendingControlsBlockedCardPresences: string
+{
+    case NotPresent = 'not_present';
+    case Present = 'present';
+}

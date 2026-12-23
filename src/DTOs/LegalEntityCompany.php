@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{OwnershipExemptionReason, Structure};
+use \StripeSDK\Enums\{LegalEntityCompanyOwnershipExemptionReason, LegalEntityCompanyStructure};
 
 final class LegalEntityCompany extends DTO
 {
@@ -42,7 +42,7 @@ final class LegalEntityCompany extends DTO
 
     public ?LegalEntityUboDeclaration $ownership_declaration;
 
-    public OwnershipExemptionReason $ownership_exemption_reason;
+    public LegalEntityCompanyOwnershipExemptionReason $ownership_exemption_reason;
 
     #[Length(max: 5000), NullableField]
     public ?string $phone;
@@ -53,7 +53,7 @@ final class LegalEntityCompany extends DTO
 
     public ?LegalEntityRepresentativeDeclaration $representative_declaration;
 
-    public Structure $structure;
+    public LegalEntityCompanyStructure $structure;
 
     public bool $tax_id_provided;
 

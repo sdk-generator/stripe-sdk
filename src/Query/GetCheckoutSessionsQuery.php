@@ -8,7 +8,7 @@ use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Checkout\Sessions\Get\Query\CustomerDetails;
 use \StripeSDK\DTOs\V1\Checkout\Sessions\Get\Query\Created\Option1;
-use \StripeSDK\Enums\Status10;
+use \StripeSDK\Enums\V1\Checkout\Sessions\Get\QueryStatus;
 
 final class GetCheckoutSessionsQuery extends QueryParams
 {
@@ -38,7 +38,7 @@ final class GetCheckoutSessionsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status10 $status;
+    public QueryStatus $status;
 
     #[Length(max: 5000)]
     public string $subscription;

@@ -9,7 +9,7 @@ use \StripeSDK\Collections\{
     CreditNoteLineItemDiscountAmounts, CreditNoteLineItemPretaxCreditAmounts, CreditNoteLineItemTaxRates,
     CreditNoteLineItemTaxes, StringMap
 };
-use \StripeSDK\Enums\Type20;
+use \StripeSDK\Enums\CreditNoteLineItemType;
 
 final class CreditNoteLineItem extends DTO
 {
@@ -50,7 +50,7 @@ final class CreditNoteLineItem extends DTO
     public ?CreditNoteLineItemTaxes $taxes;
 
     #[Required]
-    public Type20 $type;
+    public CreditNoteLineItemType $type;
 
     public ?int $unit_amount;
 

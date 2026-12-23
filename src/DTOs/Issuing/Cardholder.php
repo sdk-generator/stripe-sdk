@@ -10,7 +10,7 @@ use \StripeSDK\DTOs\{
     IssuingCardholderAddress, IssuingCardholderAuthorizationControls, IssuingCardholderCompany,
     IssuingCardholderIndividual, IssuingCardholderRequirements
 };
-use \StripeSDK\Enums\{Status24, Type38};
+use \StripeSDK\Enums\Issuing\{CardholderStatus, CardholderType};
 
 final class Cardholder extends DTO
 {
@@ -53,8 +53,8 @@ final class Cardholder extends DTO
     public ?IssuingCardholderAuthorizationControls $spending_controls;
 
     #[Required]
-    public Status24 $status;
+    public CardholderStatus $status;
 
     #[Required]
-    public Type38 $type;
+    public CardholderType $type;
 }

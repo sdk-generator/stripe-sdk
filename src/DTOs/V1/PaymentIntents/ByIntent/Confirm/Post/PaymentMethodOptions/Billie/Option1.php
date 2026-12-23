@@ -6,11 +6,11 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOp
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Billie\Option1\CompanyDetails\Option1 as Option12;
-use \StripeSDK\Enums\CaptureMethod5;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Billie\Option1CaptureMethod;
 
 final class Option1 extends DTO
 {
-    public CaptureMethod5 $capture_method;
+    public Option1CaptureMethod $capture_method;
 
     public string|Option12 $company_details;
 

@@ -11,7 +11,7 @@ use \StripeSDK\Collections\{
 };
 use \StripeSDK\DTOs\Invoice\{Lines, Payments};
 use \StripeSDK\DTOs\TestHelpers\TestClock;
-use \StripeSDK\Enums\{BillingReason, CollectionMethod, CustomerTaxExempt, Status20};
+use \StripeSDK\Enums\{InvoiceBillingReason, InvoiceCollectionMethod, InvoiceCustomerTaxExempt, InvoiceStatus};
 
 final class Invoice extends DTO
 {
@@ -58,10 +58,10 @@ final class Invoice extends DTO
 
     public ?int $automatically_finalizes_at;
 
-    public ?BillingReason $billing_reason;
+    public ?InvoiceBillingReason $billing_reason;
 
     #[Required]
-    public CollectionMethod $collection_method;
+    public InvoiceCollectionMethod $collection_method;
 
     public ?InvoicesResourceConfirmationSecret $confirmation_secret;
 
@@ -92,7 +92,7 @@ final class Invoice extends DTO
 
     public ?Shipping $customer_shipping;
 
-    public ?CustomerTaxExempt $customer_tax_exempt;
+    public ?InvoiceCustomerTaxExempt $customer_tax_exempt;
 
     public ?InvoiceCustomerTaxIds $customer_tax_ids;
 
@@ -189,7 +189,7 @@ final class Invoice extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $statement_descriptor;
 
-    public ?Status20 $status;
+    public ?InvoiceStatus $status;
 
     public InvoicesResourceStatusDetails $status_details;
 

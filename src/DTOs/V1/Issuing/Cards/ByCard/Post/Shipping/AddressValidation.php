@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\Issuing\Cards\ByCard\Post\Shipping;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Mode3;
+use \StripeSDK\Enums\V1\Issuing\Cards\ByCard\Post\Shipping\AddressValidationMode;
 
 final class AddressValidation extends DTO
 {
     #[Required]
-    public Mode3 $mode;
+    public AddressValidationMode $mode;
 }

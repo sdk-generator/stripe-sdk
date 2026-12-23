@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOp
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Billie\Option1\CompanyDetails\Option1\RegisteredAddress\Option1 as Option12;
-use \StripeSDK\Enums\RegistrationType2;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Billie\Option1\CompanyDetails\Option1RegistrationType;
 
 final class Option1 extends DTO
 {
@@ -18,7 +18,7 @@ final class Option1 extends DTO
     #[Length(max: 5000)]
     public string $registration_number;
 
-    public RegistrationType2 $registration_type;
+    public Option1RegistrationType $registration_type;
 
     #[Length(max: 5000)]
     public string $vat;

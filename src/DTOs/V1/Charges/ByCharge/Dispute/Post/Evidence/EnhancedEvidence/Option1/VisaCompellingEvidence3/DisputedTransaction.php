@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\Charges\ByCharge\Dispute\Post\Evidence\EnhancedEvide
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Charges\ByCharge\Dispute\Post\Evidence\EnhancedEvidence\Option1\VisaCompellingEvidence3\DisputedTransaction\ShippingAddress;
-use \StripeSDK\Enums\MerchandiseOrServices;
+use \StripeSDK\Enums\V1\Charges\ByCharge\Dispute\Post\Evidence\EnhancedEvidence\Option1\VisaCompellingEvidence3\DisputedTransactionMerchandiseOrServices;
 
 final class DisputedTransaction extends DTO
 {
@@ -19,7 +19,7 @@ final class DisputedTransaction extends DTO
 
     public string $customer_purchase_ip;
 
-    public MerchandiseOrServices $merchandise_or_services;
+    public DisputedTransactionMerchandiseOrServices $merchandise_or_services;
 
     public string $product_description;
 

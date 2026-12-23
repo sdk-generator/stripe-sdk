@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\File\Links;
-use \StripeSDK\Enums\Purpose;
+use \StripeSDK\Enums\FilePurpose;
 
 final class File extends DTO
 {
@@ -27,7 +27,7 @@ final class File extends DTO
     public const string OBJECT = 'file';
 
     #[Required]
-    public Purpose $purpose;
+    public FilePurpose $purpose;
 
     #[Required]
     public int $size;

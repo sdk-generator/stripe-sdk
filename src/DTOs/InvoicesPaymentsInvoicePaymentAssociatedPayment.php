@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type35;
+use \StripeSDK\Enums\InvoicesPaymentsInvoicePaymentAssociatedPaymentType;
 
 final class InvoicesPaymentsInvoicePaymentAssociatedPayment extends DTO
 {
@@ -16,5 +16,5 @@ final class InvoicesPaymentsInvoicePaymentAssociatedPayment extends DTO
     public string|PaymentRecord $payment_record;
 
     #[Required]
-    public Type35 $type;
+    public InvoicesPaymentsInvoicePaymentAssociatedPaymentType $type;
 }

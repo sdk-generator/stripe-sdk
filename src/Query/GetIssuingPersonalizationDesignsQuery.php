@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Issuing\PersonalizationDesigns\Get\Query\Preferences;
-use \StripeSDK\Enums\Status26;
+use \StripeSDK\Enums\V1\Issuing\PersonalizationDesigns\Get\QueryStatus;
 
 final class GetIssuingPersonalizationDesignsQuery extends QueryParams
 {
@@ -25,5 +25,5 @@ final class GetIssuingPersonalizationDesignsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status26 $status;
+    public QueryStatus $status;
 }

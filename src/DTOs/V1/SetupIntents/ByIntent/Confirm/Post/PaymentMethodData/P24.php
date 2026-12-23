@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodData;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Bank4;
+use \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodData\P24Bank;
 
 final class P24 extends DTO
 {
-    public Bank4 $bank;
+    public P24Bank $bank;
 }

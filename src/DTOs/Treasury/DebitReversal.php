@@ -9,7 +9,7 @@ use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\{
     TreasuryReceivedDebitsResourceDebitReversalLinkedFlows, TreasuryReceivedDebitsResourceStatusTransitions
 };
-use \StripeSDK\Enums\{Network9, Status48};
+use \StripeSDK\Enums\Treasury\{DebitReversalNetwork, DebitReversalStatus};
 
 final class DebitReversal extends DTO
 {
@@ -40,7 +40,7 @@ final class DebitReversal extends DTO
     public StringMap $metadata;
 
     #[Required]
-    public Network9 $network;
+    public DebitReversalNetwork $network;
 
     #[Wire('object')]
     public const string OBJECT = 'treasury.debit_reversal';
@@ -49,7 +49,7 @@ final class DebitReversal extends DTO
     public string $received_debit;
 
     #[Required]
-    public Status48 $status;
+    public DebitReversalStatus $status;
 
     #[Required]
     public TreasuryReceivedDebitsResourceStatusTransitions $status_transitions;

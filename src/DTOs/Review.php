@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{ClosedReason, OpenedReason};
+use \StripeSDK\Enums\{ReviewClosedReason, ReviewOpenedReason};
 
 final class Review extends DTO
 {
@@ -14,7 +14,7 @@ final class Review extends DTO
 
     public string|Charge|null $charge;
 
-    public ?ClosedReason $closed_reason;
+    public ?ReviewClosedReason $closed_reason;
 
     #[Required]
     public int $created;
@@ -37,7 +37,7 @@ final class Review extends DTO
     public bool $open;
 
     #[Required]
-    public OpenedReason $opened_reason;
+    public ReviewOpenedReason $opened_reason;
 
     public string|PaymentIntent $payment_intent;
 

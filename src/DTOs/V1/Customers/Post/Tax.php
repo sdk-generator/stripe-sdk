@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Customers\Post;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\ValidateLocation;
+use \StripeSDK\Enums\V1\Customers\Post\TaxValidateLocation;
 
 final class Tax extends DTO
 {
     public string $ip_address;
 
-    public ValidateLocation $validate_location;
+    public TaxValidateLocation $validate_location;
 }

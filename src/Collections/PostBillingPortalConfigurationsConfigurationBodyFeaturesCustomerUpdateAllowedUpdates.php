@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\PostBillingPortalConfigurationsConfigurationBodyFeaturesCustomerUpdateAllowedUpdatesItem;
+use \StripeSDK\Enums\V1\BillingPortal\Configurations\ByConfiguration\Post\Features\CustomerUpdate\AllowedUpdates;
 use \TypedArray\TypedMap;
 
 final class PostBillingPortalConfigurationsConfigurationBodyFeaturesCustomerUpdateAllowedUpdates extends TypedMap
 {
-    protected PostBillingPortalConfigurationsConfigurationBodyFeaturesCustomerUpdateAllowedUpdatesItem $type;
+    protected AllowedUpdates $type;
 }

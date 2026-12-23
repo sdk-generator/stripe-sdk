@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Sources\Post\Mandate;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Sources\Post\Mandate\Acceptance\{Offline, Online};
-use \StripeSDK\Enums\{Status62, Type23};
+use \StripeSDK\Enums\V1\Sources\Post\Mandate\{AcceptanceStatus, AcceptanceType};
 
 final class Acceptance extends DTO
 {
@@ -19,10 +19,10 @@ final class Acceptance extends DTO
     public Online $online;
 
     #[Required, Length(max: 5000)]
-    public Status62 $status;
+    public AcceptanceStatus $status;
 
     #[Length(max: 5000)]
-    public Type23 $type;
+    public AcceptanceType $type;
 
     #[Length(max: 5000)]
     public string $user_agent;

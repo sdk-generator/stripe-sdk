@@ -6,16 +6,18 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOp
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\AcssDebit\Option1\MandateOptions;
-use \StripeSDK\Enums\{SetupFutureUsage7, VerificationMethod};
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\AcssDebit\{
+    Option1SetupFutureUsage, Option1VerificationMethod
+};
 
 final class Option1 extends DTO
 {
     public MandateOptions $mandate_options;
 
-    public SetupFutureUsage7 $setup_future_usage;
+    public Option1SetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000)]
     public string $target_date;
 
-    public VerificationMethod $verification_method;
+    public Option1VerificationMethod $verification_method;
 }

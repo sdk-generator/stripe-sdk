@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type51;
+use \StripeSDK\Enums\PaymentLinksResourceAfterCompletionType;
 
 final class PaymentLinksResourceAfterCompletion extends DTO
 {
@@ -14,5 +14,5 @@ final class PaymentLinksResourceAfterCompletion extends DTO
     public PaymentLinksResourceCompletionBehaviorRedirect $redirect;
 
     #[Required]
-    public Type51 $type;
+    public PaymentLinksResourceAfterCompletionType $type;
 }

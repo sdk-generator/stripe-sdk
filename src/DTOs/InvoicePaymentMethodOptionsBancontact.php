@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PreferredLanguage;
+use \StripeSDK\Enums\InvoicePaymentMethodOptionsBancontactPreferredLanguage;
 
 final class InvoicePaymentMethodOptionsBancontact extends DTO
 {
     #[Required]
-    public PreferredLanguage $preferred_language;
+    public InvoicePaymentMethodOptionsBancontactPreferredLanguage $preferred_language;
 }

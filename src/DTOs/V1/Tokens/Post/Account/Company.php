@@ -10,7 +10,7 @@ use \StripeSDK\DTOs\V1\Tokens\Post\Account\Company\{
     PrincipalPlaceOfBusiness, RepresentativeDeclaration, Verification
 };
 use \StripeSDK\DTOs\V1\Tokens\Post\Account\Company\RegistrationDate\Option1;
-use \StripeSDK\Enums\{OwnershipExemptionReason2, Structure2};
+use \StripeSDK\Enums\V1\Tokens\Post\Account\{CompanyOwnershipExemptionReason, CompanyStructure};
 
 final class Company extends DTO
 {
@@ -49,7 +49,7 @@ final class Company extends DTO
 
     public bool $ownership_declaration_shown_and_signed;
 
-    public OwnershipExemptionReason2 $ownership_exemption_reason;
+    public CompanyOwnershipExemptionReason $ownership_exemption_reason;
 
     #[Length(max: 5000)]
     public string $phone;
@@ -63,7 +63,7 @@ final class Company extends DTO
 
     public RepresentativeDeclaration $representative_declaration;
 
-    public Structure2 $structure;
+    public CompanyStructure $structure;
 
     #[Length(max: 5000)]
     public string $tax_id;

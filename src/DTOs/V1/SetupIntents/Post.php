@@ -11,7 +11,7 @@ use \StripeSDK\Collections\{
 };
 use \StripeSDK\DTOs\V1\SetupIntents\Post\{AutomaticPaymentMethods, PaymentMethodData, PaymentMethodOptions, SingleUse};
 use \StripeSDK\DTOs\V1\SetupIntents\Post\MandateData\Option1;
-use \StripeSDK\Enums\Usage;
+use \StripeSDK\Enums\V1\SetupIntents\PostUsage;
 
 final class Post extends DTO
 {
@@ -61,7 +61,7 @@ final class Post extends DTO
 
     public SingleUse $single_use;
 
-    public Usage $usage;
+    public PostUsage $usage;
 
     public bool $use_stripe_sdk;
 }

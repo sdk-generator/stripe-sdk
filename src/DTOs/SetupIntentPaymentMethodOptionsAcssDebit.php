@@ -4,13 +4,15 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Currency, VerificationMethod};
+use \StripeSDK\Enums\{
+    SetupIntentPaymentMethodOptionsAcssDebitCurrency, SetupIntentPaymentMethodOptionsAcssDebitVerificationMethod
+};
 
 final class SetupIntentPaymentMethodOptionsAcssDebit extends DTO
 {
-    public ?Currency $currency;
+    public ?SetupIntentPaymentMethodOptionsAcssDebitCurrency $currency;
 
     public SetupIntentPaymentMethodOptionsMandateOptionsAcssDebit $mandate_options;
 
-    public VerificationMethod $verification_method;
+    public SetupIntentPaymentMethodOptionsAcssDebitVerificationMethod $verification_method;
 }

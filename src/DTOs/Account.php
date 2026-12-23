@@ -7,13 +7,13 @@ use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\Account\ExternalAccounts;
-use \StripeSDK\Enums\{BusinessType, Type};
+use \StripeSDK\Enums\{AccountBusinessType, AccountType};
 
 final class Account extends DTO
 {
     public ?AccountBusinessProfile $business_profile;
 
-    public ?BusinessType $business_type;
+    public ?AccountBusinessType $business_type;
 
     public AccountCapabilities $capabilities;
 
@@ -60,5 +60,5 @@ final class Account extends DTO
 
     public AccountTosAcceptance $tos_acceptance;
 
-    public Type $type;
+    public AccountType $type;
 }

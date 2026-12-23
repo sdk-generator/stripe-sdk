@@ -8,7 +8,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PostInvoiceitemsBodyDiscounts, StringMap};
 use \StripeSDK\DTOs\V1\Invoiceitems\Post\{Period, PriceData, Pricing};
-use \StripeSDK\Enums\TaxBehavior2;
+use \StripeSDK\Enums\V1\Invoiceitems\PostTaxBehavior;
 
 final class Post extends DTO
 {
@@ -49,7 +49,7 @@ final class Post extends DTO
     #[Length(max: 5000)]
     public string $subscription;
 
-    public TaxBehavior2 $tax_behavior;
+    public PostTaxBehavior $tax_behavior;
 
     public string $tax_code;
 

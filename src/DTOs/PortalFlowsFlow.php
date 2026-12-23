@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \stdClass;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type59;
+use \StripeSDK\Enums\PortalFlowsFlowType;
 
 final class PortalFlowsFlow extends DTO
 {
@@ -22,5 +22,5 @@ final class PortalFlowsFlow extends DTO
     public ?PortalFlowsFlowSubscriptionUpdateConfirm $subscription_update_confirm;
 
     #[Required]
-    public Type59 $type;
+    public PortalFlowsFlowType $type;
 }

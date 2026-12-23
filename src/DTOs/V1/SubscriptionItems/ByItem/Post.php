@@ -9,7 +9,7 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PostSubscriptionItemsItemBodyDiscounts, StringMap};
 use \StripeSDK\DTOs\V1\SubscriptionItems\ByItem\Post\{CurrentTrial, PriceData};
 use \StripeSDK\DTOs\V1\SubscriptionItems\ByItem\Post\BillingThresholds\Option1;
-use \StripeSDK\Enums\{PaymentBehavior2, ProrationBehavior};
+use \StripeSDK\Enums\V1\SubscriptionItems\ByItem\{PostPaymentBehavior, PostProrationBehavior};
 
 final class Post extends DTO
 {
@@ -25,14 +25,14 @@ final class Post extends DTO
 
     public bool $off_session;
 
-    public PaymentBehavior2 $payment_behavior;
+    public PostPaymentBehavior $payment_behavior;
 
     #[Length(max: 5000)]
     public string $price;
 
     public PriceData $price_data;
 
-    public ProrationBehavior $proration_behavior;
+    public PostProrationBehavior $proration_behavior;
 
     public int $proration_date;
 

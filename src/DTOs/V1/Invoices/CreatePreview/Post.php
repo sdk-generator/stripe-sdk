@@ -11,7 +11,7 @@ use \StripeSDK\Collections\{
 use \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\{
     AutomaticTax, CustomerDetails, Issuer, ScheduleDetails, SubscriptionDetails
 };
-use \StripeSDK\Enums\PreviewMode;
+use \StripeSDK\Enums\V1\Invoices\CreatePreview\PostPreviewMode;
 
 final class Post extends DTO
 {
@@ -37,7 +37,7 @@ final class Post extends DTO
 
     public string $on_behalf_of;
 
-    public PreviewMode $preview_mode;
+    public PostPreviewMode $preview_mode;
 
     #[Length(max: 5000)]
     public string $schedule;

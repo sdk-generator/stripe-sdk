@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\CreditNotes\Preview\Get\Query\Lines;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{GetCreditNotesPreviewQueryLinesItemTaxAmounts, StringMap};
-use \StripeSDK\Enums\Type20;
+use \StripeSDK\Enums\V1\CreditNotes\Preview\Get\Query\Lines\ItemType;
 
 final class Item extends DTO
 {
@@ -27,7 +27,7 @@ final class Item extends DTO
     public StringMap|string $tax_rates;
 
     #[Required]
-    public Type20 $type;
+    public ItemType $type;
 
     public int $unit_amount;
 

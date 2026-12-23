@@ -6,7 +6,12 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodAllowRedisplayFilters;
-use \StripeSDK\Enums\{PaymentMethodRedisplay, PaymentMethodRemove, PaymentMethodSave, PaymentMethodSaveUsage};
+use \StripeSDK\Enums\{
+    CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodRedisplay,
+    CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodRemove,
+    CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodSave,
+    CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodSaveUsage
+};
 
 final class CustomerSessionResourceComponentsResourcePaymentElementResourceFeatures extends DTO
 {
@@ -14,15 +19,15 @@ final class CustomerSessionResourceComponentsResourcePaymentElementResourceFeatu
     public CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodAllowRedisplayFilters $payment_method_allow_redisplay_filters;
 
     #[Required]
-    public PaymentMethodRedisplay $payment_method_redisplay;
+    public CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodRedisplay $payment_method_redisplay;
 
     public ?int $payment_method_redisplay_limit;
 
     #[Required]
-    public PaymentMethodRemove $payment_method_remove;
+    public CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodRemove $payment_method_remove;
 
     #[Required]
-    public PaymentMethodSave $payment_method_save;
+    public CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodSave $payment_method_save;
 
-    public ?PaymentMethodSaveUsage $payment_method_save_usage;
+    public ?CustomerSessionResourceComponentsResourcePaymentElementResourceFeaturesPaymentMethodSaveUsage $payment_method_save_usage;
 }

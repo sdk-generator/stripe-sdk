@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions\Konbini;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\SetupFutureUsage2;
+use \StripeSDK\Enums\V1\PaymentIntents\Post\PaymentMethodOptions\Konbini\Option1SetupFutureUsage;
 
 final class Option1 extends DTO
 {
@@ -16,5 +16,5 @@ final class Option1 extends DTO
 
     public string $product_description;
 
-    public SetupFutureUsage2 $setup_future_usage;
+    public Option1SetupFutureUsage $setup_future_usage;
 }

@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\PaymentMethodConfigurations\Post\Sunbit;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Preference;
+use \StripeSDK\Enums\V1\PaymentMethodConfigurations\Post\Sunbit\DisplayPreferencePreference;
 
 final class DisplayPreference extends DTO
 {
-    public Preference $preference;
+    public DisplayPreferencePreference $preference;
 }

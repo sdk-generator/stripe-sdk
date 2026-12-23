@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\Channel;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type93;
+use \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\Channel\ThreeRIType;
 
 final class ThreeRI extends DTO
 {
@@ -13,5 +13,5 @@ final class ThreeRI extends DTO
     public string $previous_authentication;
 
     #[Required]
-    public Type93 $type;
+    public ThreeRIType $type;
 }

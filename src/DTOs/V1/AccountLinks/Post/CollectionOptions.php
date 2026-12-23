@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\AccountLinks\Post;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Fields, FutureRequirements};
+use \StripeSDK\Enums\V1\AccountLinks\Post\{CollectionOptionsFields, CollectionOptionsFutureRequirements};
 
 final class CollectionOptions extends DTO
 {
-    public Fields $fields;
+    public CollectionOptionsFields $fields;
 
-    public FutureRequirements $future_requirements;
+    public CollectionOptionsFutureRequirements $future_requirements;
 }

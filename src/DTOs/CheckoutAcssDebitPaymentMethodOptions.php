@@ -5,18 +5,21 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Currency, SetupFutureUsage, VerificationMethod};
+use \StripeSDK\Enums\{
+    CheckoutAcssDebitPaymentMethodOptionsCurrency, CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage,
+    CheckoutAcssDebitPaymentMethodOptionsVerificationMethod
+};
 
 final class CheckoutAcssDebitPaymentMethodOptions extends DTO
 {
-    public Currency $currency;
+    public CheckoutAcssDebitPaymentMethodOptionsCurrency $currency;
 
     public CheckoutAcssDebitMandateOptions $mandate_options;
 
-    public SetupFutureUsage $setup_future_usage;
+    public CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000)]
     public string $target_date;
 
-    public VerificationMethod $verification_method;
+    public CheckoutAcssDebitPaymentMethodOptionsVerificationMethod $verification_method;
 }

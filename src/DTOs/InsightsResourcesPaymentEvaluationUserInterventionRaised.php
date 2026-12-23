@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type33;
+use \StripeSDK\Enums\InsightsResourcesPaymentEvaluationUserInterventionRaisedType;
 
 final class InsightsResourcesPaymentEvaluationUserInterventionRaised extends DTO
 {
@@ -15,5 +15,5 @@ final class InsightsResourcesPaymentEvaluationUserInterventionRaised extends DTO
     public string $key;
 
     #[Required]
-    public Type33 $type;
+    public InsightsResourcesPaymentEvaluationUserInterventionRaisedType $type;
 }

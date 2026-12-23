@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\CustomFields;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\CustomFields\Item\{Dropdown, Label, Numeric, Text};
-use \StripeSDK\Enums\Type52;
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\CustomFields\ItemType;
 
 final class Item extends DTO
 {
@@ -25,5 +25,5 @@ final class Item extends DTO
     public Text $text;
 
     #[Required]
-    public Type52 $type;
+    public ItemType $type;
 }

@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\PostSubscriptionsSubscriptionExposedIdBodyPaymentSettingsPaymentMethodTypes;
 use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PaymentSettings\PaymentMethodOptions;
-use \StripeSDK\Enums\SaveDefaultPaymentMethod;
+use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\PaymentSettingsSaveDefaultPaymentMethod;
 
 final class PaymentSettings extends DTO
 {
@@ -14,5 +14,5 @@ final class PaymentSettings extends DTO
 
     public PostSubscriptionsSubscriptionExposedIdBodyPaymentSettingsPaymentMethodTypes|string $payment_method_types;
 
-    public SaveDefaultPaymentMethod $save_default_payment_method;
+    public PaymentSettingsSaveDefaultPaymentMethod $save_default_payment_method;
 }

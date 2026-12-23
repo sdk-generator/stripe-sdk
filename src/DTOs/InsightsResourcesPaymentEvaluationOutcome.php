@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type32;
+use \StripeSDK\Enums\InsightsResourcesPaymentEvaluationOutcomeType;
 
 final class InsightsResourcesPaymentEvaluationOutcome extends DTO
 {
@@ -19,5 +19,5 @@ final class InsightsResourcesPaymentEvaluationOutcome extends DTO
     public InsightsResourcesPaymentEvaluationSucceeded $succeeded;
 
     #[Required]
-    public Type32 $type;
+    public InsightsResourcesPaymentEvaluationOutcomeType $type;
 }

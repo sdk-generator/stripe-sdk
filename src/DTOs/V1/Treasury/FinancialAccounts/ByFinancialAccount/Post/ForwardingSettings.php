@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\Treasury\FinancialAccounts\ByFinancialAccount\Post;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type113;
+use \StripeSDK\Enums\V1\Treasury\FinancialAccounts\ByFinancialAccount\Post\ForwardingSettingsType;
 
 final class ForwardingSettings extends DTO
 {
@@ -15,5 +15,5 @@ final class ForwardingSettings extends DTO
     public string $payment_method;
 
     #[Required]
-    public Type113 $type;
+    public ForwardingSettingsType $type;
 }

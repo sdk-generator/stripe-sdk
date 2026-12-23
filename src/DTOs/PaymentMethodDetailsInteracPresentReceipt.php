@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\AccountType3;
+use \StripeSDK\Enums\PaymentMethodDetailsInteracPresentReceiptAccountType;
 
 final class PaymentMethodDetailsInteracPresentReceipt extends DTO
 {
-    public AccountType3 $account_type;
+    public PaymentMethodDetailsInteracPresentReceiptAccountType $account_type;
 
     #[Length(max: 5000), NullableField]
     public ?string $application_cryptogram;

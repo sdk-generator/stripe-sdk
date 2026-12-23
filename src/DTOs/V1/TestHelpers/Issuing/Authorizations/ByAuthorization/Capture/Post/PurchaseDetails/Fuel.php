@@ -5,7 +5,9 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\C
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Type42, Unit};
+use \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Capture\Post\PurchaseDetails\{
+    FuelType, FuelUnit
+};
 
 final class Fuel extends DTO
 {
@@ -15,10 +17,10 @@ final class Fuel extends DTO
     public string $quantity_decimal;
 
     #[Length(max: 5000)]
-    public Type42 $type;
+    public FuelType $type;
 
     #[Length(max: 5000)]
-    public Unit $unit;
+    public FuelUnit $unit;
 
     public string $unit_cost_decimal;
 }

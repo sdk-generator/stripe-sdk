@@ -18,7 +18,9 @@ use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\BillingThresho
 use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PauseCollection\Option1 as Option12;
 use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PendingInvoiceItemInterval\Option1 as Option13;
 use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\TransferData\Option1 as Option14;
-use \StripeSDK\Enums\{CollectionMethod, PaymentBehavior2, ProrationBehavior};
+use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\{
+    PostCollectionMethod, PostPaymentBehavior, PostProrationBehavior
+};
 
 final class Post extends DTO
 {
@@ -40,7 +42,7 @@ final class Post extends DTO
 
     public CancellationDetails $cancellation_details;
 
-    public CollectionMethod $collection_method;
+    public PostCollectionMethod $collection_method;
 
     public int $days_until_due;
 
@@ -69,13 +71,13 @@ final class Post extends DTO
 
     public string|Option12 $pause_collection;
 
-    public PaymentBehavior2 $payment_behavior;
+    public PostPaymentBehavior $payment_behavior;
 
     public PaymentSettings $payment_settings;
 
     public string|Option13 $pending_invoice_item_interval;
 
-    public ProrationBehavior $proration_behavior;
+    public PostProrationBehavior $proration_behavior;
 
     public int $proration_date;
 

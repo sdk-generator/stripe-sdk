@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\Permissions;
+use \StripeSDK\Enums\CheckoutFinancialConnectionsPaymentMethodOptionsPermissions as CheckoutFinancialConnectionsPaymentMethodOptionsPermissions2;
 use \TypedArray\TypedCollection;
 
 final class CheckoutFinancialConnectionsPaymentMethodOptionsPermissions extends TypedCollection
 {
-    protected Permissions $type;
+    protected CheckoutFinancialConnectionsPaymentMethodOptionsPermissions2 $type;
 }

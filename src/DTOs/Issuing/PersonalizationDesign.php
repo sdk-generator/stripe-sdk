@@ -10,7 +10,7 @@ use \StripeSDK\DTOs\{
     File, IssuingPersonalizationDesignCarrierText, IssuingPersonalizationDesignPreferences,
     IssuingPersonalizationDesignRejectionReasons
 };
-use \StripeSDK\Enums\Status26;
+use \StripeSDK\Enums\Issuing\PersonalizationDesignStatus;
 
 final class PersonalizationDesign extends DTO
 {
@@ -49,5 +49,5 @@ final class PersonalizationDesign extends DTO
     public IssuingPersonalizationDesignRejectionReasons $rejection_reasons;
 
     #[Required]
-    public Status26 $status;
+    public PersonalizationDesignStatus $status;
 }

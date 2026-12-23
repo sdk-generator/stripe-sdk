@@ -13,7 +13,7 @@ use \StripeSDK\DTOs\{
     TreasuryFinancialAccountsResourceBalance, TreasuryFinancialAccountsResourcePlatformRestrictions,
     TreasuryFinancialAccountsResourceStatusDetails
 };
-use \StripeSDK\Enums\Status49;
+use \StripeSDK\Enums\Treasury\FinancialAccountStatus;
 
 final class FinancialAccount extends DTO
 {
@@ -56,7 +56,7 @@ final class FinancialAccount extends DTO
     public TreasuryFinancialAccountRestrictedFeatures $restricted_features;
 
     #[Required]
-    public Status49 $status;
+    public FinancialAccountStatus $status;
 
     #[Required]
     public TreasuryFinancialAccountsResourceStatusDetails $status_details;

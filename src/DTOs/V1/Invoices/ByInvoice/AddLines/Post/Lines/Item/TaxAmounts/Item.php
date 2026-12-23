@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Invoices\ByInvoice\AddLines\Post\Lines\Item\TaxAmoun
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Invoices\ByInvoice\AddLines\Post\Lines\Item\TaxAmounts\Item\TaxRateData;
-use \StripeSDK\Enums\TaxabilityReason2;
+use \StripeSDK\Enums\V1\Invoices\ByInvoice\AddLines\Post\Lines\Item\TaxAmounts\ItemTaxabilityReason;
 
 final class Item extends DTO
 {
@@ -16,7 +16,7 @@ final class Item extends DTO
     #[Required]
     public TaxRateData $tax_rate_data;
 
-    public TaxabilityReason2 $taxability_reason;
+    public ItemTaxabilityReason $taxability_reason;
 
     #[Required]
     public int $taxable_amount;

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\Ethnicity;
+use \StripeSDK\Enums\PersonEthnicityDetailsEthnicity as PersonEthnicityDetailsEthnicity2;
 use \TypedArray\TypedCollection;
 
 final class PersonEthnicityDetailsEthnicity extends TypedCollection
 {
-    protected Ethnicity $type;
+    protected PersonEthnicityDetailsEthnicity2 $type;
 }

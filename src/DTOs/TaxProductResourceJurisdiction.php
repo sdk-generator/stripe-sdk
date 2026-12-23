@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Level;
+use \StripeSDK\Enums\TaxProductResourceJurisdictionLevel;
 
 final class TaxProductResourceJurisdiction extends DTO
 {
@@ -16,7 +16,7 @@ final class TaxProductResourceJurisdiction extends DTO
     public string $display_name;
 
     #[Required]
-    public Level $level;
+    public TaxProductResourceJurisdictionLevel $level;
 
     #[Length(max: 5000), NullableField]
     public ?string $state;

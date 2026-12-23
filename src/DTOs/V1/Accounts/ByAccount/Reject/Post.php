@@ -6,14 +6,14 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\Reject;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{PayoutsAction, Reason15};
+use \StripeSDK\Enums\V1\Accounts\ByAccount\Reject\{PostPayoutsAction, PostReason};
 
 final class Post extends DTO
 {
     public StringMap $expand;
 
-    public PayoutsAction $payouts_action;
+    public PostPayoutsAction $payouts_action;
 
     #[Required]
-    public Reason15 $reason;
+    public PostReason $reason;
 }

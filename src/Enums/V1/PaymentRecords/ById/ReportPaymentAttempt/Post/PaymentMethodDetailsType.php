@@ -1,0 +1,9 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Enums\V1\PaymentRecords\ById\ReportPaymentAttempt\Post;
+
+enum PaymentMethodDetailsType: string
+{
+    case Custom = 'custom';
+}

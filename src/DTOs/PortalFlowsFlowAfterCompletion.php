@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type60;
+use \StripeSDK\Enums\PortalFlowsFlowAfterCompletionType;
 
 final class PortalFlowsFlowAfterCompletion extends DTO
 {
@@ -14,5 +14,5 @@ final class PortalFlowsFlowAfterCompletion extends DTO
     public ?PortalFlowsAfterCompletionRedirect $redirect;
 
     #[Required]
-    public Type60 $type;
+    public PortalFlowsFlowAfterCompletionType $type;
 }

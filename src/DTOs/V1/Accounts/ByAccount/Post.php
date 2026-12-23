@@ -10,7 +10,7 @@ use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\{
     BusinessProfile, Capabilities, Company, Documents, Groups, Individual, Settings, TosAcceptance
 };
-use \StripeSDK\Enums\BusinessType;
+use \StripeSDK\Enums\V1\Accounts\ByAccount\PostBusinessType;
 
 final class Post extends DTO
 {
@@ -19,7 +19,7 @@ final class Post extends DTO
 
     public BusinessProfile $business_profile;
 
-    public BusinessType $business_type;
+    public PostBusinessType $business_type;
 
     public Capabilities $capabilities;
 

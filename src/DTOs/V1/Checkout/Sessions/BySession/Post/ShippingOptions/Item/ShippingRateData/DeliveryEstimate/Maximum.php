@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\BySession\Post\ShippingOptions\Ite
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Unit2;
+use \StripeSDK\Enums\V1\Checkout\Sessions\BySession\Post\ShippingOptions\Item\ShippingRateData\DeliveryEstimate\MaximumUnit;
 
 final class Maximum extends DTO
 {
     #[Required]
-    public Unit2 $unit;
+    public MaximumUnit $unit;
 
     #[Required]
     public int $value;

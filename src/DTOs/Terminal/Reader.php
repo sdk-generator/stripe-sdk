@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\TerminalReaderReaderResourceReaderAction;
-use \StripeSDK\Enums\{DeviceType, Status42};
+use \StripeSDK\Enums\Terminal\{ReaderDeviceType, ReaderStatus};
 
 final class Reader extends DTO
 {
@@ -17,7 +17,7 @@ final class Reader extends DTO
     public ?string $device_sw_version;
 
     #[Required]
-    public DeviceType $device_type;
+    public ReaderDeviceType $device_type;
 
     #[Required, Length(max: 5000)]
     public string $id;
@@ -44,5 +44,5 @@ final class Reader extends DTO
     #[Required, Length(max: 5000)]
     public string $serial_number;
 
-    public ?Status42 $status;
+    public ?ReaderStatus $status;
 }

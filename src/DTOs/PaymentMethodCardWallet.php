@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \stdClass;
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type53;
+use \StripeSDK\Enums\PaymentMethodCardWalletType;
 
 final class PaymentMethodCardWallet extends DTO
 {
@@ -26,7 +26,7 @@ final class PaymentMethodCardWallet extends DTO
     public stdClass $samsung_pay;
 
     #[Required]
-    public Type53 $type;
+    public PaymentMethodCardWalletType $type;
 
     public PaymentMethodCardWalletVisaCheckout $visa_checkout;
 }

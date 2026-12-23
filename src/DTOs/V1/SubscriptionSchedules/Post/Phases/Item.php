@@ -11,7 +11,9 @@ use \StripeSDK\Collections\{
 };
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\Post\Phases\Item\{AutomaticTax, Duration, InvoiceSettings, TransferData};
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\Post\Phases\Item\BillingThresholds\Option1;
-use \StripeSDK\Enums\{BillingCycleAnchor2, CollectionMethod, ProrationBehavior};
+use \StripeSDK\Enums\V1\SubscriptionSchedules\Post\Phases\{
+    ItemBillingCycleAnchor, ItemCollectionMethod, ItemProrationBehavior
+};
 
 final class Item extends DTO
 {
@@ -21,11 +23,11 @@ final class Item extends DTO
 
     public AutomaticTax $automatic_tax;
 
-    public BillingCycleAnchor2 $billing_cycle_anchor;
+    public ItemBillingCycleAnchor $billing_cycle_anchor;
 
     public string|Option1 $billing_thresholds;
 
-    public CollectionMethod $collection_method;
+    public ItemCollectionMethod $collection_method;
 
     public string $currency;
 
@@ -51,7 +53,7 @@ final class Item extends DTO
 
     public string $on_behalf_of;
 
-    public ProrationBehavior $proration_behavior;
+    public ItemProrationBehavior $proration_behavior;
 
     public TransferData $transfer_data;
 

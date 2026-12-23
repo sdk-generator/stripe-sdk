@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\ShippingOptions\Item\Shipping
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Unit2;
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\ShippingOptions\Item\ShippingRateData\DeliveryEstimate\MinimumUnit;
 
 final class Minimum extends DTO
 {
     #[Required]
-    public Unit2 $unit;
+    public MinimumUnit $unit;
 
     #[Required]
     public int $value;

@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\AcssDebit\Option1;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\TransactionType;
+use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\AcssDebit\Option1\MandateOptionsTransactionType;
 
 final class MandateOptions extends DTO
 {
-    public TransactionType $transaction_type;
+    public MandateOptionsTransactionType $transaction_type;
 }

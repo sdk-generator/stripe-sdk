@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Discriminator, Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type6;
+use \StripeSDK\Enums\ApiErrorsType;
 
 final class ApiErrors extends DTO
 {
@@ -52,5 +52,5 @@ final class ApiErrors extends DTO
     public BankAccount|Card|Source $source;
 
     #[Required]
-    public Type6 $type;
+    public ApiErrorsType $type;
 }

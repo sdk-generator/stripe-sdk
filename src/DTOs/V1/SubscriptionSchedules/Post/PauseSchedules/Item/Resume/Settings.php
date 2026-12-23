@@ -4,13 +4,15 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\SubscriptionSchedules\Post\PauseSchedules\Item\Resume;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{BillingCycleAnchor3, PaymentBehavior, ProrationBehavior};
+use \StripeSDK\Enums\V1\SubscriptionSchedules\Post\PauseSchedules\Item\Resume\{
+    SettingsBillingCycleAnchor, SettingsPaymentBehavior, SettingsProrationBehavior
+};
 
 final class Settings extends DTO
 {
-    public BillingCycleAnchor3 $billing_cycle_anchor;
+    public SettingsBillingCycleAnchor $billing_cycle_anchor;
 
-    public PaymentBehavior $payment_behavior;
+    public SettingsPaymentBehavior $payment_behavior;
 
-    public ProrationBehavior $proration_behavior;
+    public SettingsProrationBehavior $proration_behavior;
 }

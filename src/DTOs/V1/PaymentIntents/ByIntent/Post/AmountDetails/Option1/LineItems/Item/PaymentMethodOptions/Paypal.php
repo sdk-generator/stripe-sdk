@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\AmountDetails\Option1\L
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Category3;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Post\AmountDetails\Option1\LineItems\Item\PaymentMethodOptions\PaypalCategory;
 
 final class Paypal extends DTO
 {
-    public Category3 $category;
+    public PaypalCategory $category;
 
     #[Length(max: 127)]
     public string $description;

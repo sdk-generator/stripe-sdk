@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\SetupIntents\Post\PaymentMethodOptions\Card;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\PostSetupIntentsBodyPaymentMethodOptionsCardMandateOptionsSupportedTypes;
-use \StripeSDK\Enums\{AmountType, Interval4};
+use \StripeSDK\Enums\V1\SetupIntents\Post\PaymentMethodOptions\Card\{MandateOptionsAmountType, MandateOptionsInterval};
 
 final class MandateOptions extends DTO
 {
@@ -14,7 +14,7 @@ final class MandateOptions extends DTO
     public int $amount;
 
     #[Required]
-    public AmountType $amount_type;
+    public MandateOptionsAmountType $amount_type;
 
     #[Required]
     public string $currency;
@@ -25,7 +25,7 @@ final class MandateOptions extends DTO
     public int $end_date;
 
     #[Required]
-    public Interval4 $interval;
+    public MandateOptionsInterval $interval;
 
     public int $interval_count;
 

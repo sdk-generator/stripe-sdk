@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{IdNumberType, Sex};
+use \StripeSDK\Enums\{GelatoVerifiedOutputsIdNumberType, GelatoVerifiedOutputsSex};
 
 final class GelatoVerifiedOutputs extends DTO
 {
@@ -22,7 +22,7 @@ final class GelatoVerifiedOutputs extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $id_number;
 
-    public ?IdNumberType $id_number_type;
+    public ?GelatoVerifiedOutputsIdNumberType $id_number_type;
 
     #[Length(max: 5000), NullableField]
     public ?string $last_name;
@@ -30,7 +30,7 @@ final class GelatoVerifiedOutputs extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $phone;
 
-    public ?Sex $sex;
+    public ?GelatoVerifiedOutputsSex $sex;
 
     #[Length(max: 5000), NullableField]
     public ?string $unparsed_place_of_birth;

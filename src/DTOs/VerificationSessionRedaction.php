@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Status55;
+use \StripeSDK\Enums\VerificationSessionRedactionStatus;
 
 final class VerificationSessionRedaction extends DTO
 {
     #[Required]
-    public Status55 $status;
+    public VerificationSessionRedactionStatus $status;
 }

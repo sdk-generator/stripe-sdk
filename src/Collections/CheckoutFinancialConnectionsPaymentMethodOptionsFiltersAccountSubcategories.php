@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\AccountSubcategories2;
+use \StripeSDK\Enums\CheckoutFinancialConnectionsPaymentMethodOptionsFiltersAccountSubcategories as CheckoutFinancialConnectionsPaymentMethodOptionsFiltersAccountSubcategories2;
 use \TypedArray\TypedCollection;
 
 final class CheckoutFinancialConnectionsPaymentMethodOptionsFiltersAccountSubcategories extends TypedCollection
 {
-    protected AccountSubcategories2 $type;
+    protected CheckoutFinancialConnectionsPaymentMethodOptionsFiltersAccountSubcategories2 $type;
 }

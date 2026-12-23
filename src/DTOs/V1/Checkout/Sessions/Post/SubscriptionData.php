@@ -9,7 +9,7 @@ use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\SubscriptionData\{
     BillingCycleAnchorConfig, BillingMode, InvoiceSettings, PendingInvoiceItemInterval, TransferData, TrialSettings
 };
-use \StripeSDK\Enums\ProrationBehavior2;
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\SubscriptionDataProrationBehavior;
 
 final class SubscriptionData extends DTO
 {
@@ -34,7 +34,7 @@ final class SubscriptionData extends DTO
 
     public PendingInvoiceItemInterval $pending_invoice_item_interval;
 
-    public ProrationBehavior2 $proration_behavior;
+    public SubscriptionDataProrationBehavior $proration_behavior;
 
     public TransferData $transfer_data;
 

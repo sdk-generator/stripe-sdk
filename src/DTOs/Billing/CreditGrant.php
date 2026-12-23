@@ -10,7 +10,7 @@ use \StripeSDK\DTOs\{
     BillingCreditGrantsResourceAmount, BillingCreditGrantsResourceApplicabilityConfig, Customer, DeletedCustomer
 };
 use \StripeSDK\DTOs\TestHelpers\TestClock;
-use \StripeSDK\Enums\Category;
+use \StripeSDK\Enums\Billing\CreditGrantCategory;
 
 final class CreditGrant extends DTO
 {
@@ -21,7 +21,7 @@ final class CreditGrant extends DTO
     public BillingCreditGrantsResourceApplicabilityConfig $applicability_config;
 
     #[Required]
-    public Category $category;
+    public CreditGrantCategory $category;
 
     #[Required]
     public int $created;

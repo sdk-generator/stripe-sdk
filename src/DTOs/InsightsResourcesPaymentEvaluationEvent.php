@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type31;
+use \StripeSDK\Enums\InsightsResourcesPaymentEvaluationEventType;
 
 final class InsightsResourcesPaymentEvaluationEvent extends DTO
 {
@@ -19,7 +19,7 @@ final class InsightsResourcesPaymentEvaluationEvent extends DTO
     public InsightsResourcesPaymentEvaluationRefunded $refunded;
 
     #[Required]
-    public Type31 $type;
+    public InsightsResourcesPaymentEvaluationEventType $type;
 
     public InsightsResourcesPaymentEvaluationUserInterventionRaised $user_intervention_raised;
 

@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Formula;
+use \StripeSDK\Enums\BillingMeterResourceAggregationSettingsFormula;
 
 final class BillingMeterResourceAggregationSettings extends DTO
 {
     #[Required]
-    public Formula $formula;
+    public BillingMeterResourceAggregationSettingsFormula $formula;
 }

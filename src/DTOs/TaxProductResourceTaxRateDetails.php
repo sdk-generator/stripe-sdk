@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{RateType, TaxType};
+use \StripeSDK\Enums\{TaxProductResourceTaxRateDetailsRateType, TaxProductResourceTaxRateDetailsTaxType};
 
 final class TaxProductResourceTaxRateDetails extends DTO
 {
@@ -17,10 +17,10 @@ final class TaxProductResourceTaxRateDetails extends DTO
     #[Required, Length(max: 5000)]
     public string $percentage_decimal;
 
-    public ?RateType $rate_type;
+    public ?TaxProductResourceTaxRateDetailsRateType $rate_type;
 
     #[Length(max: 5000), NullableField]
     public ?string $state;
 
-    public ?TaxType $tax_type;
+    public ?TaxProductResourceTaxRateDetailsTaxType $tax_type;
 }

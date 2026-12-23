@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Billing\CreditBalanceSummary\Get\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Billing\CreditBalanceSummary\Get\Query\Filter\ApplicabilityScope;
-use \StripeSDK\Enums\Type108;
+use \StripeSDK\Enums\V1\Billing\CreditBalanceSummary\Get\Query\FilterType;
 
 final class Filter extends DTO
 {
@@ -16,5 +16,5 @@ final class Filter extends DTO
     public string $credit_grant;
 
     #[Required]
-    public Type108 $type;
+    public FilterType $type;
 }

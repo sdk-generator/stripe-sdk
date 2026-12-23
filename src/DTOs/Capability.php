@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Status9;
+use \StripeSDK\Enums\CapabilityStatus;
 
 final class Capability extends DTO
 {
@@ -28,5 +28,5 @@ final class Capability extends DTO
     public AccountCapabilityRequirements $requirements;
 
     #[Required]
-    public Status9 $status;
+    public CapabilityStatus $status;
 }

@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\DisabledReason5;
+use \StripeSDK\Enums\SubscriptionSchedulesResourceDefaultSettingsAutomaticTaxDisabledReason;
 
 final class SubscriptionSchedulesResourceDefaultSettingsAutomaticTax extends DTO
 {
-    public ?DisabledReason5 $disabled_reason;
+    public ?SubscriptionSchedulesResourceDefaultSettingsAutomaticTaxDisabledReason $disabled_reason;
 
     #[Required]
     public bool $enabled;

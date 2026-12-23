@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\BankConnectionsResourceLinkAccountSessionFiltersAccountSubcategories;
-use \StripeSDK\Enums\RequirePaymentMethodSupport;
+use \StripeSDK\Enums\BankConnectionsResourceLinkAccountSessionFiltersRequirePaymentMethodSupport;
 
 final class BankConnectionsResourceLinkAccountSessionFilters extends DTO
 {
@@ -15,5 +15,5 @@ final class BankConnectionsResourceLinkAccountSessionFilters extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $country;
 
-    public RequirePaymentMethodSupport $require_payment_method_support;
+    public BankConnectionsResourceLinkAccountSessionFiltersRequirePaymentMethodSupport $require_payment_method_support;
 }

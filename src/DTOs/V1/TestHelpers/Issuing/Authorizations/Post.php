@@ -9,7 +9,9 @@ use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\TestHelpers\Issuing\Authorizations\Post\{
     AmountDetails, Fleet, Fuel, MerchantData, NetworkData, RiskAssessment, VerificationData
 };
-use \StripeSDK\Enums\{AuthorizationMethod, FraudDisputabilityLikelihood, Wallet};
+use \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\{
+    PostAuthorizationMethod, PostFraudDisputabilityLikelihood, PostWallet
+};
 
 final class Post extends DTO
 {
@@ -17,7 +19,7 @@ final class Post extends DTO
 
     public AmountDetails $amount_details;
 
-    public AuthorizationMethod $authorization_method;
+    public PostAuthorizationMethod $authorization_method;
 
     #[Required, Length(max: 5000)]
     public string $card;
@@ -28,7 +30,7 @@ final class Post extends DTO
 
     public Fleet $fleet;
 
-    public FraudDisputabilityLikelihood $fraud_disputability_likelihood;
+    public PostFraudDisputabilityLikelihood $fraud_disputability_likelihood;
 
     public Fuel $fuel;
 
@@ -46,5 +48,5 @@ final class Post extends DTO
 
     public VerificationData $verification_data;
 
-    public Wallet $wallet;
+    public PostWallet $wallet;
 }

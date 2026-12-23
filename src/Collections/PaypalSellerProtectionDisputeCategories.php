@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\DisputeCategories;
+use \StripeSDK\Enums\PaypalSellerProtectionDisputeCategories as PaypalSellerProtectionDisputeCategories2;
 use \TypedArray\TypedCollection;
 
 final class PaypalSellerProtectionDisputeCategories extends TypedCollection
 {
-    protected DisputeCategories $type;
+    protected PaypalSellerProtectionDisputeCategories2 $type;
 }

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\Permissions;
+use \StripeSDK\Enums\InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsPermissions as InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsPermissions2;
 use \TypedArray\TypedCollection;
 
 final class InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsPermissions extends TypedCollection
 {
-    protected Permissions $type;
+    protected InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsPermissions2 $type;
 }

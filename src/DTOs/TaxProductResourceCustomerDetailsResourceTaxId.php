@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type36;
+use \StripeSDK\Enums\TaxProductResourceCustomerDetailsResourceTaxIdType;
 
 final class TaxProductResourceCustomerDetailsResourceTaxId extends DTO
 {
     #[Required]
-    public Type36 $type;
+    public TaxProductResourceCustomerDetailsResourceTaxIdType $type;
 
     #[Required, Length(max: 5000)]
     public string $value;

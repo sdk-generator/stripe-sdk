@@ -11,7 +11,7 @@ use \StripeSDK\DTOs\{
     TaxProductResourceTaxTransactionResourceReversal, TaxProductResourceTaxTransactionShippingCost
 };
 use \StripeSDK\DTOs\Tax\Transaction\LineItems;
-use \StripeSDK\Enums\Type77;
+use \StripeSDK\Enums\Tax\TransactionType;
 
 final class Transaction extends DTO
 {
@@ -56,5 +56,5 @@ final class Transaction extends DTO
     public int $tax_date;
 
     #[Required]
-    public Type77 $type;
+    public TransactionType $type;
 }

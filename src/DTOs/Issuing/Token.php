@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Issuing;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\IssuingNetworkTokenNetworkData;
-use \StripeSDK\Enums\{Network3, Status28, WalletProvider};
+use \StripeSDK\Enums\Issuing\{TokenNetwork, TokenStatus, TokenWalletProvider};
 
 final class Token extends DTO
 {
@@ -29,7 +29,7 @@ final class Token extends DTO
     public bool $livemode;
 
     #[Required]
-    public Network3 $network;
+    public TokenNetwork $network;
 
     public IssuingNetworkTokenNetworkData $network_data;
 
@@ -40,7 +40,7 @@ final class Token extends DTO
     public const string OBJECT = 'issuing.token';
 
     #[Required]
-    public Status28 $status;
+    public TokenStatus $status;
 
-    public WalletProvider $wallet_provider;
+    public TokenWalletProvider $wallet_provider;
 }

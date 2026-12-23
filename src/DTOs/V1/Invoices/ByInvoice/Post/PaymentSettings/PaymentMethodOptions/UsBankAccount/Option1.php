@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\PaymentSettings\PaymentMetho
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\PaymentSettings\PaymentMethodOptions\UsBankAccount\Option1\FinancialConnections;
-use \StripeSDK\Enums\VerificationMethod;
+use \StripeSDK\Enums\V1\Invoices\ByInvoice\Post\PaymentSettings\PaymentMethodOptions\UsBankAccount\Option1VerificationMethod;
 
 final class Option1 extends DTO
 {
     public FinancialConnections $financial_connections;
 
-    public VerificationMethod $verification_method;
+    public Option1VerificationMethod $verification_method;
 }

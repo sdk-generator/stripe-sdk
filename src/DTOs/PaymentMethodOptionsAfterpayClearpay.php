@@ -5,14 +5,16 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{CaptureMethod, SetupFutureUsage2};
+use \StripeSDK\Enums\{
+    PaymentMethodOptionsAfterpayClearpayCaptureMethod, PaymentMethodOptionsAfterpayClearpaySetupFutureUsage
+};
 
 final class PaymentMethodOptionsAfterpayClearpay extends DTO
 {
-    public CaptureMethod $capture_method;
+    public PaymentMethodOptionsAfterpayClearpayCaptureMethod $capture_method;
 
     #[Length(max: 5000), NullableField]
     public ?string $reference;
 
-    public SetupFutureUsage2 $setup_future_usage;
+    public PaymentMethodOptionsAfterpayClearpaySetupFutureUsage $setup_future_usage;
 }

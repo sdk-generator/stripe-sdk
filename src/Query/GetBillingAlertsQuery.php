@@ -6,11 +6,11 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\AlertType;
+use \StripeSDK\Enums\V1\Billing\Alerts\Get\QueryAlertType;
 
 final class GetBillingAlertsQuery extends QueryParams
 {
-    public AlertType $alert_type;
+    public QueryAlertType $alert_type;
 
     #[Length(max: 5000)]
     public string $ending_before;

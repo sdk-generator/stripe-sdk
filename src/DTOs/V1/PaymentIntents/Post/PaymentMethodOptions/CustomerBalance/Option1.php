@@ -5,13 +5,15 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions\CustomerBal
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions\CustomerBalance\Option1\BankTransfer;
-use \StripeSDK\Enums\{FundingType, SetupFutureUsage2};
+use \StripeSDK\Enums\V1\PaymentIntents\Post\PaymentMethodOptions\CustomerBalance\{
+    Option1FundingType, Option1SetupFutureUsage
+};
 
 final class Option1 extends DTO
 {
     public BankTransfer $bank_transfer;
 
-    public FundingType $funding_type;
+    public Option1FundingType $funding_type;
 
-    public SetupFutureUsage2 $setup_future_usage;
+    public Option1SetupFutureUsage $setup_future_usage;
 }

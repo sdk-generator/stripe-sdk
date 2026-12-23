@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{NetworkStatus, RevocationReason};
+use \StripeSDK\Enums\{MandateBacsDebitNetworkStatus, MandateBacsDebitRevocationReason};
 
 final class MandateBacsDebit extends DTO
 {
@@ -13,12 +13,12 @@ final class MandateBacsDebit extends DTO
     public ?string $display_name;
 
     #[Required]
-    public NetworkStatus $network_status;
+    public MandateBacsDebitNetworkStatus $network_status;
 
     #[Required, Length(max: 5000)]
     public string $reference;
 
-    public ?RevocationReason $revocation_reason;
+    public ?MandateBacsDebitRevocationReason $revocation_reason;
 
     #[Length(max: 5000), NullableField]
     public ?string $service_user_number;

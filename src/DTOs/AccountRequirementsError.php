@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Code;
+use \StripeSDK\Enums\AccountRequirementsErrorCode;
 
 final class AccountRequirementsError extends DTO
 {
     #[Required]
-    public Code $code;
+    public AccountRequirementsErrorCode $code;
 
     #[Required, Length(max: 5000)]
     public string $reason;

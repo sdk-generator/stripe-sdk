@@ -5,14 +5,18 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Brand2, Funding2, Network7};
+use \StripeSDK\Enums\{
+    PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsBrand,
+    PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsFunding,
+    PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsNetwork
+};
 
 final class PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetails extends DTO
 {
     #[Length(max: 5000), NullableField]
     public ?string $authorization_code;
 
-    public ?Brand2 $brand;
+    public ?PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsBrand $brand;
 
     public int $capture_before;
 
@@ -28,14 +32,14 @@ final class PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetails ext
     #[Length(max: 5000), NullableField]
     public ?string $fingerprint;
 
-    public ?Funding2 $funding;
+    public ?PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsFunding $funding;
 
     public ?PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceInstallments $installments;
 
     #[Length(max: 5000), NullableField]
     public ?string $last4;
 
-    public ?Network7 $network;
+    public ?PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsNetwork $network;
 
     #[Length(max: 5000), NullableField]
     public ?string $network_advice_code;

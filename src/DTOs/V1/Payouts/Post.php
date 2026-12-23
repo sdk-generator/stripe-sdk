@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Payouts;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{Method, SourceType};
+use \StripeSDK\Enums\V1\Payouts\{PostMethod, PostSourceType};
 
 final class Post extends DTO
 {
@@ -26,12 +26,12 @@ final class Post extends DTO
     public StringMap $metadata;
 
     #[Length(max: 5000)]
-    public Method $method;
+    public PostMethod $method;
 
     public string $payout_method;
 
     #[Length(max: 5000)]
-    public SourceType $source_type;
+    public PostSourceType $source_type;
 
     #[Length(max: 22)]
     public string $statement_descriptor;

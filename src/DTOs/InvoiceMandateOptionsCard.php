@@ -5,13 +5,13 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\AmountType;
+use \StripeSDK\Enums\InvoiceMandateOptionsCardAmountType;
 
 final class InvoiceMandateOptionsCard extends DTO
 {
     public ?int $amount;
 
-    public ?AmountType $amount_type;
+    public ?InvoiceMandateOptionsCardAmountType $amount_type;
 
     #[Length(max: 200), NullableField]
     public ?string $description;

@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\Phases\Item\Ad
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type69;
+use \StripeSDK\Enums\V1\SubscriptionSchedules\BySchedule\Post\Phases\Item\AddInvoiceItems\Item\Period\EndType;
 
 final class End extends DTO
 {
     public int $timestamp;
 
     #[Required]
-    public Type69 $type;
+    public EndType $type;
 }

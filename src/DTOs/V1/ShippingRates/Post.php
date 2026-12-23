@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\ShippingRates\Post\{DeliveryEstimate, FixedAmount};
-use \StripeSDK\Enums\{TaxBehavior2, Type104};
+use \StripeSDK\Enums\V1\ShippingRates\{PostTaxBehavior, PostType};
 
 final class Post extends DTO
 {
@@ -22,9 +22,9 @@ final class Post extends DTO
 
     public StringMap $metadata;
 
-    public TaxBehavior2 $tax_behavior;
+    public PostTaxBehavior $tax_behavior;
 
     public string $tax_code;
 
-    public Type104 $type;
+    public PostType $type;
 }

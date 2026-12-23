@@ -4,11 +4,13 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Sofort;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{PreferredLanguage3, SetupFutureUsage6};
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Sofort\{
+    Option1PreferredLanguage, Option1SetupFutureUsage
+};
 
 final class Option1 extends DTO
 {
-    public PreferredLanguage3 $preferred_language;
+    public Option1PreferredLanguage $preferred_language;
 
-    public SetupFutureUsage6 $setup_future_usage;
+    public Option1SetupFutureUsage $setup_future_usage;
 }

@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Dob, Name};
+use \StripeSDK\Enums\{GelatoSessionMatchingOptionsDob, GelatoSessionMatchingOptionsName};
 
 final class GelatoSessionMatchingOptions extends DTO
 {
-    public Dob $dob;
+    public GelatoSessionMatchingOptionsDob $dob;
 
-    public Name $name;
+    public GelatoSessionMatchingOptionsName $name;
 }

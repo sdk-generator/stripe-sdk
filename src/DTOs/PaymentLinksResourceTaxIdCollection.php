@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Required as Required2;
+use \StripeSDK\Enums\PaymentLinksResourceTaxIdCollectionRequired;
 
 final class PaymentLinksResourceTaxIdCollection extends DTO
 {
@@ -13,5 +13,5 @@ final class PaymentLinksResourceTaxIdCollection extends DTO
     public bool $enabled;
 
     #[Required]
-    public Required2 $required;
+    public PaymentLinksResourceTaxIdCollectionRequired $required;
 }

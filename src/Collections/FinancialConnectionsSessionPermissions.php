@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\Permissions;
+use \StripeSDK\Enums\FinancialConnections\SessionPermissions;
 use \TypedArray\TypedCollection;
 
 final class FinancialConnectionsSessionPermissions extends TypedCollection
 {
-    protected Permissions $type;
+    protected SessionPermissions $type;
 }

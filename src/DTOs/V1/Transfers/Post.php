@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Transfers;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\SourceType;
+use \StripeSDK\Enums\V1\Transfers\PostSourceType;
 
 final class Post extends DTO
 {
@@ -28,7 +28,7 @@ final class Post extends DTO
     public string $source_transaction;
 
     #[Length(max: 5000)]
-    public SourceType $source_type;
+    public PostSourceType $source_type;
 
     public string $transfer_group;
 }

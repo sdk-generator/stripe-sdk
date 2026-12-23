@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Treasury\FinancialAccounts\Get\Query\Created\Option1;
-use \StripeSDK\Enums\Status49;
+use \StripeSDK\Enums\V1\Treasury\FinancialAccounts\Get\QueryStatus;
 
 final class GetTreasuryFinancialAccountsQuery extends QueryParams
 {
@@ -23,5 +23,5 @@ final class GetTreasuryFinancialAccountsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status49 $status;
+    public QueryStatus $status;
 }

@@ -8,7 +8,7 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{
     AccountCapabilityFutureRequirementsAlternatives, AccountCapabilityFutureRequirementsErrors, Strings
 };
-use \StripeSDK\Enums\DisabledReason;
+use \StripeSDK\Enums\AccountCapabilityFutureRequirementsDisabledReason;
 
 final class AccountCapabilityFutureRequirements extends DTO
 {
@@ -19,7 +19,7 @@ final class AccountCapabilityFutureRequirements extends DTO
     #[Required]
     public Strings $currently_due;
 
-    public ?DisabledReason $disabled_reason;
+    public ?AccountCapabilityFutureRequirementsDisabledReason $disabled_reason;
 
     #[Required]
     public AccountCapabilityFutureRequirementsErrors $errors;

@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Issuing\Cards\Post\{LifecycleControls, Pin, Shipping, SpendingControls};
-use \StripeSDK\Enums\{ReplacementReason2, Status7, Type37};
+use \StripeSDK\Enums\V1\Issuing\Cards\{PostReplacementReason, PostStatus, PostType};
 
 final class Post extends DTO
 {
@@ -37,7 +37,7 @@ final class Post extends DTO
     #[Length(max: 5000)]
     public string $replacement_for;
 
-    public ReplacementReason2 $replacement_reason;
+    public PostReplacementReason $replacement_reason;
 
     public string $second_line;
 
@@ -45,8 +45,8 @@ final class Post extends DTO
 
     public SpendingControls $spending_controls;
 
-    public Status7 $status;
+    public PostStatus $status;
 
     #[Required]
-    public Type37 $type;
+    public PostType $type;
 }

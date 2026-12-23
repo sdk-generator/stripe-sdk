@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Identity\VerificationSessions\BySession;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Identity\VerificationSessions\BySession\Post\{Options, ProvidedDetails};
-use \StripeSDK\Enums\Type103;
+use \StripeSDK\Enums\V1\Identity\VerificationSessions\BySession\PostType;
 
 final class Post extends DTO
 {
@@ -18,5 +18,5 @@ final class Post extends DTO
 
     public ProvidedDetails $provided_details;
 
-    public Type103 $type;
+    public PostType $type;
 }

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\ExcludedPaymentMethodTypes;
+use \StripeSDK\Enums\V1\PaymentIntents\PostExcludedPaymentMethodTypes;
 use \TypedArray\TypedMap;
 
 final class PostPaymentIntentsBodyExcludedPaymentMethodTypes extends TypedMap
 {
-    protected ExcludedPaymentMethodTypes $type;
+    protected PostExcludedPaymentMethodTypes $type;
 }

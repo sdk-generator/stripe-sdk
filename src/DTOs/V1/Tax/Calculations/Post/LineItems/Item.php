@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Tax\Calculations\Post\LineItems;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\TaxBehavior;
+use \StripeSDK\Enums\V1\Tax\Calculations\Post\LineItems\ItemTaxBehavior;
 
 final class Item extends DTO
 {
@@ -26,7 +26,7 @@ final class Item extends DTO
     #[Length(max: 500)]
     public string $reference;
 
-    public TaxBehavior $tax_behavior;
+    public ItemTaxBehavior $tax_behavior;
 
     public string $tax_code;
 }

@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Interval5, UsageType};
+use \StripeSDK\Enums\{RecurringInterval, RecurringUsageType};
 
 final class Recurring extends DTO
 {
     #[Required]
-    public Interval5 $interval;
+    public RecurringInterval $interval;
 
     #[Required]
     public int $interval_count;
@@ -19,5 +19,5 @@ final class Recurring extends DTO
     public ?string $meter;
 
     #[Required]
-    public UsageType $usage_type;
+    public RecurringUsageType $usage_type;
 }

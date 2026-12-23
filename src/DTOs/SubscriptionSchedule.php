@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{StringMap, SubscriptionSchedulePauseSchedules, SubscriptionSchedulePhases};
 use \StripeSDK\DTOs\TestHelpers\TestClock;
-use \StripeSDK\Enums\{EndBehavior, Status38};
+use \StripeSDK\Enums\{SubscriptionScheduleEndBehavior, SubscriptionScheduleStatus};
 
 final class SubscriptionSchedule extends DTO
 {
@@ -36,7 +36,7 @@ final class SubscriptionSchedule extends DTO
     public SubscriptionSchedulesResourceDefaultSettings $default_settings;
 
     #[Required]
-    public EndBehavior $end_behavior;
+    public SubscriptionScheduleEndBehavior $end_behavior;
 
     #[Required, Length(max: 5000)]
     public string $id;
@@ -60,7 +60,7 @@ final class SubscriptionSchedule extends DTO
     public ?string $released_subscription;
 
     #[Required]
-    public Status38 $status;
+    public SubscriptionScheduleStatus $status;
 
     public string|Subscription|null $subscription;
 

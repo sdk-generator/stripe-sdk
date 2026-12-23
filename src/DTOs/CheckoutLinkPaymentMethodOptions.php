@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{CaptureMethod, SetupFutureUsage3};
+use \StripeSDK\Enums\{CheckoutLinkPaymentMethodOptionsCaptureMethod, CheckoutLinkPaymentMethodOptionsSetupFutureUsage};
 
 final class CheckoutLinkPaymentMethodOptions extends DTO
 {
-    public CaptureMethod $capture_method;
+    public CheckoutLinkPaymentMethodOptionsCaptureMethod $capture_method;
 
-    public SetupFutureUsage3 $setup_future_usage;
+    public CheckoutLinkPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

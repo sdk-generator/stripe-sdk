@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Funding;
+use \StripeSDK\Enums\PaymentMethodNaverPayFunding;
 
 final class PaymentMethodNaverPay extends DTO
 {
@@ -13,5 +13,5 @@ final class PaymentMethodNaverPay extends DTO
     public ?string $buyer_id;
 
     #[Required]
-    public Funding $funding;
+    public PaymentMethodNaverPayFunding $funding;
 }

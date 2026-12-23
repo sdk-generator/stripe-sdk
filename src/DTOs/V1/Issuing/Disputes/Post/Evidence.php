@@ -12,7 +12,7 @@ use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\NoValidAuthorization\Optio
 use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\NotReceived\Option1 as Option16;
 use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\Other\Option1 as Option17;
 use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\ServiceNotAsDescribed\Option1 as Option18;
-use \StripeSDK\Enums\Reason9;
+use \StripeSDK\Enums\V1\Issuing\Disputes\Post\EvidenceReason;
 
 final class Evidence extends DTO
 {
@@ -30,7 +30,7 @@ final class Evidence extends DTO
 
     public string|Option17 $other;
 
-    public Reason9 $reason;
+    public EvidenceReason $reason;
 
     public string|Option18 $service_not_as_described;
 }

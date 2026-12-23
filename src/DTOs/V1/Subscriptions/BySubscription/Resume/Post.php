@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscription\Resume;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Subscriptions\BySubscription\Resume\Post\BillingCycleAnchor;
-use \StripeSDK\Enums\{PaymentBehavior, ProrationBehavior};
+use \StripeSDK\Enums\V1\Subscriptions\BySubscription\Resume\{PostPaymentBehavior, PostProrationBehavior};
 
 final class Post extends DTO
 {
@@ -14,9 +14,9 @@ final class Post extends DTO
 
     public StringMap $expand;
 
-    public PaymentBehavior $payment_behavior;
+    public PostPaymentBehavior $payment_behavior;
 
-    public ProrationBehavior $proration_behavior;
+    public PostProrationBehavior $proration_behavior;
 
     public int $proration_date;
 }

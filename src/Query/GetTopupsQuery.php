@@ -8,7 +8,7 @@ use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Topups\Get\Query\Amount\Option1;
 use \StripeSDK\DTOs\V1\Topups\Get\Query\Created\Option1 as Option12;
-use \StripeSDK\Enums\Status60;
+use \StripeSDK\Enums\V1\Topups\Get\QueryStatus;
 
 final class GetTopupsQuery extends QueryParams
 {
@@ -27,5 +27,5 @@ final class GetTopupsQuery extends QueryParams
     public string $starting_after;
 
     #[Length(max: 5000)]
-    public Status60 $status;
+    public QueryStatus $status;
 }

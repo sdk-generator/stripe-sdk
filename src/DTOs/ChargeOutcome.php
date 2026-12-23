@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\AdviceCode;
+use \StripeSDK\Enums\ChargeOutcomeAdviceCode;
 
 final class ChargeOutcome extends DTO
 {
-    public ?AdviceCode $advice_code;
+    public ?ChargeOutcomeAdviceCode $advice_code;
 
     #[Length(max: 5000), NullableField]
     public ?string $network_advice_code;

@@ -8,7 +8,7 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Terminal\Configurations\ByConfiguration\Post\Wifi\Option1\{
     EnterpriseEapPeap, EnterpriseEapTls, PersonalPsk
 };
-use \StripeSDK\Enums\Type83;
+use \StripeSDK\Enums\V1\Terminal\Configurations\ByConfiguration\Post\Wifi\Option1Type;
 
 final class Option1 extends DTO
 {
@@ -19,5 +19,5 @@ final class Option1 extends DTO
     public PersonalPsk $personal_psk;
 
     #[Required]
-    public Type83 $type;
+    public Option1Type $type;
 }

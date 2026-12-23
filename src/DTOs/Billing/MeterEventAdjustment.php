@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Billing;
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\BillingMeterResourceBillingMeterEventAdjustmentCancel;
-use \StripeSDK\Enums\Status8;
+use \StripeSDK\Enums\Billing\MeterEventAdjustmentStatus;
 
 final class MeterEventAdjustment extends DTO
 {
@@ -22,7 +22,7 @@ final class MeterEventAdjustment extends DTO
     public const string OBJECT = 'billing.meter_event_adjustment';
 
     #[Required]
-    public Status8 $status;
+    public MeterEventAdjustmentStatus $status;
 
     #[Wire('type')]
     public const string TYPE = 'cancel';

@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\PaymentIntentNextActionDisplayBankTransferInstructionsFinancialAddresses;
-use \StripeSDK\Enums\Type16;
+use \StripeSDK\Enums\PaymentIntentNextActionDisplayBankTransferInstructionsType;
 
 final class PaymentIntentNextActionDisplayBankTransferInstructions extends DTO
 {
@@ -23,5 +23,5 @@ final class PaymentIntentNextActionDisplayBankTransferInstructions extends DTO
     public ?string $reference;
 
     #[Required]
-    public Type16 $type;
+    public PaymentIntentNextActionDisplayBankTransferInstructionsType $type;
 }

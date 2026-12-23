@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\PaymentPagesCheckoutSessionCustomerDetailsTaxIds;
-use \StripeSDK\Enums\TaxExempt;
+use \StripeSDK\Enums\PaymentPagesCheckoutSessionCustomerDetailsTaxExempt;
 
 final class PaymentPagesCheckoutSessionCustomerDetails extends DTO
 {
@@ -27,7 +27,7 @@ final class PaymentPagesCheckoutSessionCustomerDetails extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $phone;
 
-    public ?TaxExempt $tax_exempt;
+    public ?PaymentPagesCheckoutSessionCustomerDetailsTaxExempt $tax_exempt;
 
     public ?PaymentPagesCheckoutSessionCustomerDetailsTaxIds $tax_ids;
 }

@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Interval5;
+use \StripeSDK\Enums\QuotesResourceRecurringInterval;
 
 final class QuotesResourceRecurring extends DTO
 {
@@ -16,7 +16,7 @@ final class QuotesResourceRecurring extends DTO
     public int $amount_total;
 
     #[Required]
-    public Interval5 $interval;
+    public QuotesResourceRecurringInterval $interval;
 
     #[Required]
     public int $interval_count;

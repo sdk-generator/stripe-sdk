@@ -9,11 +9,13 @@ use \StripeSDK\Collections\{
     PostBillingPortalConfigurationsConfigurationBodyFeaturesSubscriptionUpdateProducts
 };
 use \StripeSDK\DTOs\V1\BillingPortal\Configurations\ByConfiguration\Post\Features\SubscriptionUpdate\ScheduleAtPeriodEnd;
-use \StripeSDK\Enums\{BillingCycleAnchor, ProrationBehavior, TrialUpdateBehavior};
+use \StripeSDK\Enums\V1\BillingPortal\Configurations\ByConfiguration\Post\Features\{
+    SubscriptionUpdateBillingCycleAnchor, SubscriptionUpdateProrationBehavior, SubscriptionUpdateTrialUpdateBehavior
+};
 
 final class SubscriptionUpdate extends DTO
 {
-    public BillingCycleAnchor $billing_cycle_anchor;
+    public SubscriptionUpdateBillingCycleAnchor $billing_cycle_anchor;
 
     public PostBillingPortalConfigurationsConfigurationBodyFeaturesSubscriptionUpdateDefaultAllowedUpdates|string $default_allowed_updates;
 
@@ -21,9 +23,9 @@ final class SubscriptionUpdate extends DTO
 
     public PostBillingPortalConfigurationsConfigurationBodyFeaturesSubscriptionUpdateProducts|string $products;
 
-    public ProrationBehavior $proration_behavior;
+    public SubscriptionUpdateProrationBehavior $proration_behavior;
 
     public ScheduleAtPeriodEnd $schedule_at_period_end;
 
-    public TrialUpdateBehavior $trial_update_behavior;
+    public SubscriptionUpdateTrialUpdateBehavior $trial_update_behavior;
 }

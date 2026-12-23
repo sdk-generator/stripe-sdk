@@ -4,13 +4,17 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AddressLine1Check, AddressPostalCodeCheck, CvcCheck};
+use \StripeSDK\Enums\{
+    PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceChecksAddressLine1Check,
+    PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceChecksAddressPostalCodeCheck,
+    PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceChecksCvcCheck
+};
 
 final class PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceChecks extends DTO
 {
-    public ?AddressLine1Check $address_line1_check;
+    public ?PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceChecksAddressLine1Check $address_line1_check;
 
-    public ?AddressPostalCodeCheck $address_postal_code_check;
+    public ?PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceChecksAddressPostalCodeCheck $address_postal_code_check;
 
-    public ?CvcCheck $cvc_check;
+    public ?PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceChecksCvcCheck $cvc_check;
 }

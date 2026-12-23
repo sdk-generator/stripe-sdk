@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\AccountHolderType;
+use \StripeSDK\Enums\PaymentMethodDetailsAchDebitAccountHolderType;
 
 final class PaymentMethodDetailsAchDebit extends DTO
 {
-    public ?AccountHolderType $account_holder_type;
+    public ?PaymentMethodDetailsAchDebitAccountHolderType $account_holder_type;
 
     #[Length(max: 5000), NullableField]
     public ?string $bank_name;

@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\DisputeEnhancedEligibilityVisaCompellingEvidence3RequiredActions;
-use \StripeSDK\Enums\Status15;
+use \StripeSDK\Enums\DisputeEnhancedEligibilityVisaCompellingEvidence3Status;
 
 final class DisputeEnhancedEligibilityVisaCompellingEvidence3 extends DTO
 {
@@ -14,5 +14,5 @@ final class DisputeEnhancedEligibilityVisaCompellingEvidence3 extends DTO
     public DisputeEnhancedEligibilityVisaCompellingEvidence3RequiredActions $required_actions;
 
     #[Required]
-    public Status15 $status;
+    public DisputeEnhancedEligibilityVisaCompellingEvidence3Status $status;
 }

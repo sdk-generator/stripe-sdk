@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Reason9;
+use \StripeSDK\Enums\IssuingDisputeEvidenceReason;
 
 final class IssuingDisputeEvidence extends DTO
 {
@@ -24,7 +24,7 @@ final class IssuingDisputeEvidence extends DTO
     public IssuingDisputeOtherEvidence $other;
 
     #[Required]
-    public Reason9 $reason;
+    public IssuingDisputeEvidenceReason $reason;
 
     public IssuingDisputeServiceNotAsDescribedEvidence $service_not_as_described;
 }

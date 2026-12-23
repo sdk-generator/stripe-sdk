@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\FutureUsage\Recurr
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type89;
+use \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\FutureUsage\Recurring\ExpiryType;
 
 final class Expiry extends DTO
 {
@@ -13,5 +13,5 @@ final class Expiry extends DTO
     public string $date;
 
     #[Required]
-    public Type89 $type;
+    public ExpiryType $type;
 }

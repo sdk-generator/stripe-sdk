@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\PostTerminalReadersReaderCollectInputsBodyInputsItemToggles;
 use \StripeSDK\DTOs\V1\Terminal\Readers\ByReader\CollectInputs\Post\Inputs\Item\{CustomText, Selection};
-use \StripeSDK\Enums\Type84;
+use \StripeSDK\Enums\V1\Terminal\Readers\ByReader\CollectInputs\Post\Inputs\ItemType;
 
 final class Item extends DTO
 {
@@ -21,5 +21,5 @@ final class Item extends DTO
     public PostTerminalReadersReaderCollectInputsBodyInputsItemToggles $toggles;
 
     #[Required]
-    public Type84 $type;
+    public ItemType $type;
 }

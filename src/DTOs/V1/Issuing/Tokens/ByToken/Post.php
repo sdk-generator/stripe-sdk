@@ -6,12 +6,12 @@ namespace StripeSDK\DTOs\V1\Issuing\Tokens\ByToken;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Status57;
+use \StripeSDK\Enums\V1\Issuing\Tokens\ByToken\PostStatus;
 
 final class Post extends DTO
 {
     public StringMap $expand;
 
     #[Required]
-    public Status57 $status;
+    public PostStatus $status;
 }

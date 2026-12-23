@@ -15,7 +15,9 @@ use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\{
 };
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\BillingThresholds\Option1;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\PendingInvoiceItemInterval\Option1 as Option12;
-use \StripeSDK\Enums\{CollectionMethod, PaymentBehavior2, ProrationBehavior};
+use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\{
+    PostCollectionMethod, PostPaymentBehavior, PostProrationBehavior
+};
 
 final class Post extends DTO
 {
@@ -35,7 +37,7 @@ final class Post extends DTO
 
     public bool $cancel_at_period_end;
 
-    public CollectionMethod $collection_method;
+    public PostCollectionMethod $collection_method;
 
     public string $currency;
 
@@ -61,13 +63,13 @@ final class Post extends DTO
 
     public bool $off_session;
 
-    public PaymentBehavior2 $payment_behavior;
+    public PostPaymentBehavior $payment_behavior;
 
     public PaymentSettings $payment_settings;
 
     public string|Option12 $pending_invoice_item_interval;
 
-    public ProrationBehavior $proration_behavior;
+    public PostProrationBehavior $proration_behavior;
 
     public TransferData $transfer_data;
 

@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Status31, Type47};
+use \StripeSDK\Enums\{MandateStatus, MandateType};
 
 final class Mandate extends DTO
 {
@@ -35,8 +35,8 @@ final class Mandate extends DTO
     public MandateSingleUse $single_use;
 
     #[Required]
-    public Status31 $status;
+    public MandateStatus $status;
 
     #[Required]
-    public Type47 $type;
+    public MandateType $type;
 }

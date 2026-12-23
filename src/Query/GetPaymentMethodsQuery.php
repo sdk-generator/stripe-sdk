@@ -6,11 +6,11 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{AllowRedisplay, Type101};
+use \StripeSDK\Enums\V1\PaymentMethods\Get\{QueryAllowRedisplay, QueryType};
 
 final class GetPaymentMethodsQuery extends QueryParams
 {
-    public AllowRedisplay $allow_redisplay;
+    public QueryAllowRedisplay $allow_redisplay;
 
     #[Length(max: 5000)]
     public string $customer;
@@ -28,5 +28,5 @@ final class GetPaymentMethodsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Type101 $type;
+    public QueryType $type;
 }

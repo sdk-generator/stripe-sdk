@@ -10,7 +10,7 @@ use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\PaymentRecords\ById\ReportPaymentAttempt\Post\{
     Canceled, Failed, Guaranteed, PaymentMethodDetails, ShippingDetails
 };
-use \StripeSDK\Enums\Outcome3;
+use \StripeSDK\Enums\V1\PaymentRecords\ById\ReportPaymentAttempt\PostOutcome;
 
 final class Post extends DTO
 {
@@ -30,7 +30,7 @@ final class Post extends DTO
 
     public string|stdClass $metadata;
 
-    public Outcome3 $outcome;
+    public PostOutcome $outcome;
 
     public PaymentMethodDetails $payment_method_details;
 

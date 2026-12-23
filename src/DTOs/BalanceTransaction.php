@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\BalanceTransactionFeeDetails;
 use \StripeSDK\DTOs\Issuing\{Authorization, Dispute as Dispute2, Transaction};
-use \StripeSDK\Enums\{BalanceType, Type8};
+use \StripeSDK\Enums\{BalanceTransactionBalanceType, BalanceTransactionType};
 
 final class BalanceTransaction extends DTO
 {
@@ -18,7 +18,7 @@ final class BalanceTransaction extends DTO
     public int $available_on;
 
     #[Required]
-    public BalanceType $balance_type;
+    public BalanceTransactionBalanceType $balance_type;
 
     #[Required]
     public int $created;
@@ -56,5 +56,5 @@ final class BalanceTransaction extends DTO
     public string $status;
 
     #[Required]
-    public Type8 $type;
+    public BalanceTransactionType $type;
 }

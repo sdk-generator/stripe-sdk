@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Status21;
+use \StripeSDK\Enums\V1\InvoiceRenderingTemplates\Get\QueryStatus;
 
 final class GetInvoiceRenderingTemplatesQuery extends QueryParams
 {
@@ -20,5 +20,5 @@ final class GetInvoiceRenderingTemplatesQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status21 $status;
+    public QueryStatus $status;
 }

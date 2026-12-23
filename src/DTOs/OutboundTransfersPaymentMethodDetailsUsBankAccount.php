@@ -5,13 +5,17 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AccountHolderType, AccountType, Network4};
+use \StripeSDK\Enums\{
+    OutboundTransfersPaymentMethodDetailsUsBankAccountAccountHolderType,
+    OutboundTransfersPaymentMethodDetailsUsBankAccountAccountType,
+    OutboundTransfersPaymentMethodDetailsUsBankAccountNetwork
+};
 
 final class OutboundTransfersPaymentMethodDetailsUsBankAccount extends DTO
 {
-    public ?AccountHolderType $account_holder_type;
+    public ?OutboundTransfersPaymentMethodDetailsUsBankAccountAccountHolderType $account_holder_type;
 
-    public ?AccountType $account_type;
+    public ?OutboundTransfersPaymentMethodDetailsUsBankAccountAccountType $account_type;
 
     #[Length(max: 5000), NullableField]
     public ?string $bank_name;
@@ -25,7 +29,7 @@ final class OutboundTransfersPaymentMethodDetailsUsBankAccount extends DTO
     public string|Mandate $mandate;
 
     #[Required]
-    public Network4 $network;
+    public OutboundTransfersPaymentMethodDetailsUsBankAccountNetwork $network;
 
     #[Length(max: 5000), NullableField]
     public ?string $routing_number;

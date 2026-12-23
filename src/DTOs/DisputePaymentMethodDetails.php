@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type26;
+use \StripeSDK\Enums\DisputePaymentMethodDetailsType;
 
 final class DisputePaymentMethodDetails extends DTO
 {
@@ -18,5 +18,5 @@ final class DisputePaymentMethodDetails extends DTO
     public DisputePaymentMethodDetailsPaypal $paypal;
 
     #[Required]
-    public Type26 $type;
+    public DisputePaymentMethodDetailsType $type;
 }

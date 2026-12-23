@@ -8,7 +8,7 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{IntegerMap, StringMap, Strings};
 use \StripeSDK\DTOs\Customer\{Sources, Subscriptions, TaxIds};
 use \StripeSDK\DTOs\TestHelpers\TestClock;
-use \StripeSDK\Enums\TaxExempt;
+use \StripeSDK\Enums\CustomerTaxExempt;
 
 final class Customer extends DTO
 {
@@ -82,7 +82,7 @@ final class Customer extends DTO
 
     public CustomerTax $tax;
 
-    public ?TaxExempt $tax_exempt;
+    public ?CustomerTaxExempt $tax_exempt;
 
     public TaxIds $tax_ids;
 

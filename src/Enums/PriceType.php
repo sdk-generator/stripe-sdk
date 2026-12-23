@@ -5,5 +5,6 @@ namespace StripeSDK\Enums;
 
 enum PriceType: string
 {
-    case Metered = 'metered';
+    case OneTime = 'one_time';
+    case Recurring = 'recurring';
 }

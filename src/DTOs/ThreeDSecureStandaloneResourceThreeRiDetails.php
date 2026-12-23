@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type93;
+use \StripeSDK\Enums\ThreeDSecureStandaloneResourceThreeRiDetailsType;
 
 final class ThreeDSecureStandaloneResourceThreeRiDetails extends DTO
 {
@@ -13,5 +13,5 @@ final class ThreeDSecureStandaloneResourceThreeRiDetails extends DTO
     public string $previous_authentication;
 
     #[Required]
-    public Type93 $type;
+    public ThreeDSecureStandaloneResourceThreeRiDetailsType $type;
 }

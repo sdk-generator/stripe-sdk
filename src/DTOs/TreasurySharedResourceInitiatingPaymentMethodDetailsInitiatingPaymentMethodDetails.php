@@ -5,11 +5,14 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Balance, Type97};
+use \StripeSDK\Enums\{
+    TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetailsBalance,
+    TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetailsType
+};
 
 final class TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails extends DTO
 {
-    public Balance $balance;
+    public TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetailsBalance $balance;
 
     #[Required]
     public TreasurySharedResourceBillingDetails $billing_details;
@@ -20,7 +23,7 @@ final class TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymen
     public string $issuing_card;
 
     #[Required]
-    public Type97 $type;
+    public TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetailsType $type;
 
     public TreasurySharedResourceInitiatingPaymentMethodDetailsUsBankAccount $us_bank_account;
 }

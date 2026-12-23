@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Status50;
+use \StripeSDK\Enums\V1\Treasury\InboundTransfers\Get\QueryStatus;
 
 final class GetTreasuryInboundTransfersQuery extends QueryParams
 {
@@ -23,5 +23,5 @@ final class GetTreasuryInboundTransfersQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status50 $status;
+    public QueryStatus $status;
 }

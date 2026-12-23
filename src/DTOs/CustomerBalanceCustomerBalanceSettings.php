@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\ReconciliationMode;
+use \StripeSDK\Enums\CustomerBalanceCustomerBalanceSettingsReconciliationMode;
 
 final class CustomerBalanceCustomerBalanceSettings extends DTO
 {
     #[Required]
-    public ReconciliationMode $reconciliation_mode;
+    public CustomerBalanceCustomerBalanceSettingsReconciliationMode $reconciliation_mode;
 
     #[Required]
     public bool $using_merchant_default;

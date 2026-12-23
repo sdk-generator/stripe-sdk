@@ -5,13 +5,15 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\CustomerBalance\BankTransfer;
-use \StripeSDK\Enums\{FundingType, SetupFutureUsage2};
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\{
+    CustomerBalanceFundingType, CustomerBalanceSetupFutureUsage
+};
 
 final class CustomerBalance extends DTO
 {
     public BankTransfer $bank_transfer;
 
-    public FundingType $funding_type;
+    public CustomerBalanceFundingType $funding_type;
 
-    public SetupFutureUsage2 $setup_future_usage;
+    public CustomerBalanceSetupFutureUsage $setup_future_usage;
 }

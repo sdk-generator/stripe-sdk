@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\CaptureMethod;
+use \StripeSDK\Enums\PaymentMethodOptionsBillieCaptureMethod;
 
 final class PaymentMethodOptionsBillie extends DTO
 {
-    public CaptureMethod $capture_method;
+    public PaymentMethodOptionsBillieCaptureMethod $capture_method;
 
     public PaymentFlowsPrivatePaymentMethodsBilliePaymentMethodOptionsResourceCompanyDetails $company_details;
 

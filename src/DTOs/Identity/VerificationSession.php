@@ -10,7 +10,7 @@ use \StripeSDK\DTOs\{
     GelatoProvidedDetails, GelatoRelatedPerson, GelatoSessionLastError, GelatoVerificationSessionOptions,
     GelatoVerifiedOutputs, VerificationSessionRedaction
 };
-use \StripeSDK\Enums\{Status19, Type30};
+use \StripeSDK\Enums\Identity\{VerificationSessionStatus, VerificationSessionType};
 
 final class VerificationSession extends DTO
 {
@@ -54,10 +54,10 @@ final class VerificationSession extends DTO
     public GelatoRelatedPerson $related_person;
 
     #[Required]
-    public Status19 $status;
+    public VerificationSessionStatus $status;
 
     #[Required]
-    public Type30 $type;
+    public VerificationSessionType $type;
 
     #[Length(max: 5000), NullableField]
     public ?string $url;

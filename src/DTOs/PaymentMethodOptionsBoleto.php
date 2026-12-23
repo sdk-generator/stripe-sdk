@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\SetupFutureUsage;
+use \StripeSDK\Enums\PaymentMethodOptionsBoletoSetupFutureUsage;
 
 final class PaymentMethodOptionsBoleto extends DTO
 {
     #[Required]
     public int $expires_after_days;
 
-    public SetupFutureUsage $setup_future_usage;
+    public PaymentMethodOptionsBoletoSetupFutureUsage $setup_future_usage;
 }

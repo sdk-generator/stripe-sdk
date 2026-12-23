@@ -16,7 +16,7 @@ use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\{
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\AmountDetails\Option1;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentDetails\Option1 as Option12;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\Shipping\Option1 as Option13;
-use \StripeSDK\Enums\{CaptureMethod2, SetupFutureUsage5};
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\{PostCaptureMethod, PostSetupFutureUsage};
 
 final class Post extends DTO
 {
@@ -26,7 +26,7 @@ final class Post extends DTO
 
     public int $amount_to_confirm;
 
-    public CaptureMethod2 $capture_method;
+    public PostCaptureMethod $capture_method;
 
     #[Length(max: 5000)]
     public string $client_secret;
@@ -64,7 +64,7 @@ final class Post extends DTO
 
     public string $return_url;
 
-    public SetupFutureUsage5 $setup_future_usage;
+    public PostSetupFutureUsage $setup_future_usage;
 
     public string|Option13 $shipping;
 

@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type5;
+use \StripeSDK\Enums\AmazonPayUnderlyingPaymentMethodFundingDetailsType;
 
 final class AmazonPayUnderlyingPaymentMethodFundingDetails extends DTO
 {
     public PaymentMethodDetailsPassthroughCard $card;
 
-    public ?Type5 $type;
+    public ?AmazonPayUnderlyingPaymentMethodFundingDetailsType $type;
 }

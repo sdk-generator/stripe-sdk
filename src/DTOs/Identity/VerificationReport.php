@@ -9,7 +9,7 @@ use \StripeSDK\DTOs\{
     GelatoDocumentReport, GelatoEmailReport, GelatoIdNumberReport, GelatoPhoneReport, GelatoSelfieReport,
     GelatoVerificationReportOptions
 };
-use \StripeSDK\Enums\Type30;
+use \StripeSDK\Enums\Identity\VerificationReportType;
 
 final class VerificationReport extends DTO
 {
@@ -41,7 +41,7 @@ final class VerificationReport extends DTO
     public GelatoSelfieReport $selfie;
 
     #[Required]
-    public Type30 $type;
+    public VerificationReportType $type;
 
     #[Length(max: 5000)]
     public string $verification_flow;

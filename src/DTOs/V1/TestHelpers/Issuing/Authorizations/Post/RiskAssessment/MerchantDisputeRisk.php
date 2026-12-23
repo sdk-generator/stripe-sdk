@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Issuing\Authorizations\Post\RiskAssessme
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Level2;
+use \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\RiskAssessment\MerchantDisputeRiskLevel;
 
 final class MerchantDisputeRisk extends DTO
 {
     public int $dispute_rate;
 
     #[Required]
-    public Level2 $level;
+    public MerchantDisputeRiskLevel $level;
 }

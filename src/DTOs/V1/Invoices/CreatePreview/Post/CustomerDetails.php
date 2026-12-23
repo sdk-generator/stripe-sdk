@@ -8,7 +8,7 @@ use \StripeSDK\Collections\PostInvoicesCreatePreviewBodyCustomerDetailsTaxIds;
 use \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\CustomerDetails\Tax;
 use \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\CustomerDetails\Address\Option1;
 use \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\CustomerDetails\Shipping\Option1 as Option12;
-use \StripeSDK\Enums\TaxExempt2;
+use \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\CustomerDetailsTaxExempt;
 
 final class CustomerDetails extends DTO
 {
@@ -18,7 +18,7 @@ final class CustomerDetails extends DTO
 
     public Tax $tax;
 
-    public TaxExempt2 $tax_exempt;
+    public CustomerDetailsTaxExempt $tax_exempt;
 
     public PostInvoicesCreatePreviewBodyCustomerDetailsTaxIds $tax_ids;
 }

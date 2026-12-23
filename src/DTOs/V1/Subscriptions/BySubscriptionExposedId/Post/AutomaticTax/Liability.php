@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\Automatic
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type18;
+use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\AutomaticTax\LiabilityType;
 
 final class Liability extends DTO
 {
     public string $account;
 
     #[Required]
-    public Type18 $type;
+    public LiabilityType $type;
 }

@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{AllowRedisplay, Type67};
+use \StripeSDK\Enums\{SourceAllowRedisplay, SourceType};
 
 final class Source extends DTO
 {
@@ -18,7 +18,7 @@ final class Source extends DTO
 
     public SourceTypeAlipay $alipay;
 
-    public ?AllowRedisplay $allow_redisplay;
+    public ?SourceAllowRedisplay $allow_redisplay;
 
     public ?int $amount;
 
@@ -90,7 +90,7 @@ final class Source extends DTO
     public SourceTypeThreeDSecure $three_d_secure;
 
     #[Required]
-    public Type67 $type;
+    public SourceType $type;
 
     #[Length(max: 5000), NullableField]
     public ?string $usage;

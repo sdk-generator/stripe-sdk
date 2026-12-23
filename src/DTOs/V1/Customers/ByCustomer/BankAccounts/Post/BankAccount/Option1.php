@@ -5,7 +5,9 @@ namespace StripeSDK\DTOs\V1\Customers\ByCustomer\BankAccounts\Post\BankAccount;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AccountHolderType, ObjectModel2};
+use \StripeSDK\Enums\V1\Customers\ByCustomer\BankAccounts\Post\BankAccount\{
+    Option1AccountHolderType, Option1ObjectModel
+};
 
 final class Option1 extends DTO
 {
@@ -13,7 +15,7 @@ final class Option1 extends DTO
     public string $account_holder_name;
 
     #[Length(max: 5000)]
-    public AccountHolderType $account_holder_type;
+    public Option1AccountHolderType $account_holder_type;
 
     #[Required, Length(max: 5000)]
     public string $account_number;
@@ -24,7 +26,7 @@ final class Option1 extends DTO
     public string $currency;
 
     #[Length(max: 5000)]
-    public ObjectModel2 $object;
+    public Option1ObjectModel $object;
 
     #[Length(max: 5000)]
     public string $routing_number;

@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\ProductType;
+use \StripeSDK\Enums\IssuingDisputeNotReceivedEvidenceProductType;
 
 final class IssuingDisputeNotReceivedEvidence extends DTO
 {
@@ -19,5 +19,5 @@ final class IssuingDisputeNotReceivedEvidence extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $product_description;
 
-    public ?ProductType $product_type;
+    public ?IssuingDisputeNotReceivedEvidenceProductType $product_type;
 }

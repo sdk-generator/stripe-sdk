@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type82;
+use \StripeSDK\Enums\TaxProductRegistrationsResourceCountryOptionsUsStateSalesTaxElectionType;
 
 final class TaxProductRegistrationsResourceCountryOptionsUsStateSalesTaxElection extends DTO
 {
@@ -13,5 +13,5 @@ final class TaxProductRegistrationsResourceCountryOptionsUsStateSalesTaxElection
     public string $jurisdiction;
 
     #[Required]
-    public Type82 $type;
+    public TaxProductRegistrationsResourceCountryOptionsUsStateSalesTaxElectionType $type;
 }

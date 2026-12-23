@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\TestHelpers\Treasury\ReceivedCredits\Post\InitiatingPaymentMethodDetails;
-use \StripeSDK\Enums\Network13;
+use \StripeSDK\Enums\V1\TestHelpers\Treasury\ReceivedCredits\PostNetwork;
 
 final class Post extends DTO
 {
@@ -28,5 +28,5 @@ final class Post extends DTO
     public InitiatingPaymentMethodDetails $initiating_payment_method_details;
 
     #[Required]
-    public Network13 $network;
+    public PostNetwork $network;
 }

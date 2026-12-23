@@ -10,7 +10,7 @@ use \StripeSDK\Collections\{
 };
 use \StripeSDK\DTOs\Subscription\Items;
 use \StripeSDK\DTOs\TestHelpers\TestClock;
-use \StripeSDK\Enums\{CollectionMethod, Status37};
+use \StripeSDK\Enums\{SubscriptionCollectionMethod, SubscriptionStatus};
 
 final class Subscription extends DTO
 {
@@ -45,7 +45,7 @@ final class Subscription extends DTO
     public ?CancellationDetails $cancellation_details;
 
     #[Required]
-    public CollectionMethod $collection_method;
+    public SubscriptionCollectionMethod $collection_method;
 
     #[Required]
     public int $created;
@@ -120,7 +120,7 @@ final class Subscription extends DTO
     public int $start_date;
 
     #[Required]
-    public Status37 $status;
+    public SubscriptionStatus $status;
 
     public SubscriptionsResourceStatusDetailsPublic $status_details;
 

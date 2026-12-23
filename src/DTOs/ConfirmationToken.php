@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\SetupFutureUsage4;
+use \StripeSDK\Enums\ConfirmationTokenSetupFutureUsage;
 
 final class ConfirmationToken extends DTO
 {
@@ -38,7 +38,7 @@ final class ConfirmationToken extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $return_url;
 
-    public ?SetupFutureUsage4 $setup_future_usage;
+    public ?ConfirmationTokenSetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000), NullableField]
     public ?string $setup_intent;

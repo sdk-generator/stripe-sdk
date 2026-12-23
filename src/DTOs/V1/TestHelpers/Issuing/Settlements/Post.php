@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Issuing\Settlements;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Network12;
+use \StripeSDK\Enums\V1\TestHelpers\Issuing\Settlements\PostNetwork;
 
 final class Post extends DTO
 {
@@ -26,7 +26,7 @@ final class Post extends DTO
     #[Required]
     public int $net_total_amount;
 
-    public Network12 $network;
+    public PostNetwork $network;
 
     #[Length(max: 5000)]
     public string $network_settlement_identifier;

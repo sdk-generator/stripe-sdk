@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Identity\VerificationSessions\Post\{Options, ProvidedDetails, RelatedPerson};
-use \StripeSDK\Enums\Type103;
+use \StripeSDK\Enums\V1\Identity\VerificationSessions\PostType;
 
 final class Post extends DTO
 {
@@ -32,7 +32,7 @@ final class Post extends DTO
 
     public string $return_url;
 
-    public Type103 $type;
+    public PostType $type;
 
     #[Length(max: 5000)]
     public string $verification_flow;

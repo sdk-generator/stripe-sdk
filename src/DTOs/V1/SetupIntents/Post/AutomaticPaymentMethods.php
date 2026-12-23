@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\SetupIntents\Post;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\AllowRedirects;
+use \StripeSDK\Enums\V1\SetupIntents\Post\AutomaticPaymentMethodsAllowRedirects;
 
 final class AutomaticPaymentMethods extends DTO
 {
-    public AllowRedirects $allow_redirects;
+    public AutomaticPaymentMethodsAllowRedirects $allow_redirects;
 
     #[Required]
     public bool $enabled;

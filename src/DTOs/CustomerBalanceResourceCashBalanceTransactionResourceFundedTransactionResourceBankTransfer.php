@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type16;
+use \StripeSDK\Enums\CustomerBalanceResourceCashBalanceTransactionResourceFundedTransactionResourceBankTransferType;
 
 final class CustomerBalanceResourceCashBalanceTransactionResourceFundedTransactionResourceBankTransfer extends DTO
 {
@@ -19,7 +19,7 @@ final class CustomerBalanceResourceCashBalanceTransactionResourceFundedTransacti
     public ?string $reference;
 
     #[Required]
-    public Type16 $type;
+    public CustomerBalanceResourceCashBalanceTransactionResourceFundedTransactionResourceBankTransferType $type;
 
     public CustomerBalanceResourceCashBalanceTransactionResourceFundedTransactionResourceBankTransferResourceUsBankTransfer $us_bank_transfer;
 }

@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type88;
+use \StripeSDK\Enums\ThreeDSecureStandaloneResourceDataShareDetailsType;
 
 final class ThreeDSecureStandaloneResourceDataShareDetails extends DTO
 {
     #[Required]
-    public Type88 $type;
+    public ThreeDSecureStandaloneResourceDataShareDetailsType $type;
 }

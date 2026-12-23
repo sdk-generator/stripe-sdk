@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{ReconciliationStatus, Type57};
+use \StripeSDK\Enums\{PayoutReconciliationStatus, PayoutType};
 
 final class Payout extends DTO
 {
@@ -65,7 +65,7 @@ final class Payout extends DTO
     public ?string $payout_method;
 
     #[Required]
-    public ReconciliationStatus $reconciliation_status;
+    public PayoutReconciliationStatus $reconciliation_status;
 
     public string|Payout|null $reversed_by;
 
@@ -81,5 +81,5 @@ final class Payout extends DTO
     public ?PayoutsTraceId $trace_id;
 
     #[Required]
-    public Type57 $type;
+    public PayoutType $type;
 }

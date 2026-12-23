@@ -8,7 +8,7 @@ use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Files\Post\FileLinkData;
-use \StripeSDK\Enums\Purpose3;
+use \StripeSDK\Enums\V1\Files\PostPurpose;
 
 final class Post extends DTO
 {
@@ -20,5 +20,5 @@ final class Post extends DTO
     public FileLinkData $file_link_data;
 
     #[Required]
-    public Purpose3 $purpose;
+    public PostPurpose $purpose;
 }

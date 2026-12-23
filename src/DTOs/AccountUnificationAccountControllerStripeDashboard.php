@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type4;
+use \StripeSDK\Enums\AccountUnificationAccountControllerStripeDashboardType;
 
 final class AccountUnificationAccountControllerStripeDashboard extends DTO
 {
     #[Required]
-    public Type4 $type;
+    public AccountUnificationAccountControllerStripeDashboardType $type;
 }

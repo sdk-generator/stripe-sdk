@@ -6,18 +6,20 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\AcssDebit\MandateOptions;
-use \StripeSDK\Enums\{Currency, SetupFutureUsage, VerificationMethod};
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\{
+    AcssDebitCurrency, AcssDebitSetupFutureUsage, AcssDebitVerificationMethod
+};
 
 final class AcssDebit extends DTO
 {
-    public Currency $currency;
+    public AcssDebitCurrency $currency;
 
     public MandateOptions $mandate_options;
 
-    public SetupFutureUsage $setup_future_usage;
+    public AcssDebitSetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000)]
     public string $target_date;
 
-    public VerificationMethod $verification_method;
+    public AcssDebitVerificationMethod $verification_method;
 }

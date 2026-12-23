@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodDa
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Country2;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodData\SofortCountry;
 
 final class Sofort extends DTO
 {
     #[Required]
-    public Country2 $country;
+    public SofortCountry $country;
 }

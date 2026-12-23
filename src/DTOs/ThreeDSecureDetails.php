@@ -5,20 +5,23 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AuthenticationFlow, ElectronicCommerceIndicator2, Result3, ResultReason, Version};
+use \StripeSDK\Enums\{
+    ThreeDSecureDetailsAuthenticationFlow, ThreeDSecureDetailsElectronicCommerceIndicator, ThreeDSecureDetailsResult,
+    ThreeDSecureDetailsResultReason, ThreeDSecureDetailsVersion
+};
 
 final class ThreeDSecureDetails extends DTO
 {
-    public ?AuthenticationFlow $authentication_flow;
+    public ?ThreeDSecureDetailsAuthenticationFlow $authentication_flow;
 
-    public ?ElectronicCommerceIndicator2 $electronic_commerce_indicator;
+    public ?ThreeDSecureDetailsElectronicCommerceIndicator $electronic_commerce_indicator;
 
-    public ?Result3 $result;
+    public ?ThreeDSecureDetailsResult $result;
 
-    public ?ResultReason $result_reason;
+    public ?ThreeDSecureDetailsResultReason $result_reason;
 
     #[Length(max: 5000), NullableField]
     public ?string $transaction_id;
 
-    public ?Version $version;
+    public ?ThreeDSecureDetailsVersion $version;
 }

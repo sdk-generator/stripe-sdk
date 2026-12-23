@@ -6,7 +6,9 @@ namespace StripeSDK\DTOs;
 use \stdClass;
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AllowRedisplay, Type17};
+use \StripeSDK\Enums\{
+    ConfirmationTokensResourcePaymentMethodPreviewAllowRedisplay, ConfirmationTokensResourcePaymentMethodPreviewType
+};
 
 final class ConfirmationTokensResourcePaymentMethodPreview extends DTO
 {
@@ -18,7 +20,7 @@ final class ConfirmationTokensResourcePaymentMethodPreview extends DTO
 
     public stdClass $alipay;
 
-    public AllowRedisplay $allow_redisplay;
+    public ConfirmationTokensResourcePaymentMethodPreviewAllowRedisplay $allow_redisplay;
 
     public stdClass $alma;
 
@@ -129,7 +131,7 @@ final class ConfirmationTokensResourcePaymentMethodPreview extends DTO
     public stdClass $twint;
 
     #[Required]
-    public Type17 $type;
+    public ConfirmationTokensResourcePaymentMethodPreviewType $type;
 
     public PaymentMethodUpi $upi;
 

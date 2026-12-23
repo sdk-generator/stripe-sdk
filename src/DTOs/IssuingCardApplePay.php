@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\IneligibleReason;
+use \StripeSDK\Enums\IssuingCardApplePayIneligibleReason;
 
 final class IssuingCardApplePay extends DTO
 {
     #[Required]
     public bool $eligible;
 
-    public ?IneligibleReason $ineligible_reason;
+    public ?IssuingCardApplePayIneligibleReason $ineligible_reason;
 }

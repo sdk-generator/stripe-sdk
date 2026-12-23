@@ -4,13 +4,15 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Promotions, TermsOfService};
+use \StripeSDK\Enums\{
+    PaymentPagesCheckoutSessionConsentCollectionPromotions, PaymentPagesCheckoutSessionConsentCollectionTermsOfService
+};
 
 final class PaymentPagesCheckoutSessionConsentCollection extends DTO
 {
     public ?PaymentPagesCheckoutSessionPaymentMethodReuseAgreement $payment_method_reuse_agreement;
 
-    public ?Promotions $promotions;
+    public ?PaymentPagesCheckoutSessionConsentCollectionPromotions $promotions;
 
-    public ?TermsOfService $terms_of_service;
+    public ?PaymentPagesCheckoutSessionConsentCollectionTermsOfService $terms_of_service;
 }

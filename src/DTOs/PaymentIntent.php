@@ -9,7 +9,10 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{
     PaymentIntentAllowedPaymentMethodTypes, PaymentIntentExcludedPaymentMethodTypes, StringMap, Strings
 };
-use \StripeSDK\Enums\{CancellationReason3, CaptureMethod2, ConfirmationMethod, SetupFutureUsage4, Status33};
+use \StripeSDK\Enums\{
+    PaymentIntentCancellationReason, PaymentIntentCaptureMethod, PaymentIntentConfirmationMethod,
+    PaymentIntentSetupFutureUsage, PaymentIntentStatus
+};
 
 final class PaymentIntent extends DTO
 {
@@ -31,14 +34,14 @@ final class PaymentIntent extends DTO
 
     public ?int $canceled_at;
 
-    public ?CancellationReason3 $cancellation_reason;
+    public ?PaymentIntentCancellationReason $cancellation_reason;
 
-    public CaptureMethod2 $capture_method;
+    public PaymentIntentCaptureMethod $capture_method;
 
     #[Length(max: 5000), NullableField]
     public ?string $client_secret;
 
-    public ConfirmationMethod $confirmation_method;
+    public PaymentIntentConfirmationMethod $confirmation_method;
 
     #[Required]
     public int $created;
@@ -100,7 +103,7 @@ final class PaymentIntent extends DTO
 
     public string|Review|null $review;
 
-    public ?SetupFutureUsage4 $setup_future_usage;
+    public ?PaymentIntentSetupFutureUsage $setup_future_usage;
 
     public ?Shipping $shipping;
 
@@ -111,7 +114,7 @@ final class PaymentIntent extends DTO
     public ?string $statement_descriptor_suffix;
 
     #[Required]
-    public Status33 $status;
+    public PaymentIntentStatus $status;
 
     public ?TransferData $transfer_data;
 

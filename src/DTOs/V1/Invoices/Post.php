@@ -10,7 +10,7 @@ use \StripeSDK\Collections\{PostInvoicesBodyCustomFields, PostInvoicesBodyDiscou
 use \StripeSDK\DTOs\V1\Invoices\Post\{
     AutomaticTax, FromInvoice, Issuer, PaymentSettings, Rendering, ShippingCost, ShippingDetails, TransferData
 };
-use \StripeSDK\Enums\{CollectionMethod, PendingInvoiceItemsBehavior};
+use \StripeSDK\Enums\V1\Invoices\{PostCollectionMethod, PostPendingInvoiceItemsBehavior};
 
 final class Post extends DTO
 {
@@ -24,7 +24,7 @@ final class Post extends DTO
 
     public int $automatically_finalizes_at;
 
-    public CollectionMethod $collection_method;
+    public PostCollectionMethod $collection_method;
 
     public string $currency;
 
@@ -73,7 +73,7 @@ final class Post extends DTO
 
     public PaymentSettings $payment_settings;
 
-    public PendingInvoiceItemsBehavior $pending_invoice_items_behavior;
+    public PostPendingInvoiceItemsBehavior $pending_invoice_items_behavior;
 
     public Rendering $rendering;
 

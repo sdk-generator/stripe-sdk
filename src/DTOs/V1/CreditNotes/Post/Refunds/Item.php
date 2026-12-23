@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\CreditNotes\Post\Refunds;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\CreditNotes\Post\Refunds\Item\PaymentRecordRefund;
-use \StripeSDK\Enums\Type21;
+use \StripeSDK\Enums\V1\CreditNotes\Post\Refunds\ItemType;
 
 final class Item extends DTO
 {
@@ -15,5 +15,5 @@ final class Item extends DTO
 
     public string $refund;
 
-    public Type21 $type;
+    public ItemType $type;
 }

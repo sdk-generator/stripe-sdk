@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Billing;
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\FeedbackOptionsStatusTransitions;
-use \StripeSDK\Enums\Status7;
+use \StripeSDK\Enums\Billing\FeedbackOptionStatus;
 
 final class FeedbackOption extends DTO
 {
@@ -23,7 +23,7 @@ final class FeedbackOption extends DTO
     public const string OBJECT = 'billing.feedback_option';
 
     #[Required]
-    public Status7 $status;
+    public FeedbackOptionStatus $status;
 
     #[Required]
     public FeedbackOptionsStatusTransitions $status_transitions;

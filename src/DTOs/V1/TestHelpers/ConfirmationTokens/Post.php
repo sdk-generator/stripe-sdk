@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\TestHelpers\ConfirmationTokens\Post\{PaymentMethodData, PaymentMethodOptions, Shipping};
-use \StripeSDK\Enums\SetupFutureUsage4;
+use \StripeSDK\Enums\V1\TestHelpers\ConfirmationTokens\PostSetupFutureUsage;
 
 final class Post extends DTO
 {
@@ -22,7 +22,7 @@ final class Post extends DTO
 
     public string $return_url;
 
-    public SetupFutureUsage4 $setup_future_usage;
+    public PostSetupFutureUsage $setup_future_usage;
 
     public Shipping $shipping;
 }

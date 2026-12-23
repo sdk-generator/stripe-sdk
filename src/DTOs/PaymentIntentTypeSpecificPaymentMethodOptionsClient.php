@@ -4,11 +4,15 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{CaptureMethod3, SetupFutureUsage, VerificationMethod};
+use \StripeSDK\Enums\{
+    PaymentIntentTypeSpecificPaymentMethodOptionsClientCaptureMethod,
+    PaymentIntentTypeSpecificPaymentMethodOptionsClientSetupFutureUsage,
+    PaymentIntentTypeSpecificPaymentMethodOptionsClientVerificationMethod
+};
 
 final class PaymentIntentTypeSpecificPaymentMethodOptionsClient extends DTO
 {
-    public CaptureMethod3 $capture_method;
+    public PaymentIntentTypeSpecificPaymentMethodOptionsClientCaptureMethod $capture_method;
 
     public PaymentFlowsInstallmentOptions $installments;
 
@@ -20,7 +24,7 @@ final class PaymentIntentTypeSpecificPaymentMethodOptionsClient extends DTO
 
     public PaymentMethodOptionsCardPresentRouting $routing;
 
-    public SetupFutureUsage $setup_future_usage;
+    public PaymentIntentTypeSpecificPaymentMethodOptionsClientSetupFutureUsage $setup_future_usage;
 
-    public VerificationMethod $verification_method;
+    public PaymentIntentTypeSpecificPaymentMethodOptionsClientVerificationMethod $verification_method;
 }

@@ -6,30 +6,32 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    CaptureMethod, RequestExtendedAuthorization, RequestIncrementalAuthorization, RequestMulticapture,
-    RequestOvercapture, RequestThreeDSecure, SetupFutureUsage
+    CheckoutCardPaymentMethodOptionsCaptureMethod, CheckoutCardPaymentMethodOptionsRequestExtendedAuthorization,
+    CheckoutCardPaymentMethodOptionsRequestIncrementalAuthorization,
+    CheckoutCardPaymentMethodOptionsRequestMulticapture, CheckoutCardPaymentMethodOptionsRequestOvercapture,
+    CheckoutCardPaymentMethodOptionsRequestThreeDSecure, CheckoutCardPaymentMethodOptionsSetupFutureUsage
 };
 
 final class CheckoutCardPaymentMethodOptions extends DTO
 {
-    public CaptureMethod $capture_method;
+    public CheckoutCardPaymentMethodOptionsCaptureMethod $capture_method;
 
     public CheckoutCardInstallmentsOptions $installments;
 
-    public RequestExtendedAuthorization $request_extended_authorization;
+    public CheckoutCardPaymentMethodOptionsRequestExtendedAuthorization $request_extended_authorization;
 
-    public RequestIncrementalAuthorization $request_incremental_authorization;
+    public CheckoutCardPaymentMethodOptionsRequestIncrementalAuthorization $request_incremental_authorization;
 
-    public RequestMulticapture $request_multicapture;
+    public CheckoutCardPaymentMethodOptionsRequestMulticapture $request_multicapture;
 
-    public RequestOvercapture $request_overcapture;
+    public CheckoutCardPaymentMethodOptionsRequestOvercapture $request_overcapture;
 
     #[Required]
-    public RequestThreeDSecure $request_three_d_secure;
+    public CheckoutCardPaymentMethodOptionsRequestThreeDSecure $request_three_d_secure;
 
     public PaymentPagesPrivateCardPaymentMethodOptionsResourceRestrictions $restrictions;
 
-    public SetupFutureUsage $setup_future_usage;
+    public CheckoutCardPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000)]
     public string $statement_descriptor_suffix_kana;

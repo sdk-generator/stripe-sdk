@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\AmountIncludesIof;
+use \StripeSDK\Enums\InvoicePaymentMethodOptionsPixAmountIncludesIof;
 
 final class InvoicePaymentMethodOptionsPix extends DTO
 {
-    public ?AmountIncludesIof $amount_includes_iof;
+    public ?InvoicePaymentMethodOptionsPixAmountIncludesIof $amount_includes_iof;
 
     public int $expires_after_seconds;
 }

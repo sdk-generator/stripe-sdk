@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Issuing\Authorizations\Get\Query\Created\Option1;
-use \StripeSDK\Enums\Status22;
+use \StripeSDK\Enums\V1\Issuing\Authorizations\Get\QueryStatus;
 
 final class GetIssuingAuthorizationsQuery extends QueryParams
 {
@@ -29,5 +29,5 @@ final class GetIssuingAuthorizationsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status22 $status;
+    public QueryStatus $status;
 }

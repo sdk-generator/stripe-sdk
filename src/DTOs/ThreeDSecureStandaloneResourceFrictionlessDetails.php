@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type91;
+use \StripeSDK\Enums\ThreeDSecureStandaloneResourceFrictionlessDetailsType;
 
 final class ThreeDSecureStandaloneResourceFrictionlessDetails extends DTO
 {
     #[Required]
-    public Type91 $type;
+    public ThreeDSecureStandaloneResourceFrictionlessDetailsType $type;
 }

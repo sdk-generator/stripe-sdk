@@ -5,14 +5,14 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Mode3, Result2};
+use \StripeSDK\Enums\{IssuingCardShippingAddressValidationMode, IssuingCardShippingAddressValidationResult};
 
 final class IssuingCardShippingAddressValidation extends DTO
 {
     #[Required]
-    public Mode3 $mode;
+    public IssuingCardShippingAddressValidationMode $mode;
 
     public ?Address $normalized_address;
 
-    public ?Result2 $result;
+    public ?IssuingCardShippingAddressValidationResult $result;
 }

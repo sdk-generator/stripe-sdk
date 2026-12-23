@@ -4,21 +4,23 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\Payto;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AmountType2, PaymentSchedule4, Purpose4};
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\Payto\{
+    MandateOptionsAmountType, MandateOptionsPaymentSchedule, MandateOptionsPurpose
+};
 
 final class MandateOptions extends DTO
 {
     public int|string $amount;
 
-    public AmountType2 $amount_type;
+    public MandateOptionsAmountType $amount_type;
 
     public string $end_date;
 
-    public PaymentSchedule4 $payment_schedule;
+    public MandateOptionsPaymentSchedule $payment_schedule;
 
     public int|string $payments_per_period;
 
-    public Purpose4 $purpose;
+    public MandateOptionsPurpose $purpose;
 
     public string $start_date;
 }

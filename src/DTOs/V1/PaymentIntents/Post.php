@@ -13,7 +13,7 @@ use \StripeSDK\DTOs\V1\PaymentIntents\Post\{
     RadarOptions, Shipping, TransferData
 };
 use \StripeSDK\DTOs\V1\PaymentIntents\Post\MandateData\Option1;
-use \StripeSDK\Enums\{CaptureMethod2, ConfirmationMethod, SetupFutureUsage4};
+use \StripeSDK\Enums\V1\PaymentIntents\{PostCaptureMethod, PostConfirmationMethod, PostSetupFutureUsage};
 
 final class Post extends DTO
 {
@@ -28,11 +28,11 @@ final class Post extends DTO
 
     public AutomaticPaymentMethods $automatic_payment_methods;
 
-    public CaptureMethod2 $capture_method;
+    public PostCaptureMethod $capture_method;
 
     public bool $confirm;
 
-    public ConfirmationMethod $confirmation_method;
+    public PostConfirmationMethod $confirmation_method;
 
     #[Length(max: 5000)]
     public string $confirmation_token;
@@ -86,7 +86,7 @@ final class Post extends DTO
 
     public string $return_url;
 
-    public SetupFutureUsage4 $setup_future_usage;
+    public PostSetupFutureUsage $setup_future_usage;
 
     public Shipping $shipping;
 

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\Replacements;
+use \StripeSDK\Enums\Forwarding\RequestReplacements;
 use \TypedArray\TypedCollection;
 
 final class ForwardingRequestReplacements extends TypedCollection
 {
-    protected Replacements $type;
+    protected RequestReplacements $type;
 }

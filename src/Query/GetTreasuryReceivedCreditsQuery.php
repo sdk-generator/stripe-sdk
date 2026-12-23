@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Treasury\ReceivedCredits\Get\Query\LinkedFlows;
-use \StripeSDK\Enums\Status52;
+use \StripeSDK\Enums\V1\Treasury\ReceivedCredits\Get\QueryStatus;
 
 final class GetTreasuryReceivedCreditsQuery extends QueryParams
 {
@@ -26,5 +26,5 @@ final class GetTreasuryReceivedCreditsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status52 $status;
+    public QueryStatus $status;
 }

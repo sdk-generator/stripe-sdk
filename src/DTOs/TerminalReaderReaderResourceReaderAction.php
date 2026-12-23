@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Status43, Type85};
+use \StripeSDK\Enums\{TerminalReaderReaderResourceReaderActionStatus, TerminalReaderReaderResourceReaderActionType};
 
 final class TerminalReaderReaderResourceReaderAction extends DTO
 {
@@ -34,8 +34,8 @@ final class TerminalReaderReaderResourceReaderAction extends DTO
     public TerminalReaderReaderResourceSetReaderDisplayAction $set_reader_display;
 
     #[Required]
-    public Status43 $status;
+    public TerminalReaderReaderResourceReaderActionStatus $status;
 
     #[Required]
-    public Type85 $type;
+    public TerminalReaderReaderResourceReaderActionType $type;
 }

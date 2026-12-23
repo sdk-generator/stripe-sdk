@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type52;
+use \StripeSDK\Enums\PaymentLinksResourceCustomFieldsType;
 
 final class PaymentLinksResourceCustomFields extends DTO
 {
@@ -25,5 +25,5 @@ final class PaymentLinksResourceCustomFields extends DTO
     public PaymentLinksResourceCustomFieldsText $text;
 
     #[Required]
-    public Type52 $type;
+    public PaymentLinksResourceCustomFieldsType $type;
 }

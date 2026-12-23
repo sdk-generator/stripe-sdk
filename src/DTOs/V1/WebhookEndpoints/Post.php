@@ -7,12 +7,12 @@ use \stdClass;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PostWebhookEndpointsBodyEnabledEvents, StringMap};
-use \StripeSDK\Enums\ApiVersion;
+use \StripeSDK\Enums\V1\WebhookEndpoints\PostApiVersion;
 
 final class Post extends DTO
 {
     #[Length(max: 5000)]
-    public ApiVersion $api_version;
+    public PostApiVersion $api_version;
 
     public bool $connect;
 

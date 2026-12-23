@@ -9,7 +9,7 @@ use \StripeSDK\DTOs\{
     BillingMeterResourceAggregationSettings, BillingMeterResourceBillingMeterStatusTransitions,
     BillingMeterResourceBillingMeterValue, BillingMeterResourceCustomerMappingSettings
 };
-use \StripeSDK\Enums\{EventTimeWindow, Status7};
+use \StripeSDK\Enums\Billing\{MeterEventTimeWindow, MeterStatus};
 
 final class Meter extends DTO
 {
@@ -28,7 +28,7 @@ final class Meter extends DTO
     #[Required, Length(max: 5000)]
     public string $event_name;
 
-    public ?EventTimeWindow $event_time_window;
+    public ?MeterEventTimeWindow $event_time_window;
 
     #[Required, Length(max: 5000)]
     public string $id;
@@ -40,7 +40,7 @@ final class Meter extends DTO
     public const string OBJECT = 'billing.meter';
 
     #[Required]
-    public Status7 $status;
+    public MeterStatus $status;
 
     #[Required]
     public BillingMeterResourceBillingMeterStatusTransitions $status_transitions;

@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Files\Get\Query\Created\Option1;
-use \StripeSDK\Enums\Purpose;
+use \StripeSDK\Enums\V1\Files\Get\QueryPurpose;
 
 final class GetFilesQuery extends QueryParams
 {
@@ -21,7 +21,7 @@ final class GetFilesQuery extends QueryParams
     public int $limit;
 
     #[Length(max: 5000)]
-    public Purpose $purpose;
+    public QueryPurpose $purpose;
 
     #[Length(max: 5000)]
     public string $starting_after;

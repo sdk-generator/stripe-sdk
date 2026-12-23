@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Code3;
+use \StripeSDK\Enums\GelatoEmailReportErrorCode;
 
 final class GelatoEmailReportError extends DTO
 {
-    public ?Code3 $code;
+    public ?GelatoEmailReportErrorCode $code;
 
     #[Length(max: 5000), NullableField]
     public ?string $reason;

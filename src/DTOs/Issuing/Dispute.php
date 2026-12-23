@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{IssuingDisputeBalanceTransactions, StringMap};
 use \StripeSDK\DTOs\{IssuingDisputeEvidence, IssuingDisputeTreasury};
-use \StripeSDK\Enums\{LossReason, Status25};
+use \StripeSDK\Enums\Issuing\{DisputeLossReason, DisputeStatus};
 
 final class Dispute extends DTO
 {
@@ -31,7 +31,7 @@ final class Dispute extends DTO
     #[Required]
     public bool $livemode;
 
-    public LossReason $loss_reason;
+    public DisputeLossReason $loss_reason;
 
     #[Required]
     public StringMap $metadata;
@@ -40,7 +40,7 @@ final class Dispute extends DTO
     public const string OBJECT = 'issuing.dispute';
 
     #[Required]
-    public Status25 $status;
+    public DisputeStatus $status;
 
     #[Required]
     public string|Transaction $transaction;

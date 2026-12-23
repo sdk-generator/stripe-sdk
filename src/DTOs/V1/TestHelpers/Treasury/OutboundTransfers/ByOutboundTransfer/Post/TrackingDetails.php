@@ -8,14 +8,14 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\TestHelpers\Treasury\OutboundTransfers\ByOutboundTransfer\Post\TrackingDetails\{
     Ach, UsDomesticWire
 };
-use \StripeSDK\Enums\Type95;
+use \StripeSDK\Enums\V1\TestHelpers\Treasury\OutboundTransfers\ByOutboundTransfer\Post\TrackingDetailsType;
 
 final class TrackingDetails extends DTO
 {
     public Ach $ach;
 
     #[Required]
-    public Type95 $type;
+    public TrackingDetailsType $type;
 
     public UsDomesticWire $us_domestic_wire;
 }

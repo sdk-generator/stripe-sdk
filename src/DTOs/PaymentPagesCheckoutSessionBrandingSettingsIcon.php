@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type56;
+use \StripeSDK\Enums\PaymentPagesCheckoutSessionBrandingSettingsIconType;
 
 final class PaymentPagesCheckoutSessionBrandingSettingsIcon extends DTO
 {
@@ -13,7 +13,7 @@ final class PaymentPagesCheckoutSessionBrandingSettingsIcon extends DTO
     public string $file;
 
     #[Required]
-    public Type56 $type;
+    public PaymentPagesCheckoutSessionBrandingSettingsIconType $type;
 
     #[Length(max: 5000)]
     public string $url;

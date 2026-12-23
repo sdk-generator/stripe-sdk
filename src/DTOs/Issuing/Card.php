@@ -10,14 +10,14 @@ use \StripeSDK\DTOs\{
     IssuingCardAuthorizationControls, IssuingCardFraudWarning, IssuingCardLifecycleControls, IssuingCardShipping,
     IssuingCardWallets
 };
-use \StripeSDK\Enums\{CancellationReason2, ReplacementReason, Status23, Type37};
+use \StripeSDK\Enums\Issuing\{CardCancellationReason, CardReplacementReason, CardStatus, CardType};
 
 final class Card extends DTO
 {
     #[Required, Length(max: 5000)]
     public string $brand;
 
-    public ?CancellationReason2 $cancellation_reason;
+    public ?CardCancellationReason $cancellation_reason;
 
     #[Required]
     public Cardholder $cardholder;
@@ -68,7 +68,7 @@ final class Card extends DTO
 
     public string|Card|null $replacement_for;
 
-    public ?ReplacementReason $replacement_reason;
+    public ?CardReplacementReason $replacement_reason;
 
     #[Length(max: 5000), NullableField]
     public ?string $second_line;
@@ -79,10 +79,10 @@ final class Card extends DTO
     public IssuingCardAuthorizationControls $spending_controls;
 
     #[Required]
-    public Status23 $status;
+    public CardStatus $status;
 
     #[Required]
-    public Type37 $type;
+    public CardType $type;
 
     public ?IssuingCardWallets $wallets;
 }

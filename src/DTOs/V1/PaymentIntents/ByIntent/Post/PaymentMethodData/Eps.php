@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodData;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Bank;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Post\PaymentMethodData\EpsBank;
 
 final class Eps extends DTO
 {
     #[Length(max: 5000)]
-    public Bank $bank;
+    public EpsBank $bank;
 }

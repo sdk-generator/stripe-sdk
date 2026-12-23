@@ -8,7 +8,7 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PostQuotesBodyDiscounts, PostQuotesBodyLineItems, StringMap};
 use \StripeSDK\DTOs\V1\Quotes\Post\{AutomaticTax, FromQuote, InvoiceSettings, SubscriptionData};
 use \StripeSDK\DTOs\V1\Quotes\Post\TransferData\Option1;
-use \StripeSDK\Enums\CollectionMethod;
+use \StripeSDK\Enums\V1\Quotes\PostCollectionMethod;
 
 final class Post extends DTO
 {
@@ -18,7 +18,7 @@ final class Post extends DTO
 
     public AutomaticTax $automatic_tax;
 
-    public CollectionMethod $collection_method;
+    public PostCollectionMethod $collection_method;
 
     #[Length(max: 5000)]
     public string $customer;

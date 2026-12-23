@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\DeletedTerminal;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\DeviceType;
+use \StripeSDK\Enums\DeletedTerminal\ReaderDeviceType;
 
 final class Reader extends DTO
 {
@@ -13,7 +13,7 @@ final class Reader extends DTO
     public const bool DELETED = true;
 
     #[Required]
-    public DeviceType $device_type;
+    public ReaderDeviceType $device_type;
 
     #[Required, Length(max: 5000)]
     public string $id;

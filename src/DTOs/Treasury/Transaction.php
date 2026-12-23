@@ -10,7 +10,7 @@ use \StripeSDK\DTOs\{
     TreasuryTransactionsResourceFlowDetails
 };
 use \StripeSDK\DTOs\Treasury\Transaction\Entries;
-use \StripeSDK\Enums\{FlowType, Status53};
+use \StripeSDK\Enums\Treasury\{TransactionFlowType, TransactionStatus};
 
 final class Transaction extends DTO
 {
@@ -40,7 +40,7 @@ final class Transaction extends DTO
     public ?TreasuryTransactionsResourceFlowDetails $flow_details;
 
     #[Required]
-    public FlowType $flow_type;
+    public TransactionFlowType $flow_type;
 
     #[Required, Length(max: 5000)]
     public string $id;
@@ -52,7 +52,7 @@ final class Transaction extends DTO
     public const string OBJECT = 'treasury.transaction';
 
     #[Required]
-    public Status53 $status;
+    public TransactionStatus $status;
 
     #[Required]
     public TreasuryTransactionsResourceAbstractTransactionResourceStatusTransitions $status_transitions;

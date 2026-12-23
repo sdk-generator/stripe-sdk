@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Unit2;
+use \StripeSDK\Enums\ShippingRateDeliveryEstimateBoundUnit;
 
 final class ShippingRateDeliveryEstimateBound extends DTO
 {
     #[Required]
-    public Unit2 $unit;
+    public ShippingRateDeliveryEstimateBoundUnit $unit;
 
     #[Required]
     public int $value;

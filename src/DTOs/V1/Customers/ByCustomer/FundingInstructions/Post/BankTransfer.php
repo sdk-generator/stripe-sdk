@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\PostCustomersCustomerFundingInstructionsBodyBankTransferRequestedAddressTypes;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\FundingInstructions\Post\BankTransfer\EuBankTransfer;
-use \StripeSDK\Enums\Type16;
+use \StripeSDK\Enums\V1\Customers\ByCustomer\FundingInstructions\Post\BankTransferType;
 
 final class BankTransfer extends DTO
 {
@@ -16,5 +16,5 @@ final class BankTransfer extends DTO
     public PostCustomersCustomerFundingInstructionsBodyBankTransferRequestedAddressTypes $requested_address_types;
 
     #[Required]
-    public Type16 $type;
+    public BankTransferType $type;
 }

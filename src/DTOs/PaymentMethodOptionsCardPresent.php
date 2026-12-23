@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\CaptureMethod4;
+use \StripeSDK\Enums\PaymentMethodOptionsCardPresentCaptureMethod;
 
 final class PaymentMethodOptionsCardPresent extends DTO
 {
-    public CaptureMethod4 $capture_method;
+    public PaymentMethodOptionsCardPresentCaptureMethod $capture_method;
 
     public ?bool $request_extended_authorization;
 

@@ -5,14 +5,14 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Client, SetupFutureUsage2};
+use \StripeSDK\Enums\{PaymentMethodOptionsWechatPayClient, PaymentMethodOptionsWechatPaySetupFutureUsage};
 
 final class PaymentMethodOptionsWechatPay extends DTO
 {
     #[Length(max: 5000), NullableField]
     public ?string $app_id;
 
-    public ?Client $client;
+    public ?PaymentMethodOptionsWechatPayClient $client;
 
-    public SetupFutureUsage2 $setup_future_usage;
+    public PaymentMethodOptionsWechatPaySetupFutureUsage $setup_future_usage;
 }

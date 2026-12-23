@@ -5,13 +5,13 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\SetupFutureUsage;
+use \StripeSDK\Enums\PaymentIntentPaymentMethodOptionsSepaDebitSetupFutureUsage;
 
 final class PaymentIntentPaymentMethodOptionsSepaDebit extends DTO
 {
     public PaymentIntentPaymentMethodOptionsMandateOptionsSepaDebit $mandate_options;
 
-    public SetupFutureUsage $setup_future_usage;
+    public PaymentIntentPaymentMethodOptionsSepaDebitSetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000)]
     public string $target_date;

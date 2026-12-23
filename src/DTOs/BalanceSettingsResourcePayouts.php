@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{BalanceSettingsResourcePayoutsAutomaticTransferRulesByCurrency, IntegerMap};
-use \StripeSDK\Enums\Status3;
+use \StripeSDK\Enums\BalanceSettingsResourcePayoutsStatus;
 
 final class BalanceSettingsResourcePayouts extends DTO
 {
@@ -20,5 +20,5 @@ final class BalanceSettingsResourcePayouts extends DTO
     public ?string $statement_descriptor;
 
     #[Required]
-    public Status3 $status;
+    public BalanceSettingsResourcePayoutsStatus $status;
 }

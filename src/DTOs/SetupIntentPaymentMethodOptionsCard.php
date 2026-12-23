@@ -4,13 +4,15 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Network5, RequestThreeDSecure};
+use \StripeSDK\Enums\{
+    SetupIntentPaymentMethodOptionsCardNetwork, SetupIntentPaymentMethodOptionsCardRequestThreeDSecure
+};
 
 final class SetupIntentPaymentMethodOptionsCard extends DTO
 {
     public ?SetupIntentPaymentMethodOptionsCardMandateOptions $mandate_options;
 
-    public ?Network5 $network;
+    public ?SetupIntentPaymentMethodOptionsCardNetwork $network;
 
-    public ?RequestThreeDSecure $request_three_d_secure;
+    public ?SetupIntentPaymentMethodOptionsCardRequestThreeDSecure $request_three_d_secure;
 }

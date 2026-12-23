@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type12;
+use \StripeSDK\Enums\BillingBillResourceInvoicingLinesParentsInvoiceLineItemParentType;
 
 final class BillingBillResourceInvoicingLinesParentsInvoiceLineItemParent extends DTO
 {
@@ -14,5 +14,5 @@ final class BillingBillResourceInvoicingLinesParentsInvoiceLineItemParent extend
     public ?BillingBillResourceInvoicingLinesParentsInvoiceLineItemSubscriptionItemParent $subscription_item_details;
 
     #[Required]
-    public Type12 $type;
+    public BillingBillResourceInvoicingLinesParentsInvoiceLineItemParentType $type;
 }

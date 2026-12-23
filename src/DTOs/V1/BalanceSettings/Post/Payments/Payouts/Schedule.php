@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\BalanceSettings\Post\Payments\Payouts;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{IntegerMap, PostBalanceSettingsBodyPaymentsPayoutsScheduleWeeklyPayoutDays};
-use \StripeSDK\Enums\Interval;
+use \StripeSDK\Enums\V1\BalanceSettings\Post\Payments\Payouts\ScheduleInterval;
 
 final class Schedule extends DTO
 {
-    public Interval $interval;
+    public ScheduleInterval $interval;
 
     public IntegerMap $monthly_payout_days;
 

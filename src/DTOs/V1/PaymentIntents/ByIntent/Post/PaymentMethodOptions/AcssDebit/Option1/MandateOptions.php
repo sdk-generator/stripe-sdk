@@ -5,7 +5,9 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Ac
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{PaymentSchedule, TransactionType};
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\AcssDebit\Option1\{
+    MandateOptionsPaymentSchedule, MandateOptionsTransactionType
+};
 
 final class MandateOptions extends DTO
 {
@@ -14,7 +16,7 @@ final class MandateOptions extends DTO
     #[Length(max: 500)]
     public string $interval_description;
 
-    public PaymentSchedule $payment_schedule;
+    public MandateOptionsPaymentSchedule $payment_schedule;
 
-    public TransactionType $transaction_type;
+    public MandateOptionsTransactionType $transaction_type;
 }

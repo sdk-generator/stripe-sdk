@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\PostPaymentIntentsIntentConfirmBodyPaymentMethodOptionsCustomerBalanceOption1BankTransferRequestedAddressTypes;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\CustomerBalance\Option1\BankTransfer\EuBankTransfer;
-use \StripeSDK\Enums\Type16;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\CustomerBalance\Option1\BankTransferType;
 
 final class BankTransfer extends DTO
 {
@@ -16,5 +16,5 @@ final class BankTransfer extends DTO
     public PostPaymentIntentsIntentConfirmBodyPaymentMethodOptionsCustomerBalanceOption1BankTransferRequestedAddressTypes $requested_address_types;
 
     #[Required]
-    public Type16 $type;
+    public BankTransferType $type;
 }

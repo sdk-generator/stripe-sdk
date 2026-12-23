@@ -14,7 +14,7 @@ use \StripeSDK\DTOs\{
     IssuingAuthorizationMerchantData, IssuingAuthorizationNetworkData, IssuingAuthorizationPendingRequest,
     IssuingAuthorizationTreasury, IssuingAuthorizationVerificationData
 };
-use \StripeSDK\Enums\{AuthorizationMethod, CardPresence, Status22};
+use \StripeSDK\Enums\Issuing\{AuthorizationAuthorizationMethod, AuthorizationCardPresence, AuthorizationStatus};
 
 final class Authorization extends DTO
 {
@@ -27,7 +27,7 @@ final class Authorization extends DTO
     public bool $approved;
 
     #[Required]
-    public AuthorizationMethod $authorization_method;
+    public AuthorizationAuthorizationMethod $authorization_method;
 
     #[Required]
     public IssuingAuthorizationBalanceTransactions $balance_transactions;
@@ -35,7 +35,7 @@ final class Authorization extends DTO
     #[Required]
     public Card $card;
 
-    public ?CardPresence $card_presence;
+    public ?AuthorizationCardPresence $card_presence;
 
     public string|Cardholder|null $cardholder;
 
@@ -80,7 +80,7 @@ final class Authorization extends DTO
     public IssuingAuthorizationRequestHistory $request_history;
 
     #[Required]
-    public Status22 $status;
+    public AuthorizationStatus $status;
 
     public string|Token|null $token;
 

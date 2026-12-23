@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PostIssuingCardholdersBodyPreferredLocales, StringMap};
 use \StripeSDK\DTOs\V1\Issuing\Cardholders\Post\{Billing, Company, Individual, SpendingControls};
-use \StripeSDK\Enums\{Status7, Type38};
+use \StripeSDK\Enums\V1\Issuing\Cardholders\{PostStatus, PostType};
 
 final class Post extends DTO
 {
@@ -33,7 +33,7 @@ final class Post extends DTO
 
     public SpendingControls $spending_controls;
 
-    public Status7 $status;
+    public PostStatus $status;
 
-    public Type38 $type;
+    public PostType $type;
 }

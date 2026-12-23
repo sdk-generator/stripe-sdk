@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type89;
+use \StripeSDK\Enums\ThreeDSecureStandaloneResourceExpiryType;
 
 final class ThreeDSecureStandaloneResourceExpiry extends DTO
 {
@@ -13,5 +13,5 @@ final class ThreeDSecureStandaloneResourceExpiry extends DTO
     public string $date;
 
     #[Required]
-    public Type89 $type;
+    public ThreeDSecureStandaloneResourceExpiryType $type;
 }

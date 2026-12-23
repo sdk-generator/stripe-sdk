@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\VerificationMethod;
+use \StripeSDK\Enums\SetupIntentTypeSpecificPaymentMethodOptionsClientVerificationMethod;
 
 final class SetupIntentTypeSpecificPaymentMethodOptionsClient extends DTO
 {
     public SetupIntentPaymentMethodOptionsMandateOptionsPayto $mandate_options;
 
-    public VerificationMethod $verification_method;
+    public SetupIntentTypeSpecificPaymentMethodOptionsClientVerificationMethod $verification_method;
 }

@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\BillingPortal;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\PortalFlowsFlow;
-use \StripeSDK\Enums\Locale;
+use \StripeSDK\Enums\BillingPortal\SessionLocale;
 
 final class Session extends DTO
 {
@@ -30,7 +30,7 @@ final class Session extends DTO
     #[Required]
     public bool $livemode;
 
-    public ?Locale $locale;
+    public ?SessionLocale $locale;
 
     #[Wire('object')]
     public const string OBJECT = 'billing_portal.session';

@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{PendingReason, Reason11};
+use \StripeSDK\Enums\{RefundPendingReason, RefundReason};
 
 final class Refund extends DTO
 {
@@ -56,11 +56,11 @@ final class Refund extends DTO
 
     public string|PaymentMethod|null $payment_method;
 
-    public PendingReason $pending_reason;
+    public RefundPendingReason $pending_reason;
 
     public PaymentFlowsPaymentIntentPresentmentDetails $presentment_details;
 
-    public ?Reason11 $reason;
+    public ?RefundReason $reason;
 
     #[Length(max: 5000), NullableField]
     public ?string $receipt_number;

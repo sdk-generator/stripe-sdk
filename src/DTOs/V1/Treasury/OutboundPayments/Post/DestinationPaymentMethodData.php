@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Treasury\OutboundPayments\Post\DestinationPaymentMethodData\{BillingDetails, UsBankAccount};
-use \StripeSDK\Enums\Type48;
+use \StripeSDK\Enums\V1\Treasury\OutboundPayments\Post\DestinationPaymentMethodDataType;
 
 final class DestinationPaymentMethodData extends DTO
 {
@@ -18,7 +18,7 @@ final class DestinationPaymentMethodData extends DTO
     public StringMap $metadata;
 
     #[Required]
-    public Type48 $type;
+    public DestinationPaymentMethodDataType $type;
 
     public UsBankAccount $us_bank_account;
 }

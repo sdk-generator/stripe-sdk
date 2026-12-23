@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AmountIncludesIof, SetupFutureUsage3};
+use \StripeSDK\Enums\{PaymentMethodOptionsPixAmountIncludesIof, PaymentMethodOptionsPixSetupFutureUsage};
 
 final class PaymentMethodOptionsPix extends DTO
 {
-    public AmountIncludesIof $amount_includes_iof;
+    public PaymentMethodOptionsPixAmountIncludesIof $amount_includes_iof;
 
     public ?int $expires_after_seconds;
 
@@ -16,5 +16,5 @@ final class PaymentMethodOptionsPix extends DTO
 
     public PaymentMethodOptionsMandateOptionsPix $mandate_options;
 
-    public SetupFutureUsage3 $setup_future_usage;
+    public PaymentMethodOptionsPixSetupFutureUsage $setup_future_usage;
 }

@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Reason13;
+use \StripeSDK\Enums\TerminalReaderReaderResourceRefundPaymentActionReason;
 
 final class TerminalReaderReaderResourceRefundPaymentAction extends DTO
 {
@@ -17,7 +17,7 @@ final class TerminalReaderReaderResourceRefundPaymentAction extends DTO
 
     public string|PaymentIntent $payment_intent;
 
-    public Reason13 $reason;
+    public TerminalReaderReaderResourceRefundPaymentActionReason $reason;
 
     public string|Refund $refund;
 

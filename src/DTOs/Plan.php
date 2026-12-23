@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PlanTiers, StringMap};
-use \StripeSDK\Enums\{BillingScheme, Interval5, TiersMode, UsageType};
+use \StripeSDK\Enums\{PlanBillingScheme, PlanInterval, PlanTiersMode, PlanUsageType};
 
 final class Plan extends DTO
 {
@@ -18,7 +18,7 @@ final class Plan extends DTO
     public ?string $amount_decimal;
 
     #[Required]
-    public BillingScheme $billing_scheme;
+    public PlanBillingScheme $billing_scheme;
 
     #[Required]
     public int $created;
@@ -30,7 +30,7 @@ final class Plan extends DTO
     public string $id;
 
     #[Required]
-    public Interval5 $interval;
+    public PlanInterval $interval;
 
     #[Required]
     public int $interval_count;
@@ -54,12 +54,12 @@ final class Plan extends DTO
 
     public PlanTiers $tiers;
 
-    public ?TiersMode $tiers_mode;
+    public ?PlanTiersMode $tiers_mode;
 
     public ?TransformUsage $transform_usage;
 
     public ?int $trial_period_days;
 
     #[Required]
-    public UsageType $usage_type;
+    public PlanUsageType $usage_type;
 }

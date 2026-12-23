@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \stdClass;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type2;
+use \StripeSDK\Enums\AccountPaypaySiteSettingsType;
 
 final class AccountPaypaySiteSettings extends DTO
 {
@@ -15,5 +15,5 @@ final class AccountPaypaySiteSettings extends DTO
 
     public AccountPaypaySiteRestrictedSettings $restricted;
 
-    public Type2 $type;
+    public AccountPaypaySiteSettingsType $type;
 }

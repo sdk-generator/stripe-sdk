@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type9;
+use \StripeSDK\Enums\BankConnectionsResourceAccountholderType;
 
 final class BankConnectionsResourceAccountholder extends DTO
 {
@@ -17,5 +17,5 @@ final class BankConnectionsResourceAccountholder extends DTO
     public string $customer_account;
 
     #[Required]
-    public Type9 $type;
+    public BankConnectionsResourceAccountholderType $type;
 }

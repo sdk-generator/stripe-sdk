@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Issuing\Cards\Post;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Issuing\Cards\Post\Shipping\{Address, AddressValidation, Customs};
-use \StripeSDK\Enums\{Service, Type44};
+use \StripeSDK\Enums\V1\Issuing\Cards\Post\{ShippingService, ShippingType};
 
 final class Shipping extends DTO
 {
@@ -27,7 +27,7 @@ final class Shipping extends DTO
 
     public bool $require_signature;
 
-    public Service $service;
+    public ShippingService $service;
 
-    public Type44 $type;
+    public ShippingType $type;
 }

@@ -7,7 +7,7 @@ use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\TaxType2;
+use \StripeSDK\Enums\V1\TaxRates\ByTaxRate\PostTaxType;
 
 final class Post extends DTO
 {
@@ -32,5 +32,5 @@ final class Post extends DTO
     #[Length(max: 5000)]
     public string $state;
 
-    public TaxType2 $tax_type;
+    public PostTaxType $tax_type;
 }

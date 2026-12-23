@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\PauseSchedules
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\PauseSchedules\Item\Resume\Option1\ResumeAt\Duration;
-use \StripeSDK\Enums\Type121;
+use \StripeSDK\Enums\V1\SubscriptionSchedules\BySchedule\Post\PauseSchedules\Item\Resume\Option1\ResumeAtType;
 
 final class ResumeAt extends DTO
 {
@@ -15,5 +15,5 @@ final class ResumeAt extends DTO
     public int $timestamp;
 
     #[Required]
-    public Type121 $type;
+    public ResumeAtType $type;
 }

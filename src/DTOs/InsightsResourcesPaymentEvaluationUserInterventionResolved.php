@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Outcome;
+use \StripeSDK\Enums\InsightsResourcesPaymentEvaluationUserInterventionResolvedOutcome;
 
 final class InsightsResourcesPaymentEvaluationUserInterventionResolved extends DTO
 {
     #[Required, Length(max: 5000)]
     public string $key;
 
-    public ?Outcome $outcome;
+    public ?InsightsResourcesPaymentEvaluationUserInterventionResolvedOutcome $outcome;
 }

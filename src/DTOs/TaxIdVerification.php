@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Status41;
+use \StripeSDK\Enums\TaxIdVerificationStatus;
 
 final class TaxIdVerification extends DTO
 {
     #[Required]
-    public Status41 $status;
+    public TaxIdVerificationStatus $status;
 
     #[Length(max: 5000), NullableField]
     public ?string $verified_address;

@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Apps\Installs\Get\Query\Created\Option1;
-use \StripeSDK\Enums\{Channel2, Status};
+use \StripeSDK\Enums\V1\Apps\Installs\Get\{QueryChannel, QueryStatus};
 
 final class GetAppsInstallsQuery extends QueryParams
 {
@@ -19,7 +19,7 @@ final class GetAppsInstallsQuery extends QueryParams
 
     public bool $approval_required;
 
-    public Channel2 $channel;
+    public QueryChannel $channel;
 
     public int|Option1 $created;
 
@@ -37,5 +37,5 @@ final class GetAppsInstallsQuery extends QueryParams
     public string $starting_after;
 
     #[Length(max: 5000)]
-    public Status $status;
+    public QueryStatus $status;
 }

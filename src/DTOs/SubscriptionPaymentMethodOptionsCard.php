@@ -4,13 +4,15 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Network5, RequestThreeDSecure};
+use \StripeSDK\Enums\{
+    SubscriptionPaymentMethodOptionsCardNetwork, SubscriptionPaymentMethodOptionsCardRequestThreeDSecure
+};
 
 final class SubscriptionPaymentMethodOptionsCard extends DTO
 {
     public InvoiceMandateOptionsCard $mandate_options;
 
-    public ?Network5 $network;
+    public ?SubscriptionPaymentMethodOptionsCardNetwork $network;
 
-    public ?RequestThreeDSecure $request_three_d_secure;
+    public ?SubscriptionPaymentMethodOptionsCardRequestThreeDSecure $request_three_d_secure;
 }

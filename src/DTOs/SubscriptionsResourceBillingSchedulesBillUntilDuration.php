@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Interval5;
+use \StripeSDK\Enums\SubscriptionsResourceBillingSchedulesBillUntilDurationInterval;
 
 final class SubscriptionsResourceBillingSchedulesBillUntilDuration extends DTO
 {
     #[Required]
-    public Interval5 $interval;
+    public SubscriptionsResourceBillingSchedulesBillUntilDurationInterval $interval;
 
     public ?int $interval_count;
 }

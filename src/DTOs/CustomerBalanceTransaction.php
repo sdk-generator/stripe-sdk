@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\Checkout\Session;
-use \StripeSDK\Enums\Type24;
+use \StripeSDK\Enums\CustomerBalanceTransactionType;
 
 final class CustomerBalanceTransaction extends DTO
 {
@@ -50,5 +50,5 @@ final class CustomerBalanceTransaction extends DTO
     public const string OBJECT = 'customer_balance_transaction';
 
     #[Required]
-    public Type24 $type;
+    public CustomerBalanceTransactionType $type;
 }

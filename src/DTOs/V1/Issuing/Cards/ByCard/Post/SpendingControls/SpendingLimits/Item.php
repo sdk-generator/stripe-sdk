@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Issuing\Cards\ByCard\Post\SpendingControls\SpendingL
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\PostIssuingCardsCardBodySpendingControlsSpendingLimitsItemCategories;
-use \StripeSDK\Enums\Interval2;
+use \StripeSDK\Enums\V1\Issuing\Cards\ByCard\Post\SpendingControls\SpendingLimits\ItemInterval;
 
 final class Item extends DTO
 {
@@ -16,5 +16,5 @@ final class Item extends DTO
     public PostIssuingCardsCardBodySpendingControlsSpendingLimitsItemCategories $categories;
 
     #[Required]
-    public Interval2 $interval;
+    public ItemInterval $interval;
 }

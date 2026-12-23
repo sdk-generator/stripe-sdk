@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Issuing\Cardholders\ByCardholder;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PostIssuingCardholdersCardholderBodyPreferredLocales, StringMap};
 use \StripeSDK\DTOs\V1\Issuing\Cardholders\ByCardholder\Post\{Billing, Company, Individual, SpendingControls};
-use \StripeSDK\Enums\Status7;
+use \StripeSDK\Enums\V1\Issuing\Cardholders\ByCardholder\PostStatus;
 
 final class Post extends DTO
 {
@@ -28,5 +28,5 @@ final class Post extends DTO
 
     public SpendingControls $spending_controls;
 
-    public Status7 $status;
+    public PostStatus $status;
 }

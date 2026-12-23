@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\Channel\{Browser, ThreeRI};
-use \StripeSDK\Enums\Type87;
+use \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\ChannelType;
 
 final class Channel extends DTO
 {
@@ -15,5 +15,5 @@ final class Channel extends DTO
     public ThreeRI $three_r_i;
 
     #[Required]
-    public Type87 $type;
+    public ChannelType $type;
 }

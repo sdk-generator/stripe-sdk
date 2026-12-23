@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Issuing\Disputes\Get\Query\Created\Option1;
-use \StripeSDK\Enums\Status25;
+use \StripeSDK\Enums\V1\Issuing\Disputes\Get\QueryStatus;
 
 final class GetIssuingDisputesQuery extends QueryParams
 {
@@ -23,7 +23,7 @@ final class GetIssuingDisputesQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status25 $status;
+    public QueryStatus $status;
 
     #[Length(max: 5000)]
     public string $transaction;

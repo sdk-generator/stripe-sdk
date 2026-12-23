@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Code10;
+use \StripeSDK\Enums\TreasuryInboundTransfersResourceFailureDetailsCode;
 
 final class TreasuryInboundTransfersResourceFailureDetails extends DTO
 {
     #[Required]
-    public Code10 $code;
+    public TreasuryInboundTransfersResourceFailureDetailsCode $code;
 }

@@ -8,7 +8,7 @@ use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Treasury\TransactionEntries\Get\Query\Created\Option1;
 use \StripeSDK\DTOs\V1\Treasury\TransactionEntries\Get\Query\EffectiveAt\Option1 as Option12;
-use \StripeSDK\Enums\OrderBy;
+use \StripeSDK\Enums\V1\Treasury\TransactionEntries\Get\QueryOrderBy;
 
 final class GetTreasuryTransactionEntriesQuery extends QueryParams
 {
@@ -26,7 +26,7 @@ final class GetTreasuryTransactionEntriesQuery extends QueryParams
 
     public int $limit;
 
-    public OrderBy $order_by;
+    public QueryOrderBy $order_by;
 
     #[Length(max: 5000)]
     public string $starting_after;

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\CarrierText;
+use \StripeSDK\Enums\IssuingPersonalizationDesignRejectionReasonsCarrierText as IssuingPersonalizationDesignRejectionReasonsCarrierText2;
 use \TypedArray\TypedCollection;
 
 final class IssuingPersonalizationDesignRejectionReasonsCarrierText extends TypedCollection
 {
-    protected CarrierText $type;
+    protected IssuingPersonalizationDesignRejectionReasonsCarrierText2 $type;
 }

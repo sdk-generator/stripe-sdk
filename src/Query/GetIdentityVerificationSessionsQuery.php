@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Identity\VerificationSessions\Get\Query\Created\Option1;
-use \StripeSDK\Enums\Status19;
+use \StripeSDK\Enums\V1\Identity\VerificationSessions\Get\QueryStatus;
 
 final class GetIdentityVerificationSessionsQuery extends QueryParams
 {
@@ -32,5 +32,5 @@ final class GetIdentityVerificationSessionsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status19 $status;
+    public QueryStatus $status;
 }

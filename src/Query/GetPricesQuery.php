@@ -8,7 +8,7 @@ use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Prices\Get\Query\Recurring;
 use \StripeSDK\DTOs\V1\Prices\Get\Query\Created\Option1;
-use \StripeSDK\Enums\Type62;
+use \StripeSDK\Enums\V1\Prices\Get\QueryType;
 
 final class GetPricesQuery extends QueryParams
 {
@@ -35,5 +35,5 @@ final class GetPricesQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Type62 $type;
+    public QueryType $type;
 }

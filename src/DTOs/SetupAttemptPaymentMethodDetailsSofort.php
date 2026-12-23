@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PreferredLanguage;
+use \StripeSDK\Enums\SetupAttemptPaymentMethodDetailsSofortPreferredLanguage;
 
 final class SetupAttemptPaymentMethodDetailsSofort extends DTO
 {
@@ -25,7 +25,7 @@ final class SetupAttemptPaymentMethodDetailsSofort extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $iban_last4;
 
-    public ?PreferredLanguage $preferred_language;
+    public ?SetupAttemptPaymentMethodDetailsSofortPreferredLanguage $preferred_language;
 
     #[Length(max: 5000), NullableField]
     public ?string $verified_name;

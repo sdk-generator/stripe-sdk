@@ -5,14 +5,14 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Interval3, Type54};
+use \StripeSDK\Enums\{PaymentMethodDetailsCardInstallmentsPlanInterval, PaymentMethodDetailsCardInstallmentsPlanType};
 
 final class PaymentMethodDetailsCardInstallmentsPlan extends DTO
 {
     public ?int $count;
 
-    public ?Interval3 $interval;
+    public ?PaymentMethodDetailsCardInstallmentsPlanInterval $interval;
 
     #[Required]
-    public Type54 $type;
+    public PaymentMethodDetailsCardInstallmentsPlanType $type;
 }

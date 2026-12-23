@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PostTaxTransactionsCreateReversalBodyLineItems, StringMap};
 use \StripeSDK\DTOs\V1\Tax\Transactions\CreateReversal\Post\ShippingCost;
-use \StripeSDK\Enums\Mode5;
+use \StripeSDK\Enums\V1\Tax\Transactions\CreateReversal\PostMode;
 
 final class Post extends DTO
 {
@@ -20,7 +20,7 @@ final class Post extends DTO
     public StringMap $metadata;
 
     #[Required]
-    public Mode5 $mode;
+    public PostMode $mode;
 
     #[Required, Length(max: 5000)]
     public string $original_transaction;

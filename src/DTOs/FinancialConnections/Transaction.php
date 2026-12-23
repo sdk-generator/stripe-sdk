@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\FinancialConnections;
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\BankConnectionsResourceTransactionResourceStatusTransitions;
-use \StripeSDK\Enums\Status17;
+use \StripeSDK\Enums\FinancialConnections\TransactionStatus;
 
 final class Transaction extends DTO
 {
@@ -32,7 +32,7 @@ final class Transaction extends DTO
     public const string OBJECT = 'financial_connections.transaction';
 
     #[Required]
-    public Status17 $status;
+    public TransactionStatus $status;
 
     #[Required]
     public BankConnectionsResourceTransactionResourceStatusTransitions $status_transitions;

@@ -25,9 +25,10 @@ use \StripeSDK\DTOs\{
     PaymentPagesCheckoutSessionTotalDetails, SetupIntent, Subscription
 };
 use \StripeSDK\DTOs\Checkout\Session\LineItems;
-use \StripeSDK\Enums\{
-    BillingAddressCollection, CustomerCreation, Locale2, Mode2, OriginContext, PaymentMethodCollection, PaymentStatus,
-    RedirectOnCompletion, Status10, SubmitType, UiMode
+use \StripeSDK\Enums\Checkout\{
+    SessionBillingAddressCollection, SessionCustomerCreation, SessionLocale, SessionMode, SessionOriginContext,
+    SessionPaymentMethodCollection, SessionPaymentStatus, SessionRedirectOnCompletion, SessionStatus, SessionSubmitType,
+    SessionUiMode
 };
 
 final class Session extends DTO
@@ -47,7 +48,7 @@ final class Session extends DTO
     #[Required]
     public PaymentPagesCheckoutSessionAutomaticTax $automatic_tax;
 
-    public ?BillingAddressCollection $billing_address_collection;
+    public ?SessionBillingAddressCollection $billing_address_collection;
 
     public PaymentPagesCheckoutSessionBrandingSettings $branding_settings;
 
@@ -85,7 +86,7 @@ final class Session extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $customer_account;
 
-    public ?CustomerCreation $customer_creation;
+    public ?SessionCustomerCreation $customer_creation;
 
     public ?PaymentPagesCheckoutSessionCustomerDetails $customer_details;
 
@@ -114,14 +115,14 @@ final class Session extends DTO
     #[Required]
     public bool $livemode;
 
-    public ?Locale2 $locale;
+    public ?SessionLocale $locale;
 
     public ?PaymentPagesCheckoutSessionManagedPayments $managed_payments;
 
     public ?StringMap $metadata;
 
     #[Required]
-    public Mode2 $mode;
+    public SessionMode $mode;
 
     public PaymentPagesCheckoutSessionNameCollection $name_collection;
 
@@ -130,13 +131,13 @@ final class Session extends DTO
 
     public ?CheckoutSessionOptionalItems $optional_items;
 
-    public ?OriginContext $origin_context;
+    public ?SessionOriginContext $origin_context;
 
     public string|PaymentIntent|null $payment_intent;
 
     public string|PaymentLink|null $payment_link;
 
-    public ?PaymentMethodCollection $payment_method_collection;
+    public ?SessionPaymentMethodCollection $payment_method_collection;
 
     public ?PaymentMethodConfigBizPaymentMethodConfigurationDetails $payment_method_configuration_details;
 
@@ -146,7 +147,7 @@ final class Session extends DTO
     public Strings $payment_method_types;
 
     #[Required]
-    public PaymentStatus $payment_status;
+    public SessionPaymentStatus $payment_status;
 
     public ?PaymentPagesCheckoutSessionPermissions $permissions;
 
@@ -157,7 +158,7 @@ final class Session extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $recovered_from;
 
-    public RedirectOnCompletion $redirect_on_completion;
+    public SessionRedirectOnCompletion $redirect_on_completion;
 
     #[Length(max: 5000)]
     public string $return_url;
@@ -173,9 +174,9 @@ final class Session extends DTO
     #[Required]
     public CheckoutSessionShippingOptions $shipping_options;
 
-    public ?Status10 $status;
+    public ?SessionStatus $status;
 
-    public ?SubmitType $submit_type;
+    public ?SessionSubmitType $submit_type;
 
     public string|Subscription|null $subscription;
 
@@ -186,7 +187,7 @@ final class Session extends DTO
 
     public ?PaymentPagesCheckoutSessionTotalDetails $total_details;
 
-    public ?UiMode $ui_mode;
+    public ?SessionUiMode $ui_mode;
 
     #[Length(max: 5000), NullableField]
     public ?string $url;

@@ -7,14 +7,14 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\AccountLinks\Post\CollectionOptions;
-use \StripeSDK\Enums\{Collect, Type99};
+use \StripeSDK\Enums\V1\AccountLinks\{PostCollect, PostType};
 
 final class Post extends DTO
 {
     #[Required, Length(max: 5000)]
     public string $account;
 
-    public Collect $collect;
+    public PostCollect $collect;
 
     public CollectionOptions $collection_options;
 
@@ -25,5 +25,5 @@ final class Post extends DTO
     public string $return_url;
 
     #[Required]
-    public Type99 $type;
+    public PostType $type;
 }

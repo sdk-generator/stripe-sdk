@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Status21;
+use \StripeSDK\Enums\InvoiceRenderingTemplateStatus;
 
 final class InvoiceRenderingTemplate extends DTO
 {
@@ -28,7 +28,7 @@ final class InvoiceRenderingTemplate extends DTO
     public const string OBJECT = 'invoice_rendering_template';
 
     #[Required]
-    public Status21 $status;
+    public InvoiceRenderingTemplateStatus $status;
 
     #[Required]
     public int $version;

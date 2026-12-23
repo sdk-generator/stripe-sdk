@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\BorderStyle;
+use \StripeSDK\Enums\PaymentPagesCheckoutSessionBrandingSettingsBorderStyle;
 
 final class PaymentPagesCheckoutSessionBrandingSettings extends DTO
 {
@@ -13,7 +13,7 @@ final class PaymentPagesCheckoutSessionBrandingSettings extends DTO
     public string $background_color;
 
     #[Required]
-    public BorderStyle $border_style;
+    public PaymentPagesCheckoutSessionBrandingSettingsBorderStyle $border_style;
 
     #[Required, Length(max: 5000)]
     public string $button_color;

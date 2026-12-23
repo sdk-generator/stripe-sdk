@@ -12,7 +12,7 @@ use \StripeSDK\DTOs\{
     TreasuryOutboundPaymentsResourceOutboundPaymentResourceTrackingDetails,
     TreasuryOutboundPaymentsResourceReturnedStatus
 };
-use \StripeSDK\Enums\Status51;
+use \StripeSDK\Enums\Treasury\OutboundPaymentStatus;
 
 final class OutboundPayment extends DTO
 {
@@ -68,7 +68,7 @@ final class OutboundPayment extends DTO
     public string $statement_descriptor;
 
     #[Required]
-    public Status51 $status;
+    public OutboundPaymentStatus $status;
 
     #[Required]
     public TreasuryOutboundPaymentsResourceOutboundPaymentResourceStatusTransitions $status_transitions;

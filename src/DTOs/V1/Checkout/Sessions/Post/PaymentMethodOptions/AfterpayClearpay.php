@@ -4,11 +4,13 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{CaptureMethod, SetupFutureUsage2};
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\{
+    AfterpayClearpayCaptureMethod, AfterpayClearpaySetupFutureUsage
+};
 
 final class AfterpayClearpay extends DTO
 {
-    public CaptureMethod $capture_method;
+    public AfterpayClearpayCaptureMethod $capture_method;
 
-    public SetupFutureUsage2 $setup_future_usage;
+    public AfterpayClearpaySetupFutureUsage $setup_future_usage;
 }

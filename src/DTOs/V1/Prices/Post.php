@@ -7,13 +7,13 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PostPricesBodyCurrencyOptions, PostPricesBodyTiers, StringMap};
 use \StripeSDK\DTOs\V1\Prices\Post\{CustomUnitAmount, ProductData, Recurring, TransformQuantity};
-use \StripeSDK\Enums\{BillingScheme, TaxBehavior2, TiersMode};
+use \StripeSDK\Enums\V1\Prices\{PostBillingScheme, PostTaxBehavior, PostTiersMode};
 
 final class Post extends DTO
 {
     public bool $active;
 
-    public BillingScheme $billing_scheme;
+    public PostBillingScheme $billing_scheme;
 
     #[Required]
     public string $currency;
@@ -39,11 +39,11 @@ final class Post extends DTO
 
     public Recurring $recurring;
 
-    public TaxBehavior2 $tax_behavior;
+    public PostTaxBehavior $tax_behavior;
 
     public PostPricesBodyTiers $tiers;
 
-    public TiersMode $tiers_mode;
+    public PostTiersMode $tiers_mode;
 
     public bool $transfer_lookup_key;
 

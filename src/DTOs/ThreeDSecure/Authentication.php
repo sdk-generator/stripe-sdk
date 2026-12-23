@@ -11,7 +11,10 @@ use \StripeSDK\DTOs\{
     ThreeDSecureStandaloneResourceFlowPreference, ThreeDSecureStandaloneResourceFutureUsage,
     ThreeDSecureStandaloneResourceOutcomeDetails, ThreeDSecureStandaloneResourceShippingAddress
 };
-use \StripeSDK\Enums\{DirectoryServer, MessageCategory, Outcome2, Reason14, Status45};
+use \StripeSDK\Enums\ThreeDSecure\{
+    AuthenticationDirectoryServer, AuthenticationMessageCategory, AuthenticationOutcome, AuthenticationReason,
+    AuthenticationStatus
+};
 
 final class Authentication extends DTO
 {
@@ -31,7 +34,7 @@ final class Authentication extends DTO
     public string $currency;
 
     #[Required]
-    public DirectoryServer $directory_server;
+    public AuthenticationDirectoryServer $directory_server;
 
     #[Length(max: 5000)]
     public string $fingerprinting_url;
@@ -47,24 +50,24 @@ final class Authentication extends DTO
     public bool $livemode;
 
     #[Required]
-    public MessageCategory $message_category;
+    public AuthenticationMessageCategory $message_category;
 
     public ?StringMap $metadata;
 
     #[Wire('object')]
     public const string OBJECT = 'three_d_secure.authentication';
 
-    public Outcome2 $outcome;
+    public AuthenticationOutcome $outcome;
 
     public ThreeDSecureStandaloneResourceOutcomeDetails $outcome_details;
 
     #[Required]
     public string|PaymentMethod $payment_method;
 
-    public Reason14 $reason;
+    public AuthenticationReason $reason;
 
     public ThreeDSecureStandaloneResourceShippingAddress $shipping_address;
 
     #[Required]
-    public Status45 $status;
+    public AuthenticationStatus $status;
 }

@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Apps\Secrets\Post;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type65;
+use \StripeSDK\Enums\V1\Apps\Secrets\Post\ScopeType;
 
 final class Scope extends DTO
 {
     #[Required]
-    public Type65 $type;
+    public ScopeType $type;
 
     #[Length(max: 5000)]
     public string $user;

@@ -5,13 +5,13 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\Strings;
-use \StripeSDK\Enums\GoodsType;
+use \StripeSDK\Enums\AccountPaypayPaymentsSettingsGoodsType;
 
 final class AccountPaypayPaymentsSettings extends DTO
 {
     public Strings $additional_files;
 
-    public GoodsType $goods_type;
+    public AccountPaypayPaymentsSettingsGoodsType $goods_type;
 
     public AccountPaypaySiteSettings $site;
 }

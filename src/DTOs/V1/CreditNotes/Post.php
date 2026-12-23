@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PostCreditNotesBodyLines, PostCreditNotesBodyRefunds, StringMap};
 use \StripeSDK\DTOs\V1\CreditNotes\Post\ShippingCost;
-use \StripeSDK\Enums\{EmailType, Reason2};
+use \StripeSDK\Enums\V1\CreditNotes\{PostEmailType, PostReason};
 
 final class Post extends DTO
 {
@@ -17,7 +17,7 @@ final class Post extends DTO
 
     public int $effective_at;
 
-    public EmailType $email_type;
+    public PostEmailType $email_type;
 
     public StringMap $expand;
 
@@ -33,7 +33,7 @@ final class Post extends DTO
 
     public int $out_of_band_amount;
 
-    public Reason2 $reason;
+    public PostReason $reason;
 
     public int $refund_amount;
 

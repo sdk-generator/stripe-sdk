@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\RiskLevel;
+use \StripeSDK\Enums\InsightsResourcesPaymentEvaluationSignalV2RiskLevel;
 
 final class InsightsResourcesPaymentEvaluationSignalV2 extends DTO
 {
@@ -13,7 +13,7 @@ final class InsightsResourcesPaymentEvaluationSignalV2 extends DTO
     public int $evaluated_at;
 
     #[Required]
-    public RiskLevel $risk_level;
+    public InsightsResourcesPaymentEvaluationSignalV2RiskLevel $risk_level;
 
     public ?float $score;
 }

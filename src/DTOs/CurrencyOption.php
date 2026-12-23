@@ -5,13 +5,13 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\CurrencyOptionTiers;
-use \StripeSDK\Enums\TaxBehavior2;
+use \StripeSDK\Enums\CurrencyOptionTaxBehavior;
 
 final class CurrencyOption extends DTO
 {
     public ?CustomUnitAmount $custom_unit_amount;
 
-    public ?TaxBehavior2 $tax_behavior;
+    public ?CurrencyOptionTaxBehavior $tax_behavior;
 
     public CurrencyOptionTiers $tiers;
 

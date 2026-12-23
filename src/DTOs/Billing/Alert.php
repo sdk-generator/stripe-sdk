@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Billing;
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\ThresholdsResourceUsageThresholdConfig;
-use \StripeSDK\Enums\Status6;
+use \StripeSDK\Enums\Billing\AlertStatus;
 
 final class Alert extends DTO
 {
@@ -22,7 +22,7 @@ final class Alert extends DTO
     #[Wire('object')]
     public const string OBJECT = 'billing.alert';
 
-    public ?Status6 $status;
+    public ?AlertStatus $status;
 
     #[Required, Length(max: 5000)]
     public string $title;

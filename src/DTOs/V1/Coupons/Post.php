@@ -8,7 +8,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PostCouponsBodyCurrencyOptions, StringMap};
 use \StripeSDK\DTOs\V1\Coupons\Post\AppliesTo;
-use \StripeSDK\Enums\Duration;
+use \StripeSDK\Enums\V1\Coupons\PostDuration;
 
 final class Post extends DTO
 {
@@ -20,7 +20,7 @@ final class Post extends DTO
 
     public PostCouponsBodyCurrencyOptions $currency_options;
 
-    public Duration $duration;
+    public PostDuration $duration;
 
     public int $duration_in_months;
 

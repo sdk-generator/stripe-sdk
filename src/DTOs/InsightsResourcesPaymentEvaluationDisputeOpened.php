@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Reason3;
+use \StripeSDK\Enums\InsightsResourcesPaymentEvaluationDisputeOpenedReason;
 
 final class InsightsResourcesPaymentEvaluationDisputeOpened extends DTO
 {
@@ -16,5 +16,5 @@ final class InsightsResourcesPaymentEvaluationDisputeOpened extends DTO
     public string $currency;
 
     #[Required]
-    public Reason3 $reason;
+    public InsightsResourcesPaymentEvaluationDisputeOpenedReason $reason;
 }

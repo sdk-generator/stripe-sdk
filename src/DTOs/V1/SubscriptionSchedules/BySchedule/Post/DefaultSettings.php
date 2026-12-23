@@ -8,7 +8,9 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\DefaultSettings\{AutomaticTax, InvoiceSettings};
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\DefaultSettings\BillingThresholds\Option1;
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\DefaultSettings\TransferData\Option1 as Option12;
-use \StripeSDK\Enums\{BillingCycleAnchor2, CollectionMethod};
+use \StripeSDK\Enums\V1\SubscriptionSchedules\BySchedule\Post\{
+    DefaultSettingsBillingCycleAnchor, DefaultSettingsCollectionMethod
+};
 
 final class DefaultSettings extends DTO
 {
@@ -16,11 +18,11 @@ final class DefaultSettings extends DTO
 
     public AutomaticTax $automatic_tax;
 
-    public BillingCycleAnchor2 $billing_cycle_anchor;
+    public DefaultSettingsBillingCycleAnchor $billing_cycle_anchor;
 
     public string|Option1 $billing_thresholds;
 
-    public CollectionMethod $collection_method;
+    public DefaultSettingsCollectionMethod $collection_method;
 
     #[Length(max: 5000)]
     public string $default_payment_method;

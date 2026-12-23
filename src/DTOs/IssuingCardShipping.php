@@ -5,7 +5,9 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Carrier, Service, Status30, Type44};
+use \StripeSDK\Enums\{
+    IssuingCardShippingCarrier, IssuingCardShippingService, IssuingCardShippingStatus, IssuingCardShippingType
+};
 
 final class IssuingCardShipping extends DTO
 {
@@ -17,7 +19,7 @@ final class IssuingCardShipping extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $business_name;
 
-    public ?Carrier $carrier;
+    public ?IssuingCardShippingCarrier $carrier;
 
     public ?IssuingCardShippingCustoms $customs;
 
@@ -32,9 +34,9 @@ final class IssuingCardShipping extends DTO
     public ?bool $require_signature;
 
     #[Required]
-    public Service $service;
+    public IssuingCardShippingService $service;
 
-    public ?Status30 $status;
+    public ?IssuingCardShippingStatus $status;
 
     #[Length(max: 5000), NullableField]
     public ?string $tracking_number;
@@ -43,5 +45,5 @@ final class IssuingCardShipping extends DTO
     public ?string $tracking_url;
 
     #[Required]
-    public Type44 $type;
+    public IssuingCardShippingType $type;
 }

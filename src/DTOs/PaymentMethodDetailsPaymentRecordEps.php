@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Bank;
+use \StripeSDK\Enums\PaymentMethodDetailsPaymentRecordEpsBank;
 
 final class PaymentMethodDetailsPaymentRecordEps extends DTO
 {
-    public ?Bank $bank;
+    public ?PaymentMethodDetailsPaymentRecordEpsBank $bank;
 
     #[Length(max: 5000), NullableField]
     public ?string $verified_name;

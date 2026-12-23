@@ -11,7 +11,7 @@ use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\{AutomaticTax, Issuer, PaymentSet
 use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ShippingCost\Option1;
 use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ShippingDetails\Option1 as Option12;
 use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\TransferData\Option1 as Option13;
-use \StripeSDK\Enums\CollectionMethod;
+use \StripeSDK\Enums\V1\Invoices\ByInvoice\PostCollectionMethod;
 
 final class Post extends DTO
 {
@@ -25,7 +25,7 @@ final class Post extends DTO
 
     public int $automatically_finalizes_at;
 
-    public CollectionMethod $collection_method;
+    public PostCollectionMethod $collection_method;
 
     public PostInvoicesInvoiceBodyCustomFields|string $custom_fields;
 

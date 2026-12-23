@@ -5,13 +5,16 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AccountHolderType, AccountType};
+use \StripeSDK\Enums\{
+    InboundTransfersPaymentMethodDetailsUsBankAccountAccountHolderType,
+    InboundTransfersPaymentMethodDetailsUsBankAccountAccountType
+};
 
 final class InboundTransfersPaymentMethodDetailsUsBankAccount extends DTO
 {
-    public ?AccountHolderType $account_holder_type;
+    public ?InboundTransfersPaymentMethodDetailsUsBankAccountAccountHolderType $account_holder_type;
 
-    public ?AccountType $account_type;
+    public ?InboundTransfersPaymentMethodDetailsUsBankAccountAccountType $account_type;
 
     #[Length(max: 5000), NullableField]
     public ?string $bank_name;

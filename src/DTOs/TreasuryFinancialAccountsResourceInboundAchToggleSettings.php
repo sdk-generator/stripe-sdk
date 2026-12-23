@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\TreasuryFinancialAccountsResourceInboundAchToggleSettingsStatusDetails;
-use \StripeSDK\Enums\Status54;
+use \StripeSDK\Enums\TreasuryFinancialAccountsResourceInboundAchToggleSettingsStatus;
 
 final class TreasuryFinancialAccountsResourceInboundAchToggleSettings extends DTO
 {
@@ -14,7 +14,7 @@ final class TreasuryFinancialAccountsResourceInboundAchToggleSettings extends DT
     public bool $requested;
 
     #[Required]
-    public Status54 $status;
+    public TreasuryFinancialAccountsResourceInboundAchToggleSettingsStatus $status;
 
     #[Required]
     public TreasuryFinancialAccountsResourceInboundAchToggleSettingsStatusDetails $status_details;

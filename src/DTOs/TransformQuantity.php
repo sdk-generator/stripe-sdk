@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Round;
+use \StripeSDK\Enums\TransformQuantityRound;
 
 final class TransformQuantity extends DTO
 {
@@ -13,5 +13,5 @@ final class TransformQuantity extends DTO
     public int $divide_by;
 
     #[Required]
-    public Round $round;
+    public TransformQuantityRound $round;
 }

@@ -9,7 +9,7 @@ use \StripeSDK\Collections\{
     CreditNoteDiscountAmounts, CreditNotePretaxCreditAmounts, CreditNoteRefunds, CreditNoteTotalTaxes, StringMap
 };
 use \StripeSDK\DTOs\CreditNote\Lines;
-use \StripeSDK\Enums\{Reason2, Status12, Type19};
+use \StripeSDK\Enums\{CreditNoteReason, CreditNoteStatus, CreditNoteType};
 
 final class CreditNote extends DTO
 {
@@ -78,7 +78,7 @@ final class CreditNote extends DTO
     #[Required]
     public CreditNotePretaxCreditAmounts $pretax_credit_amounts;
 
-    public ?Reason2 $reason;
+    public ?CreditNoteReason $reason;
 
     #[Required]
     public CreditNoteRefunds $refunds;
@@ -86,7 +86,7 @@ final class CreditNote extends DTO
     public ?InvoicesResourceShippingCost $shipping_cost;
 
     #[Required]
-    public Status12 $status;
+    public CreditNoteStatus $status;
 
     #[Required]
     public int $subtotal;
@@ -101,7 +101,7 @@ final class CreditNote extends DTO
     public ?CreditNoteTotalTaxes $total_taxes;
 
     #[Required]
-    public Type19 $type;
+    public CreditNoteType $type;
 
     public ?int $voided_at;
 }

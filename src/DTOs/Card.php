@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{CardAvailablePayoutMethods, StringMap};
-use \StripeSDK\Enums\{AllowRedisplay, RegulatedStatus};
+use \StripeSDK\Enums\{CardAllowRedisplay, CardRegulatedStatus};
 
 final class Card extends DTO
 {
@@ -36,7 +36,7 @@ final class Card extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $address_zip_check;
 
-    public ?AllowRedisplay $allow_redisplay;
+    public ?CardAllowRedisplay $allow_redisplay;
 
     public ?CardAvailablePayoutMethods $available_payout_methods;
 
@@ -87,7 +87,7 @@ final class Card extends DTO
     #[Wire('object')]
     public const string OBJECT = 'card';
 
-    public ?RegulatedStatus $regulated_status;
+    public ?CardRegulatedStatus $regulated_status;
 
     #[Length(max: 5000), NullableField]
     public ?string $status;

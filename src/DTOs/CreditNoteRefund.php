@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type21;
+use \StripeSDK\Enums\CreditNoteRefundType;
 
 final class CreditNoteRefund extends DTO
 {
@@ -17,5 +17,5 @@ final class CreditNoteRefund extends DTO
     #[Required]
     public string|Refund $refund;
 
-    public ?Type21 $type;
+    public ?CreditNoteRefundType $type;
 }

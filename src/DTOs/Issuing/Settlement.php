@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Issuing;
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{Network2, Status8};
+use \StripeSDK\Enums\Issuing\{SettlementNetwork, SettlementStatus};
 
 final class Settlement extends DTO
 {
@@ -38,7 +38,7 @@ final class Settlement extends DTO
     public int $net_total_amount;
 
     #[Required]
-    public Network2 $network;
+    public SettlementNetwork $network;
 
     #[Required]
     public int $network_fees_amount;
@@ -53,7 +53,7 @@ final class Settlement extends DTO
     public string $settlement_service;
 
     #[Required]
-    public Status8 $status;
+    public SettlementStatus $status;
 
     #[Required]
     public int $transaction_amount;

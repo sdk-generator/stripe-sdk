@@ -8,17 +8,19 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\FinalizeAmount\Post\Fleet\{
     CardholderPromptData, ReportedBreakdown
 };
-use \StripeSDK\Enums\{PurchaseType, ServiceType};
+use \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\FinalizeAmount\Post\{
+    FleetPurchaseType, FleetServiceType
+};
 
 final class Fleet extends DTO
 {
     public CardholderPromptData $cardholder_prompt_data;
 
     #[Length(max: 5000)]
-    public PurchaseType $purchase_type;
+    public FleetPurchaseType $purchase_type;
 
     public ReportedBreakdown $reported_breakdown;
 
     #[Length(max: 5000)]
-    public ServiceType $service_type;
+    public FleetServiceType $service_type;
 }

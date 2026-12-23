@@ -6,30 +6,30 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\Card\{Installments, Restrictions};
-use \StripeSDK\Enums\{
-    CaptureMethod, RequestExtendedAuthorization, RequestIncrementalAuthorization, RequestMulticapture,
-    RequestOvercapture, RequestThreeDSecure, SetupFutureUsage4
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\{
+    CardCaptureMethod, CardRequestExtendedAuthorization, CardRequestIncrementalAuthorization, CardRequestMulticapture,
+    CardRequestOvercapture, CardRequestThreeDSecure, CardSetupFutureUsage
 };
 
 final class Card extends DTO
 {
-    public CaptureMethod $capture_method;
+    public CardCaptureMethod $capture_method;
 
     public Installments $installments;
 
-    public RequestExtendedAuthorization $request_extended_authorization;
+    public CardRequestExtendedAuthorization $request_extended_authorization;
 
-    public RequestIncrementalAuthorization $request_incremental_authorization;
+    public CardRequestIncrementalAuthorization $request_incremental_authorization;
 
-    public RequestMulticapture $request_multicapture;
+    public CardRequestMulticapture $request_multicapture;
 
-    public RequestOvercapture $request_overcapture;
+    public CardRequestOvercapture $request_overcapture;
 
-    public RequestThreeDSecure $request_three_d_secure;
+    public CardRequestThreeDSecure $request_three_d_secure;
 
     public Restrictions $restrictions;
 
-    public SetupFutureUsage4 $setup_future_usage;
+    public CardSetupFutureUsage $setup_future_usage;
 
     #[Length(max: 22)]
     public string $statement_descriptor_suffix_kana;

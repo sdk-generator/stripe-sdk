@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\FundingInstructionsBankTransferFinancialAddressSupportedNetworks;
-use \StripeSDK\Enums\Type28;
+use \StripeSDK\Enums\FundingInstructionsBankTransferFinancialAddressType;
 
 final class FundingInstructionsBankTransferFinancialAddress extends DTO
 {
@@ -23,7 +23,7 @@ final class FundingInstructionsBankTransferFinancialAddress extends DTO
     public FundingInstructionsBankTransferSwiftRecord $swift;
 
     #[Required]
-    public Type28 $type;
+    public FundingInstructionsBankTransferFinancialAddressType $type;
 
     public FundingInstructionsBankTransferZenginRecord $zengin;
 }

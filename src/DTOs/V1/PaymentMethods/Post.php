@@ -11,7 +11,7 @@ use \StripeSDK\DTOs\V1\PaymentMethods\Post\{
     AcssDebit, AuBecsDebit, BacsDebit, BillingDetails, Boleto, Custom, Eps, Fpx, Ideal, Klarna, NaverPay, NzBankAccount,
     P24, Payto, RadarOptions, SepaDebit, Sofort, Upi, UsBankAccount
 };
-use \StripeSDK\Enums\{AllowRedisplay, Type101};
+use \StripeSDK\Enums\V1\PaymentMethods\{PostAllowRedisplay, PostType};
 
 final class Post extends DTO
 {
@@ -23,7 +23,7 @@ final class Post extends DTO
 
     public stdClass $alipay;
 
-    public AllowRedisplay $allow_redisplay;
+    public PostAllowRedisplay $allow_redisplay;
 
     public stdClass $alma;
 
@@ -139,7 +139,7 @@ final class Post extends DTO
 
     public stdClass $twint;
 
-    public Type101 $type;
+    public PostType $type;
 
     public Upi $upi;
 

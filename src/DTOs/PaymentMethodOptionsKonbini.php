@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\SetupFutureUsage2;
+use \StripeSDK\Enums\PaymentMethodOptionsKonbiniSetupFutureUsage;
 
 final class PaymentMethodOptionsKonbini extends DTO
 {
@@ -19,5 +19,5 @@ final class PaymentMethodOptionsKonbini extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $product_description;
 
-    public SetupFutureUsage2 $setup_future_usage;
+    public PaymentMethodOptionsKonbiniSetupFutureUsage $setup_future_usage;
 }

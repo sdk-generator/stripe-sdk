@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\Payto\MandateOptions;
-use \StripeSDK\Enums\SetupFutureUsage3;
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\PaytoSetupFutureUsage;
 
 final class Payto extends DTO
 {
     public MandateOptions $mandate_options;
 
-    public SetupFutureUsage3 $setup_future_usage;
+    public PaytoSetupFutureUsage $setup_future_usage;
 }

@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Charges\Post\Card\Option1\NetworkToken;
-use \StripeSDK\Enums\ObjectModel3;
+use \StripeSDK\Enums\V1\Charges\Post\Card\Option1ObjectModel;
 
 final class Option1 extends DTO
 {
@@ -52,7 +52,7 @@ final class Option1 extends DTO
     public string $number;
 
     #[Length(max: 5000)]
-    public ObjectModel3 $object;
+    public Option1ObjectModel $object;
 
     #[Length(max: 5000)]
     public string $swipe_data;

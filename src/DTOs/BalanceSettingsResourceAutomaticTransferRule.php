@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type7;
+use \StripeSDK\Enums\BalanceSettingsResourceAutomaticTransferRuleType;
 
 final class BalanceSettingsResourceAutomaticTransferRule extends DTO
 {
@@ -15,5 +15,5 @@ final class BalanceSettingsResourceAutomaticTransferRule extends DTO
     public ?int $transfer_up_to_amount;
 
     #[Required]
-    public Type7 $type;
+    public BalanceSettingsResourceAutomaticTransferRuleType $type;
 }

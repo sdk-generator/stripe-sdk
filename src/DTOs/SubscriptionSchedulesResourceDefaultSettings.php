@@ -5,7 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{BillingCycleAnchor2, CollectionMethod};
+use \StripeSDK\Enums\{
+    SubscriptionSchedulesResourceDefaultSettingsBillingCycleAnchor,
+    SubscriptionSchedulesResourceDefaultSettingsCollectionMethod
+};
 
 final class SubscriptionSchedulesResourceDefaultSettings extends DTO
 {
@@ -14,11 +17,11 @@ final class SubscriptionSchedulesResourceDefaultSettings extends DTO
     public SubscriptionSchedulesResourceDefaultSettingsAutomaticTax $automatic_tax;
 
     #[Required]
-    public BillingCycleAnchor2 $billing_cycle_anchor;
+    public SubscriptionSchedulesResourceDefaultSettingsBillingCycleAnchor $billing_cycle_anchor;
 
     public ?SubscriptionBillingThresholds $billing_thresholds;
 
-    public ?CollectionMethod $collection_method;
+    public ?SubscriptionSchedulesResourceDefaultSettingsCollectionMethod $collection_method;
 
     public string|PaymentMethod|null $default_payment_method;
 

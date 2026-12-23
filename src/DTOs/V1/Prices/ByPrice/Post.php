@@ -7,7 +7,7 @@ use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\TaxBehavior2;
+use \StripeSDK\Enums\V1\Prices\ByPrice\PostTaxBehavior;
 
 final class Post extends DTO
 {
@@ -25,7 +25,7 @@ final class Post extends DTO
     #[Length(max: 5000)]
     public string $nickname;
 
-    public TaxBehavior2 $tax_behavior;
+    public PostTaxBehavior $tax_behavior;
 
     public bool $transfer_lookup_key;
 }

@@ -5,19 +5,20 @@ namespace StripeSDK\DTOs\V1\CustomerSessions\Post\Components\MobilePaymentElemen
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\PostCustomerSessionsBodyComponentsMobilePaymentElementFeaturesPaymentMethodAllowRedisplayFilters;
-use \StripeSDK\Enums\{
-    PaymentMethodRedisplay, PaymentMethodRemove, PaymentMethodSave, PaymentMethodSaveAllowRedisplayOverride
+use \StripeSDK\Enums\V1\CustomerSessions\Post\Components\MobilePaymentElement\{
+    FeaturesPaymentMethodRedisplay, FeaturesPaymentMethodRemove, FeaturesPaymentMethodSave,
+    FeaturesPaymentMethodSaveAllowRedisplayOverride
 };
 
 final class Features extends DTO
 {
     public PostCustomerSessionsBodyComponentsMobilePaymentElementFeaturesPaymentMethodAllowRedisplayFilters $payment_method_allow_redisplay_filters;
 
-    public PaymentMethodRedisplay $payment_method_redisplay;
+    public FeaturesPaymentMethodRedisplay $payment_method_redisplay;
 
-    public PaymentMethodRemove $payment_method_remove;
+    public FeaturesPaymentMethodRemove $payment_method_remove;
 
-    public PaymentMethodSave $payment_method_save;
+    public FeaturesPaymentMethodSave $payment_method_save;
 
-    public PaymentMethodSaveAllowRedisplayOverride $payment_method_save_allow_redisplay_override;
+    public FeaturesPaymentMethodSaveAllowRedisplayOverride $payment_method_save_allow_redisplay_override;
 }

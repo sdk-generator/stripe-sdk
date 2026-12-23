@@ -5,13 +5,13 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\AmountType;
+use \StripeSDK\Enums\PaymentMethodOptionsMandateOptionsUpiAmountType;
 
 final class PaymentMethodOptionsMandateOptionsUpi extends DTO
 {
     public ?int $amount;
 
-    public ?AmountType $amount_type;
+    public ?PaymentMethodOptionsMandateOptionsUpiAmountType $amount_type;
 
     #[Length(max: 20), NullableField]
     public ?string $description;

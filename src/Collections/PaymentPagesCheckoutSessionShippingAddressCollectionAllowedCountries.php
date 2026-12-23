@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\AllowedCountries;
+use \StripeSDK\Enums\PaymentPagesCheckoutSessionShippingAddressCollectionAllowedCountries as PaymentPagesCheckoutSessionShippingAddressCollectionAllowedCountries2;
 use \TypedArray\TypedCollection;
 
 final class PaymentPagesCheckoutSessionShippingAddressCollectionAllowedCountries extends TypedCollection
 {
-    protected AllowedCountries $type;
+    protected PaymentPagesCheckoutSessionShippingAddressCollectionAllowedCountries2 $type;
 }

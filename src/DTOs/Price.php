@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PriceCurrencyOptions, PriceTiers, StringMap};
-use \StripeSDK\Enums\{BillingScheme, TaxBehavior2, TiersMode, Type62};
+use \StripeSDK\Enums\{PriceBillingScheme, PriceTaxBehavior, PriceTiersMode, PriceType};
 
 final class Price extends DTO
 {
@@ -14,7 +14,7 @@ final class Price extends DTO
     public bool $active;
 
     #[Required]
-    public BillingScheme $billing_scheme;
+    public PriceBillingScheme $billing_scheme;
 
     #[Required]
     public int $created;
@@ -49,16 +49,16 @@ final class Price extends DTO
 
     public ?Recurring $recurring;
 
-    public ?TaxBehavior2 $tax_behavior;
+    public ?PriceTaxBehavior $tax_behavior;
 
     public PriceTiers $tiers;
 
-    public ?TiersMode $tiers_mode;
+    public ?PriceTiersMode $tiers_mode;
 
     public ?TransformQuantity $transform_quantity;
 
     #[Required]
-    public Type62 $type;
+    public PriceType $type;
 
     public ?int $unit_amount;
 

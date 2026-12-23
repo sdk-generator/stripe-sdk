@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\MerchandiseOrServices;
+use \StripeSDK\Enums\DisputeVisaCompellingEvidence3DisputedTransactionMerchandiseOrServices;
 
 final class DisputeVisaCompellingEvidence3DisputedTransaction extends DTO
 {
@@ -24,7 +24,7 @@ final class DisputeVisaCompellingEvidence3DisputedTransaction extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $customer_purchase_ip;
 
-    public ?MerchandiseOrServices $merchandise_or_services;
+    public ?DisputeVisaCompellingEvidence3DisputedTransactionMerchandiseOrServices $merchandise_or_services;
 
     #[Length(max: 150000), NullableField]
     public ?string $product_description;

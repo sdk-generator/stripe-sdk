@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\TaxBehavior2;
+use \StripeSDK\Enums\ShippingRateTaxBehavior;
 
 final class ShippingRate extends DTO
 {
@@ -35,7 +35,7 @@ final class ShippingRate extends DTO
     #[Wire('object')]
     public const string OBJECT = 'shipping_rate';
 
-    public ?TaxBehavior2 $tax_behavior;
+    public ?ShippingRateTaxBehavior $tax_behavior;
 
     public string|TaxCode|null $tax_code;
 

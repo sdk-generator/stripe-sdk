@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\FraudType;
+use \StripeSDK\Enums\InsightsResourcesPaymentEvaluationEarlyFraudWarningReceivedFraudType;
 
 final class InsightsResourcesPaymentEvaluationEarlyFraudWarningReceived extends DTO
 {
     #[Required]
-    public FraudType $fraud_type;
+    public InsightsResourcesPaymentEvaluationEarlyFraudWarningReceivedFraudType $fraud_type;
 }

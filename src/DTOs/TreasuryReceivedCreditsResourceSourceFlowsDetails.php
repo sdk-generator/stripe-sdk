@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\Treasury\{CreditReversal, OutboundPayment, OutboundTransfer};
-use \StripeSDK\Enums\Type96;
+use \StripeSDK\Enums\TreasuryReceivedCreditsResourceSourceFlowsDetailsType;
 
 final class TreasuryReceivedCreditsResourceSourceFlowsDetails extends DTO
 {
@@ -19,5 +19,5 @@ final class TreasuryReceivedCreditsResourceSourceFlowsDetails extends DTO
     public Payout $payout;
 
     #[Required]
-    public Type96 $type;
+    public TreasuryReceivedCreditsResourceSourceFlowsDetailsType $type;
 }

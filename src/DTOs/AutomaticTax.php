@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{DisabledReason3, Status2};
+use \StripeSDK\Enums\{AutomaticTaxDisabledReason, AutomaticTaxStatus};
 
 final class AutomaticTax extends DTO
 {
-    public ?DisabledReason3 $disabled_reason;
+    public ?AutomaticTaxDisabledReason $disabled_reason;
 
     #[Required]
     public bool $enabled;
@@ -19,5 +19,5 @@ final class AutomaticTax extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $provider;
 
-    public ?Status2 $status;
+    public ?AutomaticTaxStatus $status;
 }

@@ -10,13 +10,13 @@ use \StripeSDK\DTOs\V1\Subscriptions\Get\Query\AutomaticTax;
 use \StripeSDK\DTOs\V1\Subscriptions\Get\Query\Created\Option1;
 use \StripeSDK\DTOs\V1\Subscriptions\Get\Query\CurrentPeriodEnd\Option1 as Option12;
 use \StripeSDK\DTOs\V1\Subscriptions\Get\Query\CurrentPeriodStart\Option1 as Option13;
-use \StripeSDK\Enums\{CollectionMethod, Status58};
+use \StripeSDK\Enums\V1\Subscriptions\Get\{QueryCollectionMethod, QueryStatus};
 
 final class GetSubscriptionsQuery extends QueryParams
 {
     public AutomaticTax $automatic_tax;
 
-    public CollectionMethod $collection_method;
+    public QueryCollectionMethod $collection_method;
 
     public int|Option1 $created;
 
@@ -43,7 +43,7 @@ final class GetSubscriptionsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status58 $status;
+    public QueryStatus $status;
 
     #[Length(max: 5000)]
     public string $test_clock;

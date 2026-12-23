@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\FinancialConnections\Sessions\Post;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\PostFinancialConnectionsSessionsBodyFiltersAccountSubcategories;
-use \StripeSDK\Enums\RequirePaymentMethodSupport;
+use \StripeSDK\Enums\V1\FinancialConnections\Sessions\Post\FiltersRequirePaymentMethodSupport;
 
 final class Filters extends DTO
 {
@@ -15,5 +15,5 @@ final class Filters extends DTO
     #[Length(max: 5000)]
     public string $country;
 
-    public RequirePaymentMethodSupport $require_payment_method_support;
+    public FiltersRequirePaymentMethodSupport $require_payment_method_support;
 }

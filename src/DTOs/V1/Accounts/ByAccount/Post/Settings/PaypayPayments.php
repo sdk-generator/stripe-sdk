@@ -6,13 +6,13 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Settings;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Settings\PaypayPayments\Site;
-use \StripeSDK\Enums\GoodsType;
+use \StripeSDK\Enums\V1\Accounts\ByAccount\Post\Settings\PaypayPaymentsGoodsType;
 
 final class PaypayPayments extends DTO
 {
     public StringMap $additional_files;
 
-    public GoodsType $goods_type;
+    public PaypayPaymentsGoodsType $goods_type;
 
     public Site $site;
 }

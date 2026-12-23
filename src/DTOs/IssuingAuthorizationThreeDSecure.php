@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Result;
+use \StripeSDK\Enums\IssuingAuthorizationThreeDSecureResult;
 
 final class IssuingAuthorizationThreeDSecure extends DTO
 {
     #[Required]
-    public Result $result;
+    public IssuingAuthorizationThreeDSecureResult $result;
 }

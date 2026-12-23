@@ -5,14 +5,16 @@ namespace StripeSDK\DTOs\V1\TestHelpers\ConfirmationTokens\Post\PaymentMethodOpt
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Interval3, Type54};
+use \StripeSDK\Enums\V1\TestHelpers\ConfirmationTokens\Post\PaymentMethodOptions\Card\Installments\{
+    PlanInterval, PlanType
+};
 
 final class Plan extends DTO
 {
     public int $count;
 
-    public Interval3 $interval;
+    public PlanInterval $interval;
 
     #[Required]
-    public Type54 $type;
+    public PlanType $type;
 }

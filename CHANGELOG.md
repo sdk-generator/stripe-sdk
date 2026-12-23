@@ -2,8 +2,8 @@
 
 ## Unreleased
 
+- Name inline enums after their parent and field in the Runtime 4 preview. Check [enum imports](docs/OPERATIONS.md#enum-imports) when upgrading.
 - Update [DTO imports](docs/OPERATIONS.md#dto-imports) for the Runtime 4 preview. Named types follow the schema and inline types follow the route.
-- Use `AllowRedirects` for redirect preferences and `AmountIncludesIof` for the Pix tax option. Both enums keep the same wire values.
 - Create a PaymentIntent with typed form fields and a Runtime 4 connector. Verify HTTP Basic authentication, nested form encoding and response hydration with a simulated transport.
 
 ## [0.5.0] — 2026-12-11

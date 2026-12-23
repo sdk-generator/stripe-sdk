@@ -5,7 +5,9 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{RequirementCollection, Type3};
+use \StripeSDK\Enums\{
+    AccountUnificationAccountControllerRequirementCollection, AccountUnificationAccountControllerType
+};
 
 final class AccountUnificationAccountController extends DTO
 {
@@ -15,10 +17,10 @@ final class AccountUnificationAccountController extends DTO
 
     public AccountUnificationAccountControllerLosses $losses;
 
-    public RequirementCollection $requirement_collection;
+    public AccountUnificationAccountControllerRequirementCollection $requirement_collection;
 
     public AccountUnificationAccountControllerStripeDashboard $stripe_dashboard;
 
     #[Required]
-    public Type3 $type;
+    public AccountUnificationAccountControllerType $type;
 }

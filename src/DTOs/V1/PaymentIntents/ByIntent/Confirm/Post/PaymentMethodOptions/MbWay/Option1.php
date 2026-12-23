@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\MbWay;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\SetupFutureUsage2;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\MbWay\Option1SetupFutureUsage;
 
 final class Option1 extends DTO
 {
-    public SetupFutureUsage2 $setup_future_usage;
+    public Option1SetupFutureUsage $setup_future_usage;
 }

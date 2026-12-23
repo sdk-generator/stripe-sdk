@@ -10,7 +10,10 @@ use \StripeSDK\Collections\{
     StringMap
 };
 use \StripeSDK\DTOs\PaymentLink\LineItems;
-use \StripeSDK\Enums\{BillingAddressCollection, CustomerCreation, PaymentMethodCollection, SubmitType};
+use \StripeSDK\Enums\{
+    PaymentLinkBillingAddressCollection, PaymentLinkCustomerCreation, PaymentLinkPaymentMethodCollection,
+    PaymentLinkSubmitType
+};
 
 final class PaymentLink extends DTO
 {
@@ -34,7 +37,7 @@ final class PaymentLink extends DTO
     public PaymentLinksResourceAutomaticTax $automatic_tax;
 
     #[Required]
-    public BillingAddressCollection $billing_address_collection;
+    public PaymentLinkBillingAddressCollection $billing_address_collection;
 
     public ?PaymentLinksResourceConsentCollection $consent_collection;
 
@@ -48,7 +51,7 @@ final class PaymentLink extends DTO
     public PaymentLinksResourceCustomText $custom_text;
 
     #[Required]
-    public CustomerCreation $customer_creation;
+    public PaymentLinkCustomerCreation $customer_creation;
 
     #[Required, Length(max: 5000)]
     public string $id;
@@ -80,7 +83,7 @@ final class PaymentLink extends DTO
     public ?PaymentLinksResourcePaymentIntentData $payment_intent_data;
 
     #[Required]
-    public PaymentMethodCollection $payment_method_collection;
+    public PaymentLinkPaymentMethodCollection $payment_method_collection;
 
     public ?PaymentLinksResourcePaymentMethodOptions $payment_method_options;
 
@@ -97,7 +100,7 @@ final class PaymentLink extends DTO
     public PaymentLinkShippingOptions $shipping_options;
 
     #[Required]
-    public SubmitType $submit_type;
+    public PaymentLinkSubmitType $submit_type;
 
     public ?PaymentLinksResourceSubscriptionData $subscription_data;
 

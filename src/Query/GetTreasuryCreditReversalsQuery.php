@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Status47;
+use \StripeSDK\Enums\V1\Treasury\CreditReversals\Get\QueryStatus;
 
 final class GetTreasuryCreditReversalsQuery extends QueryParams
 {
@@ -26,5 +26,5 @@ final class GetTreasuryCreditReversalsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status47 $status;
+    public QueryStatus $status;
 }

@@ -9,13 +9,13 @@ use \StripeSDK\Collections\{
     PostSubscriptionSchedulesScheduleBodyPauseSchedules, PostSubscriptionSchedulesScheduleBodyPhases, StringMap
 };
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\DefaultSettings;
-use \StripeSDK\Enums\{EndBehavior, ProrationBehavior};
+use \StripeSDK\Enums\V1\SubscriptionSchedules\BySchedule\{PostEndBehavior, PostProrationBehavior};
 
 final class Post extends DTO
 {
     public DefaultSettings $default_settings;
 
-    public EndBehavior $end_behavior;
+    public PostEndBehavior $end_behavior;
 
     public StringMap $expand;
 
@@ -25,5 +25,5 @@ final class Post extends DTO
 
     public PostSubscriptionSchedulesScheduleBodyPhases $phases;
 
-    public ProrationBehavior $proration_behavior;
+    public PostProrationBehavior $proration_behavior;
 }

@@ -6,7 +6,9 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\IssuingNetworkTokenWalletProviderReasonCodes;
-use \StripeSDK\Enums\{CardNumberSource, SuggestedDecision};
+use \StripeSDK\Enums\{
+    IssuingNetworkTokenWalletProviderCardNumberSource, IssuingNetworkTokenWalletProviderSuggestedDecision
+};
 
 final class IssuingNetworkTokenWalletProvider extends DTO
 {
@@ -15,7 +17,7 @@ final class IssuingNetworkTokenWalletProvider extends DTO
 
     public int $account_trust_score;
 
-    public CardNumberSource $card_number_source;
+    public IssuingNetworkTokenWalletProviderCardNumberSource $card_number_source;
 
     public IssuingNetworkTokenAddress $cardholder_address;
 
@@ -29,7 +31,7 @@ final class IssuingNetworkTokenWalletProvider extends DTO
 
     public IssuingNetworkTokenWalletProviderReasonCodes $reason_codes;
 
-    public SuggestedDecision $suggested_decision;
+    public IssuingNetworkTokenWalletProviderSuggestedDecision $suggested_decision;
 
     #[Length(max: 5000)]
     public string $suggested_decision_version;

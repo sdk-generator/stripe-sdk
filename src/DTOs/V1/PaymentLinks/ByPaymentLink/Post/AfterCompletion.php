@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\AfterCompletion\{HostedConfirmation, Redirect};
-use \StripeSDK\Enums\Type51;
+use \StripeSDK\Enums\V1\PaymentLinks\ByPaymentLink\Post\AfterCompletionType;
 
 final class AfterCompletion extends DTO
 {
@@ -15,5 +15,5 @@ final class AfterCompletion extends DTO
     public Redirect $redirect;
 
     #[Required]
-    public Type51 $type;
+    public AfterCompletionType $type;
 }

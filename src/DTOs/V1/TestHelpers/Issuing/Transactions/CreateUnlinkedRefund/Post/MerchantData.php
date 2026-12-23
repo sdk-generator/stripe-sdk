@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefun
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Category4;
+use \StripeSDK\Enums\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefund\Post\MerchantDataCategory;
 
 final class MerchantData extends DTO
 {
     #[Length(max: 5000)]
-    public Category4 $category;
+    public MerchantDataCategory $category;
 
     #[Length(max: 5000)]
     public string $city;

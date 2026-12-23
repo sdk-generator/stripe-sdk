@@ -6,13 +6,13 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOp
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\BacsDebit\Option1\MandateOptions;
-use \StripeSDK\Enums\SetupFutureUsage7;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\BacsDebit\Option1SetupFutureUsage;
 
 final class Option1 extends DTO
 {
     public MandateOptions $mandate_options;
 
-    public SetupFutureUsage7 $setup_future_usage;
+    public Option1SetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000)]
     public string $target_date;

@@ -9,7 +9,7 @@ use \StripeSDK\DTOs\Issuing\Authorization;
 use \StripeSDK\DTOs\Treasury\{
     CreditReversal, DebitReversal, InboundTransfer, OutboundPayment, OutboundTransfer, ReceivedCredit, ReceivedDebit
 };
-use \StripeSDK\Enums\Type98;
+use \StripeSDK\Enums\TreasuryTransactionsResourceFlowDetailsType;
 
 final class TreasuryTransactionsResourceFlowDetails extends DTO
 {
@@ -30,5 +30,5 @@ final class TreasuryTransactionsResourceFlowDetails extends DTO
     public ReceivedDebit $received_debit;
 
     #[Required]
-    public Type98 $type;
+    public TreasuryTransactionsResourceFlowDetailsType $type;
 }

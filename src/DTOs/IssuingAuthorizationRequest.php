@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Reason8;
+use \StripeSDK\Enums\IssuingAuthorizationRequestReason;
 
 final class IssuingAuthorizationRequest extends DTO
 {
@@ -35,7 +35,7 @@ final class IssuingAuthorizationRequest extends DTO
     public ?int $network_risk_score;
 
     #[Required]
-    public Reason8 $reason;
+    public IssuingAuthorizationRequestReason $reason;
 
     #[Length(max: 5000), NullableField]
     public ?string $reason_message;

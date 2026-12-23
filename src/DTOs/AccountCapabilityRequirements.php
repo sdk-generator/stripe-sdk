@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{AccountCapabilityRequirementsAlternatives, AccountCapabilityRequirementsErrors, Strings};
-use \StripeSDK\Enums\DisabledReason;
+use \StripeSDK\Enums\AccountCapabilityRequirementsDisabledReason;
 
 final class AccountCapabilityRequirements extends DTO
 {
@@ -17,7 +17,7 @@ final class AccountCapabilityRequirements extends DTO
     #[Required]
     public Strings $currently_due;
 
-    public ?DisabledReason $disabled_reason;
+    public ?AccountCapabilityRequirementsDisabledReason $disabled_reason;
 
     #[Required]
     public AccountCapabilityRequirementsErrors $errors;

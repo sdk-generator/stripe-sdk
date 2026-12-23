@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Customers\Post\CashBalance;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\ReconciliationMode2;
+use \StripeSDK\Enums\V1\Customers\Post\CashBalance\SettingsReconciliationMode;
 
 final class Settings extends DTO
 {
-    public ReconciliationMode2 $reconciliation_mode;
+    public SettingsReconciliationMode $reconciliation_mode;
 }

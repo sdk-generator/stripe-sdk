@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\Replacements;
+use \StripeSDK\Enums\V1\Forwarding\Requests\PostReplacements;
 use \TypedArray\TypedMap;
 
 final class PostForwardingRequestsBodyReplacements extends TypedMap
 {
-    protected Replacements $type;
+    protected PostReplacements $type;
 }

@@ -12,7 +12,7 @@ use \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\Address\Option1;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\BankAccount\Option1 as Option12;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\Card\Option1 as Option13;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\Shipping\Option1 as Option14;
-use \StripeSDK\Enums\TaxExempt2;
+use \StripeSDK\Enums\V1\Customers\ByCustomer\PostTaxExempt;
 
 final class Post extends DTO
 {
@@ -74,5 +74,5 @@ final class Post extends DTO
 
     public Tax $tax;
 
-    public TaxExempt2 $tax_exempt;
+    public PostTaxExempt $tax_exempt;
 }

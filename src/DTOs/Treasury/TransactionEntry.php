@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Treasury;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\{TreasuryTransactionsResourceBalanceImpact, TreasuryTransactionsResourceFlowDetails};
-use \StripeSDK\Enums\{FlowType, Type94};
+use \StripeSDK\Enums\Treasury\{TransactionEntryFlowType, TransactionEntryType};
 
 final class TransactionEntry extends DTO
 {
@@ -31,7 +31,7 @@ final class TransactionEntry extends DTO
     public ?TreasuryTransactionsResourceFlowDetails $flow_details;
 
     #[Required]
-    public FlowType $flow_type;
+    public TransactionEntryFlowType $flow_type;
 
     #[Required, Length(max: 5000)]
     public string $id;
@@ -46,5 +46,5 @@ final class TransactionEntry extends DTO
     public string|Transaction $transaction;
 
     #[Required]
-    public Type94 $type;
+    public TransactionEntryType $type;
 }

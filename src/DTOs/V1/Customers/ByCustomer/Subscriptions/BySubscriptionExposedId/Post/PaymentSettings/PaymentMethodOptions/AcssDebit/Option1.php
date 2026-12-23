@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExp
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\PaymentSettings\PaymentMethodOptions\AcssDebit\Option1\MandateOptions;
-use \StripeSDK\Enums\VerificationMethod;
+use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\PaymentSettings\PaymentMethodOptions\AcssDebit\Option1VerificationMethod;
 
 final class Option1 extends DTO
 {
     public MandateOptions $mandate_options;
 
-    public VerificationMethod $verification_method;
+    public Option1VerificationMethod $verification_method;
 }

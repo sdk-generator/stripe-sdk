@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Terminal\Readers\ByReader\SucceedInputCo
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\SkipNonRequiredInputs;
+use \StripeSDK\Enums\V1\TestHelpers\Terminal\Readers\ByReader\SucceedInputCollection\PostSkipNonRequiredInputs;
 
 final class Post extends DTO
 {
     public StringMap $expand;
 
-    public SkipNonRequiredInputs $skip_non_required_inputs;
+    public PostSkipNonRequiredInputs $skip_non_required_inputs;
 }

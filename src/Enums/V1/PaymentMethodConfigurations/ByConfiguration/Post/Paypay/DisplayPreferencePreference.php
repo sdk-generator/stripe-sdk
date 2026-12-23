@@ -1,0 +1,11 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Enums\V1\PaymentMethodConfigurations\ByConfiguration\Post\Paypay;
+
+enum DisplayPreferencePreference: string
+{
+    case None = 'none';
+    case Off = 'off';
+    case On = 'on';
+}

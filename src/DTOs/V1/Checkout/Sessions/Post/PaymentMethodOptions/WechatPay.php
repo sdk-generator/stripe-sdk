@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Client, SetupFutureUsage2};
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\{WechatPayClient, WechatPaySetupFutureUsage};
 
 final class WechatPay extends DTO
 {
@@ -13,7 +13,7 @@ final class WechatPay extends DTO
     public string $app_id;
 
     #[Required]
-    public Client $client;
+    public WechatPayClient $client;
 
-    public SetupFutureUsage2 $setup_future_usage;
+    public WechatPaySetupFutureUsage $setup_future_usage;
 }

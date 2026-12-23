@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{CaptureMethod, SetupFutureUsage};
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\{CashappCaptureMethod, CashappSetupFutureUsage};
 
 final class Cashapp extends DTO
 {
-    public CaptureMethod $capture_method;
+    public CashappCaptureMethod $capture_method;
 
-    public SetupFutureUsage $setup_future_usage;
+    public CashappSetupFutureUsage $setup_future_usage;
 }

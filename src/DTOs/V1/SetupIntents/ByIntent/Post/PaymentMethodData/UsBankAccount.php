@@ -5,16 +5,18 @@ namespace StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\PaymentMethodData;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AccountHolderType, AccountType};
+use \StripeSDK\Enums\V1\SetupIntents\ByIntent\Post\PaymentMethodData\{
+    UsBankAccountAccountHolderType, UsBankAccountAccountType
+};
 
 final class UsBankAccount extends DTO
 {
-    public AccountHolderType $account_holder_type;
+    public UsBankAccountAccountHolderType $account_holder_type;
 
     #[Length(max: 5000)]
     public string $account_number;
 
-    public AccountType $account_type;
+    public UsBankAccountAccountType $account_type;
 
     #[Length(max: 5000)]
     public string $financial_connections_account;

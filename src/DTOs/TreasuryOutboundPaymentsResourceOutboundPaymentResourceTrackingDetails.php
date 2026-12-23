@@ -5,14 +5,14 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type95;
+use \StripeSDK\Enums\TreasuryOutboundPaymentsResourceOutboundPaymentResourceTrackingDetailsType;
 
 final class TreasuryOutboundPaymentsResourceOutboundPaymentResourceTrackingDetails extends DTO
 {
     public TreasuryOutboundPaymentsResourceAchTrackingDetails $ach;
 
     #[Required]
-    public Type95 $type;
+    public TreasuryOutboundPaymentsResourceOutboundPaymentResourceTrackingDetailsType $type;
 
     public TreasuryOutboundPaymentsResourceUsDomesticWireTrackingDetails $us_domestic_wire;
 }

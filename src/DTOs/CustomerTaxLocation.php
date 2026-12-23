@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Source;
+use \StripeSDK\Enums\CustomerTaxLocationSource;
 
 final class CustomerTaxLocation extends DTO
 {
@@ -13,7 +13,7 @@ final class CustomerTaxLocation extends DTO
     public string $country;
 
     #[Required]
-    public Source $source;
+    public CustomerTaxLocationSource $source;
 
     #[Length(max: 5000), NullableField]
     public ?string $state;

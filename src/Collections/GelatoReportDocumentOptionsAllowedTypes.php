@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\AllowedTypes;
+use \StripeSDK\Enums\GelatoReportDocumentOptionsAllowedTypes as GelatoReportDocumentOptionsAllowedTypes2;
 use \TypedArray\TypedCollection;
 
 final class GelatoReportDocumentOptionsAllowedTypes extends TypedCollection
 {
-    protected AllowedTypes $type;
+    protected GelatoReportDocumentOptionsAllowedTypes2 $type;
 }

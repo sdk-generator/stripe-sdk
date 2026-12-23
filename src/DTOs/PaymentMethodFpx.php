@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Bank2;
+use \StripeSDK\Enums\PaymentMethodFpxBank;
 
 final class PaymentMethodFpx extends DTO
 {
     #[Required]
-    public Bank2 $bank;
+    public PaymentMethodFpxBank $bank;
 }

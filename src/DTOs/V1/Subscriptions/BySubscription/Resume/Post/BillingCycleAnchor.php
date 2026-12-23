@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscription\Resume\Post;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type112;
+use \StripeSDK\Enums\V1\Subscriptions\BySubscription\Resume\Post\BillingCycleAnchorType;
 
 final class BillingCycleAnchor extends DTO
 {
     #[Required]
-    public Type112 $type;
+    public BillingCycleAnchorType $type;
 }

@@ -5,7 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{PaymentSchedule, TransactionType};
+use \StripeSDK\Enums\{
+    PaymentIntentPaymentMethodOptionsMandateOptionsAcssDebitPaymentSchedule,
+    PaymentIntentPaymentMethodOptionsMandateOptionsAcssDebitTransactionType
+};
 
 final class PaymentIntentPaymentMethodOptionsMandateOptionsAcssDebit extends DTO
 {
@@ -15,7 +18,7 @@ final class PaymentIntentPaymentMethodOptionsMandateOptionsAcssDebit extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $interval_description;
 
-    public ?PaymentSchedule $payment_schedule;
+    public ?PaymentIntentPaymentMethodOptionsMandateOptionsAcssDebitPaymentSchedule $payment_schedule;
 
-    public ?TransactionType $transaction_type;
+    public ?PaymentIntentPaymentMethodOptionsMandateOptionsAcssDebitTransactionType $transaction_type;
 }

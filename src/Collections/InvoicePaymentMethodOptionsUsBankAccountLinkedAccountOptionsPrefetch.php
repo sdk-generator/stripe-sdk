@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\Prefetch;
+use \StripeSDK\Enums\InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsPrefetch as InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsPrefetch2;
 use \TypedArray\TypedCollection;
 
 final class InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsPrefetch extends TypedCollection
 {
-    protected Prefetch $type;
+    protected InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsPrefetch2 $type;
 }

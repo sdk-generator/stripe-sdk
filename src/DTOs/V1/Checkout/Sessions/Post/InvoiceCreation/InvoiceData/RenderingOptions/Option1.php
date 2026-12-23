@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\InvoiceCreation\InvoiceData\R
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\AmountTaxDisplay;
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\InvoiceCreation\InvoiceData\RenderingOptions\Option1AmountTaxDisplay;
 
 final class Option1 extends DTO
 {
-    public AmountTaxDisplay $amount_tax_display;
+    public Option1AmountTaxDisplay $amount_tax_display;
 
     #[Length(max: 5000)]
     public string $template;

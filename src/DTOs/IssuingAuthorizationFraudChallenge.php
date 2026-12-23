@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Status29, UndeliverableReason};
+use \StripeSDK\Enums\{IssuingAuthorizationFraudChallengeStatus, IssuingAuthorizationFraudChallengeUndeliverableReason};
 
 final class IssuingAuthorizationFraudChallenge extends DTO
 {
@@ -13,7 +13,7 @@ final class IssuingAuthorizationFraudChallenge extends DTO
     public const string CHANNEL = 'sms';
 
     #[Required]
-    public Status29 $status;
+    public IssuingAuthorizationFraudChallengeStatus $status;
 
-    public ?UndeliverableReason $undeliverable_reason;
+    public ?IssuingAuthorizationFraudChallengeUndeliverableReason $undeliverable_reason;
 }

@@ -11,7 +11,7 @@ use \StripeSDK\DTOs\{
     InsightsResourcesPaymentEvaluationOutcome, InsightsResourcesPaymentEvaluationPaymentDetails,
     InsightsResourcesPaymentEvaluationSignals
 };
-use \StripeSDK\Enums\RecommendedAction;
+use \StripeSDK\Enums\Radar\PaymentEvaluationRecommendedAction;
 
 final class PaymentEvaluation extends DTO
 {
@@ -41,7 +41,7 @@ final class PaymentEvaluation extends DTO
     public InsightsResourcesPaymentEvaluationPaymentDetails $payment_details;
 
     #[Required]
-    public RecommendedAction $recommended_action;
+    public PaymentEvaluationRecommendedAction $recommended_action;
 
     #[Required]
     public InsightsResourcesPaymentEvaluationSignals $signals;

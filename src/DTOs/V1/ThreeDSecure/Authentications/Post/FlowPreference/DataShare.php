@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\FlowPreference;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type88;
+use \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\FlowPreference\DataShareType;
 
 final class DataShare extends DTO
 {
     #[Required]
-    public Type88 $type;
+    public DataShareType $type;
 }

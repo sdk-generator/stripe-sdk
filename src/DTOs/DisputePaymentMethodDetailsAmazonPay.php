@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\DisputeType;
+use \StripeSDK\Enums\DisputePaymentMethodDetailsAmazonPayDisputeType;
 
 final class DisputePaymentMethodDetailsAmazonPay extends DTO
 {
-    public ?DisputeType $dispute_type;
+    public ?DisputePaymentMethodDetailsAmazonPayDisputeType $dispute_type;
 }

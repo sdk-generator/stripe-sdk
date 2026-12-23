@@ -9,7 +9,7 @@ use \StripeSDK\DTOs\V1\Tax\Registrations\Post\CountryOptions\Us\{
     AdmissionsTax, AttendanceTax, EntertainmentTax, GrossReceiptsTax, HospitalityTax, LocalAmusementTax, LocalLeaseTax,
     LuxuryTax, MassTransitParkingTax, ParkingTax, ResortTax, StateSalesTax, TourismTax
 };
-use \StripeSDK\Enums\Type81;
+use \StripeSDK\Enums\V1\Tax\Registrations\Post\CountryOptions\UsType;
 
 final class Us extends DTO
 {
@@ -43,5 +43,5 @@ final class Us extends DTO
     public TourismTax $tourism_tax;
 
     #[Required]
-    public Type81 $type;
+    public UsType $type;
 }

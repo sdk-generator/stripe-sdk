@@ -9,7 +9,7 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PostPlansBodyTiers, StringMap};
 use \StripeSDK\DTOs\V1\Plans\Post\TransformUsage;
 use \StripeSDK\DTOs\V1\Plans\Post\Product\Option1;
-use \StripeSDK\Enums\{BillingScheme, Interval5, TiersMode, UsageType};
+use \StripeSDK\Enums\V1\Plans\{PostBillingScheme, PostInterval, PostTiersMode, PostUsageType};
 
 final class Post extends DTO
 {
@@ -19,7 +19,7 @@ final class Post extends DTO
 
     public string $amount_decimal;
 
-    public BillingScheme $billing_scheme;
+    public PostBillingScheme $billing_scheme;
 
     #[Required]
     public string $currency;
@@ -30,7 +30,7 @@ final class Post extends DTO
     public string $id;
 
     #[Required]
-    public Interval5 $interval;
+    public PostInterval $interval;
 
     public int $interval_count;
 
@@ -46,11 +46,11 @@ final class Post extends DTO
 
     public PostPlansBodyTiers $tiers;
 
-    public TiersMode $tiers_mode;
+    public PostTiersMode $tiers_mode;
 
     public TransformUsage $transform_usage;
 
     public int $trial_period_days;
 
-    public UsageType $usage_type;
+    public PostUsageType $usage_type;
 }

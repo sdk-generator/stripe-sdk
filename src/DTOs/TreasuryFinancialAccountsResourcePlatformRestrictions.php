@@ -4,11 +4,14 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{InboundFlows, OutboundFlows};
+use \StripeSDK\Enums\{
+    TreasuryFinancialAccountsResourcePlatformRestrictionsInboundFlows,
+    TreasuryFinancialAccountsResourcePlatformRestrictionsOutboundFlows
+};
 
 final class TreasuryFinancialAccountsResourcePlatformRestrictions extends DTO
 {
-    public ?InboundFlows $inbound_flows;
+    public ?TreasuryFinancialAccountsResourcePlatformRestrictionsInboundFlows $inbound_flows;
 
-    public ?OutboundFlows $outbound_flows;
+    public ?TreasuryFinancialAccountsResourcePlatformRestrictionsOutboundFlows $outbound_flows;
 }

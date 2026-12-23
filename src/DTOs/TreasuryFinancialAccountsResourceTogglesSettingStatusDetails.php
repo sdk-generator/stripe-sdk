@@ -5,14 +5,18 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Code9, Resolution, Restriction};
+use \StripeSDK\Enums\{
+    TreasuryFinancialAccountsResourceTogglesSettingStatusDetailsCode,
+    TreasuryFinancialAccountsResourceTogglesSettingStatusDetailsResolution,
+    TreasuryFinancialAccountsResourceTogglesSettingStatusDetailsRestriction
+};
 
 final class TreasuryFinancialAccountsResourceTogglesSettingStatusDetails extends DTO
 {
     #[Required]
-    public Code9 $code;
+    public TreasuryFinancialAccountsResourceTogglesSettingStatusDetailsCode $code;
 
-    public ?Resolution $resolution;
+    public ?TreasuryFinancialAccountsResourceTogglesSettingStatusDetailsResolution $resolution;
 
-    public Restriction $restriction;
+    public TreasuryFinancialAccountsResourceTogglesSettingStatusDetailsRestriction $restriction;
 }

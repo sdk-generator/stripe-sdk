@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{StringMap, Strings};
-use \StripeSDK\Enums\PoliticalExposure;
+use \StripeSDK\Enums\PersonPoliticalExposure;
 
 final class Person extends DTO
 {
@@ -74,7 +74,7 @@ final class Person extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $phone;
 
-    public PoliticalExposure $political_exposure;
+    public PersonPoliticalExposure $political_exposure;
 
     public Address $registered_address;
 

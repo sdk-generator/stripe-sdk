@@ -5,13 +5,15 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{ClaimedBy, Type41};
+use \StripeSDK\Enums\{
+    IssuingAuthorizationAuthenticationExemptionClaimedBy, IssuingAuthorizationAuthenticationExemptionType
+};
 
 final class IssuingAuthorizationAuthenticationExemption extends DTO
 {
     #[Required]
-    public ClaimedBy $claimed_by;
+    public IssuingAuthorizationAuthenticationExemptionClaimedBy $claimed_by;
 
     #[Required]
-    public Type41 $type;
+    public IssuingAuthorizationAuthenticationExemptionType $type;
 }

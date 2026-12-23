@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PerformanceLocation;
+use \StripeSDK\Enums\TaxCodeRequirementsPerformanceLocation;
 
 final class TaxCodeRequirements extends DTO
 {
     #[Required]
-    public PerformanceLocation $performance_location;
+    public TaxCodeRequirementsPerformanceLocation $performance_location;
 }

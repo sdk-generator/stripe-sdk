@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Status32;
+use \StripeSDK\Enums\PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceMulticaptureStatus;
 
 final class PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceMulticapture extends DTO
 {
     #[Required]
-    public Status32 $status;
+    public PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceMulticaptureStatus $status;
 }

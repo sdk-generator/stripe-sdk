@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\CaseType;
+use \StripeSDK\Enums\DisputePaymentMethodDetailsCardCaseType;
 
 final class DisputePaymentMethodDetailsCard extends DTO
 {
@@ -13,7 +13,7 @@ final class DisputePaymentMethodDetailsCard extends DTO
     public string $brand;
 
     #[Required]
-    public CaseType $case_type;
+    public DisputePaymentMethodDetailsCardCaseType $case_type;
 
     #[Required, Length(max: 5000)]
     public string $network;

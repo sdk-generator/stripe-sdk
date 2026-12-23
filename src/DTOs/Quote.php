@@ -8,7 +8,7 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{QuoteDefaultTaxRates, QuoteDiscounts, StringMap};
 use \StripeSDK\DTOs\Quote\LineItems;
 use \StripeSDK\DTOs\TestHelpers\TestClock;
-use \StripeSDK\Enums\{CollectionMethod, Status35};
+use \StripeSDK\Enums\{QuoteCollectionMethod, QuoteStatus};
 
 final class Quote extends DTO
 {
@@ -29,7 +29,7 @@ final class Quote extends DTO
     public QuotesResourceAutomaticTax $automatic_tax;
 
     #[Required]
-    public CollectionMethod $collection_method;
+    public QuoteCollectionMethod $collection_method;
 
     #[Required]
     public QuotesResourceComputed $computed;
@@ -91,7 +91,7 @@ final class Quote extends DTO
     public string|Account|null $on_behalf_of;
 
     #[Required]
-    public Status35 $status;
+    public QuoteStatus $status;
 
     #[Required]
     public QuotesResourceStatusTransitions $status_transitions;

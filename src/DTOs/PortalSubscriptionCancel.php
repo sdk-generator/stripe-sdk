@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Mode4, ProrationBehavior};
+use \StripeSDK\Enums\{PortalSubscriptionCancelMode, PortalSubscriptionCancelProrationBehavior};
 
 final class PortalSubscriptionCancel extends DTO
 {
@@ -16,8 +16,8 @@ final class PortalSubscriptionCancel extends DTO
     public bool $enabled;
 
     #[Required]
-    public Mode4 $mode;
+    public PortalSubscriptionCancelMode $mode;
 
     #[Required]
-    public ProrationBehavior $proration_behavior;
+    public PortalSubscriptionCancelProrationBehavior $proration_behavior;
 }

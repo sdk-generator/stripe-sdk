@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{DisputeBalanceTransactions, DisputeEnhancedEligibilityTypes, StringMap};
-use \StripeSDK\Enums\Status13;
+use \StripeSDK\Enums\DisputeStatus;
 
 final class Dispute extends DTO
 {
@@ -57,5 +57,5 @@ final class Dispute extends DTO
     public string $reason;
 
     #[Required]
-    public Status13 $status;
+    public DisputeStatus $status;
 }

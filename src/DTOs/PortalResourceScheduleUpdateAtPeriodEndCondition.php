@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type61;
+use \StripeSDK\Enums\PortalResourceScheduleUpdateAtPeriodEndConditionType;
 
 final class PortalResourceScheduleUpdateAtPeriodEndCondition extends DTO
 {
     #[Required]
-    public Type61 $type;
+    public PortalResourceScheduleUpdateAtPeriodEndConditionType $type;
 }

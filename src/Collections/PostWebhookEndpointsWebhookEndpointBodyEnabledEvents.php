@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\EnabledEvents;
+use \StripeSDK\Enums\V1\WebhookEndpoints\ByWebhookEndpoint\PostEnabledEvents;
 use \TypedArray\TypedMap;
 
 final class PostWebhookEndpointsWebhookEndpointBodyEnabledEvents extends TypedMap
 {
-    protected EnabledEvents $type;
+    protected PostEnabledEvents $type;
 }

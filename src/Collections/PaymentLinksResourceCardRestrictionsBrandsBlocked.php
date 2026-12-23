@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\BrandsBlocked;
+use \StripeSDK\Enums\PaymentLinksResourceCardRestrictionsBrandsBlocked as PaymentLinksResourceCardRestrictionsBrandsBlocked2;
 use \TypedArray\TypedCollection;
 
 final class PaymentLinksResourceCardRestrictionsBrandsBlocked extends TypedCollection
 {
-    protected BrandsBlocked $type;
+    protected PaymentLinksResourceCardRestrictionsBrandsBlocked2 $type;
 }

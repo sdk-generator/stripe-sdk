@@ -6,18 +6,21 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOp
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\Option1\ThreeDSecure\NetworkOptions;
-use \StripeSDK\Enums\{AresTransStatus2, ElectronicCommerceIndicator2, ExemptionIndicator, Version};
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\Option1\{
+    ThreeDSecureAresTransStatus, ThreeDSecureElectronicCommerceIndicator, ThreeDSecureExemptionIndicator,
+    ThreeDSecureVersion
+};
 
 final class ThreeDSecure extends DTO
 {
-    public AresTransStatus2 $ares_trans_status;
+    public ThreeDSecureAresTransStatus $ares_trans_status;
 
     #[Required, Length(max: 5000)]
     public string $cryptogram;
 
-    public ElectronicCommerceIndicator2 $electronic_commerce_indicator;
+    public ThreeDSecureElectronicCommerceIndicator $electronic_commerce_indicator;
 
-    public ExemptionIndicator $exemption_indicator;
+    public ThreeDSecureExemptionIndicator $exemption_indicator;
 
     public NetworkOptions $network_options;
 
@@ -28,5 +31,5 @@ final class ThreeDSecure extends DTO
     public string $transaction_id;
 
     #[Required]
-    public Version $version;
+    public ThreeDSecureVersion $version;
 }

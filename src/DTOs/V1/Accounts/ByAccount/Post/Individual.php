@@ -11,7 +11,7 @@ use \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Individual\{
     Address, AddressKana, AddressKanji, RegisteredAddress, Relationship, Verification
 };
 use \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Individual\Dob\Option1;
-use \StripeSDK\Enums\PoliticalExposure;
+use \StripeSDK\Enums\V1\Accounts\ByAccount\Post\IndividualPoliticalExposure;
 
 final class Individual extends DTO
 {
@@ -60,7 +60,7 @@ final class Individual extends DTO
 
     public string $phone;
 
-    public PoliticalExposure $political_exposure;
+    public IndividualPoliticalExposure $political_exposure;
 
     public RegisteredAddress $registered_address;
 

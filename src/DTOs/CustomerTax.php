@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AutomaticTax, Provider};
+use \StripeSDK\Enums\{CustomerTaxAutomaticTax, CustomerTaxProvider};
 
 final class CustomerTax extends DTO
 {
     #[Required]
-    public AutomaticTax $automatic_tax;
+    public CustomerTaxAutomaticTax $automatic_tax;
 
     #[Length(max: 5000), NullableField]
     public ?string $ip_address;
@@ -18,5 +18,5 @@ final class CustomerTax extends DTO
     public ?CustomerTaxLocation $location;
 
     #[Required]
-    public Provider $provider;
+    public CustomerTaxProvider $provider;
 }

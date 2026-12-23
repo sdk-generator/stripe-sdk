@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\MandateAcssDebitDefaultFor;
-use \StripeSDK\Enums\{PaymentSchedule, TransactionType};
+use \StripeSDK\Enums\{MandateAcssDebitPaymentSchedule, MandateAcssDebitTransactionType};
 
 final class MandateAcssDebit extends DTO
 {
@@ -16,8 +16,8 @@ final class MandateAcssDebit extends DTO
     public ?string $interval_description;
 
     #[Required]
-    public PaymentSchedule $payment_schedule;
+    public MandateAcssDebitPaymentSchedule $payment_schedule;
 
     #[Required]
-    public TransactionType $transaction_type;
+    public MandateAcssDebitTransactionType $transaction_type;
 }

@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscription\Pause\Post\BillFor;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type116;
+use \StripeSDK\Enums\V1\Subscriptions\BySubscription\Pause\Post\BillFor\UnusedTimeFromType;
 
 final class UnusedTimeFrom extends DTO
 {
     #[Required]
-    public Type116 $type;
+    public UnusedTimeFromType $type;
 }

@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\RegulatedStatus;
+use \StripeSDK\Enums\PaymentMethodDetailsCardRegulatedStatus;
 
 final class PaymentMethodDetailsCard extends DTO
 {
@@ -62,7 +62,7 @@ final class PaymentMethodDetailsCard extends DTO
 
     public PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesOvercaptureOvercapture $overcapture;
 
-    public ?RegulatedStatus $regulated_status;
+    public ?PaymentMethodDetailsCardRegulatedStatus $regulated_status;
 
     public ?ThreeDSecureDetailsCharge $three_d_secure;
 

@@ -18,7 +18,9 @@ use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedI
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\PauseCollection\Option1 as Option12;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\PendingInvoiceItemInterval\Option1 as Option13;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\TransferData\Option1 as Option14;
-use \StripeSDK\Enums\{BillingCycleAnchor, CollectionMethod, PaymentBehavior2, ProrationBehavior};
+use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\{
+    PostBillingCycleAnchor, PostCollectionMethod, PostPaymentBehavior, PostProrationBehavior
+};
 
 final class Post extends DTO
 {
@@ -29,7 +31,7 @@ final class Post extends DTO
     public AutomaticTax $automatic_tax;
 
     #[Length(max: 5000)]
-    public BillingCycleAnchor $billing_cycle_anchor;
+    public PostBillingCycleAnchor $billing_cycle_anchor;
 
     public string|Option1 $billing_thresholds;
 
@@ -39,7 +41,7 @@ final class Post extends DTO
 
     public CancellationDetails $cancellation_details;
 
-    public CollectionMethod $collection_method;
+    public PostCollectionMethod $collection_method;
 
     public int $days_until_due;
 
@@ -64,13 +66,13 @@ final class Post extends DTO
 
     public string|Option12 $pause_collection;
 
-    public PaymentBehavior2 $payment_behavior;
+    public PostPaymentBehavior $payment_behavior;
 
     public PaymentSettings $payment_settings;
 
     public string|Option13 $pending_invoice_item_interval;
 
-    public ProrationBehavior $proration_behavior;
+    public PostProrationBehavior $proration_behavior;
 
     public int $proration_date;
 

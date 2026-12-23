@@ -14,7 +14,7 @@ use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\{Hooks, PaymentMethodData, P
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\AmountDetails\Option1;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentDetails\Option1 as Option12;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\Shipping\Option1 as Option13;
-use \StripeSDK\Enums\{CaptureMethod2, SetupFutureUsage5};
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\{PostCaptureMethod, PostSetupFutureUsage};
 
 final class Post extends DTO
 {
@@ -26,7 +26,7 @@ final class Post extends DTO
 
     public int|string $application_fee_amount;
 
-    public CaptureMethod2 $capture_method;
+    public PostCaptureMethod $capture_method;
 
     public string $currency;
 
@@ -61,7 +61,7 @@ final class Post extends DTO
 
     public string $receipt_email;
 
-    public SetupFutureUsage5 $setup_future_usage;
+    public PostSetupFutureUsage $setup_future_usage;
 
     public string|Option13 $shipping;
 

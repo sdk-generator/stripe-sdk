@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type25;
+use \StripeSDK\Enums\CustomerCashBalanceTransactionType;
 
 final class CustomerCashBalanceTransaction extends DTO
 {
@@ -47,7 +47,7 @@ final class CustomerCashBalanceTransaction extends DTO
     public CustomerBalanceResourceCashBalanceTransactionResourceTransferredToBalance $transferred_to_balance;
 
     #[Required]
-    public Type25 $type;
+    public CustomerCashBalanceTransactionType $type;
 
     public CustomerBalanceResourceCashBalanceTransactionResourceUnappliedFromPaymentTransaction $unapplied_from_payment;
 }

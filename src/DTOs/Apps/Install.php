@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\Strings;
 use \StripeSDK\DTOs\AppServiceResourceInstallContentSecurityPolicy;
-use \StripeSDK\Enums\{Channel, Status};
+use \StripeSDK\Enums\Apps\{InstallChannel, InstallStatus};
 
 final class Install extends DTO
 {
@@ -24,7 +24,7 @@ final class Install extends DTO
     public ?string $auth_code;
 
     #[Required]
-    public Channel $channel;
+    public InstallChannel $channel;
 
     #[Required]
     public AppServiceResourceInstallContentSecurityPolicy $content_security_policy_granted;
@@ -60,5 +60,5 @@ final class Install extends DTO
     public Strings $permissions_pending;
 
     #[Required]
-    public Status $status;
+    public InstallStatus $status;
 }

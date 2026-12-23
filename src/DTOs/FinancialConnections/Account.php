@@ -14,7 +14,7 @@ use \StripeSDK\DTOs\{
     BankConnectionsResourceBalanceRefresh, BankConnectionsResourceOwnershipRefresh,
     BankConnectionsResourceTransactionRefresh
 };
-use \StripeSDK\Enums\{Category2, Status16, Subcategory};
+use \StripeSDK\Enums\FinancialConnections\{AccountCategory, AccountStatus, AccountSubcategory};
 
 final class Account extends DTO
 {
@@ -27,7 +27,7 @@ final class Account extends DTO
     public ?BankConnectionsResourceBalanceRefresh $balance_refresh;
 
     #[Required]
-    public Category2 $category;
+    public AccountCategory $category;
 
     #[Required]
     public int $created;
@@ -57,12 +57,12 @@ final class Account extends DTO
     public ?FinancialConnectionsAccountPermissions $permissions;
 
     #[Required]
-    public Status16 $status;
+    public AccountStatus $status;
 
     public BankConnectionsResourceAccountStatusDetails $status_details;
 
     #[Required]
-    public Subcategory $subcategory;
+    public AccountSubcategory $subcategory;
 
     public ?FinancialConnectionsAccountSubscriptions $subscriptions;
 

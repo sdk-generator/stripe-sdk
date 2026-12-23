@@ -11,7 +11,7 @@ use \StripeSDK\DTOs\{
     TreasuryInboundTransfersResourceInboundTransferResourceLinkedFlows,
     TreasuryInboundTransfersResourceInboundTransferResourceStatusTransitions
 };
-use \StripeSDK\Enums\Status50;
+use \StripeSDK\Enums\Treasury\InboundTransferStatus;
 
 final class InboundTransfer extends DTO
 {
@@ -64,7 +64,7 @@ final class InboundTransfer extends DTO
     public string $statement_descriptor;
 
     #[Required]
-    public Status50 $status;
+    public InboundTransferStatus $status;
 
     #[Required]
     public TreasuryInboundTransfersResourceInboundTransferResourceStatusTransitions $status_transitions;

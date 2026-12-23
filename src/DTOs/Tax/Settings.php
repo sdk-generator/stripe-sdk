@@ -9,7 +9,7 @@ use \StripeSDK\DTOs\{
     TaxProductResourceTaxSettingsDefaults, TaxProductResourceTaxSettingsHeadOffice,
     TaxProductResourceTaxSettingsStatusDetails
 };
-use \StripeSDK\Enums\Status40;
+use \StripeSDK\Enums\Tax\SettingsStatus;
 
 final class Settings extends DTO
 {
@@ -25,7 +25,7 @@ final class Settings extends DTO
     public const string OBJECT = 'tax.settings';
 
     #[Required]
-    public Status40 $status;
+    public SettingsStatus $status;
 
     #[Required]
     public TaxProductResourceTaxSettingsStatusDetails $status_details;

@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\CheckoutCustomerBalanceBankTransferPaymentMethodOptionsRequestedAddressTypes;
-use \StripeSDK\Enums\Type16;
+use \StripeSDK\Enums\CheckoutCustomerBalanceBankTransferPaymentMethodOptionsType;
 
 final class CheckoutCustomerBalanceBankTransferPaymentMethodOptions extends DTO
 {
@@ -13,5 +13,5 @@ final class CheckoutCustomerBalanceBankTransferPaymentMethodOptions extends DTO
 
     public CheckoutCustomerBalanceBankTransferPaymentMethodOptionsRequestedAddressTypes $requested_address_types;
 
-    public ?Type16 $type;
+    public ?CheckoutCustomerBalanceBankTransferPaymentMethodOptionsType $type;
 }

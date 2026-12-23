@@ -10,7 +10,10 @@ use \StripeSDK\Collections\{
     SubscriptionSchedulePhaseConfigurationDefaultTaxRates, SubscriptionSchedulePhaseConfigurationDiscounts,
     SubscriptionSchedulePhaseConfigurationItems
 };
-use \StripeSDK\Enums\{BillingCycleAnchor2, CollectionMethod, ProrationBehavior};
+use \StripeSDK\Enums\{
+    SubscriptionSchedulePhaseConfigurationBillingCycleAnchor, SubscriptionSchedulePhaseConfigurationCollectionMethod,
+    SubscriptionSchedulePhaseConfigurationProrationBehavior
+};
 
 final class SubscriptionSchedulePhaseConfiguration extends DTO
 {
@@ -21,11 +24,11 @@ final class SubscriptionSchedulePhaseConfiguration extends DTO
 
     public SchedulesPhaseAutomaticTax $automatic_tax;
 
-    public ?BillingCycleAnchor2 $billing_cycle_anchor;
+    public ?SubscriptionSchedulePhaseConfigurationBillingCycleAnchor $billing_cycle_anchor;
 
     public ?SubscriptionBillingThresholds $billing_thresholds;
 
-    public ?CollectionMethod $collection_method;
+    public ?SubscriptionSchedulePhaseConfigurationCollectionMethod $collection_method;
 
     #[Required]
     public string $currency;
@@ -53,7 +56,7 @@ final class SubscriptionSchedulePhaseConfiguration extends DTO
     public string|Account|null $on_behalf_of;
 
     #[Required]
-    public ProrationBehavior $proration_behavior;
+    public SubscriptionSchedulePhaseConfigurationProrationBehavior $proration_behavior;
 
     #[Required]
     public int $start_date;

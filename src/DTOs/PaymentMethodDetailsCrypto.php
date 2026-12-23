@@ -5,16 +5,16 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Network6, TokenCurrency};
+use \StripeSDK\Enums\{PaymentMethodDetailsCryptoNetwork, PaymentMethodDetailsCryptoTokenCurrency};
 
 final class PaymentMethodDetailsCrypto extends DTO
 {
     #[Length(max: 5000)]
     public string $buyer_address;
 
-    public Network6 $network;
+    public PaymentMethodDetailsCryptoNetwork $network;
 
-    public TokenCurrency $token_currency;
+    public PaymentMethodDetailsCryptoTokenCurrency $token_currency;
 
     #[Length(max: 5000)]
     public string $transaction_hash;

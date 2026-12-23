@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Reporting\ReportRuns\Post;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{ReportingCategory, Timezone};
+use \StripeSDK\Enums\V1\Reporting\ReportRuns\Post\{ParametersReportingCategory, ParametersTimezone};
 
 final class Parameters extends DTO
 {
@@ -23,8 +23,8 @@ final class Parameters extends DTO
     public string $payout;
 
     #[Length(max: 5000)]
-    public ReportingCategory $reporting_category;
+    public ParametersReportingCategory $reporting_category;
 
     #[Length(max: 5000)]
-    public Timezone $timezone;
+    public ParametersTimezone $timezone;
 }

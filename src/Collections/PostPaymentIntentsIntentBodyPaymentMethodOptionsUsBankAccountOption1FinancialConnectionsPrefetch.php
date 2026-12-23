@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\Prefetch;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\Option1\FinancialConnectionsPrefetch;
 use \TypedArray\TypedCollection;
 
 final class PostPaymentIntentsIntentBodyPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsPrefetch extends TypedCollection
 {
-    protected Prefetch $type;
+    protected FinancialConnectionsPrefetch $type;
 }

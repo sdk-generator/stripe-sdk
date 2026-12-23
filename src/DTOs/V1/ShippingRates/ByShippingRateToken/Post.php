@@ -7,7 +7,7 @@ use \stdClass;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\ShippingRates\ByShippingRateToken\Post\FixedAmount;
-use \StripeSDK\Enums\TaxBehavior2;
+use \StripeSDK\Enums\V1\ShippingRates\ByShippingRateToken\PostTaxBehavior;
 
 final class Post extends DTO
 {
@@ -19,5 +19,5 @@ final class Post extends DTO
 
     public string|stdClass $metadata;
 
-    public TaxBehavior2 $tax_behavior;
+    public PostTaxBehavior $tax_behavior;
 }

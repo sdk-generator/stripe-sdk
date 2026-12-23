@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\MicrodepositType;
+use \StripeSDK\Enums\SetupIntentNextActionVerifyWithMicrodepositsMicrodepositType;
 
 final class SetupIntentNextActionVerifyWithMicrodeposits extends DTO
 {
@@ -15,5 +15,5 @@ final class SetupIntentNextActionVerifyWithMicrodeposits extends DTO
     #[Required, Length(max: 5000)]
     public string $hosted_verification_url;
 
-    public ?MicrodepositType $microdeposit_type;
+    public ?SetupIntentNextActionVerifyWithMicrodepositsMicrodepositType $microdeposit_type;
 }

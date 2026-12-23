@@ -6,11 +6,14 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PortalSubscriptionUpdateDefaultAllowedUpdates, PortalSubscriptionUpdateProducts};
-use \StripeSDK\Enums\{BillingCycleAnchor, ProrationBehavior, TrialUpdateBehavior};
+use \StripeSDK\Enums\{
+    PortalSubscriptionUpdateBillingCycleAnchor, PortalSubscriptionUpdateProrationBehavior,
+    PortalSubscriptionUpdateTrialUpdateBehavior
+};
 
 final class PortalSubscriptionUpdate extends DTO
 {
-    public ?BillingCycleAnchor $billing_cycle_anchor;
+    public ?PortalSubscriptionUpdateBillingCycleAnchor $billing_cycle_anchor;
 
     #[Required]
     public PortalSubscriptionUpdateDefaultAllowedUpdates $default_allowed_updates;
@@ -21,11 +24,11 @@ final class PortalSubscriptionUpdate extends DTO
     public ?PortalSubscriptionUpdateProducts $products;
 
     #[Required]
-    public ProrationBehavior $proration_behavior;
+    public PortalSubscriptionUpdateProrationBehavior $proration_behavior;
 
     #[Required]
     public PortalResourceScheduleUpdateAtPeriodEnd $schedule_at_period_end;
 
     #[Required]
-    public TrialUpdateBehavior $trial_update_behavior;
+    public PortalSubscriptionUpdateTrialUpdateBehavior $trial_update_behavior;
 }

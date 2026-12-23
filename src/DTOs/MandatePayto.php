@@ -5,24 +5,24 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AmountType, PaymentSchedule2, Purpose2};
+use \StripeSDK\Enums\{MandatePaytoAmountType, MandatePaytoPaymentSchedule, MandatePaytoPurpose};
 
 final class MandatePayto extends DTO
 {
     public ?int $amount;
 
     #[Required]
-    public AmountType $amount_type;
+    public MandatePaytoAmountType $amount_type;
 
     #[Length(max: 5000), NullableField]
     public ?string $end_date;
 
     #[Required]
-    public PaymentSchedule2 $payment_schedule;
+    public MandatePaytoPaymentSchedule $payment_schedule;
 
     public ?int $payments_per_period;
 
-    public ?Purpose2 $purpose;
+    public ?MandatePaytoPurpose $purpose;
 
     #[Length(max: 5000), NullableField]
     public ?string $start_date;

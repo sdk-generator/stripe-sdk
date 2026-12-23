@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\FlowPreference\{Challenge, DataShare, Frictionless};
-use \StripeSDK\Enums\Type90;
+use \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\FlowPreferenceType;
 
 final class FlowPreference extends DTO
 {
@@ -17,5 +17,5 @@ final class FlowPreference extends DTO
     public Frictionless $frictionless;
 
     #[Required]
-    public Type90 $type;
+    public FlowPreferenceType $type;
 }

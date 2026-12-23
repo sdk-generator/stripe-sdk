@@ -5,7 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AresTransStatus, ProtocolVersion, RequestorChallengeIndicator, RreqTransStatus};
+use \StripeSDK\Enums\{
+    ThreeDSecureStandaloneResourceOutcomeDetailsAresTransStatus,
+    ThreeDSecureStandaloneResourceOutcomeDetailsProtocolVersion,
+    ThreeDSecureStandaloneResourceOutcomeDetailsRequestorChallengeIndicator,
+    ThreeDSecureStandaloneResourceOutcomeDetailsRreqTransStatus
+};
 
 final class ThreeDSecureStandaloneResourceOutcomeDetails extends DTO
 {
@@ -15,7 +20,7 @@ final class ThreeDSecureStandaloneResourceOutcomeDetails extends DTO
     #[Length(max: 5000)]
     public string $ares;
 
-    public AresTransStatus $ares_trans_status;
+    public ThreeDSecureStandaloneResourceOutcomeDetailsAresTransStatus $ares_trans_status;
 
     #[Length(max: 5000)]
     public string $cryptogram;
@@ -29,14 +34,14 @@ final class ThreeDSecureStandaloneResourceOutcomeDetails extends DTO
     public ThreeDSecureStandaloneResourceNetworkDetails $network_details;
 
     #[Required]
-    public ProtocolVersion $protocol_version;
+    public ThreeDSecureStandaloneResourceOutcomeDetailsProtocolVersion $protocol_version;
 
-    public RequestorChallengeIndicator $requestor_challenge_indicator;
+    public ThreeDSecureStandaloneResourceOutcomeDetailsRequestorChallengeIndicator $requestor_challenge_indicator;
 
     #[Length(max: 5000)]
     public string $rreq;
 
-    public RreqTransStatus $rreq_trans_status;
+    public ThreeDSecureStandaloneResourceOutcomeDetailsRreqTransStatus $rreq_trans_status;
 
     #[Required, Length(max: 5000)]
     public string $three_ds_server_transaction_id;

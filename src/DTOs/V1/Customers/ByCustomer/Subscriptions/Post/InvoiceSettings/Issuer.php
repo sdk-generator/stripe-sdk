@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\InvoiceSetti
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type18;
+use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\Post\InvoiceSettings\IssuerType;
 
 final class Issuer extends DTO
 {
     public string $account;
 
     #[Required]
-    public Type18 $type;
+    public IssuerType $type;
 }

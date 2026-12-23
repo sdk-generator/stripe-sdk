@@ -8,6 +8,18 @@ In the Runtime 4 preview, named DTOs follow the schema hierarchy. Both setup int
 use \StripeSDK\DTOs\V1\SetupIntents\Post;
 ```
 
+## Enum imports
+
+Each `usage` field is typed by its parent. Import both under local aliases if you use them in the same file.
+
+```php
+use \StripeSDK\Enums\V1\SetupIntents\PostUsage as SetupUsage;
+use \StripeSDK\Enums\V1\Sources\PostUsage as SourceUsage;
+
+$setup->usage = SetupUsage::OffSession;
+$source->usage = SourceUsage::Reusable;
+```
+
 ## Runtime 4 preview
 
 Set `http_errors: true` on the connector. Use a test key with the `basicAuth` scheme and an empty password. The [offline test](../Tests/PaymentIntentExampleTest.php) shows how to configure `$connector` and inspect the submitted form.
@@ -16,14 +28,14 @@ Set `http_errors: true` on the connector. Use a test key with the `basicAuth` sc
 use \StripeSDK\Api\V1PaymentIntentsApi;
 use \StripeSDK\DTOs\PaymentIntent;
 use \StripeSDK\DTOs\V1\PaymentIntents\{Post, Post\AutomaticPaymentMethods};
-use \StripeSDK\Enums\AllowRedirects;
+use \StripeSDK\Enums\V1\PaymentIntents\Post\AutomaticPaymentMethodsAllowRedirects;
 
 $body = new Post();
 $body->amount = 2000;
 $body->currency = 'eur';
 $body->automatic_payment_methods = new AutomaticPaymentMethods();
 $body->automatic_payment_methods->enabled = true;
-$body->automatic_payment_methods->allow_redirects = AllowRedirects::Always;
+$body->automatic_payment_methods->allow_redirects = AutomaticPaymentMethodsAllowRedirects::Always;
 
 $intent = V1PaymentIntentsApi::post($body, connector: $connector);
 if ($intent instanceof PaymentIntent) {
@@ -31,7 +43,7 @@ if ($intent instanceof PaymentIntent) {
 }
 ```
 
-The form sends `automatic_payment_methods[enabled]=true` and `automatic_payment_methods[allow_redirects]=always`. Keep `AmountIncludesIof` for the Pix tax setting. HTTP errors raise `SDKRuntime\ApiException`.
+The form sends `automatic_payment_methods[enabled]=true` and `automatic_payment_methods[allow_redirects]=always`. For the Pix tax setting, import [`Option1AmountIncludesIof`](../src/Enums/V1/PaymentIntents/Post/PaymentMethodOptions/Pix/Option1AmountIncludesIof.php). HTTP errors raise `SDKRuntime\ApiException`.
 
 ## Runtime 3 operation index
 

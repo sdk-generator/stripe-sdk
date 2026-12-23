@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\Charge\Refunds;
-use \StripeSDK\Enums\Status5;
+use \StripeSDK\Enums\ChargeStatus;
 
 final class Charge extends DTO
 {
@@ -119,7 +119,7 @@ final class Charge extends DTO
     public ?string $statement_descriptor_suffix;
 
     #[Required]
-    public Status5 $status;
+    public ChargeStatus $status;
 
     public string|Transfer $transfer;
 

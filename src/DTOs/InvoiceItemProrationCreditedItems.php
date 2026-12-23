@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type34;
+use \StripeSDK\Enums\InvoiceItemProrationCreditedItemsType;
 
 final class InvoiceItemProrationCreditedItems extends DTO
 {
@@ -15,5 +15,5 @@ final class InvoiceItemProrationCreditedItems extends DTO
     public CreditedItemsInvoiceLineItems $invoice_line_item_details;
 
     #[Required]
-    public Type34 $type;
+    public InvoiceItemProrationCreditedItemsType $type;
 }

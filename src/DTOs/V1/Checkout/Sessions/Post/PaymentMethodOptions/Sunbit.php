@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{CaptureMethod, SetupFutureUsage2};
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\{SunbitCaptureMethod, SunbitSetupFutureUsage};
 
 final class Sunbit extends DTO
 {
-    public CaptureMethod $capture_method;
+    public SunbitCaptureMethod $capture_method;
 
-    public SetupFutureUsage2 $setup_future_usage;
+    public SunbitSetupFutureUsage $setup_future_usage;
 }

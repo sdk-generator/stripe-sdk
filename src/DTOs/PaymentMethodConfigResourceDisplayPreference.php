@@ -5,15 +5,17 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Preference, Value};
+use \StripeSDK\Enums\{
+    PaymentMethodConfigResourceDisplayPreferencePreference, PaymentMethodConfigResourceDisplayPreferenceValue
+};
 
 final class PaymentMethodConfigResourceDisplayPreference extends DTO
 {
     public ?bool $overridable;
 
     #[Required]
-    public Preference $preference;
+    public PaymentMethodConfigResourceDisplayPreferencePreference $preference;
 
     #[Required]
-    public Value $value;
+    public PaymentMethodConfigResourceDisplayPreferenceValue $value;
 }

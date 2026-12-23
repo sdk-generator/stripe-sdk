@@ -8,11 +8,11 @@ use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Invoices\Get\Query\Created\Option1;
 use \StripeSDK\DTOs\V1\Invoices\Get\Query\DueDate\Option1 as Option12;
-use \StripeSDK\Enums\{CollectionMethod, Status20};
+use \StripeSDK\Enums\V1\Invoices\Get\{QueryCollectionMethod, QueryStatus};
 
 final class GetInvoicesQuery extends QueryParams
 {
-    public CollectionMethod $collection_method;
+    public QueryCollectionMethod $collection_method;
 
     public int|Option1 $created;
 
@@ -34,7 +34,7 @@ final class GetInvoicesQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status20 $status;
+    public QueryStatus $status;
 
     #[Length(max: 5000)]
     public string $subscription;

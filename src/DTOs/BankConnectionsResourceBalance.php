@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\IntegerMap;
-use \StripeSDK\Enums\Type10;
+use \StripeSDK\Enums\BankConnectionsResourceBalanceType;
 
 final class BankConnectionsResourceBalance extends DTO
 {
@@ -21,5 +21,5 @@ final class BankConnectionsResourceBalance extends DTO
     public IntegerMap $current;
 
     #[Required]
-    public Type10 $type;
+    public BankConnectionsResourceBalanceType $type;
 }

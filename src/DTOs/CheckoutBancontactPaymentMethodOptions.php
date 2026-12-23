@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\SetupFutureUsage3;
+use \StripeSDK\Enums\CheckoutBancontactPaymentMethodOptionsSetupFutureUsage;
 
 final class CheckoutBancontactPaymentMethodOptions extends DTO
 {
-    public SetupFutureUsage3 $setup_future_usage;
+    public CheckoutBancontactPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

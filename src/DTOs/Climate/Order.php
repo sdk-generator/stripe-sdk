@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{ClimateOrderDeliveryDetails, StringMap};
 use \StripeSDK\DTOs\ClimateRemovalsBeneficiary;
-use \StripeSDK\Enums\{CancellationReason, Status11};
+use \StripeSDK\Enums\Climate\{OrderCancellationReason, OrderStatus};
 
 final class Order extends DTO
 {
@@ -24,7 +24,7 @@ final class Order extends DTO
 
     public ?int $canceled_at;
 
-    public ?CancellationReason $cancellation_reason;
+    public ?OrderCancellationReason $cancellation_reason;
 
     #[Length(max: 5000), NullableField]
     public ?string $certificate;
@@ -68,5 +68,5 @@ final class Order extends DTO
     public ?int $product_substituted_at;
 
     #[Required]
-    public Status11 $status;
+    public OrderStatus $status;
 }

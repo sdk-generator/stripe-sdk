@@ -5,13 +5,13 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Feedback2;
+use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\CancellationDetailsFeedback;
 
 final class CancellationDetails extends DTO
 {
     public string $comment;
 
-    public Feedback2 $feedback;
+    public CancellationDetailsFeedback $feedback;
 
     #[Length(max: 5000)]
     public string $feedback_option;

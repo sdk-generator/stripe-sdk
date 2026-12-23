@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\Strings;
-use \StripeSDK\Enums\{Sex, Status18, Type29};
+use \StripeSDK\Enums\{GelatoDocumentReportSex, GelatoDocumentReportStatus, GelatoDocumentReportType};
 
 final class GelatoDocumentReport extends DTO
 {
@@ -34,12 +34,12 @@ final class GelatoDocumentReport extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $number;
 
-    public ?Sex $sex;
+    public ?GelatoDocumentReportSex $sex;
 
     #[Required]
-    public Status18 $status;
+    public GelatoDocumentReportStatus $status;
 
-    public ?Type29 $type;
+    public ?GelatoDocumentReportType $type;
 
     #[Length(max: 5000), NullableField]
     public ?string $unparsed_place_of_birth;

@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{JurisdictionLevel, RateType, TaxType2};
+use \StripeSDK\Enums\{TaxRateJurisdictionLevel, TaxRateRateType, TaxRateTaxType};
 
 final class TaxRate extends DTO
 {
@@ -38,7 +38,7 @@ final class TaxRate extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $jurisdiction;
 
-    public ?JurisdictionLevel $jurisdiction_level;
+    public ?TaxRateJurisdictionLevel $jurisdiction_level;
 
     #[Required]
     public bool $livemode;
@@ -51,10 +51,10 @@ final class TaxRate extends DTO
     #[Required]
     public float $percentage;
 
-    public ?RateType $rate_type;
+    public ?TaxRateRateType $rate_type;
 
     #[Length(max: 5000), NullableField]
     public ?string $state;
 
-    public ?TaxType2 $tax_type;
+    public ?TaxRateTaxType $tax_type;
 }

@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\SetupFutureUsage2;
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\SofortSetupFutureUsage;
 
 final class Sofort extends DTO
 {
-    public SetupFutureUsage2 $setup_future_usage;
+    public SofortSetupFutureUsage $setup_future_usage;
 }

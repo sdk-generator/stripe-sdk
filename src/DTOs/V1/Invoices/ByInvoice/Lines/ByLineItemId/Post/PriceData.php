@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Invoices\ByInvoice\Lines\ByLineItemId\Post;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Lines\ByLineItemId\Post\PriceData\ProductData;
-use \StripeSDK\Enums\TaxBehavior2;
+use \StripeSDK\Enums\V1\Invoices\ByInvoice\Lines\ByLineItemId\Post\PriceDataTaxBehavior;
 
 final class PriceData extends DTO
 {
@@ -18,7 +18,7 @@ final class PriceData extends DTO
 
     public ProductData $product_data;
 
-    public TaxBehavior2 $tax_behavior;
+    public PriceDataTaxBehavior $tax_behavior;
 
     public int $unit_amount;
 

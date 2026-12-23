@@ -10,7 +10,7 @@ use \StripeSDK\Collections\{
     PostSubscriptionSchedulesBodyPauseSchedules, PostSubscriptionSchedulesBodyPhases, StringMap
 };
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\Post\{BillingMode, DefaultSettings};
-use \StripeSDK\Enums\EndBehavior;
+use \StripeSDK\Enums\V1\SubscriptionSchedules\PostEndBehavior;
 
 final class Post extends DTO
 {
@@ -24,7 +24,7 @@ final class Post extends DTO
 
     public DefaultSettings $default_settings;
 
-    public EndBehavior $end_behavior;
+    public PostEndBehavior $end_behavior;
 
     public StringMap $expand;
 

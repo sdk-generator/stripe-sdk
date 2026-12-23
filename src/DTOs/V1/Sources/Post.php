@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Sources\Post\{Mandate, Owner, Receiver, Redirect, SourceOrder};
-use \StripeSDK\Enums\{Flow, Usage2};
+use \StripeSDK\Enums\V1\Sources\{PostFlow, PostUsage};
 
 final class Post extends DTO
 {
@@ -21,7 +21,7 @@ final class Post extends DTO
     public StringMap $expand;
 
     #[Length(max: 5000)]
-    public Flow $flow;
+    public PostFlow $flow;
 
     public Mandate $mandate;
 
@@ -48,5 +48,5 @@ final class Post extends DTO
     public string $type;
 
     #[Length(max: 5000)]
-    public Usage2 $usage;
+    public PostUsage $usage;
 }

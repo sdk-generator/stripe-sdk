@@ -5,13 +5,13 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\SetupFutureUsage;
+use \StripeSDK\Enums\CheckoutBacsDebitPaymentMethodOptionsSetupFutureUsage;
 
 final class CheckoutBacsDebitPaymentMethodOptions extends DTO
 {
     public CheckoutPaymentMethodOptionsMandateOptionsBacsDebit $mandate_options;
 
-    public SetupFutureUsage $setup_future_usage;
+    public CheckoutBacsDebitPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000)]
     public string $target_date;

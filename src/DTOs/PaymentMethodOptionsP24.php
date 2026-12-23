@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\SetupFutureUsage2;
+use \StripeSDK\Enums\PaymentMethodOptionsP24SetupFutureUsage;
 
 final class PaymentMethodOptionsP24 extends DTO
 {
-    public SetupFutureUsage2 $setup_future_usage;
+    public PaymentMethodOptionsP24SetupFutureUsage $setup_future_usage;
 }
