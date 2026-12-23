@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Create a PaymentIntent with typed form fields and a Runtime 4 connector. Verify HTTP Basic authentication, nested form encoding and response hydration with a simulated transport.
+
 ## [0.5.0] — 2026-12-11
 
 Regenerated all 612 operations from the same Stripe contract using sdk-generator 4.0.0. The package requires `sdk-generator/sdk-runtime:^3.0` and `sdk-generator/typed-array:^1.5`. The generated names of enums and collections changed. Empty objects use `stdClass` where a class has no fields, and closed optional empty form bodies are omitted from operation signatures. See the [generator migration guide](https://github.com/sdk-generator/sdk-generator/blob/v4.0.0/docs/SEPARATE_INPUTS.md) and [collection guide](https://github.com/sdk-generator/sdk-generator/blob/v4.0.0/docs/COLLECTIONS.md).

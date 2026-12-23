@@ -1,5 +1,29 @@
 # Stripe SDK for PHP (generated): operations
 
+## Runtime 4 preview
+
+Set `http_errors: true` on the connector. Use a test key with the `basicAuth` scheme and an empty password. The [offline test](../Tests/PaymentIntentExampleTest.php) shows how to configure `$connector` and inspect the submitted form.
+
+```php
+use \StripeSDK\Api\V1PaymentIntentsApi;
+use \StripeSDK\DTO\{PaymentIntent, PostPaymentIntentsBody, PostPaymentIntentsBodyAutomaticPaymentMethods};
+
+$body = new PostPaymentIntentsBody();
+$body->amount = 2000;
+$body->currency = 'eur';
+$body->automatic_payment_methods = new PostPaymentIntentsBodyAutomaticPaymentMethods();
+$body->automatic_payment_methods->enabled = true;
+
+$intent = V1PaymentIntentsApi::post($body, connector: $connector);
+if ($intent instanceof PaymentIntent) {
+    $id = $intent->id;
+}
+```
+
+The nested field is sent as `automatic_payment_methods[enabled]=true`. HTTP errors raise `SDKRuntime\ApiException`.
+
+## Runtime 3 operation index
+
 612 operations. Each is a static method of a facade class (`StripeSDK\...`); configure the SDK once with `StripeAPISDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(ResourceClass::class)`.
 
 | Operation | HTTP | Path | Call |

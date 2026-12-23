@@ -11,6 +11,12 @@
 
 > Unofficial. Not affiliated with, endorsed by or supported by Stripe. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+The [PaymentIntent example](docs/OPERATIONS.md#runtime-4-preview) builds a nested form with typed request objects. The [offline test](Tests/PaymentIntentExampleTest.php) checks HTTP Basic authentication, the encoded fields and the response.
+
+The remaining sections describe the Runtime 3 package.
+
 ## Why this SDK
 
 - Every resource of the 2026-09-30 API version: payments, customers, billing, Connect, issuing, terminal, tax and more.

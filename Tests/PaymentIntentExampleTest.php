@@ -1,60 +1,54 @@
 <?php
+
 declare(strict_types=1);
 
 namespace SdkTests;
 
-use PHPUnit\Framework\TestCase;
-use SDKGenerator\Runtime\Security\BasicAuthCredentials;
-use SDKGenerator\Runtime\Security\SecurityCredentials;
-use SDKGenerator\Runtime\Transport\HttpResponse;
-use SDKGenerator\Runtime\Transport\TransportInterface;
-use StripeSDK\Bodies\Form\V1\PaymentIntents\Post;
-use StripeSDK\Configuration;
-use StripeSDK\DTOs\Payment\Intent;
-use StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodsDTO;
-use StripeSDK\StripeAPISDK;
-use StripeSDK\V1\PaymentIntents;
+use \GuzzleHttp\Psr7\Response;
+use \PHPUnit\Framework\TestCase;
+use \Psr\Http\Message\RequestInterface;
+use \SDKClient\Authentication\{Basic, Security};
+use \SDKClient\Transport\Transport;
+use \SDKRuntime\Connector;
+use \StripeSDK\Api\V1PaymentIntentsApi;
+use \StripeSDK\DTO\{PaymentIntent, PostPaymentIntentsBody, PostPaymentIntentsBodyAutomaticPaymentMethods};
 
 final class PaymentIntentExampleTest extends TestCase
 {
     public function testTheQuickStartSendsTheNestedPaymentMethodsForm(): void
     {
-        $transport = new class implements TransportInterface {
-            public array $requests = [];
+        $transport = $this->createMock(Transport::class);
+        $transport->expects($this->once())->method('send')
+            ->willReturnCallback(static function (RequestInterface $request): Response {
+                self::assertSame('POST', $request->getMethod());
+                self::assertSame('https://api.stripe.com/v1/payment_intents', (string) $request->getUri());
+                self::assertSame('Basic ' . base64_encode('example-secret:'), $request->getHeaderLine('Authorization'));
+                self::assertSame('application/x-www-form-urlencoded', $request->getHeaderLine('Content-Type'));
+                parse_str((string) $request->getBody(), $fields);
+                self::assertEquals([
+                    'amount' => '2000',
+                    'currency' => 'eur',
+                    'automatic_payment_methods' => ['enabled' => 'true'],
+                ], $fields);
 
-            public function send(string $method, string $url, array $headers, ?string $body): HttpResponse
-            {
-                $this->requests[] = compact('method', 'url', 'headers', 'body');
+                return new Response(200, ['Content-Type' => 'application/json'], '{"object":"payment_intent","id":"pi_example","amount":2000}');
+            });
 
-                return new HttpResponse(200, '{"object":"payment_intent","id":"pi_example","amount":2000}');
-            }
-        };
-        $configuration = new Configuration();
-        $configuration->transport = $transport;
-        $configuration->securityCredentials = new SecurityCredentials([
-            'basicAuth' => new BasicAuthCredentials('example-secret', ''),
-        ]);
-        StripeAPISDK::configure($configuration);
+        $connector = new Connector(
+            'https://api.stripe.com',
+            http_errors: true,
+            transport: $transport,
+            security: new Security(['basicAuth' => new Basic('example-secret', '')]),
+        );
+        $body = new PostPaymentIntentsBody();
+        $body->amount = 2000;
+        $body->currency = 'eur';
+        $body->automatic_payment_methods = new PostPaymentIntentsBodyAutomaticPaymentMethods();
+        $body->automatic_payment_methods->enabled = true;
 
-        $intent = PaymentIntents::post(new Post(
-            amount: 2000,
-            currency: 'eur',
-            automatic_payment_methods: new PaymentMethodsDTO((object) ['enabled' => true]),
-        ));
+        $intent = V1PaymentIntentsApi::post($body, connector: $connector);
 
-        self::assertInstanceOf(Intent::class, $intent);
+        self::assertInstanceOf(PaymentIntent::class, $intent);
         self::assertSame('pi_example', $intent->id);
-        self::assertCount(1, $transport->requests);
-        $request = $transport->requests[0];
-        self::assertSame('POST', $request['method']);
-        self::assertSame('https://api.stripe.com/v1/payment_intents', $request['url']);
-        self::assertSame('Basic ' . base64_encode('example-secret:'), $request['headers']['Authorization']);
-        self::assertSame('application/x-www-form-urlencoded', $request['headers']['Content-Type']);
-        parse_str($request['body'], $fields);
-        self::assertEquals([
-            'amount' => '2000',
-            'currency' => 'eur',
-            'automatic_payment_methods' => ['enabled' => 'true'],
-        ], $fields);
     }
 }
