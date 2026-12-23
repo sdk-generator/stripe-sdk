@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Type41, Unit};
+use \StripeSDK\Enums\{Type42, Unit};
 
 final class PostTestHelpersIssuingTransactionsCreateUnlinkedRefundBodyPurchaseDetailsFuel extends DTO
 {
@@ -15,7 +15,7 @@ final class PostTestHelpersIssuingTransactionsCreateUnlinkedRefundBodyPurchaseDe
     public string $quantity_decimal;
 
     #[Length(max: 5000)]
-    public Type41 $type;
+    public Type42 $type;
 
     #[Length(max: 5000)]
     public Unit $unit;

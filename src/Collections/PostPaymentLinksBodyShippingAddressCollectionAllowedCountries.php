@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\PaymentLinksResourceShippingAddressCollectionAllowedCountriesItem;
+use \StripeSDK\Enums\AllowedCountries;
 use \TypedArray\TypedMap;
 
 final class PostPaymentLinksBodyShippingAddressCollectionAllowedCountries extends TypedMap
 {
-    protected PaymentLinksResourceShippingAddressCollectionAllowedCountriesItem $type;
+    protected AllowedCountries $type;
 }

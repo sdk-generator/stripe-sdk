@@ -7,7 +7,10 @@ enum Status37: string
 {
     case Active = 'active';
     case Canceled = 'canceled';
-    case Completed = 'completed';
-    case NotStarted = 'not_started';
-    case Released = 'released';
+    case Incomplete = 'incomplete';
+    case IncompleteExpired = 'incomplete_expired';
+    case PastDue = 'past_due';
+    case Paused = 'paused';
+    case Trialing = 'trialing';
+    case Unpaid = 'unpaid';
 }

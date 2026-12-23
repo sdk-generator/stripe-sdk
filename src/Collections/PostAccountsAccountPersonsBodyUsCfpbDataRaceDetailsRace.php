@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\PersonRaceDetailsRaceItem;
+use \StripeSDK\Enums\Race;
 use \TypedArray\TypedMap;
 
 final class PostAccountsAccountPersonsBodyUsCfpbDataRaceDetailsRace extends TypedMap
 {
-    protected PersonRaceDetailsRaceItem $type;
+    protected Race $type;
 }

@@ -7,4 +7,5 @@ enum Type114: string
 {
     case Now = 'now';
     case Timestamp = 'timestamp';
+    case Unchanged = 'unchanged';
 }

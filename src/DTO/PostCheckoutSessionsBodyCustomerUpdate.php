@@ -4,13 +4,13 @@ declare(strict_types=1);
 namespace StripeSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Display;
+use \StripeSDK\Enums\{Address, Name2, Shipping};
 
 final class PostCheckoutSessionsBodyCustomerUpdate extends DTO
 {
-    public Display $address;
+    public Address $address;
 
-    public Display $name;
+    public Name2 $name;
 
-    public Display $shipping;
+    public Shipping $shipping;
 }

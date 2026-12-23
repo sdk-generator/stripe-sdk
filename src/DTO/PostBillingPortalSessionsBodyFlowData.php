@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type57;
+use \StripeSDK\Enums\Type59;
 
 final class PostBillingPortalSessionsBodyFlowData extends DTO
 {
@@ -18,5 +18,5 @@ final class PostBillingPortalSessionsBodyFlowData extends DTO
     public PostBillingPortalSessionsBodyFlowDataSubscriptionUpdateConfirm $subscription_update_confirm;
 
     #[Required]
-    public Type57 $type;
+    public Type59 $type;
 }

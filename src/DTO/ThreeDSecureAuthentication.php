@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{DirectoryServer, MessageCategory, Outcome2, Reason14, Status43};
+use \StripeSDK\Enums\{DirectoryServer, MessageCategory, Outcome2, Reason14, Status45};
 
 final class ThreeDSecureAuthentication extends DTO
 {
@@ -61,5 +61,5 @@ final class ThreeDSecureAuthentication extends DTO
     public ThreeDSecureStandaloneResourceShippingAddress $shipping_address;
 
     #[Required]
-    public Status43 $status;
+    public Status45 $status;
 }

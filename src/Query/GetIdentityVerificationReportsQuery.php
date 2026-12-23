@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTO\GetIdentityVerificationReportsQueryCreatedOption1;
-use \StripeSDK\Enums\Type98;
+use \StripeSDK\Enums\Type103;
 
 final class GetIdentityVerificationReportsQuery extends QueryParams
 {
@@ -26,7 +26,7 @@ final class GetIdentityVerificationReportsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Type98 $type;
+    public Type103 $type;
 
     #[Length(max: 5000)]
     public string $verification_session;

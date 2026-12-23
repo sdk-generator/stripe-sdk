@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type50;
+use \StripeSDK\Enums\Type52;
 
 final class PostCheckoutSessionsBodyCustomFieldsItem extends DTO
 {
@@ -24,5 +24,5 @@ final class PostCheckoutSessionsBodyCustomFieldsItem extends DTO
     public PostCheckoutSessionsBodyCustomFieldsItemText $text;
 
     #[Required]
-    public Type50 $type;
+    public Type52 $type;
 }

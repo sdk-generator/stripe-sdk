@@ -5,10 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Type82: string
 {
-    case Email = 'email';
-    case Numeric = 'numeric';
-    case Phone = 'phone';
-    case Selection = 'selection';
-    case Signature = 'signature';
-    case Text = 'text';
+    case LocalUseTax = 'local_use_tax';
+    case SimplifiedSellersUseTax = 'simplified_sellers_use_tax';
+    case SingleLocalUseTax = 'single_local_use_tax';
 }

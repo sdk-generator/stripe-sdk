@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\InvoiceitemFrozenFieldsItem;
+use \StripeSDK\Enums\FrozenFields;
 use \TypedArray\TypedCollection;
 
 final class InvoiceitemFrozenFields extends TypedCollection
 {
-    protected InvoiceitemFrozenFieldsItem $type;
+    protected FrozenFields $type;
 }

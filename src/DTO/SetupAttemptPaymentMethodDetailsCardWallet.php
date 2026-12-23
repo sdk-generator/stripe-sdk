@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \stdClass;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type64;
+use \StripeSDK\Enums\Type66;
 
 final class SetupAttemptPaymentMethodDetailsCardWallet extends DTO
 {
@@ -15,5 +15,5 @@ final class SetupAttemptPaymentMethodDetailsCardWallet extends DTO
     public stdClass $google_pay;
 
     #[Required]
-    public Type64 $type;
+    public Type66 $type;
 }

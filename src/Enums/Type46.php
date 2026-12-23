@@ -5,6 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type46: string
 {
-    case FinancialAccount = 'financial_account';
-    case UsBankAccount = 'us_bank_account';
+    case Mastercard = 'mastercard';
+    case Visa = 'visa';
 }

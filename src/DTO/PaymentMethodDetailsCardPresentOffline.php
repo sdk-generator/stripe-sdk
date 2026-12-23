@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type53;
+use \StripeSDK\Enums\Type55;
 
 final class PaymentMethodDetailsCardPresentOffline extends DTO
 {
     public ?int $stored_at;
 
-    public ?Type53 $type;
+    public ?Type55 $type;
 }

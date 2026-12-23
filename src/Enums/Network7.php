@@ -5,6 +5,16 @@ namespace StripeSDK\Enums;
 
 enum Network7: string
 {
-    case Ach = 'ach';
-    case Stripe = 'stripe';
+    case Amex = 'amex';
+    case CartesBancaires = 'cartes_bancaires';
+    case Diners = 'diners';
+    case Discover = 'discover';
+    case EftposAu = 'eftpos_au';
+    case Interac = 'interac';
+    case Jcb = 'jcb';
+    case Link = 'link';
+    case Mastercard = 'mastercard';
+    case Unionpay = 'unionpay';
+    case Unknown = 'unknown';
+    case Visa = 'visa';
 }

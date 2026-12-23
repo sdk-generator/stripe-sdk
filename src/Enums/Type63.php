@@ -5,6 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type63: string
 {
-    case Account = 'account';
-    case User = 'user';
+    case Classic = 'classic';
+    case Flexible = 'flexible';
 }

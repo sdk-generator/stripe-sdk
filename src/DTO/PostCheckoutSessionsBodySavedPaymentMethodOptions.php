@@ -5,13 +5,13 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\PostCheckoutSessionsBodySavedPaymentMethodOptionsAllowRedisplayFilters;
-use \StripeSDK\Enums\Status3;
+use \StripeSDK\Enums\{PaymentMethodRemove, PaymentMethodSave};
 
 final class PostCheckoutSessionsBodySavedPaymentMethodOptions extends DTO
 {
     public PostCheckoutSessionsBodySavedPaymentMethodOptionsAllowRedisplayFilters $allow_redisplay_filters;
 
-    public Status3 $payment_method_remove;
+    public PaymentMethodRemove $payment_method_remove;
 
-    public Status3 $payment_method_save;
+    public PaymentMethodSave $payment_method_save;
 }

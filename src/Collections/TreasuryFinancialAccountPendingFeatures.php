@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\TreasuryFinancialAccountActiveFeaturesItem;
+use \StripeSDK\Enums\PendingFeatures;
 use \TypedArray\TypedCollection;
 
 final class TreasuryFinancialAccountPendingFeatures extends TypedCollection
 {
-    protected TreasuryFinancialAccountActiveFeaturesItem $type;
+    protected PendingFeatures $type;
 }

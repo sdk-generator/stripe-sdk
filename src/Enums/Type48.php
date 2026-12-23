@@ -5,5 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type48: string
 {
-    case OffSession = 'off_session';
+    case FinancialAccount = 'financial_account';
+    case UsBankAccount = 'us_bank_account';
 }

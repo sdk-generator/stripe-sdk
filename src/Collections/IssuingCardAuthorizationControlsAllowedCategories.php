@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\IssuingCardAuthorizationControlsAllowedCategoriesItem;
+use \StripeSDK\Enums\AllowedCategories;
 use \TypedArray\TypedCollection;
 
 final class IssuingCardAuthorizationControlsAllowedCategories extends TypedCollection
 {
-    protected IssuingCardAuthorizationControlsAllowedCategoriesItem $type;
+    protected AllowedCategories $type;
 }

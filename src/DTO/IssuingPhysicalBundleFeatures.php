@@ -5,16 +5,16 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\CardLogo;
+use \StripeSDK\Enums\{CardLogo2, CarrierText2, SecondLine};
 
 final class IssuingPhysicalBundleFeatures extends DTO
 {
     #[Required]
-    public CardLogo $card_logo;
+    public CardLogo2 $card_logo;
 
     #[Required]
-    public CardLogo $carrier_text;
+    public CarrierText2 $carrier_text;
 
     #[Required]
-    public CardLogo $second_line;
+    public SecondLine $second_line;
 }

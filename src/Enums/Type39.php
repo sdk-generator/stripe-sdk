@@ -5,6 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type39: string
 {
-    case Capture = 'capture';
-    case Refund = 'refund';
+    case Custom = 'custom';
+    case Standard = 'standard';
 }

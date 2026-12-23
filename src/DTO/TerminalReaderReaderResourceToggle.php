@@ -5,11 +5,11 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Status3;
+use \StripeSDK\Enums\{DefaultValue, Value2};
 
 final class TerminalReaderReaderResourceToggle extends DTO
 {
-    public ?Status3 $default_value;
+    public ?DefaultValue $default_value;
 
     #[Length(max: 5000), NullableField]
     public ?string $description;
@@ -17,5 +17,5 @@ final class TerminalReaderReaderResourceToggle extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $title;
 
-    public ?Status3 $value;
+    public ?Value2 $value;
 }

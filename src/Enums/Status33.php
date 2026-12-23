@@ -5,7 +5,11 @@ namespace StripeSDK\Enums;
 
 enum Status33: string
 {
-    case Eligible = 'eligible';
-    case NotEligible = 'not_eligible';
-    case PartiallyEligible = 'partially_eligible';
+    case Canceled = 'canceled';
+    case Processing = 'processing';
+    case RequiresAction = 'requires_action';
+    case RequiresCapture = 'requires_capture';
+    case RequiresConfirmation = 'requires_confirmation';
+    case RequiresPaymentMethod = 'requires_payment_method';
+    case Succeeded = 'succeeded';
 }

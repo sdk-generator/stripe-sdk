@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type44;
+use \StripeSDK\Enums\Type45;
 
 final class IssuingNetworkTokenDevice extends DTO
 {
@@ -24,5 +24,5 @@ final class IssuingNetworkTokenDevice extends DTO
     #[Length(max: 5000)]
     public string $phone_number;
 
-    public Type44 $type;
+    public Type45 $type;
 }

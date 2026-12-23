@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTO\GetThreeDSecureAuthenticationsQueryCreatedOption1;
-use \StripeSDK\Enums\Status43;
+use \StripeSDK\Enums\Status45;
 
 final class GetThreeDSecureAuthenticationsQuery extends QueryParams
 {
@@ -23,5 +23,5 @@ final class GetThreeDSecureAuthenticationsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status43 $status;
+    public Status45 $status;
 }

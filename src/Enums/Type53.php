@@ -5,5 +5,11 @@ namespace StripeSDK\Enums;
 
 enum Type53: string
 {
-    case Deferred = 'deferred';
+    case AmexExpressCheckout = 'amex_express_checkout';
+    case ApplePay = 'apple_pay';
+    case GooglePay = 'google_pay';
+    case Link = 'link';
+    case Masterpass = 'masterpass';
+    case SamsungPay = 'samsung_pay';
+    case VisaCheckout = 'visa_checkout';
 }

@@ -5,7 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type89: string
 {
-    case CardOnFile = 'card_on_file';
-    case Installment = 'installment';
-    case Recurring = 'recurring';
+    case Date = 'date';
+    case NeverModel = 'never';
 }

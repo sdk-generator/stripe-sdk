@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{NetworkStatus, Type23};
+use \StripeSDK\Enums\{Status62, Type23};
 
 final class PostSourcesBodyMandateAcceptance extends DTO
 {
@@ -18,7 +18,7 @@ final class PostSourcesBodyMandateAcceptance extends DTO
     public PostSourcesBodyMandateAcceptanceOnline $online;
 
     #[Required, Length(max: 5000)]
-    public NetworkStatus $status;
+    public Status62 $status;
 
     #[Length(max: 5000)]
     public Type23 $type;

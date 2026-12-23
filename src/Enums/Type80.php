@@ -5,7 +5,8 @@ namespace StripeSDK\Enums;
 
 enum Type80: string
 {
-    case LocalUseTax = 'local_use_tax';
-    case SimplifiedSellersUseTax = 'simplified_sellers_use_tax';
-    case SingleLocalUseTax = 'single_local_use_tax';
+    case Ioss = 'ioss';
+    case OssNonUnion = 'oss_non_union';
+    case OssUnion = 'oss_union';
+    case Standard = 'standard';
 }

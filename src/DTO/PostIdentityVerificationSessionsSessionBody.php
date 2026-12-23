@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Type98;
+use \StripeSDK\Enums\Type103;
 
 final class PostIdentityVerificationSessionsSessionBody extends DTO
 {
@@ -17,5 +17,5 @@ final class PostIdentityVerificationSessionsSessionBody extends DTO
 
     public PostIdentityVerificationSessionsSessionBodyProvidedDetails $provided_details;
 
-    public Type98 $type;
+    public Type103 $type;
 }

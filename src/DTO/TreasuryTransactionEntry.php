@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{FlowType, Type91};
+use \StripeSDK\Enums\{FlowType, Type94};
 
 final class TreasuryTransactionEntry extends DTO
 {
@@ -45,5 +45,5 @@ final class TreasuryTransactionEntry extends DTO
     public string|TreasuryTransaction $transaction;
 
     #[Required]
-    public Type91 $type;
+    public Type94 $type;
 }

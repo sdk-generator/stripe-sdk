@@ -5,6 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type103: string
 {
-    case ApplicabilityScope = 'applicability_scope';
-    case CreditGrant = 'credit_grant';
+    case Document = 'document';
+    case IdNumber = 'id_number';
 }

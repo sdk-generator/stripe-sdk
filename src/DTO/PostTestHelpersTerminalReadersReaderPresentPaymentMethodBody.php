@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Type102;
+use \StripeSDK\Enums\Type107;
 
 final class PostTestHelpersTerminalReadersReaderPresentPaymentMethodBody extends DTO
 {
@@ -19,5 +19,5 @@ final class PostTestHelpersTerminalReadersReaderPresentPaymentMethodBody extends
 
     public PostTestHelpersTerminalReadersReaderPresentPaymentMethodBodyInteracPresent $interac_present;
 
-    public Type102 $type;
+    public Type107 $type;
 }

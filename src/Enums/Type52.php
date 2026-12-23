@@ -5,7 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Type52: string
 {
-    case Bonus = 'bonus';
-    case FixedCount = 'fixed_count';
-    case Revolving = 'revolving';
+    case Dropdown = 'dropdown';
+    case Numeric = 'numeric';
+    case Text = 'text';
 }

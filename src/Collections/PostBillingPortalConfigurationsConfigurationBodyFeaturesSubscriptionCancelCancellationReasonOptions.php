@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\Feedback;
+use \StripeSDK\Enums\PostBillingPortalConfigurationsConfigurationBodyFeaturesSubscriptionCancelCancellationReasonOptionsItem;
 use \TypedArray\TypedMap;
 
 final class PostBillingPortalConfigurationsConfigurationBodyFeaturesSubscriptionCancelCancellationReasonOptions extends TypedMap
 {
-    protected Feedback $type;
+    protected PostBillingPortalConfigurationsConfigurationBodyFeaturesSubscriptionCancelCancellationReasonOptionsItem $type;
 }

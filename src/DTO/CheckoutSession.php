@@ -10,8 +10,8 @@ use \StripeSDK\Collections\{
     StringMap, Strings
 };
 use \StripeSDK\Enums\{
-    BillingAddressCollection, CustomerCreation, Locale2, Mode2, OriginContext, PaymentStatus, RedirectOnCompletion,
-    Status10, SubmitType, UiMode
+    BillingAddressCollection, CustomerCreation, Locale2, Mode2, OriginContext, PaymentMethodCollection, PaymentStatus,
+    RedirectOnCompletion, Status10, SubmitType, UiMode
 };
 
 final class CheckoutSession extends DTO
@@ -120,7 +120,7 @@ final class CheckoutSession extends DTO
 
     public string|PaymentLink|null $payment_link;
 
-    public ?CustomerCreation $payment_method_collection;
+    public ?PaymentMethodCollection $payment_method_collection;
 
     public ?PaymentMethodConfigBizPaymentMethodConfigurationDetails $payment_method_configuration_details;
 

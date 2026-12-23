@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type88;
+use \StripeSDK\Enums\Type90;
 
 final class PostThreeDSecureAuthenticationsBodyFlowPreference extends DTO
 {
@@ -16,5 +16,5 @@ final class PostThreeDSecureAuthenticationsBodyFlowPreference extends DTO
     public PostThreeDSecureAuthenticationsBodyFlowPreferenceFrictionless $frictionless;
 
     #[Required]
-    public Type88 $type;
+    public Type90 $type;
 }

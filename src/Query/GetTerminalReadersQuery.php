@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{DeviceType, Type23};
+use \StripeSDK\Enums\{DeviceType, Status42};
 
 final class GetTerminalReadersQuery extends QueryParams
 {
@@ -28,5 +28,5 @@ final class GetTerminalReadersQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Type23 $status;
+    public Status42 $status;
 }

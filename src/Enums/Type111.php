@@ -5,8 +5,5 @@ namespace StripeSDK\Enums;
 
 enum Type111: string
 {
-    case Discount = 'discount';
-    case Shipping = 'shipping';
-    case Sku = 'sku';
-    case Tax = 'tax';
+    case Custom = 'custom';
 }

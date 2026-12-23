@@ -5,6 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Status47: string
 {
-    case Closed = 'closed';
-    case Open = 'open';
+    case Canceled = 'canceled';
+    case Posted = 'posted';
+    case Processing = 'processing';
 }

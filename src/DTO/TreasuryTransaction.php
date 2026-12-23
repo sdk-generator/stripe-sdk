@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{FlowType, Status51};
+use \StripeSDK\Enums\{FlowType, Status53};
 
 final class TreasuryTransaction extends DTO
 {
@@ -47,7 +47,7 @@ final class TreasuryTransaction extends DTO
     public const string OBJECT = 'treasury.transaction';
 
     #[Required]
-    public Status51 $status;
+    public Status53 $status;
 
     #[Required]
     public TreasuryTransactionsResourceAbstractTransactionResourceStatusTransitions $status_transitions;

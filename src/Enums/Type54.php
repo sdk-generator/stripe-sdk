@@ -5,6 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Type54: string
 {
-    case File = 'file';
-    case Url = 'url';
+    case Bonus = 'bonus';
+    case FixedCount = 'fixed_count';
+    case Revolving = 'revolving';
 }

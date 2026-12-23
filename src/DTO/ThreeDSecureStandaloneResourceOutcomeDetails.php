@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{AresTransStatus, ProtocolVersion, RequestorChallengeIndicator};
+use \StripeSDK\Enums\{AresTransStatus, ProtocolVersion, RequestorChallengeIndicator, RreqTransStatus};
 
 final class ThreeDSecureStandaloneResourceOutcomeDetails extends DTO
 {
@@ -36,7 +36,7 @@ final class ThreeDSecureStandaloneResourceOutcomeDetails extends DTO
     #[Length(max: 5000)]
     public string $rreq;
 
-    public AresTransStatus $rreq_trans_status;
+    public RreqTransStatus $rreq_trans_status;
 
     #[Required, Length(max: 5000)]
     public string $three_ds_server_transaction_id;

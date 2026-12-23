@@ -5,12 +5,12 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type71;
+use \StripeSDK\Enums\Type73;
 
 final class SubscriptionSchedulesResourcePauseScheduleResumeStatus extends DTO
 {
     public SubscriptionSchedulesResourcePauseScheduleStatusError $error;
 
     #[Required]
-    public Type71 $type;
+    public Type73 $type;
 }

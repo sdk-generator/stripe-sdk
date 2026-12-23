@@ -5,7 +5,10 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{CaptureMethod, Network5, RequestExtendedAuthorization, RequestThreeDSecure, SetupFutureUsage};
+use \StripeSDK\Enums\{
+    CaptureMethod, Network5, RequestExtendedAuthorization, RequestIncrementalAuthorization, RequestMulticapture,
+    RequestOvercapture, RequestThreeDSecure, SetupFutureUsage
+};
 
 final class PaymentIntentPaymentMethodOptionsCard extends DTO
 {
@@ -19,11 +22,11 @@ final class PaymentIntentPaymentMethodOptionsCard extends DTO
 
     public RequestExtendedAuthorization $request_extended_authorization;
 
-    public RequestExtendedAuthorization $request_incremental_authorization;
+    public RequestIncrementalAuthorization $request_incremental_authorization;
 
-    public RequestExtendedAuthorization $request_multicapture;
+    public RequestMulticapture $request_multicapture;
 
-    public RequestExtendedAuthorization $request_overcapture;
+    public RequestOvercapture $request_overcapture;
 
     public ?RequestThreeDSecure $request_three_d_secure;
 

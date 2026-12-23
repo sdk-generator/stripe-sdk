@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\PaymentPagesPrivateCardPaymentMethodOptionsResourceRestrictionsFundingTypesBlockedItem;
+use \StripeSDK\Enums\FundingTypesBlocked;
 use \TypedArray\TypedCollection;
 
 final class PaymentPagesPrivateCardPaymentMethodOptionsResourceRestrictionsFundingTypesBlocked extends TypedCollection
 {
-    protected PaymentPagesPrivateCardPaymentMethodOptionsResourceRestrictionsFundingTypesBlockedItem $type;
+    protected FundingTypesBlocked $type;
 }

@@ -5,6 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Status31: string
 {
-    case Available = 'available';
-    case Unavailable = 'unavailable';
+    case Active = 'active';
+    case Inactive = 'inactive';
+    case Pending = 'pending';
 }

@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{InitiatedBy, Status44};
+use \StripeSDK\Enums\{InitiatedBy, Status46};
 
 final class Topup extends DTO
 {
@@ -56,7 +56,7 @@ final class Topup extends DTO
     public ?string $statement_descriptor;
 
     #[Required]
-    public Status44 $status;
+    public Status46 $status;
 
     #[Length(max: 5000), NullableField]
     public ?string $transfer_group;

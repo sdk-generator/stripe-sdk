@@ -5,7 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Type70: string
 {
-    case Error = 'error';
-    case Scheduled = 'scheduled';
-    case Succeeded = 'succeeded';
+    case MaxItemPeriodStart = 'max_item_period_start';
+    case PhaseStart = 'phase_start';
+    case Timestamp = 'timestamp';
 }

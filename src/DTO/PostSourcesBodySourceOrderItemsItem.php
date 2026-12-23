@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type111;
+use \StripeSDK\Enums\Type117;
 
 final class PostSourcesBodySourceOrderItemsItem extends DTO
 {
@@ -22,5 +22,5 @@ final class PostSourcesBodySourceOrderItemsItem extends DTO
     public int $quantity;
 
     #[Length(max: 5000)]
-    public Type111 $type;
+    public Type117 $type;
 }

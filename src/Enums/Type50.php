@@ -5,7 +5,5 @@ namespace StripeSDK\Enums;
 
 enum Type50: string
 {
-    case Dropdown = 'dropdown';
-    case Numeric = 'numeric';
-    case Text = 'text';
+    case OffSession = 'off_session';
 }

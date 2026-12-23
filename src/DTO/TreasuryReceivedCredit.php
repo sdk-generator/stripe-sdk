@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{FailureCode, Network9, Status50};
+use \StripeSDK\Enums\{FailureCode, Network10, Status52};
 
 final class TreasuryReceivedCredit extends DTO
 {
@@ -42,7 +42,7 @@ final class TreasuryReceivedCredit extends DTO
     public bool $livemode;
 
     #[Required]
-    public Network9 $network;
+    public Network10 $network;
 
     #[Wire('object')]
     public const string OBJECT = 'treasury.received_credit';
@@ -50,7 +50,7 @@ final class TreasuryReceivedCredit extends DTO
     public ?TreasuryReceivedCreditsResourceReversalDetails $reversal_details;
 
     #[Required]
-    public Status50 $status;
+    public Status52 $status;
 
     public string|TreasuryTransaction|null $transaction;
 }

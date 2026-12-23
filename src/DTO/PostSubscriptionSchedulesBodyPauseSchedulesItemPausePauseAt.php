@@ -5,12 +5,12 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type114;
+use \StripeSDK\Enums\Type120;
 
 final class PostSubscriptionSchedulesBodyPauseSchedulesItemPausePauseAt extends DTO
 {
     public int $timestamp;
 
     #[Required]
-    public Type114 $type;
+    public Type120 $type;
 }

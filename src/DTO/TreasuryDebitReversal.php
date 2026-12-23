@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{Network8, Status46};
+use \StripeSDK\Enums\{Network9, Status48};
 
 final class TreasuryDebitReversal extends DTO
 {
@@ -37,7 +37,7 @@ final class TreasuryDebitReversal extends DTO
     public StringMap $metadata;
 
     #[Required]
-    public Network8 $network;
+    public Network9 $network;
 
     #[Wire('object')]
     public const string OBJECT = 'treasury.debit_reversal';
@@ -46,7 +46,7 @@ final class TreasuryDebitReversal extends DTO
     public string $received_debit;
 
     #[Required]
-    public Status46 $status;
+    public Status48 $status;
 
     #[Required]
     public TreasuryReceivedDebitsResourceStatusTransitions $status_transitions;

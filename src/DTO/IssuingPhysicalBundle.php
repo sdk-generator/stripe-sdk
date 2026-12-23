@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Status27, Type38};
+use \StripeSDK\Enums\{Status27, Type39};
 
 final class IssuingPhysicalBundle extends DTO
 {
@@ -28,5 +28,5 @@ final class IssuingPhysicalBundle extends DTO
     public Status27 $status;
 
     #[Required]
-    public Type38 $type;
+    public Type39 $type;
 }

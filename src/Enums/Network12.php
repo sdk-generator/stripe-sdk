@@ -5,7 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Network12: string
 {
-    case Ach = 'ach';
-    case Rtp = 'rtp';
-    case UsDomesticWire = 'us_domestic_wire';
+    case Maestro = 'maestro';
+    case Visa = 'visa';
 }

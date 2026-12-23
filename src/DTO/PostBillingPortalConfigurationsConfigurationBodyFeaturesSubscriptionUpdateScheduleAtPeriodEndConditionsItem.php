@@ -5,10 +5,10 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type59;
+use \StripeSDK\Enums\Type61;
 
 final class PostBillingPortalConfigurationsConfigurationBodyFeaturesSubscriptionUpdateScheduleAtPeriodEndConditionsItem extends DTO
 {
     #[Required]
-    public Type59 $type;
+    public Type61 $type;
 }

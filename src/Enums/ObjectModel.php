@@ -6,4 +6,5 @@ namespace StripeSDK\Enums;
 enum ObjectModel: string
 {
     case BankAccount = 'bank_account';
+    case Card = 'card';
 }

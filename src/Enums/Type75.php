@@ -5,6 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type75: string
 {
-    case Reversal = 'reversal';
-    case Transaction = 'transaction';
+    case Duration = 'duration';
+    case Timestamp = 'timestamp';
 }

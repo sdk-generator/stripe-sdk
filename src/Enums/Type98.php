@@ -5,6 +5,13 @@ namespace StripeSDK\Enums;
 
 enum Type98: string
 {
-    case Document = 'document';
-    case IdNumber = 'id_number';
+    case CreditReversal = 'credit_reversal';
+    case DebitReversal = 'debit_reversal';
+    case InboundTransfer = 'inbound_transfer';
+    case IssuingAuthorization = 'issuing_authorization';
+    case Other = 'other';
+    case OutboundPayment = 'outbound_payment';
+    case OutboundTransfer = 'outbound_transfer';
+    case ReceivedCredit = 'received_credit';
+    case ReceivedDebit = 'received_debit';
 }

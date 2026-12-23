@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Service, Type43};
+use \StripeSDK\Enums\{Service, Type44};
 
 final class PostIssuingCardsCardBodyShipping extends DTO
 {
@@ -28,5 +28,5 @@ final class PostIssuingCardsCardBodyShipping extends DTO
 
     public Service $service;
 
-    public Type43 $type;
+    public Type44 $type;
 }

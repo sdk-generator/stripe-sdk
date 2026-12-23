@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Balance, Type93};
+use \StripeSDK\Enums\{Balance, Type97};
 
 final class TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails extends DTO
 {
@@ -20,7 +20,7 @@ final class TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymen
     public string $issuing_card;
 
     #[Required]
-    public Type93 $type;
+    public Type97 $type;
 
     public TreasurySharedResourceInitiatingPaymentMethodDetailsUsBankAccount $us_bank_account;
 }

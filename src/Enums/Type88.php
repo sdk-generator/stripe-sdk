@@ -5,7 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type88: string
 {
-    case Challenge = 'challenge';
-    case DataShare = 'data_share';
-    case Frictionless = 'frictionless';
+    case DsSpecific = 'ds_specific';
+    case EmvStandard = 'emv_standard';
 }

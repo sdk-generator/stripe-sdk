@@ -5,6 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type87: string
 {
-    case Date = 'date';
-    case NeverModel = 'never';
+    case Browser = 'browser';
+    case ThreeRI = 'three_r_i';
 }

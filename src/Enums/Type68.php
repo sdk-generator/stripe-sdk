@@ -5,7 +5,20 @@ namespace StripeSDK\Enums;
 
 enum Type68: string
 {
-    case MaxItemPeriodStart = 'max_item_period_start';
-    case PhaseStart = 'phase_start';
-    case Timestamp = 'timestamp';
+    case AchCreditTransfer = 'ach_credit_transfer';
+    case AchDebit = 'ach_debit';
+    case Alipay = 'alipay';
+    case Bancontact = 'bancontact';
+    case Card = 'card';
+    case CardPresent = 'card_present';
+    case Eps = 'eps';
+    case Giropay = 'giropay';
+    case Ideal = 'ideal';
+    case Klarna = 'klarna';
+    case Multibanco = 'multibanco';
+    case P24 = 'p24';
+    case SepaDebit = 'sepa_debit';
+    case Sofort = 'sofort';
+    case ThreeDSecure = 'three_d_secure';
+    case Wechat = 'wechat';
 }

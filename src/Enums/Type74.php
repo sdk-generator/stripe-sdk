@@ -5,9 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Type74: string
 {
-    case FinalPaymentFailure = 'final_payment_failure';
-    case FirstPaymentFailure = 'first_payment_failure';
-    case PauseRequested = 'pause_requested';
-    case System = 'system';
-    case TrialEndWithoutPaymentMethod = 'trial_end_without_payment_method';
+    case ItemCurrentPeriodStart = 'item_current_period_start';
+    case None = 'none';
+    case PauseAt = 'pause_at';
 }

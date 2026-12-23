@@ -5,7 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type95: string
 {
-    case Custom = 'custom';
-    case Express = 'express';
-    case Standard = 'standard';
+    case Ach = 'ach';
+    case UsDomesticWire = 'us_domestic_wire';
 }

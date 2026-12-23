@@ -5,12 +5,12 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type77;
+use \StripeSDK\Enums\Type79;
 
 final class TaxProductRegistrationsResourceCountryOptionsCanada extends DTO
 {
     public TaxProductRegistrationsResourceCountryOptionsCaProvinceStandard $province_standard;
 
     #[Required]
-    public Type77 $type;
+    public Type79 $type;
 }

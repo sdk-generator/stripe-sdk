@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\CheckoutAcssDebitMandateOptionsDefaultForItem;
+use \StripeSDK\Enums\DefaultFor;
 use \TypedArray\TypedMap;
 
 final class PostSetupIntentsBodyPaymentMethodOptionsAcssDebitMandateOptionsDefaultFor extends TypedMap
 {
-    protected CheckoutAcssDebitMandateOptionsDefaultForItem $type;
+    protected DefaultFor $type;
 }

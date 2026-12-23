@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Use `AllowRedirects` for redirect preferences and `AmountIncludesIof` for the Pix tax option. Both enums keep the same wire values.
 - Create a PaymentIntent with typed form fields and a Runtime 4 connector. Verify HTTP Basic authentication, nested form encoding and response hydration with a simulated transport.
 
 ## [0.5.0] — 2026-12-11

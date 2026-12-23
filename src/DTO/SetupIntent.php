@@ -9,7 +9,7 @@ use \StripeSDK\Collections\{
     SetupIntentAllowedPaymentMethodTypes, SetupIntentExcludedPaymentMethodTypes, SetupIntentFlowDirections, StringMap,
     Strings
 };
-use \StripeSDK\Enums\{CancellationReason4, Status35};
+use \StripeSDK\Enums\{CancellationReason4, Status36};
 
 final class SetupIntent extends DTO
 {
@@ -77,7 +77,7 @@ final class SetupIntent extends DTO
     public string|Mandate|null $single_use_mandate;
 
     #[Required]
-    public Status35 $status;
+    public Status36 $status;
 
     #[Required, Length(max: 5000)]
     public string $usage;

@@ -9,7 +9,7 @@ use \StripeSDK\Collections\{
     PaymentLinkCustomFields, PaymentLinkOptionalItems, PaymentLinkPaymentMethodTypes, PaymentLinkShippingOptions,
     StringMap
 };
-use \StripeSDK\Enums\{BillingAddressCollection, CustomerCreation, SubmitType};
+use \StripeSDK\Enums\{BillingAddressCollection, CustomerCreation, PaymentMethodCollection, SubmitType};
 
 final class PaymentLink extends DTO
 {
@@ -79,7 +79,7 @@ final class PaymentLink extends DTO
     public ?PaymentLinksResourcePaymentIntentData $payment_intent_data;
 
     #[Required]
-    public CustomerCreation $payment_method_collection;
+    public PaymentMethodCollection $payment_method_collection;
 
     public ?PaymentLinksResourcePaymentMethodOptions $payment_method_options;
 

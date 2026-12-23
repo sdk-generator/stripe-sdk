@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTO\{GetInvoicePaymentsQueryCreatedOption1, GetInvoicePaymentsQueryPayment};
-use \StripeSDK\Enums\Status54;
+use \StripeSDK\Enums\Status56;
 
 final class GetInvoicePaymentsQuery extends QueryParams
 {
@@ -28,5 +28,5 @@ final class GetInvoicePaymentsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status54 $status;
+    public Status56 $status;
 }

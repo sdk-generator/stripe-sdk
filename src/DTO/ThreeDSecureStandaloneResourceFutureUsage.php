@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type89;
+use \StripeSDK\Enums\Type92;
 
 final class ThreeDSecureStandaloneResourceFutureUsage extends DTO
 {
@@ -14,5 +14,5 @@ final class ThreeDSecureStandaloneResourceFutureUsage extends DTO
     public ThreeDSecureStandaloneResourceRecurring $recurring;
 
     #[Required]
-    public Type89 $type;
+    public Type92 $type;
 }

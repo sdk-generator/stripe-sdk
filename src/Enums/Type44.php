@@ -5,7 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type44: string
 {
-    case Other = 'other';
-    case Phone = 'phone';
-    case Watch = 'watch';
+    case Bulk = 'bulk';
+    case Individual = 'individual';
 }

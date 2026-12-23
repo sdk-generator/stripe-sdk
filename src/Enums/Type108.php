@@ -5,7 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type108: string
 {
-    case Now = 'now';
-    case Timestamp = 'timestamp';
-    case Unchanged = 'unchanged';
+    case ApplicabilityScope = 'applicability_scope';
+    case CreditGrant = 'credit_grant';
 }

@@ -5,6 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Type69: string
 {
-    case None = 'none';
-    case PauseAt = 'pause_at';
+    case MinItemPeriodEnd = 'min_item_period_end';
+    case PhaseEnd = 'phase_end';
+    case Timestamp = 'timestamp';
 }

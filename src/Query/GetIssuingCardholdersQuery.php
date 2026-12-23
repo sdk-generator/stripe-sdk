@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTO\GetIssuingCardholdersQueryCreatedOption1;
-use \StripeSDK\Enums\{AccountHolderType, Status24};
+use \StripeSDK\Enums\{Status24, Type38};
 
 final class GetIssuingCardholdersQuery extends QueryParams
 {
@@ -29,5 +29,5 @@ final class GetIssuingCardholdersQuery extends QueryParams
 
     public Status24 $status;
 
-    public AccountHolderType $type;
+    public Type38 $type;
 }

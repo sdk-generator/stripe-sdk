@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\PersonEthnicityDetailsEthnicityItem;
+use \StripeSDK\Enums\Ethnicity;
 use \TypedArray\TypedMap;
 
 final class PostAccountsAccountPersonsPersonBodyUsCfpbDataEthnicityDetailsEthnicity extends TypedMap
 {
-    protected PersonEthnicityDetailsEthnicityItem $type;
+    protected Ethnicity $type;
 }

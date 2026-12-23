@@ -9,7 +9,7 @@ use \StripeSDK\Collections\{
     PostPaymentLinksBodyCustomFields, PostPaymentLinksBodyLineItems, PostPaymentLinksBodyOptionalItems,
     PostPaymentLinksBodyPaymentMethodTypes, PostPaymentLinksBodyShippingOptions, StringMap
 };
-use \StripeSDK\Enums\{BillingAddressCollection, CustomerCreation, SubmitType};
+use \StripeSDK\Enums\{BillingAddressCollection, CustomerCreation, PaymentMethodCollection, SubmitType};
 
 final class PostPaymentLinksBody extends DTO
 {
@@ -57,7 +57,7 @@ final class PostPaymentLinksBody extends DTO
 
     public PostPaymentLinksBodyPaymentIntentData $payment_intent_data;
 
-    public CustomerCreation $payment_method_collection;
+    public PaymentMethodCollection $payment_method_collection;
 
     public PostPaymentLinksBodyPaymentMethodOptions $payment_method_options;
 

@@ -5,7 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type77: string
 {
-    case ProvinceStandard = 'province_standard';
-    case Simplified = 'simplified';
-    case Standard = 'standard';
+    case Reversal = 'reversal';
+    case Transaction = 'transaction';
 }

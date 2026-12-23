@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type107;
+use \StripeSDK\Enums\Type113;
 
 final class PostTreasuryFinancialAccountsFinancialAccountCloseBodyForwardingSettings extends DTO
 {
@@ -15,5 +15,5 @@ final class PostTreasuryFinancialAccountsFinancialAccountCloseBodyForwardingSett
     public string $payment_method;
 
     #[Required]
-    public Type107 $type;
+    public Type113 $type;
 }

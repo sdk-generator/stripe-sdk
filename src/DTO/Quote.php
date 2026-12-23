@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{QuoteDefaultTaxRates, QuoteDiscounts, StringMap};
-use \StripeSDK\Enums\{CollectionMethod, Status34};
+use \StripeSDK\Enums\{CollectionMethod, Status35};
 
 final class Quote extends DTO
 {
@@ -89,7 +89,7 @@ final class Quote extends DTO
     public string|Account|null $on_behalf_of;
 
     #[Required]
-    public Status34 $status;
+    public Status35 $status;
 
     #[Required]
     public QuotesResourceStatusTransitions $status_transitions;

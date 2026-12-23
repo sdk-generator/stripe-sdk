@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Status38;
+use \StripeSDK\Enums\Status39;
 
 final class TaxRegistration extends DTO
 {
@@ -33,5 +33,5 @@ final class TaxRegistration extends DTO
     public const string OBJECT = 'tax.registration';
 
     #[Required]
-    public Status38 $status;
+    public Status39 $status;
 }

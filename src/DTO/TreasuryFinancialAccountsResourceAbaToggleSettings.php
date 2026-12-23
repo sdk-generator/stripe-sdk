@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\TreasuryFinancialAccountsResourceAbaToggleSettingsStatusDetails;
-use \StripeSDK\Enums\Status52;
+use \StripeSDK\Enums\Status54;
 
 final class TreasuryFinancialAccountsResourceAbaToggleSettings extends DTO
 {
@@ -14,7 +14,7 @@ final class TreasuryFinancialAccountsResourceAbaToggleSettings extends DTO
     public bool $requested;
 
     #[Required]
-    public Status52 $status;
+    public Status54 $status;
 
     #[Required]
     public TreasuryFinancialAccountsResourceAbaToggleSettingsStatusDetails $status_details;

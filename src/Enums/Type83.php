@@ -5,12 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Type83: string
 {
-    case CollectInputs = 'collect_inputs';
-    case CollectPaymentMethod = 'collect_payment_method';
-    case ConfirmPaymentIntent = 'confirm_payment_intent';
-    case PrintContent = 'print_content';
-    case ProcessPaymentIntent = 'process_payment_intent';
-    case ProcessSetupIntent = 'process_setup_intent';
-    case RefundPayment = 'refund_payment';
-    case SetReaderDisplay = 'set_reader_display';
+    case EnterpriseEapPeap = 'enterprise_eap_peap';
+    case EnterpriseEapTls = 'enterprise_eap_tls';
+    case PersonalPsk = 'personal_psk';
 }

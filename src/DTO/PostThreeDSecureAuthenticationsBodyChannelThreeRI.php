@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type90;
+use \StripeSDK\Enums\Type93;
 
 final class PostThreeDSecureAuthenticationsBodyChannelThreeRI extends DTO
 {
@@ -13,5 +13,5 @@ final class PostThreeDSecureAuthenticationsBodyChannelThreeRI extends DTO
     public string $previous_authentication;
 
     #[Required]
-    public Type90 $type;
+    public Type93 $type;
 }

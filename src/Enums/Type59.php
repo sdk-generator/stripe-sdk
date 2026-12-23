@@ -5,6 +5,9 @@ namespace StripeSDK\Enums;
 
 enum Type59: string
 {
-    case DecreasingItemAmount = 'decreasing_item_amount';
-    case ShorteningInterval = 'shortening_interval';
+    case CustomerUpdate = 'customer_update';
+    case PaymentMethodUpdate = 'payment_method_update';
+    case SubscriptionCancel = 'subscription_cancel';
+    case SubscriptionUpdate = 'subscription_update';
+    case SubscriptionUpdateConfirm = 'subscription_update_confirm';
 }

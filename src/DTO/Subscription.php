@@ -8,7 +8,7 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{
     StringMap, SubscriptionBillingSchedules, SubscriptionDefaultTaxRates, SubscriptionDiscounts
 };
-use \StripeSDK\Enums\{CollectionMethod, Status36};
+use \StripeSDK\Enums\{CollectionMethod, Status37};
 
 final class Subscription extends DTO
 {
@@ -118,7 +118,7 @@ final class Subscription extends DTO
     public int $start_date;
 
     #[Required]
-    public Status36 $status;
+    public Status37 $status;
 
     public SubscriptionsResourceStatusDetailsPublic $status_details;
 

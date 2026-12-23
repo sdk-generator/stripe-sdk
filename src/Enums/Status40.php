@@ -5,8 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Status40: string
 {
+    case Active = 'active';
     case Pending = 'pending';
-    case Unavailable = 'unavailable';
-    case Unverified = 'unverified';
-    case Verified = 'verified';
 }

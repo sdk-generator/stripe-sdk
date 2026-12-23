@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type3;
+use \StripeSDK\Enums\Payer2;
 
 final class PostAccountsBodyControllerFees extends DTO
 {
-    public Type3 $payer;
+    public Payer2 $payer;
 }

@@ -5,6 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Type107: string
 {
-    case FinancialAccount = 'financial_account';
-    case PaymentMethod = 'payment_method';
+    case Card = 'card';
+    case CardPresent = 'card_present';
+    case InteracPresent = 'interac_present';
 }

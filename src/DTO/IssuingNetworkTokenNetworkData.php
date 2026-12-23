@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Network3;
+use \StripeSDK\Enums\Type46;
 
 final class IssuingNetworkTokenNetworkData extends DTO
 {
@@ -14,7 +14,7 @@ final class IssuingNetworkTokenNetworkData extends DTO
     public IssuingNetworkTokenMastercard $mastercard;
 
     #[Required]
-    public Network3 $type;
+    public Type46 $type;
 
     public IssuingNetworkTokenVisa $visa;
 

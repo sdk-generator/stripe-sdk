@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Type5;
+use \StripeSDK\Enums\ObjectModel3;
 
 final class PostCustomersCustomerCardsBodyCardOption1 extends DTO
 {
@@ -51,7 +51,7 @@ final class PostCustomersCustomerCardsBodyCardOption1 extends DTO
     public string $number;
 
     #[Length(max: 5000)]
-    public Type5 $object;
+    public ObjectModel3 $object;
 
     #[Length(max: 5000)]
     public string $swipe_data;

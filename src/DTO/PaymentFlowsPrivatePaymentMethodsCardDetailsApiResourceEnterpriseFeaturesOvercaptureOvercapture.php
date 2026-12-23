@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Status31;
+use \StripeSDK\Enums\Status32;
 
 final class PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesOvercaptureOvercapture extends DTO
 {
@@ -13,5 +13,5 @@ final class PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFea
     public int $maximum_amount_capturable;
 
     #[Required]
-    public Status31 $status;
+    public Status32 $status;
 }

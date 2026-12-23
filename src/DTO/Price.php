@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PriceCurrencyOptions, PriceTiers, StringMap};
-use \StripeSDK\Enums\{BillingScheme, TaxBehavior2, TiersMode, Type60};
+use \StripeSDK\Enums\{BillingScheme, TaxBehavior2, TiersMode, Type62};
 
 final class Price extends DTO
 {
@@ -58,7 +58,7 @@ final class Price extends DTO
     public ?TransformQuantity $transform_quantity;
 
     #[Required]
-    public Type60 $type;
+    public Type62 $type;
 
     public ?int $unit_amount;
 

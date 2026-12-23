@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Status34;
+use \StripeSDK\Enums\Status35;
 
 final class GetQuotesQuery extends QueryParams
 {
@@ -26,7 +26,7 @@ final class GetQuotesQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status34 $status;
+    public Status35 $status;
 
     #[Length(max: 5000)]
     public string $test_clock;

@@ -5,8 +5,9 @@ namespace StripeSDK\Enums;
 
 enum Type42: string
 {
-    case CardTestingExposure = 'card_testing_exposure';
-    case FraudDisputeFiled = 'fraud_dispute_filed';
-    case ThirdPartyReported = 'third_party_reported';
-    case UserIndicatedFraud = 'user_indicated_fraud';
+    case Diesel = 'diesel';
+    case Other = 'other';
+    case UnleadedPlus = 'unleaded_plus';
+    case UnleadedRegular = 'unleaded_regular';
+    case UnleadedSuper = 'unleaded_super';
 }

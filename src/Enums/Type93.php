@@ -5,9 +5,8 @@ namespace StripeSDK\Enums;
 
 enum Type93: string
 {
-    case Balance = 'balance';
-    case FinancialAccount = 'financial_account';
-    case IssuingCard = 'issuing_card';
-    case Stripe = 'stripe';
-    case UsBankAccount = 'us_bank_account';
+    case DelayedShipment = 'delayed_shipment';
+    case OtherPayment = 'other_payment';
+    case Recurring = 'recurring';
+    case SplitShipment = 'split_shipment';
 }

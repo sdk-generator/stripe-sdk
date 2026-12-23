@@ -5,9 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Type92: string
 {
-    case CreditReversal = 'credit_reversal';
-    case Other = 'other';
-    case OutboundPayment = 'outbound_payment';
-    case OutboundTransfer = 'outbound_transfer';
-    case Payout = 'payout';
+    case CardOnFile = 'card_on_file';
+    case Installment = 'installment';
+    case Recurring = 'recurring';
 }

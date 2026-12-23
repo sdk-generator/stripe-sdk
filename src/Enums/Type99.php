@@ -5,5 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type99: string
 {
-    case FixedAmount = 'fixed_amount';
+    case AccountOnboarding = 'account_onboarding';
+    case AccountUpdate = 'account_update';
 }

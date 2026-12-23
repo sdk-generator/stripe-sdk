@@ -5,7 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type115: string
 {
-    case Duration = 'duration';
+    case None = 'none';
     case Now = 'now';
-    case Timestamp = 'timestamp';
 }

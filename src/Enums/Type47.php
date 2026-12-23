@@ -5,8 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type47: string
 {
-    case ApplePay = 'apple_pay';
-    case GooglePay = 'google_pay';
-    case SamsungPay = 'samsung_pay';
-    case Unknown = 'unknown';
+    case MultiUse = 'multi_use';
+    case SingleUse = 'single_use';
 }

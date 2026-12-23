@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Status39;
+use \StripeSDK\Enums\Status40;
 
 final class TaxSettings extends DTO
 {
@@ -21,7 +21,7 @@ final class TaxSettings extends DTO
     public const string OBJECT = 'tax.settings';
 
     #[Required]
-    public Status39 $status;
+    public Status40 $status;
 
     #[Required]
     public TaxProductResourceTaxSettingsStatusDetails $status_details;

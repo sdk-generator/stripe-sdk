@@ -5,7 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type58: string
 {
-    case HostedConfirmation = 'hosted_confirmation';
-    case PortalHomepage = 'portal_homepage';
-    case Redirect = 'redirect';
+    case Charge = 'charge';
+    case Payout = 'payout';
 }

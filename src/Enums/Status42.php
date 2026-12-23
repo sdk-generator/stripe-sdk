@@ -5,7 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Status42: string
 {
-    case Advancing = 'advancing';
-    case InternalFailure = 'internal_failure';
-    case Ready = 'ready';
+    case Offline = 'offline';
+    case Online = 'online';
 }

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace StripeSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{InvoicingBehavior, Type100};
+use \StripeSDK\Enums\{InvoicingBehavior, Type105};
 
 final class PostSubscriptionSchedulesScheduleBodyPauseSchedulesItemPauseSettings extends DTO
 {
@@ -12,5 +12,5 @@ final class PostSubscriptionSchedulesScheduleBodyPauseSchedulesItemPauseSettings
 
     public InvoicingBehavior $invoicing_behavior;
 
-    public Type100 $type;
+    public Type105 $type;
 }

@@ -5,6 +5,10 @@ namespace StripeSDK\Enums;
 
 enum Type84: string
 {
-    case Mandated = 'mandated';
-    case Preferred = 'preferred';
+    case Email = 'email';
+    case Numeric = 'numeric';
+    case Phone = 'phone';
+    case Selection = 'selection';
+    case Signature = 'signature';
+    case Text = 'text';
 }

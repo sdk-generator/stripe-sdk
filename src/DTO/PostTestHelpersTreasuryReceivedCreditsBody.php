@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Network12;
+use \StripeSDK\Enums\Network13;
 
 final class PostTestHelpersTreasuryReceivedCreditsBody extends DTO
 {
@@ -27,5 +27,5 @@ final class PostTestHelpersTreasuryReceivedCreditsBody extends DTO
     public PostTestHelpersTreasuryReceivedCreditsBodyInitiatingPaymentMethodDetails $initiating_payment_method_details;
 
     #[Required]
-    public Network12 $network;
+    public Network13 $network;
 }

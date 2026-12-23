@@ -5,7 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Status52: string
 {
-    case Active = 'active';
-    case Pending = 'pending';
-    case Restricted = 'restricted';
+    case Failed = 'failed';
+    case Succeeded = 'succeeded';
 }

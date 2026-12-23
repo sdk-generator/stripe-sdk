@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\Network4;
+use \StripeSDK\Enums\Requested;
 use \TypedArray\TypedMap;
 
 final class PostSetupIntentsIntentBodyPaymentMethodOptionsUsBankAccountNetworksRequested extends TypedMap
 {
-    protected Network4 $type;
+    protected Requested $type;
 }

@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Type98;
+use \StripeSDK\Enums\Type103;
 
 final class PostIdentityVerificationSessionsBody extends DTO
 {
@@ -31,7 +31,7 @@ final class PostIdentityVerificationSessionsBody extends DTO
 
     public string $return_url;
 
-    public Type98 $type;
+    public Type103 $type;
 
     #[Length(max: 5000)]
     public string $verification_flow;

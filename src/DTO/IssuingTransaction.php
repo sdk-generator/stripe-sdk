@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{Type39, WalletProvider};
+use \StripeSDK\Enums\{Type40, Wallet};
 
 final class IssuingTransaction extends DTO
 {
@@ -62,7 +62,7 @@ final class IssuingTransaction extends DTO
     public ?IssuingTransactionTreasury $treasury;
 
     #[Required]
-    public Type39 $type;
+    public Type40 $type;
 
-    public ?WalletProvider $wallet;
+    public ?Wallet $wallet;
 }

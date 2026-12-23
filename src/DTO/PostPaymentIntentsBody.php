@@ -8,7 +8,7 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{
     PostPaymentIntentsBodyAllowedPaymentMethodTypes, PostPaymentIntentsBodyExcludedPaymentMethodTypes, StringMap
 };
-use \StripeSDK\Enums\{CaptureMethod2, ReconciliationMode, SetupFutureUsage4};
+use \StripeSDK\Enums\{CaptureMethod2, ConfirmationMethod, SetupFutureUsage4};
 
 final class PostPaymentIntentsBody extends DTO
 {
@@ -27,7 +27,7 @@ final class PostPaymentIntentsBody extends DTO
 
     public bool $confirm;
 
-    public ReconciliationMode $confirmation_method;
+    public ConfirmationMethod $confirmation_method;
 
     #[Length(max: 5000)]
     public string $confirmation_token;

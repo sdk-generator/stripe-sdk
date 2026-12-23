@@ -5,9 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Type41: string
 {
-    case Diesel = 'diesel';
-    case Other = 'other';
-    case UnleadedPlus = 'unleaded_plus';
-    case UnleadedRegular = 'unleaded_regular';
-    case UnleadedSuper = 'unleaded_super';
+    case LowValueTransaction = 'low_value_transaction';
+    case TransactionRiskAnalysis = 'transaction_risk_analysis';
+    case Unknown = 'unknown';
 }

@@ -9,7 +9,7 @@ use \StripeSDK\Collections\{
     InvoiceAccountTaxIds, InvoiceCustomFields, InvoiceCustomerTaxIds, InvoiceDefaultTaxRates, InvoiceDiscounts,
     InvoiceTotalDiscountAmounts, InvoiceTotalPretaxCreditAmounts, InvoiceTotalTaxes, StringMap
 };
-use \StripeSDK\Enums\{BillingReason, CollectionMethod, Status20, TaxExempt};
+use \StripeSDK\Enums\{BillingReason, CollectionMethod, CustomerTaxExempt, Status20};
 
 final class Invoice extends DTO
 {
@@ -90,7 +90,7 @@ final class Invoice extends DTO
 
     public ?Shipping $customer_shipping;
 
-    public ?TaxExempt $customer_tax_exempt;
+    public ?CustomerTaxExempt $customer_tax_exempt;
 
     public ?InvoiceCustomerTaxIds $customer_tax_ids;
 

@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{DeviceType, Type23};
+use \StripeSDK\Enums\{DeviceType, Status42};
 
 final class TerminalReader extends DTO
 {
@@ -43,5 +43,5 @@ final class TerminalReader extends DTO
     #[Required, Length(max: 5000)]
     public string $serial_number;
 
-    public ?Type23 $status;
+    public ?Status42 $status;
 }

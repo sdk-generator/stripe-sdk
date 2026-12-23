@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{PostIssuingCardholdersBodyPreferredLocales, StringMap};
-use \StripeSDK\Enums\{AccountHolderType, Status7};
+use \StripeSDK\Enums\{Status7, Type38};
 
 final class PostIssuingCardholdersBody extends DTO
 {
@@ -34,5 +34,5 @@ final class PostIssuingCardholdersBody extends DTO
 
     public Status7 $status;
 
-    public AccountHolderType $type;
+    public Type38 $type;
 }

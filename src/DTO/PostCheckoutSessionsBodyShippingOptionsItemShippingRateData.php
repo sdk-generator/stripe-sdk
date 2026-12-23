@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{TaxBehavior2, Type99};
+use \StripeSDK\Enums\{TaxBehavior2, Type104};
 
 final class PostCheckoutSessionsBodyShippingOptionsItemShippingRateData extends DTO
 {
@@ -23,5 +23,5 @@ final class PostCheckoutSessionsBodyShippingOptionsItemShippingRateData extends 
 
     public string $tax_code;
 
-    public Type99 $type;
+    public Type104 $type;
 }

@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{AllowRedisplay, Type96};
+use \StripeSDK\Enums\{AllowRedisplay, Type101};
 
 final class GetPaymentMethodsQuery extends QueryParams
 {
@@ -28,5 +28,5 @@ final class GetPaymentMethodsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Type96 $type;
+    public Type101 $type;
 }

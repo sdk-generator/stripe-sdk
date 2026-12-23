@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTO\GetTreasuryOutboundPaymentsQueryCreatedOption1;
-use \StripeSDK\Enums\Status49;
+use \StripeSDK\Enums\Status51;
 
 final class GetTreasuryOutboundPaymentsQuery extends QueryParams
 {
@@ -29,5 +29,5 @@ final class GetTreasuryOutboundPaymentsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status49 $status;
+    public Status51 $status;
 }

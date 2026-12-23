@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type66;
+use \StripeSDK\Enums\Type68;
 
 final class SourceTransaction extends DTO
 {
@@ -44,5 +44,5 @@ final class SourceTransaction extends DTO
     public string $status;
 
     #[Required]
-    public Type66 $type;
+    public Type68 $type;
 }

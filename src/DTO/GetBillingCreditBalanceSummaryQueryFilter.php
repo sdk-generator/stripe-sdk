@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type103;
+use \StripeSDK\Enums\Type108;
 
 final class GetBillingCreditBalanceSummaryQueryFilter extends DTO
 {
@@ -15,5 +15,5 @@ final class GetBillingCreditBalanceSummaryQueryFilter extends DTO
     public string $credit_grant;
 
     #[Required]
-    public Type103 $type;
+    public Type108 $type;
 }

@@ -6,5 +6,6 @@ namespace StripeSDK\Enums;
 enum Status39: string
 {
     case Active = 'active';
-    case Pending = 'pending';
+    case Expired = 'expired';
+    case Scheduled = 'scheduled';
 }

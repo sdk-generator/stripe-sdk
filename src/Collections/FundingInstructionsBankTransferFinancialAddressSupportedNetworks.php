@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\FundingInstructionsBankTransferFinancialAddressSupportedNetworksItem;
+use \StripeSDK\Enums\SupportedNetworks2;
 use \TypedArray\TypedCollection;
 
 final class FundingInstructionsBankTransferFinancialAddressSupportedNetworks extends TypedCollection
 {
-    protected FundingInstructionsBankTransferFinancialAddressSupportedNetworksItem $type;
+    protected SupportedNetworks2 $type;
 }

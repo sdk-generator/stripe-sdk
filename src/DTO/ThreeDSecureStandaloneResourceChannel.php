@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type85;
+use \StripeSDK\Enums\Type87;
 
 final class ThreeDSecureStandaloneResourceChannel extends DTO
 {
@@ -14,5 +14,5 @@ final class ThreeDSecureStandaloneResourceChannel extends DTO
     public ThreeDSecureStandaloneResourceThreeRiDetails $three_r_i;
 
     #[Required]
-    public Type85 $type;
+    public Type87 $type;
 }

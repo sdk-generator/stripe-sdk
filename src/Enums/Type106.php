@@ -5,5 +5,5 @@ namespace StripeSDK\Enums;
 
 enum Type106: string
 {
-    case Custom = 'custom';
+    case Performance = 'performance';
 }

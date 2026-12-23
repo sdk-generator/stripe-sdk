@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\IssuingCardholderPreferredLocalesItem;
+use \StripeSDK\Enums\PreferredLocales;
 use \TypedArray\TypedCollection;
 
 final class IssuingCardholderPreferredLocales extends TypedCollection
 {
-    protected IssuingCardholderPreferredLocalesItem $type;
+    protected PreferredLocales $type;
 }

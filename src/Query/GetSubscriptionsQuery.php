@@ -10,7 +10,7 @@ use \StripeSDK\DTO\{
     GetSubscriptionsQueryAutomaticTax, GetSubscriptionsQueryCreatedOption1,
     GetSubscriptionsQueryCurrentPeriodEndOption1, GetSubscriptionsQueryCurrentPeriodStartOption1
 };
-use \StripeSDK\Enums\{CollectionMethod, Status56};
+use \StripeSDK\Enums\{CollectionMethod, Status58};
 
 final class GetSubscriptionsQuery extends QueryParams
 {
@@ -43,7 +43,7 @@ final class GetSubscriptionsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status56 $status;
+    public Status58 $status;
 
     #[Length(max: 5000)]
     public string $test_clock;

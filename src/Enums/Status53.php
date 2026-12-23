@@ -5,7 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Status53: string
 {
-    case Processing = 'processing';
-    case Redacted = 'redacted';
-    case Validated = 'validated';
+    case Open = 'open';
+    case Posted = 'posted';
+    case VoidModel = 'void';
 }

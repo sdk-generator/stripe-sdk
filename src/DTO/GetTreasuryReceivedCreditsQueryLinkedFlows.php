@@ -5,10 +5,10 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type92;
+use \StripeSDK\Enums\SourceFlowType;
 
 final class GetTreasuryReceivedCreditsQueryLinkedFlows extends DTO
 {
     #[Required]
-    public Type92 $source_flow_type;
+    public SourceFlowType $source_flow_type;
 }

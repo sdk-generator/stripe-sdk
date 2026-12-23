@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\PostCustomersCustomerFundingInstructionsBodyBankTransferRequestedAddressTypesItem;
+use \StripeSDK\Enums\RequestedAddressTypes2;
 use \TypedArray\TypedMap;
 
 final class PostCustomersCustomerFundingInstructionsBodyBankTransferRequestedAddressTypes extends TypedMap
 {
-    protected PostCustomersCustomerFundingInstructionsBodyBankTransferRequestedAddressTypesItem $type;
+    protected RequestedAddressTypes2 $type;
 }

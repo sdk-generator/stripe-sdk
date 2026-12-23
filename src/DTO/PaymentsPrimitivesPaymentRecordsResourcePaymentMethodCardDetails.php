@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Brand2, Funding2};
+use \StripeSDK\Enums\{Brand2, Funding2, Network7};
 
 final class PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetails extends DTO
 {
@@ -35,7 +35,7 @@ final class PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetails ext
     #[Length(max: 5000), NullableField]
     public ?string $last4;
 
-    public ?Brand2 $network;
+    public ?Network7 $network;
 
     #[Length(max: 5000), NullableField]
     public ?string $network_advice_code;

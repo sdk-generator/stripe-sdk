@@ -7,7 +7,7 @@ use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{AllowRedisplay, Type96};
+use \StripeSDK\Enums\{AllowRedisplay, Type101};
 
 final class PostPaymentMethodsBody extends DTO
 {
@@ -135,7 +135,7 @@ final class PostPaymentMethodsBody extends DTO
 
     public stdClass $twint;
 
-    public Type96 $type;
+    public Type101 $type;
 
     public PostPaymentMethodsBodyUpi $upi;
 

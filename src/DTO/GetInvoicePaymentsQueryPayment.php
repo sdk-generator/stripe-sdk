@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type104;
+use \StripeSDK\Enums\Type109;
 
 final class GetInvoicePaymentsQueryPayment extends DTO
 {
@@ -16,5 +16,5 @@ final class GetInvoicePaymentsQueryPayment extends DTO
     public string $payment_record;
 
     #[Required]
-    public Type104 $type;
+    public Type109 $type;
 }

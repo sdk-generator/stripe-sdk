@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\Network4;
+use \StripeSDK\Enums\Supported;
 use \TypedArray\TypedCollection;
 
 final class UsBankAccountNetworksSupported extends TypedCollection
 {
-    protected Network4 $type;
+    protected Supported $type;
 }

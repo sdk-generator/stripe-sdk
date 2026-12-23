@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\TreasuryFinancialAccountsResourceClosedStatusDetailsReasonsItem;
+use \StripeSDK\Enums\Reasons;
 use \TypedArray\TypedCollection;
 
 final class TreasuryFinancialAccountsResourceClosedStatusDetailsReasons extends TypedCollection
 {
-    protected TreasuryFinancialAccountsResourceClosedStatusDetailsReasonsItem $type;
+    protected Reasons $type;
 }

@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\TerminalReaderReaderResourceInputToggles;
-use \StripeSDK\Enums\Type82;
+use \StripeSDK\Enums\Type84;
 
 final class TerminalReaderReaderResourceInput extends DTO
 {
@@ -31,5 +31,5 @@ final class TerminalReaderReaderResourceInput extends DTO
     public ?TerminalReaderReaderResourceInputToggles $toggles;
 
     #[Required]
-    public Type82 $type;
+    public Type84 $type;
 }

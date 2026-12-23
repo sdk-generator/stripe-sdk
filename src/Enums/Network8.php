@@ -6,5 +6,5 @@ namespace StripeSDK\Enums;
 enum Network8: string
 {
     case Ach = 'ach';
-    case Card = 'card';
+    case Stripe = 'stripe';
 }

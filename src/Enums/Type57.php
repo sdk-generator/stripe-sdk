@@ -5,9 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type57: string
 {
-    case CustomerUpdate = 'customer_update';
-    case PaymentMethodUpdate = 'payment_method_update';
-    case SubscriptionCancel = 'subscription_cancel';
-    case SubscriptionUpdate = 'subscription_update';
-    case SubscriptionUpdateConfirm = 'subscription_update_confirm';
+    case BankAccount = 'bank_account';
+    case Card = 'card';
 }

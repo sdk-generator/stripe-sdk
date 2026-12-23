@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Type46;
+use \StripeSDK\Enums\Type48;
 
 final class PostTreasuryOutboundPaymentsBodyDestinationPaymentMethodData extends DTO
 {
@@ -17,7 +17,7 @@ final class PostTreasuryOutboundPaymentsBodyDestinationPaymentMethodData extends
     public StringMap $metadata;
 
     #[Required]
-    public Type46 $type;
+    public Type48 $type;
 
     public PostTreasuryOutboundPaymentsBodyDestinationPaymentMethodDataUsBankAccount $us_bank_account;
 }

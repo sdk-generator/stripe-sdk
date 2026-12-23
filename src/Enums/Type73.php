@@ -5,6 +5,9 @@ namespace StripeSDK\Enums;
 
 enum Type73: string
 {
-    case Duration = 'duration';
-    case Timestamp = 'timestamp';
+    case Error = 'error';
+    case Pending = 'pending';
+    case RequiresAction = 'requires_action';
+    case Scheduled = 'scheduled';
+    case Succeeded = 'succeeded';
 }

@@ -5,6 +5,8 @@ namespace StripeSDK\Enums;
 
 enum Type43: string
 {
-    case Bulk = 'bulk';
-    case Individual = 'individual';
+    case CardTestingExposure = 'card_testing_exposure';
+    case FraudDisputeFiled = 'fraud_dispute_filed';
+    case ThirdPartyReported = 'third_party_reported';
+    case UserIndicatedFraud = 'user_indicated_fraud';
 }

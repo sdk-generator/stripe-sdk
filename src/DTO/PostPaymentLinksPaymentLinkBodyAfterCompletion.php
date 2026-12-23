@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type49;
+use \StripeSDK\Enums\Type51;
 
 final class PostPaymentLinksPaymentLinkBodyAfterCompletion extends DTO
 {
@@ -14,5 +14,5 @@ final class PostPaymentLinksPaymentLinkBodyAfterCompletion extends DTO
     public PostPaymentLinksPaymentLinkBodyAfterCompletionRedirect $redirect;
 
     #[Required]
-    public Type49 $type;
+    public Type51 $type;
 }

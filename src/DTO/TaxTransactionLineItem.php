@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{TaxBehavior, Type75};
+use \StripeSDK\Enums\{TaxBehavior, Type77};
 
 final class TaxTransactionLineItem extends DTO
 {
@@ -45,5 +45,5 @@ final class TaxTransactionLineItem extends DTO
     public string $tax_code;
 
     #[Required]
-    public Type75 $type;
+    public Type77 $type;
 }

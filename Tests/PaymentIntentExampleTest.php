@@ -12,6 +12,7 @@ use \SDKClient\Transport\Transport;
 use \SDKRuntime\Connector;
 use \StripeSDK\Api\V1PaymentIntentsApi;
 use \StripeSDK\DTO\{PaymentIntent, PostPaymentIntentsBody, PostPaymentIntentsBodyAutomaticPaymentMethods};
+use \StripeSDK\Enums\AllowRedirects;
 
 final class PaymentIntentExampleTest extends TestCase
 {
@@ -28,7 +29,7 @@ final class PaymentIntentExampleTest extends TestCase
                 self::assertEquals([
                     'amount' => '2000',
                     'currency' => 'eur',
-                    'automatic_payment_methods' => ['enabled' => 'true'],
+                    'automatic_payment_methods' => ['enabled' => 'true', 'allow_redirects' => 'always'],
                 ], $fields);
 
                 return new Response(200, ['Content-Type' => 'application/json'], '{"object":"payment_intent","id":"pi_example","amount":2000}');
@@ -45,6 +46,7 @@ final class PaymentIntentExampleTest extends TestCase
         $body->currency = 'eur';
         $body->automatic_payment_methods = new PostPaymentIntentsBodyAutomaticPaymentMethods();
         $body->automatic_payment_methods->enabled = true;
+        $body->automatic_payment_methods->allow_redirects = AllowRedirects::Always;
 
         $intent = V1PaymentIntentsApi::post($body, connector: $connector);
 

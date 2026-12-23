@@ -7,7 +7,7 @@ use \stdClass;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{Outcome3, SetupFutureUsage4};
+use \StripeSDK\Enums\{CustomerPresence, Outcome3};
 
 final class PostPaymentRecordsReportPaymentBody extends DTO
 {
@@ -18,7 +18,7 @@ final class PostPaymentRecordsReportPaymentBody extends DTO
 
     public PostPaymentRecordsReportPaymentBodyCustomerDetails $customer_details;
 
-    public SetupFutureUsage4 $customer_presence;
+    public CustomerPresence $customer_presence;
 
     #[Length(max: 5000)]
     public string $description;

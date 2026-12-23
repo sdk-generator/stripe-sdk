@@ -5,9 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type71: string
 {
-    case Error = 'error';
-    case Pending = 'pending';
-    case RequiresAction = 'requires_action';
-    case Scheduled = 'scheduled';
-    case Succeeded = 'succeeded';
+    case None = 'none';
+    case PauseAt = 'pause_at';
 }

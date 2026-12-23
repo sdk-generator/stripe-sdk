@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\PostFinancialConnectionsAccountsAccountRefreshBodyFeaturesItem;
+use \StripeSDK\Enums\Features;
 use \TypedArray\TypedMap;
 
 final class PostLinkedAccountsAccountRefreshBodyFeatures extends TypedMap
 {
-    protected PostFinancialConnectionsAccountsAccountRefreshBodyFeaturesItem $type;
+    protected Features $type;
 }

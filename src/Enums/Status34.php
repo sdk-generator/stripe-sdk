@@ -5,8 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Status34: string
 {
-    case Accepted = 'accepted';
-    case Canceled = 'canceled';
-    case Draft = 'draft';
-    case Open = 'open';
+    case Eligible = 'eligible';
+    case NotEligible = 'not_eligible';
+    case PartiallyEligible = 'partially_eligible';
 }

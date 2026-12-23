@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{Flow, Usage};
+use \StripeSDK\Enums\{Flow, Usage2};
 
 final class PostSourcesBody extends DTO
 {
@@ -47,5 +47,5 @@ final class PostSourcesBody extends DTO
     public string $type;
 
     #[Length(max: 5000)]
-    public Usage $usage;
+    public Usage2 $usage;
 }

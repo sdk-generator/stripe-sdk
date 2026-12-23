@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{Collect, Type94};
+use \StripeSDK\Enums\{Collect, Type99};
 
 final class PostAccountLinksBody extends DTO
 {
@@ -24,5 +24,5 @@ final class PostAccountLinksBody extends DTO
     public string $return_url;
 
     #[Required]
-    public Type94 $type;
+    public Type99 $type;
 }

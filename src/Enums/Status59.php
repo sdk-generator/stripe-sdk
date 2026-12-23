@@ -5,7 +5,8 @@ namespace StripeSDK\Enums;
 
 enum Status59: string
 {
-    case Canceled = 'canceled';
-    case Completed = 'completed';
-    case Processing = 'processing';
+    case Active = 'active';
+    case All = 'all';
+    case Expired = 'expired';
+    case Scheduled = 'scheduled';
 }

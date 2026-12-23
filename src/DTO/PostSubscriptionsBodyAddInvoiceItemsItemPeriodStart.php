@@ -5,12 +5,12 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type113;
+use \StripeSDK\Enums\Type119;
 
 final class PostSubscriptionsBodyAddInvoiceItemsItemPeriodStart extends DTO
 {
     public int $timestamp;
 
     #[Required]
-    public Type113 $type;
+    public Type119 $type;
 }

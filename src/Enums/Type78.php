@@ -5,8 +5,8 @@ namespace StripeSDK\Enums;
 
 enum Type78: string
 {
-    case Ioss = 'ioss';
-    case OssNonUnion = 'oss_non_union';
-    case OssUnion = 'oss_union';
-    case Standard = 'standard';
+    case Account = 'account';
+    case Application = 'application';
+    case Customer = 'customer';
+    case SelfModel = 'self';
 }

@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTO\{GetTreasuryTransactionsQueryCreatedOption1, GetTreasuryTransactionsQueryStatusTransitions};
-use \StripeSDK\Enums\{OrderBy2, Status51};
+use \StripeSDK\Enums\{OrderBy2, Status53};
 
 final class GetTreasuryTransactionsQuery extends QueryParams
 {
@@ -28,7 +28,7 @@ final class GetTreasuryTransactionsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Status51 $status;
+    public Status53 $status;
 
     public GetTreasuryTransactionsQueryStatusTransitions $status_transitions;
 }

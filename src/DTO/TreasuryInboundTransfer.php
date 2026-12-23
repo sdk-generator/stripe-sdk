@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Status48;
+use \StripeSDK\Enums\Status50;
 
 final class TreasuryInboundTransfer extends DTO
 {
@@ -59,7 +59,7 @@ final class TreasuryInboundTransfer extends DTO
     public string $statement_descriptor;
 
     #[Required]
-    public Status48 $status;
+    public Status50 $status;
 
     #[Required]
     public TreasuryInboundTransfersResourceInboundTransferResourceStatusTransitions $status_transitions;

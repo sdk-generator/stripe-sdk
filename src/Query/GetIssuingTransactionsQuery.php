@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTO\GetIssuingTransactionsQueryCreatedOption1;
-use \StripeSDK\Enums\Type39;
+use \StripeSDK\Enums\Type40;
 
 final class GetIssuingTransactionsQuery extends QueryParams
 {
@@ -29,5 +29,5 @@ final class GetIssuingTransactionsQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public Type39 $type;
+    public Type40 $type;
 }

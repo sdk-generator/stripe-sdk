@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type56;
+use \StripeSDK\Enums\Type58;
 
 final class PlatformEarningFeeSource extends DTO
 {
@@ -16,5 +16,5 @@ final class PlatformEarningFeeSource extends DTO
     public string $payout;
 
     #[Required]
-    public Type56 $type;
+    public Type58 $type;
 }

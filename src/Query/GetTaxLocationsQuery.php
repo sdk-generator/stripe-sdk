@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Type101;
+use \StripeSDK\Enums\Type106;
 
 final class GetTaxLocationsQuery extends QueryParams
 {
@@ -21,5 +21,5 @@ final class GetTaxLocationsQuery extends QueryParams
     public string $starting_after;
 
     #[Required]
-    public Type101 $type;
+    public Type106 $type;
 }

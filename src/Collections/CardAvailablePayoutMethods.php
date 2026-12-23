@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\Method;
+use \StripeSDK\Enums\AvailablePayoutMethods;
 use \TypedArray\TypedCollection;
 
 final class CardAvailablePayoutMethods extends TypedCollection
 {
-    protected Method $type;
+    protected AvailablePayoutMethods $type;
 }

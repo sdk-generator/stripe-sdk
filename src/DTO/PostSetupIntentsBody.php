@@ -9,7 +9,7 @@ use \StripeSDK\Collections\{
     PostSetupIntentsBodyAllowedPaymentMethodTypes, PostSetupIntentsBodyExcludedPaymentMethodTypes,
     PostSetupIntentsBodyFlowDirections, StringMap
 };
-use \StripeSDK\Enums\SetupFutureUsage4;
+use \StripeSDK\Enums\Usage;
 
 final class PostSetupIntentsBody extends DTO
 {
@@ -59,7 +59,7 @@ final class PostSetupIntentsBody extends DTO
 
     public PostSetupIntentsBodySingleUse $single_use;
 
-    public SetupFutureUsage4 $usage;
+    public Usage $usage;
 
     public bool $use_stripe_sdk;
 }

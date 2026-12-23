@@ -5,7 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type62: string
 {
-    case Pending = 'pending';
-    case Refund = 'refund';
-    case Reversal = 'reversal';
+    case OneTime = 'one_time';
+    case Recurring = 'recurring';
 }

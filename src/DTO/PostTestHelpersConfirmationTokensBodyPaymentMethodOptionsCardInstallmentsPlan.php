@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Interval3, Type52};
+use \StripeSDK\Enums\{Interval3, Type54};
 
 final class PostTestHelpersConfirmationTokensBodyPaymentMethodOptionsCardInstallmentsPlan extends DTO
 {
@@ -14,5 +14,5 @@ final class PostTestHelpersConfirmationTokensBodyPaymentMethodOptionsCardInstall
     public Interval3 $interval;
 
     #[Required]
-    public Type52 $type;
+    public Type54 $type;
 }

@@ -5,6 +5,5 @@ namespace StripeSDK\Enums;
 
 enum Type55: string
 {
-    case BankAccount = 'bank_account';
-    case Card = 'card';
+    case Deferred = 'deferred';
 }

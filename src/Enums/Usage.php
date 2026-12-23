@@ -5,6 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Usage: string
 {
-    case Reusable = 'reusable';
-    case SingleUse = 'single_use';
+    case OffSession = 'off_session';
+    case OnSession = 'on_session';
 }

@@ -5,12 +5,12 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type68;
+use \StripeSDK\Enums\Type70;
 
 final class SubscriptionSchedulesResourceInvoiceItemPeriodResourcePeriodStart extends DTO
 {
     public int $timestamp;
 
     #[Required]
-    public Type68 $type;
+    public Type70 $type;
 }

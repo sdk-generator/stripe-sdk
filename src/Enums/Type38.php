@@ -5,6 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type38: string
 {
-    case Custom = 'custom';
-    case Standard = 'standard';
+    case Company = 'company';
+    case Individual = 'individual';
 }

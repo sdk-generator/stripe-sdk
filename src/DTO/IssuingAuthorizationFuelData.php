@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{Type41, Unit};
+use \StripeSDK\Enums\{Type42, Unit};
 
 final class IssuingAuthorizationFuelData extends DTO
 {
@@ -14,7 +14,7 @@ final class IssuingAuthorizationFuelData extends DTO
 
     public ?string $quantity_decimal;
 
-    public ?Type41 $type;
+    public ?Type42 $type;
 
     public ?Unit $unit;
 

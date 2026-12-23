@@ -7,7 +7,7 @@ use \stdClass;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{AllowRedisplay, Type105};
+use \StripeSDK\Enums\{AllowRedisplay, Type110};
 
 final class PostSetupIntentsBodyPaymentMethodData extends DTO
 {
@@ -124,7 +124,7 @@ final class PostSetupIntentsBodyPaymentMethodData extends DTO
     public stdClass $twint;
 
     #[Required]
-    public Type105 $type;
+    public Type110 $type;
 
     public PostSetupIntentsBodyPaymentMethodDataUpi $upi;
 

@@ -5,5 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Type100: string
 {
-    case Subscription = 'subscription';
+    case Custom = 'custom';
+    case Express = 'express';
+    case Standard = 'standard';
 }

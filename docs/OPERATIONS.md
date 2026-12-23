@@ -7,12 +7,14 @@ Set `http_errors: true` on the connector. Use a test key with the `basicAuth` sc
 ```php
 use \StripeSDK\Api\V1PaymentIntentsApi;
 use \StripeSDK\DTO\{PaymentIntent, PostPaymentIntentsBody, PostPaymentIntentsBodyAutomaticPaymentMethods};
+use \StripeSDK\Enums\AllowRedirects;
 
 $body = new PostPaymentIntentsBody();
 $body->amount = 2000;
 $body->currency = 'eur';
 $body->automatic_payment_methods = new PostPaymentIntentsBodyAutomaticPaymentMethods();
 $body->automatic_payment_methods->enabled = true;
+$body->automatic_payment_methods->allow_redirects = AllowRedirects::Always;
 
 $intent = V1PaymentIntentsApi::post($body, connector: $connector);
 if ($intent instanceof PaymentIntent) {
@@ -20,7 +22,7 @@ if ($intent instanceof PaymentIntent) {
 }
 ```
 
-The nested field is sent as `automatic_payment_methods[enabled]=true`. HTTP errors raise `SDKRuntime\ApiException`.
+The form sends `automatic_payment_methods[enabled]=true` and `automatic_payment_methods[allow_redirects]=always`. Keep `AmountIncludesIof` for the Pix tax setting. HTTP errors raise `SDKRuntime\ApiException`.
 
 ## Runtime 3 operation index
 

@@ -5,6 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Type60: string
 {
-    case OneTime = 'one_time';
-    case Recurring = 'recurring';
+    case HostedConfirmation = 'hosted_confirmation';
+    case PortalHomepage = 'portal_homepage';
+    case Redirect = 'redirect';
 }

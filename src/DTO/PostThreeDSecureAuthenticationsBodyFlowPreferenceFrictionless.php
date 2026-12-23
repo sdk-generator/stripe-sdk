@@ -5,10 +5,10 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\ExemptionIndicator;
+use \StripeSDK\Enums\Type91;
 
 final class PostThreeDSecureAuthenticationsBodyFlowPreferenceFrictionless extends DTO
 {
     #[Required]
-    public ExemptionIndicator $type;
+    public Type91 $type;
 }

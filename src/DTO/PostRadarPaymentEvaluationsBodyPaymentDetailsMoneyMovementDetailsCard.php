@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{PaymentType, SetupFutureUsage4};
+use \StripeSDK\Enums\{CustomerPresence, PaymentType};
 
 final class PostRadarPaymentEvaluationsBodyPaymentDetailsMoneyMovementDetailsCard extends DTO
 {
-    public SetupFutureUsage4 $customer_presence;
+    public CustomerPresence $customer_presence;
 
     public PaymentType $payment_type;
 }

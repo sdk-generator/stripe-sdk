@@ -13,7 +13,7 @@
 
 ## Runtime 4 preview
 
-The [PaymentIntent example](docs/OPERATIONS.md#runtime-4-preview) builds a nested form with typed request objects. The [offline test](Tests/PaymentIntentExampleTest.php) checks HTTP Basic authentication, the encoded fields and the response.
+The [PaymentIntent example](docs/OPERATIONS.md#runtime-4-preview) builds a nested form and sets `allow_redirects` with `AllowRedirects`. The [offline test](Tests/PaymentIntentExampleTest.php) checks HTTP Basic authentication, the encoded fields and the response.
 
 The remaining sections describe the Runtime 3 package.
 

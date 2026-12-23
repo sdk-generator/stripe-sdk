@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{StringMap, SubscriptionSchedulePauseSchedules, SubscriptionSchedulePhases};
-use \StripeSDK\Enums\{EndBehavior, Status37};
+use \StripeSDK\Enums\{EndBehavior, Status38};
 
 final class SubscriptionSchedule extends DTO
 {
@@ -59,7 +59,7 @@ final class SubscriptionSchedule extends DTO
     public ?string $released_subscription;
 
     #[Required]
-    public Status37 $status;
+    public Status38 $status;
 
     public string|Subscription|null $subscription;
 

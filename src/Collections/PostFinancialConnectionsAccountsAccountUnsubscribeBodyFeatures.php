@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\FinancialConnectionsAccountSubscriptionsItem;
+use \StripeSDK\Enums\Features2;
 use \TypedArray\TypedMap;
 
 final class PostFinancialConnectionsAccountsAccountUnsubscribeBodyFeatures extends TypedMap
 {
-    protected FinancialConnectionsAccountSubscriptionsItem $type;
+    protected Features2 $type;
 }

@@ -7,5 +7,7 @@ enum Network10: string
 {
     case Ach = 'ach';
     case Card = 'card';
+    case Rtp = 'rtp';
     case Stripe = 'stripe';
+    case UsDomesticWire = 'us_domestic_wire';
 }

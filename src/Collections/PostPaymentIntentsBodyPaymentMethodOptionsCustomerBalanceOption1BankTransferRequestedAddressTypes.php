@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\CheckoutCustomerBalanceBankTransferPaymentMethodOptionsRequestedAddressTypesItem;
+use \StripeSDK\Enums\RequestedAddressTypes;
 use \TypedArray\TypedCollection;
 
 final class PostPaymentIntentsBodyPaymentMethodOptionsCustomerBalanceOption1BankTransferRequestedAddressTypes extends TypedCollection
 {
-    protected CheckoutCustomerBalanceBankTransferPaymentMethodOptionsRequestedAddressTypesItem $type;
+    protected RequestedAddressTypes $type;
 }

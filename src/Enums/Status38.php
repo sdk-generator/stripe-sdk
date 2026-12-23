@@ -6,6 +6,8 @@ namespace StripeSDK\Enums;
 enum Status38: string
 {
     case Active = 'active';
-    case Expired = 'expired';
-    case Scheduled = 'scheduled';
+    case Canceled = 'canceled';
+    case Completed = 'completed';
+    case NotStarted = 'not_started';
+    case Released = 'released';
 }

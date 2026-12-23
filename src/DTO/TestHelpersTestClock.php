@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Status42;
+use \StripeSDK\Enums\Status44;
 
 final class TestHelpersTestClock extends DTO
 {
@@ -31,7 +31,7 @@ final class TestHelpersTestClock extends DTO
     public const string OBJECT = 'test_helpers.test_clock';
 
     #[Required]
-    public Status42 $status;
+    public Status44 $status;
 
     #[Required]
     public BillingClocksResourceStatusDetailsStatusDetails $status_details;

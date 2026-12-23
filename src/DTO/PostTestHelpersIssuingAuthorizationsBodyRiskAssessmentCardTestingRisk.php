@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\RiskLevel;
+use \StripeSDK\Enums\Level2;
 
 final class PostTestHelpersIssuingAuthorizationsBodyRiskAssessmentCardTestingRisk extends DTO
 {
@@ -14,5 +14,5 @@ final class PostTestHelpersIssuingAuthorizationsBodyRiskAssessmentCardTestingRis
     public int $invalid_credentials_decline_rate_past_hour;
 
     #[Required]
-    public RiskLevel $level;
+    public Level2 $level;
 }

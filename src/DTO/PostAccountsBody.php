@@ -7,7 +7,7 @@ use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{BusinessType, Type95};
+use \StripeSDK\Enums\{BusinessType, Type100};
 
 final class PostAccountsBody extends DTO
 {
@@ -50,5 +50,5 @@ final class PostAccountsBody extends DTO
 
     public PostAccountsBodyTosAcceptance $tos_acceptance;
 
-    public Type95 $type;
+    public Type100 $type;
 }

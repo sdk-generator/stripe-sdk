@@ -5,12 +5,12 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type78;
+use \StripeSDK\Enums\Type80;
 
 final class PostTaxRegistrationsBodyCountryOptionsBe extends DTO
 {
     public PostTaxRegistrationsBodyCountryOptionsBeStandard $standard;
 
     #[Required]
-    public Type78 $type;
+    public Type80 $type;
 }

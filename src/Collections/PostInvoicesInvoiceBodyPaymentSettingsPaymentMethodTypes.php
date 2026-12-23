@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\InvoicesPaymentSettingsPaymentMethodTypesItem;
+use \StripeSDK\Enums\PostInvoicesInvoiceBodyPaymentSettingsPaymentMethodTypesItem;
 use \TypedArray\TypedMap;
 
 final class PostInvoicesInvoiceBodyPaymentSettingsPaymentMethodTypes extends TypedMap
 {
-    protected InvoicesPaymentSettingsPaymentMethodTypesItem $type;
+    protected PostInvoicesInvoiceBodyPaymentSettingsPaymentMethodTypesItem $type;
 }

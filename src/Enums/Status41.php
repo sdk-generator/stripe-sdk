@@ -5,7 +5,8 @@ namespace StripeSDK\Enums;
 
 enum Status41: string
 {
-    case Failed = 'failed';
-    case InProgress = 'in_progress';
-    case Succeeded = 'succeeded';
+    case Pending = 'pending';
+    case Unavailable = 'unavailable';
+    case Unverified = 'unverified';
+    case Verified = 'verified';
 }

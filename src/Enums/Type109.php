@@ -5,6 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type109: string
 {
-    case None = 'none';
-    case Now = 'now';
+    case PaymentIntent = 'payment_intent';
+    case PaymentRecord = 'payment_record';
 }

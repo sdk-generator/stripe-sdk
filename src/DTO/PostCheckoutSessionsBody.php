@@ -12,7 +12,8 @@ use \StripeSDK\Collections\{
     StringMap
 };
 use \StripeSDK\Enums\{
-    BillingAddressCollection, CustomerCreation, Locale2, Mode2, OriginContext, RedirectOnCompletion, SubmitType, UiMode
+    BillingAddressCollection, CustomerCreation, Locale2, Mode2, OriginContext, PaymentMethodCollection,
+    RedirectOnCompletion, SubmitType, UiMode
 };
 
 final class PostCheckoutSessionsBody extends DTO
@@ -87,7 +88,7 @@ final class PostCheckoutSessionsBody extends DTO
 
     public PostCheckoutSessionsBodyPaymentIntentData $payment_intent_data;
 
-    public CustomerCreation $payment_method_collection;
+    public PaymentMethodCollection $payment_method_collection;
 
     #[Length(max: 100)]
     public string $payment_method_configuration;

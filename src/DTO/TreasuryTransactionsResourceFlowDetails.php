@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\FlowType;
+use \StripeSDK\Enums\Type98;
 
 final class TreasuryTransactionsResourceFlowDetails extends DTO
 {
@@ -26,5 +26,5 @@ final class TreasuryTransactionsResourceFlowDetails extends DTO
     public TreasuryReceivedDebit $received_debit;
 
     #[Required]
-    public FlowType $type;
+    public Type98 $type;
 }

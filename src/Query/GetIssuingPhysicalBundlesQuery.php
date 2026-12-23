@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{Status27, Type38};
+use \StripeSDK\Enums\{Status27, Type39};
 
 final class GetIssuingPhysicalBundlesQuery extends QueryParams
 {
@@ -22,5 +22,5 @@ final class GetIssuingPhysicalBundlesQuery extends QueryParams
 
     public Status27 $status;
 
-    public Type38 $type;
+    public Type39 $type;
 }

@@ -5,6 +5,6 @@ namespace StripeSDK\Enums;
 
 enum Type61: string
 {
-    case Classic = 'classic';
-    case Flexible = 'flexible';
+    case DecreasingItemAmount = 'decreasing_item_amount';
+    case ShorteningInterval = 'shortening_interval';
 }

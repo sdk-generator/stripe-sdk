@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type106;
+use \StripeSDK\Enums\Type111;
 
 final class PostPaymentRecordsIdReportPaymentAttemptBodyPaymentMethodDetails extends DTO
 {
@@ -16,5 +16,5 @@ final class PostPaymentRecordsIdReportPaymentAttemptBodyPaymentMethodDetails ext
     #[Length(max: 5000)]
     public string $payment_method;
 
-    public Type106 $type;
+    public Type111 $type;
 }

@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type81;
+use \StripeSDK\Enums\Type83;
 
 final class TerminalConfigurationConfigurationResourceWifiConfig extends DTO
 {
@@ -16,5 +16,5 @@ final class TerminalConfigurationConfigurationResourceWifiConfig extends DTO
     public TerminalConfigurationConfigurationResourcePersonalPskWifi $personal_psk;
 
     #[Required]
-    public Type81 $type;
+    public Type83 $type;
 }

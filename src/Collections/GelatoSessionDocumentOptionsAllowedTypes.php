@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-use \StripeSDK\Enums\Type29;
+use \StripeSDK\Enums\AllowedTypes;
 use \TypedArray\TypedCollection;
 
 final class GelatoSessionDocumentOptionsAllowedTypes extends TypedCollection
 {
-    protected Type29 $type;
+    protected AllowedTypes $type;
 }

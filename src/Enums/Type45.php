@@ -5,6 +5,7 @@ namespace StripeSDK\Enums;
 
 enum Type45: string
 {
-    case MultiUse = 'multi_use';
-    case SingleUse = 'single_use';
+    case Other = 'other';
+    case Phone = 'phone';
+    case Watch = 'watch';
 }

@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{AuthorizationMethod, FraudDisputabilityLikelihood, WalletProvider};
+use \StripeSDK\Enums\{AuthorizationMethod, FraudDisputabilityLikelihood, Wallet};
 
 final class PostTestHelpersIssuingAuthorizationsBody extends DTO
 {
@@ -43,5 +43,5 @@ final class PostTestHelpersIssuingAuthorizationsBody extends DTO
 
     public PostTestHelpersIssuingAuthorizationsBodyVerificationData $verification_data;
 
-    public WalletProvider $wallet;
+    public Wallet $wallet;
 }

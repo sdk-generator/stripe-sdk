@@ -5,7 +5,7 @@ namespace StripeSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\Type62;
+use \StripeSDK\Enums\Type64;
 
 final class RefundDestinationDetailsCard extends DTO
 {
@@ -19,5 +19,5 @@ final class RefundDestinationDetailsCard extends DTO
     public string $reference_type;
 
     #[Required]
-    public Type62 $type;
+    public Type64 $type;
 }

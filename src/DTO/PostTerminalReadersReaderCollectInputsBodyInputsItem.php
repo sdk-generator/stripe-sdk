@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\PostTerminalReadersReaderCollectInputsBodyInputsItemToggles;
-use \StripeSDK\Enums\Type82;
+use \StripeSDK\Enums\Type84;
 
 final class PostTerminalReadersReaderCollectInputsBodyInputsItem extends DTO
 {
@@ -20,5 +20,5 @@ final class PostTerminalReadersReaderCollectInputsBodyInputsItem extends DTO
     public PostTerminalReadersReaderCollectInputsBodyInputsItemToggles $toggles;
 
     #[Required]
-    public Type82 $type;
+    public Type84 $type;
 }

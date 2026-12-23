@@ -9,7 +9,7 @@ use \StripeSDK\Collections\{
     StringMap, Strings, TreasuryFinancialAccountActiveFeatures, TreasuryFinancialAccountFinancialAddresses,
     TreasuryFinancialAccountPendingFeatures, TreasuryFinancialAccountRestrictedFeatures
 };
-use \StripeSDK\Enums\Status47;
+use \StripeSDK\Enums\Status49;
 
 final class TreasuryFinancialAccount extends DTO
 {
@@ -52,7 +52,7 @@ final class TreasuryFinancialAccount extends DTO
     public TreasuryFinancialAccountRestrictedFeatures $restricted_features;
 
     #[Required]
-    public Status47 $status;
+    public Status49 $status;
 
     #[Required]
     public TreasuryFinancialAccountsResourceStatusDetails $status_details;

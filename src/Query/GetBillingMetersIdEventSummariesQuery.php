@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\EventTimeWindow;
+use \StripeSDK\Enums\ValueGroupingWindow;
 
 final class GetBillingMetersIdEventSummariesQuery extends QueryParams
 {
@@ -29,5 +29,5 @@ final class GetBillingMetersIdEventSummariesQuery extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public EventTimeWindow $value_grouping_window;
+    public ValueGroupingWindow $value_grouping_window;
 }

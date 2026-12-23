@@ -5,8 +5,9 @@ namespace StripeSDK\Enums;
 
 enum Type76: string
 {
-    case Account = 'account';
-    case Application = 'application';
-    case Customer = 'customer';
-    case SelfModel = 'self';
+    case FinalPaymentFailure = 'final_payment_failure';
+    case FirstPaymentFailure = 'first_payment_failure';
+    case PauseRequested = 'pause_requested';
+    case System = 'system';
+    case TrialEndWithoutPaymentMethod = 'trial_end_without_payment_method';
 }

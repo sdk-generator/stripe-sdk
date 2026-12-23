@@ -6,7 +6,7 @@ namespace StripeSDK\DTO;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{IssuingCardholderPreferredLocales, StringMap};
-use \StripeSDK\Enums\{AccountHolderType, Status24};
+use \StripeSDK\Enums\{Status24, Type38};
 
 final class IssuingCardholder extends DTO
 {
@@ -52,5 +52,5 @@ final class IssuingCardholder extends DTO
     public Status24 $status;
 
     #[Required]
-    public AccountHolderType $type;
+    public Type38 $type;
 }

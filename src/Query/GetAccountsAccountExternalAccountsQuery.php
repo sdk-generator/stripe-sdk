@@ -6,7 +6,7 @@ namespace StripeSDK\Query;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\Type55;
+use \StripeSDK\Enums\ObjectModel;
 
 final class GetAccountsAccountExternalAccountsQuery extends QueryParams
 {
@@ -17,7 +17,7 @@ final class GetAccountsAccountExternalAccountsQuery extends QueryParams
     public int $limit;
 
     #[Length(max: 5000)]
-    public Type55 $object;
+    public ObjectModel $object;
 
     public string $starting_after;
 }
