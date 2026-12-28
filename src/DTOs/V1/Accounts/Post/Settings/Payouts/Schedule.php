@@ -8,7 +8,7 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\IntegerMap;
 use \StripeSDK\Collections\V1\Accounts\Post\Settings\Payouts\Schedule\WeeklyPayoutDays;
 use \StripeSDK\Enums\BalanceSettingsResourcePayoutScheduleInterval;
-use \StripeSDK\Enums\V1\Accounts\ByAccount\Post\Settings\Payouts\ScheduleWeeklyAnchor;
+use \StripeSDK\Enums\V1\Accounts\Post\Settings\Payouts\ScheduleWeeklyAnchor;
 
 final class Schedule extends DTO
 {

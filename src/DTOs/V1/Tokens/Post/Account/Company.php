@@ -10,7 +10,7 @@ use \StripeSDK\DTOs\V1\Tokens\Post\Account\Company\{
     PrincipalPlaceOfBusiness, RepresentativeDeclaration, Verification
 };
 use \StripeSDK\DTOs\V1\Tokens\Post\Account\Company\RegistrationDate\Option1;
-use \StripeSDK\Enums\V1\Accounts\ByAccount\Post\{CompanyOwnershipExemptionReason, CompanyStructure};
+use \StripeSDK\Enums\V1\Tokens\Post\Account\{CompanyOwnershipExemptionReason, CompanyStructure};
 
 final class Company extends DTO
 {

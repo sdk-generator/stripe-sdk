@@ -9,8 +9,9 @@ use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions
     FinancialConnections, MandateOptions, Networks
 };
 use \StripeSDK\Enums\CheckoutAcssDebitPaymentMethodOptionsVerificationMethod;
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\UpiSetupFutureUsage;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\UsBankAccount\Option1TransactionPurpose;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\UsBankAccount\{
+    Option1SetupFutureUsage, Option1TransactionPurpose
+};
 
 final class Option1 extends DTO
 {
@@ -20,7 +21,7 @@ final class Option1 extends DTO
 
     public Networks $networks;
 
-    public UpiSetupFutureUsage $setup_future_usage;
+    public Option1SetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000)]
     public string $target_date;

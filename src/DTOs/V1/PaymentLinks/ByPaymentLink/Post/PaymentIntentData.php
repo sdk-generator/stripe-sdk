@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post;
 
 use \stdClass;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\PostSetupFutureUsage;
+use \StripeSDK\Enums\V1\PaymentLinks\ByPaymentLink\Post\PaymentIntentDataSetupFutureUsage;
 
 final class PaymentIntentData extends DTO
 {
@@ -13,7 +13,7 @@ final class PaymentIntentData extends DTO
 
     public string|stdClass $metadata;
 
-    public PostSetupFutureUsage $setup_future_usage;
+    public PaymentIntentDataSetupFutureUsage $setup_future_usage;
 
     public string $statement_descriptor;
 

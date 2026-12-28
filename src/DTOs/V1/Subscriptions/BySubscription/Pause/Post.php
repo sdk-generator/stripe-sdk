@@ -6,8 +6,10 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscription\Pause;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Subscriptions\BySubscription\Pause\Post\BillFor;
-use \StripeSDK\Enums\SubscriptionSchedulesResourcePauseSchedulePauseSettingsInvoicingBehavior;
-use \StripeSDK\Enums\V1\Subscriptions\BySubscription\Pause\PostType;
+use \StripeSDK\Enums\{
+    SubscriptionSchedulesResourcePauseSchedulePauseSettingsInvoicingBehavior,
+    SubscriptionSchedulesResourcePauseSchedulePauseSettingsType
+};
 
 final class Post extends DTO
 {
@@ -17,5 +19,5 @@ final class Post extends DTO
 
     public SubscriptionSchedulesResourcePauseSchedulePauseSettingsInvoicingBehavior $invoicing_behavior;
 
-    public PostType $type;
+    public SubscriptionSchedulesResourcePauseSchedulePauseSettingsType $type;
 }

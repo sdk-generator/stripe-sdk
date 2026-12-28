@@ -14,7 +14,7 @@ use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\{
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\BillingThresholds\Option1;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\PendingInvoiceItemInterval\Option1 as PendingInvoiceItemIntervalOption1;
 use \StripeSDK\Enums\{InvoiceCollectionMethod, PortalSubscriptionCancelProrationBehavior};
-use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\PostPaymentBehavior;
+use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\PostPaymentBehavior;
 
 final class Post extends DTO
 {

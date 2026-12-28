@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\SubscriptionSchedules\Post\PauseSchedules\Item\Pause
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\SubscriptionSchedules\BySchedule\Post\PauseSchedules\Item\Pause\PauseAtType;
+use \StripeSDK\Enums\V1\SubscriptionSchedules\Post\PauseSchedules\Item\Pause\PauseAtType;
 
 final class PauseAt extends DTO
 {

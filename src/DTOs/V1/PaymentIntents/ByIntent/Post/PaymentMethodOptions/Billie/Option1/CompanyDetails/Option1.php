@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Bi
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Billie\Option1\CompanyDetails\Option1\RegisteredAddress\Option1 as RegisteredAddressOption1;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Billie\Option1\CompanyDetails\Option1RegistrationType;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Billie\Option1\CompanyDetails\Option1RegistrationType;
 
 final class Option1 extends DTO
 {

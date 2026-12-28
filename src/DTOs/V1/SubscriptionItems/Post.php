@@ -10,7 +10,7 @@ use \StripeSDK\Collections\V1\SubscriptionItems\Post\Discounts;
 use \StripeSDK\DTOs\V1\SubscriptionItems\Post\{CurrentTrial, PriceData};
 use \StripeSDK\DTOs\V1\SubscriptionItems\Post\BillingThresholds\Option1;
 use \StripeSDK\Enums\PortalSubscriptionCancelProrationBehavior;
-use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\PostPaymentBehavior;
+use \StripeSDK\Enums\V1\SubscriptionItems\PostPaymentBehavior;
 
 final class Post extends DTO
 {

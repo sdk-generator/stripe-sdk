@@ -18,7 +18,7 @@ use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PauseCollectio
 use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PendingInvoiceItemInterval\Option1 as PendingInvoiceItemIntervalOption1;
 use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\TransferData\Option1 as TransferDataOption1;
 use \StripeSDK\Enums\{InvoiceCollectionMethod, PortalSubscriptionCancelProrationBehavior};
-use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\PostPaymentBehavior;
+use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\PostPaymentBehavior;
 
 final class Post extends DTO
 {

@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\SetupIntents\Post\PaymentMethodOptions;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\SetupIntents\Post\PaymentMethodOptions\Upi\MandateOptions;
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\UpiSetupFutureUsage;
+use \StripeSDK\Enums\V1\SetupIntents\Post\PaymentMethodOptions\UpiSetupFutureUsage;
 
 final class Upi extends DTO
 {

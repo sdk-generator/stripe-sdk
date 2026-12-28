@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Identity\VerificationReports\Get\Query\Created\Option1;
-use \StripeSDK\Enums\V1\Identity\VerificationSessions\BySession\PostType;
+use \StripeSDK\Enums\V1\Identity\VerificationReports\Get\QueryType;
 
 final class Get extends QueryParams
 {
@@ -26,7 +26,7 @@ final class Get extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public PostType $type;
+    public QueryType $type;
 
     #[Length(max: 5000)]
     public string $verification_session;

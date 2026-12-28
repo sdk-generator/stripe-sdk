@@ -4,11 +4,13 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions\Satispay;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\{PaypalCaptureMethod, UpiSetupFutureUsage};
+use \StripeSDK\Enums\V1\PaymentIntents\Post\PaymentMethodOptions\Satispay\{
+    Option1CaptureMethod, Option1SetupFutureUsage
+};
 
 final class Option1 extends DTO
 {
-    public PaypalCaptureMethod $capture_method;
+    public Option1CaptureMethod $capture_method;
 
-    public UpiSetupFutureUsage $setup_future_usage;
+    public Option1SetupFutureUsage $setup_future_usage;
 }

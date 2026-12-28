@@ -8,7 +8,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\Enums\TerminalReaderReaderResourceRefundPaymentActionReason;
-use \StripeSDK\Enums\V1\Charges\ByCharge\Refunds\PostOrigin;
+use \StripeSDK\Enums\V1\Refunds\PostOrigin;
 
 final class Post extends DTO
 {

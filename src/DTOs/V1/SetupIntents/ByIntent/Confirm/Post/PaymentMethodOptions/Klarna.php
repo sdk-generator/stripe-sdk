@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOpti
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Klarna\Subscriptions;
 use \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Klarna\OnDemand;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Klarna\Option1PreferredLocale;
+use \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\KlarnaPreferredLocale;
 
 final class Klarna extends DTO
 {
@@ -14,7 +14,7 @@ final class Klarna extends DTO
 
     public OnDemand $on_demand;
 
-    public Option1PreferredLocale $preferred_locale;
+    public KlarnaPreferredLocale $preferred_locale;
 
     public Subscriptions|string $subscriptions;
 }

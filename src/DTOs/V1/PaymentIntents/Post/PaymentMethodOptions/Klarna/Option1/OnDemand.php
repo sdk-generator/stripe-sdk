@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions\Klarna\Option1;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Klarna\Option1\OnDemandPurchaseInterval;
+use \StripeSDK\Enums\V1\PaymentIntents\Post\PaymentMethodOptions\Klarna\Option1\OnDemandPurchaseInterval;
 
 final class OnDemand extends DTO
 {

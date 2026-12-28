@@ -12,7 +12,7 @@ use \StripeSDK\DTOs\V1\PaymentRecords\ReportPayment\Post\{
     ShippingDetails
 };
 use \StripeSDK\Enums\InsightsResourcesPaymentEvaluationMoneyMovementCardCustomerPresence;
-use \StripeSDK\Enums\V1\PaymentRecords\ById\ReportPaymentAttempt\PostOutcome;
+use \StripeSDK\Enums\V1\PaymentRecords\ReportPayment\PostOutcome;
 
 final class Post extends DTO
 {

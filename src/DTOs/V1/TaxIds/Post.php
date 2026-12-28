@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\TaxIds\Post\Owner;
-use \StripeSDK\Enums\V1\Customers\ByCustomer\TaxIds\PostType;
+use \StripeSDK\Enums\V1\TaxIds\PostType;
 
 final class Post extends DTO
 {

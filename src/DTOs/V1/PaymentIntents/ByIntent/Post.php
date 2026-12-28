@@ -13,7 +13,7 @@ use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\AmountDetails\Option1;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentDetails\Option1 as PaymentDetailsOption1;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\Shipping\Option1 as ShippingOption1;
 use \StripeSDK\Enums\PaymentIntentCaptureMethod;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\PostSetupFutureUsage;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\PostSetupFutureUsage;
 
 final class Post extends DTO
 {

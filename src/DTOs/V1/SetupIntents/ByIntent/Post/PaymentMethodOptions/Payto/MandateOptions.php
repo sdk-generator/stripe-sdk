@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\Payto;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\Payto\{
+use \StripeSDK\Enums\V1\SetupIntents\ByIntent\Post\PaymentMethodOptions\Payto\{
     MandateOptionsAmountType, MandateOptionsPaymentSchedule, MandateOptionsPurpose
 };
 

@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Tokens\Post;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\InboundTransfersPaymentMethodDetailsUsBankAccountAccountHolderType;
-use \StripeSDK\Enums\V1\Accounts\ByAccount\BankAccounts\ById\PostAccountType;
+use \StripeSDK\Enums\V1\Tokens\Post\BankAccountAccountType;
 
 final class BankAccount extends DTO
 {
@@ -20,7 +20,7 @@ final class BankAccount extends DTO
     public string $account_number;
 
     #[Length(max: 5000)]
-    public PostAccountType $account_type;
+    public BankAccountAccountType $account_type;
 
     #[Required, Length(max: 5000)]
     public string $country;

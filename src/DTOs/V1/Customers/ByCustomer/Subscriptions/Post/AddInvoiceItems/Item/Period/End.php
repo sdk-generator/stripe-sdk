@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\AddInvoiceIt
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\AddInvoiceItems\Item\Period\EndType;
+use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\Post\AddInvoiceItems\Item\Period\EndType;
 
 final class End extends DTO
 {

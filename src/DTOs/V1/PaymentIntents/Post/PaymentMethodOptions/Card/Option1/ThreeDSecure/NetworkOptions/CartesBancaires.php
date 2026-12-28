@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions\Card\Option
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\Option1\ThreeDSecure\NetworkOptions\CartesBancairesCbAvalgo;
+use \StripeSDK\Enums\V1\PaymentIntents\Post\PaymentMethodOptions\Card\Option1\ThreeDSecure\NetworkOptions\CartesBancairesCbAvalgo;
 
 final class CartesBancaires extends DTO
 {

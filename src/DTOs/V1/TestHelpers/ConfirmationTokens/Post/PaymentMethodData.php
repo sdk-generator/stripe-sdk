@@ -12,7 +12,7 @@ use \StripeSDK\DTOs\V1\TestHelpers\ConfirmationTokens\Post\PaymentMethodData\{
     Payto, RadarOptions, SepaDebit, Sofort, Upi, UsBankAccount
 };
 use \StripeSDK\Enums\CardAllowRedisplay;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodDataType;
+use \StripeSDK\Enums\V1\TestHelpers\ConfirmationTokens\Post\PaymentMethodDataType;
 
 final class PaymentMethodData extends DTO
 {

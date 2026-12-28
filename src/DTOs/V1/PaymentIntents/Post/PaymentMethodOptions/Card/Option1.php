@@ -14,11 +14,11 @@ use \StripeSDK\Enums\{
     CheckoutCardPaymentMethodOptionsRequestMulticapture, CheckoutCardPaymentMethodOptionsRequestOvercapture,
     CheckoutCardPaymentMethodOptionsRequestThreeDSecure, PaymentIntentPaymentMethodOptionsCardNetwork
 };
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\{PaypalCaptureMethod, UpiSetupFutureUsage};
+use \StripeSDK\Enums\V1\PaymentIntents\Post\PaymentMethodOptions\Card\{Option1CaptureMethod, Option1SetupFutureUsage};
 
 final class Option1 extends DTO
 {
-    public PaypalCaptureMethod $capture_method;
+    public Option1CaptureMethod $capture_method;
 
     #[Length(max: 5000)]
     public string $cvc_token;
@@ -42,7 +42,7 @@ final class Option1 extends DTO
 
     public bool $require_cvc_recollection;
 
-    public UpiSetupFutureUsage $setup_future_usage;
+    public Option1SetupFutureUsage $setup_future_usage;
 
     public string $statement_descriptor_suffix_kana;
 

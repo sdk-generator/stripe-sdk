@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\FutureUsage;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\FutureUsage\Recurring\Expiry;
-use \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\FutureUsage\InstallmentInterval;
+use \StripeSDK\Enums\ThreeDSecureStandaloneResourceInstallmentInterval;
 
 final class Recurring extends DTO
 {
@@ -16,7 +16,7 @@ final class Recurring extends DTO
     #[Required]
     public Expiry $expiry;
 
-    public InstallmentInterval $interval;
+    public ThreeDSecureStandaloneResourceInstallmentInterval $interval;
 
     public int $interval_count;
 }

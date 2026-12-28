@@ -11,7 +11,7 @@ use \StripeSDK\Collections\V1\Customers\Post\TaxIdData;
 use \StripeSDK\DTOs\V1\Customers\Post\{CashBalance, InvoiceSettings, Tax};
 use \StripeSDK\DTOs\V1\Customers\Post\Address\Option1;
 use \StripeSDK\DTOs\V1\Customers\Post\Shipping\Option1 as ShippingOption1;
-use \StripeSDK\Enums\V1\Customers\ByCustomer\PostTaxExempt;
+use \StripeSDK\Enums\V1\Customers\PostTaxExempt;
 
 final class Post extends DTO
 {

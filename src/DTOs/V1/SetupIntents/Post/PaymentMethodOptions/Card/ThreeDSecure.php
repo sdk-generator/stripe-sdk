@@ -10,7 +10,7 @@ use \StripeSDK\Enums\{
     PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureVersion,
     ThreeDSecureDetailsElectronicCommerceIndicator
 };
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\Option1\ThreeDSecureAresTransStatus;
+use \StripeSDK\Enums\V1\SetupIntents\Post\PaymentMethodOptions\Card\ThreeDSecureAresTransStatus;
 
 final class ThreeDSecure extends DTO
 {

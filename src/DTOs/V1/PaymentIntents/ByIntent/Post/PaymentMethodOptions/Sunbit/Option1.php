@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Su
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\CheckoutAffirmPaymentMethodOptionsSetupFutureUsage;
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\PaypalCaptureMethod;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Sunbit\Option1CaptureMethod;
 
 final class Option1 extends DTO
 {
-    public PaypalCaptureMethod $capture_method;
+    public Option1CaptureMethod $capture_method;
 
     public CheckoutAffirmPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

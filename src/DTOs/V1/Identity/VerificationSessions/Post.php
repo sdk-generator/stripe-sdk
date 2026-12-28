@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Identity\VerificationSessions\Post\{Options, ProvidedDetails, RelatedPerson};
-use \StripeSDK\Enums\V1\Identity\VerificationSessions\BySession\PostType;
+use \StripeSDK\Enums\V1\Identity\VerificationSessions\PostType;
 
 final class Post extends DTO
 {

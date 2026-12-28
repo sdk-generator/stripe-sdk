@@ -5,13 +5,13 @@ namespace StripeSDK\DTOs\V1\SubscriptionItems\ByItem;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\PortalSubscriptionCancelProrationBehavior;
-use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\PostPaymentBehavior;
+use \StripeSDK\Enums\V1\SubscriptionItems\ByItem\DeletePaymentBehavior;
 
 final class Delete extends DTO
 {
     public bool $clear_usage;
 
-    public PostPaymentBehavior $payment_behavior;
+    public DeletePaymentBehavior $payment_behavior;
 
     public PortalSubscriptionCancelProrationBehavior $proration_behavior;
 

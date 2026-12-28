@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Request\QueryParams;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\Enums\CardAllowRedisplay;
-use \StripeSDK\Enums\V1\PaymentMethods\PostType;
+use \StripeSDK\Enums\V1\PaymentMethods\Get\QueryType;
 
 final class Get extends QueryParams
 {
@@ -29,5 +29,5 @@ final class Get extends QueryParams
     #[Length(max: 5000)]
     public string $starting_after;
 
-    public PostType $type;
+    public QueryType $type;
 }

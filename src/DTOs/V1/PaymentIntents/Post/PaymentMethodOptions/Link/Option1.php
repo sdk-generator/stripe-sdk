@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions\Link;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\{BlikSetupFutureUsage, PaypalCaptureMethod};
+use \StripeSDK\Enums\V1\PaymentIntents\Post\PaymentMethodOptions\Link\{Option1CaptureMethod, Option1SetupFutureUsage};
 
 final class Option1 extends DTO
 {
-    public PaypalCaptureMethod $capture_method;
+    public Option1CaptureMethod $capture_method;
 
-    public BlikSetupFutureUsage $setup_future_usage;
+    public Option1SetupFutureUsage $setup_future_usage;
 }

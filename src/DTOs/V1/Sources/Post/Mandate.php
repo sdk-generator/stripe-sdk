@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Sources\Post;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Sources\Post\Mandate\Acceptance;
-use \StripeSDK\Enums\V1\Sources\BySource\Post\{MandateInterval, MandateNotificationMethod};
+use \StripeSDK\Enums\V1\Sources\Post\{MandateInterval, MandateNotificationMethod};
 
 final class Mandate extends DTO
 {

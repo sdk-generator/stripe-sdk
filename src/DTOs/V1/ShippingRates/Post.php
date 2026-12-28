@@ -7,8 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\ShippingRates\Post\{DeliveryEstimate, FixedAmount};
-use \StripeSDK\Enums\CurrencyOptionTaxBehavior;
-use \StripeSDK\Enums\V1\ShippingRates\PostType;
+use \StripeSDK\Enums\{CurrencyOptionTaxBehavior, ShippingRateType};
 
 final class Post extends DTO
 {
@@ -27,5 +26,5 @@ final class Post extends DTO
 
     public string $tax_code;
 
-    public PostType $type;
+    public ShippingRateType $type;
 }
