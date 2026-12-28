@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\Billing;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\Billing\CreditBalanceTransaction> */
-final class CreditBalanceTransactionArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\Billing\CreditBalanceTransaction;
+use \TypedArray\TypedCollection;
+
+final class CreditBalanceTransactionArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\Billing\CreditBalanceTransaction::class;
+    protected CreditBalanceTransaction $type;
 }

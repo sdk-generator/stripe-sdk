@@ -1,45 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * received_payment_method_details_financial_account
- */
-final class ReceivedPaymentMethodDetailsFinancialAccount extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class ReceivedPaymentMethodDetailsFinancialAccount extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'id',
-        'network',
-    ];
+    #[Required, Length(max: 5000)]
+    public string $id;
 
-    protected const array VALIDATION = [
-        'id' => [
-            'maxLength' => 5000,
-        ],
-    ];
-
-    /**
-     * The FinancialAccount ID.
-     */
-    public string $id {
-        set {
-            $this->assigning('id', $value);
-            $this->id = $value;
-        }
-    }
-    /**
-     * The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
-     */
-    public \StripeSDK\Enums\Network\FinancialAccountEnum $network;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'network' => is_string($value) ? $this->network = \StripeSDK\Enums\Network\FinancialAccountEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Wire('network')]
+    public const string NETWORK = 'stripe';
 }

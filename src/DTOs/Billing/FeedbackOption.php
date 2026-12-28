@@ -1,80 +1,30 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs\Billing;
 
-/**
- * Feedback Option
- *
- * A feedback option is a reason you can present to customers when they cancel a
- * subscription through the customer portal. Configure the set of options a customer
- * can choose from on a [portal configuration](/api/customer_portal/configuration).
- *
- * Related guide: [Customer management](/customer-management)
- */
-final class FeedbackOption extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, Required, Wire};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\DTOs\FeedbackOptionsStatusTransitions;
+use \StripeSDK\Enums\FeedbackOptionStatus;
+
+final class FeedbackOption extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'description',
-        'id',
-        'livemode',
-        'object',
-        'status',
-        'status_transitions',
-    ];
+    #[Required, Length(max: 5000)]
+    public string $description;
 
-    protected const array VALIDATION = [
-        'description' => [
-            'maxLength' => 5000,
-        ],
-        'id' => [
-            'maxLength' => 5000,
-        ],
-    ];
+    #[Required, Length(max: 5000)]
+    public string $id;
 
-    /**
-     * An arbitrary string attached to the object. Often useful for displaying to users.
-     */
-    public string $description {
-        set {
-            $this->assigning('description', $value);
-            $this->description = $value;
-        }
-    }
-    /**
-     * Unique identifier for the object.
-     */
-    public string $id {
-        set {
-            $this->assigning('id', $value);
-            $this->id = $value;
-        }
-    }
-    /**
-     * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
-     */
+    #[Required]
     public bool $livemode;
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
-    public \StripeSDK\Enums\Object\FeedbackOptionEnum $object;
-    /**
-     * The feedback option's status.
-     */
-    public \StripeSDK\Enums\Status\FeedbackOptionEnum $status;
-    public \StripeSDK\DTOs\FeedbackOptionsStatusTransitions $status_transitions;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\FeedbackOptionEnum::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\FeedbackOptionEnum::from($value) : parent::assignMember($name, $value),
-            'status_transitions' => $value instanceof \stdClass ? $this->status_transitions = new \StripeSDK\DTOs\FeedbackOptionsStatusTransitions($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Wire('object')]
+    public const string OBJECT = 'billing.feedback_option';
+
+    #[Required]
+    public FeedbackOptionStatus $status;
+
+    #[Required]
+    public FeedbackOptionsStatusTransitions $status_transitions;
 }

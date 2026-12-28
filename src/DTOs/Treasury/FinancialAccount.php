@@ -1,138 +1,64 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs\Treasury;
 
-/**
- * FinancialAccount
- *
- * Stripe Treasury for Platforms provides users with a container for money called a FinancialAccount that is separate from their Payments balance.
- * FinancialAccounts serve as the source and destination of Treasury for Platform’s money movement APIs.
- */
-final class FinancialAccount extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\{StringMap, Strings, TreasuryFinancialAccountsResourceFinancialAddressArray};
+use \StripeSDK\Collections\Treasury\FinancialAccount\{ActiveFeatures, PendingFeatures, RestrictedFeatures};
+use \StripeSDK\DTOs\{
+    TreasuryFinancialAccountsResourceBalance, TreasuryFinancialAccountsResourcePlatformRestrictions,
+    TreasuryFinancialAccountsResourceStatusDetails
+};
+use \StripeSDK\Enums\FinancialAccountStatus;
+
+final class FinancialAccount extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'balance',
-        'country',
-        'created',
-        'financial_addresses',
-        'id',
-        'livemode',
-        'object',
-        'status',
-        'status_details',
-        'supported_currencies',
-    ];
+    public ActiveFeatures $active_features;
 
-    protected const array VALIDATION = [
-        'country' => [
-            'maxLength' => 5000,
-        ],
-        'id' => [
-            'maxLength' => 5000,
-        ],
-        'nickname' => [
-            'maxLength' => 5000,
-        ],
-    ];
+    #[Required]
+    public TreasuryFinancialAccountsResourceBalance $balance;
 
-    /**
-     * The array of paths to active Features in the Features hash.
-     */
-    public \StripeSDK\Collections\ActiveFeaturesEnumArray $active_features;
-    public \StripeSDK\DTOs\Treasury\FinancialAccountsResourceBalance $balance;
-    /**
-     * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-     */
-    public string $country {
-        set {
-            $this->assigning('country', $value);
-            $this->country = $value;
-        }
-    }
-    /**
-     * Time at which the object was created. Measured in seconds since the Unix epoch.
-     * Format: unix-time
-     */
+    #[Required, Length(max: 5000)]
+    public string $country;
+
+    #[Required]
     public int $created;
-    public \StripeSDK\DTOs\Treasury\FinancialAccountFeatures $features;
-    /**
-     * The set of credentials that resolve to a FinancialAccount.
-     */
-    public \StripeSDK\Collections\Treasury\FinancialAccountsResourceFinancialAddressArray $financial_addresses;
-    /**
-     * Unique identifier for the object.
-     */
-    public string $id {
-        set {
-            $this->assigning('id', $value);
-            $this->id = $value;
-        }
-    }
-    public bool $is_default;
-    /**
-     * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
-     */
-    public bool $livemode;
-    /**
-     * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
-     */
-    public ?\StripeSDK\DTOs\Treasury\FinancialAccount\MetadataMap $metadata;
-    /**
-     * The nickname for the FinancialAccount.
-     */
-    public ?string $nickname {
-        set {
-            $this->assigning('nickname', $value);
-            $this->nickname = $value;
-        }
-    }
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
-    public \StripeSDK\Enums\Object\FinancialAccountEnum $object;
-    /**
-     * The array of paths to pending Features in the Features hash.
-     */
-    public \StripeSDK\Collections\ActiveFeaturesEnumArray $pending_features;
-    /**
-     * The set of functionalities that the platform can restrict on the FinancialAccount.
-     */
-    public ?\StripeSDK\DTOs\Treasury\FinancialAccountsResourcePlatformRestrictions $platform_restrictions;
-    /**
-     * The array of paths to restricted Features in the Features hash.
-     */
-    public \StripeSDK\Collections\ActiveFeaturesEnumArray $restricted_features;
-    /**
-     * Status of this FinancialAccount.
-     */
-    public \StripeSDK\Enums\Status\FinancialAccountEnum $status;
-    public \StripeSDK\DTOs\Treasury\FinancialAccountsResourceStatusDetails $status_details;
-    /**
-     * The currencies the FinancialAccount can hold a balance in. Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase.
-     */
-    public \TypedArray\StringArray $supported_currencies;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'balance' => $value instanceof \stdClass ? $this->balance = new \StripeSDK\DTOs\Treasury\FinancialAccountsResourceBalance($value) : parent::assignMember($name, $value),
-            'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
-            'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
-            'features' => $value instanceof \stdClass ? $this->features = new \StripeSDK\DTOs\Treasury\FinancialAccountFeatures($value) : parent::assignMember($name, $value),
-            'financial_addresses' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->financial_addresses = new \StripeSDK\Collections\Treasury\FinancialAccountsResourceFinancialAddressArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\Treasury\FinancialAccountsResourceFinancialAddress::class)) : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'is_default' => is_bool($value) ? $this->is_default = $value : parent::assignMember($name, $value),
-            'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'metadata' => $value === null || $value instanceof \stdClass ? $this->metadata = $value === null ? null : new \StripeSDK\DTOs\Treasury\FinancialAccount\MetadataMap($value) : parent::assignMember($name, $value),
-            'nickname' => $value === null || is_string($value) ? $this->nickname = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\FinancialAccountEnum::from($value) : parent::assignMember($name, $value),
-            'platform_restrictions' => $value === null || $value instanceof \stdClass ? $this->platform_restrictions = $value === null ? null : new \StripeSDK\DTOs\Treasury\FinancialAccountsResourcePlatformRestrictions($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\FinancialAccountEnum::from($value) : parent::assignMember($name, $value),
-            'status_details' => $value instanceof \stdClass ? $this->status_details = new \StripeSDK\DTOs\Treasury\FinancialAccountsResourceStatusDetails($value) : parent::assignMember($name, $value),
-            'supported_currencies' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->supported_currencies = $list : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public FinancialAccountFeatures $features;
+
+    #[Required]
+    public TreasuryFinancialAccountsResourceFinancialAddressArray $financial_addresses;
+
+    #[Required, Length(max: 5000)]
+    public string $id;
+
+    public bool $is_default;
+
+    #[Required]
+    public bool $livemode;
+
+    public ?StringMap $metadata;
+
+    #[Length(max: 5000), NullableField]
+    public ?string $nickname;
+
+    #[Wire('object')]
+    public const string OBJECT = 'treasury.financial_account';
+
+    public PendingFeatures $pending_features;
+
+    public ?TreasuryFinancialAccountsResourcePlatformRestrictions $platform_restrictions;
+
+    public RestrictedFeatures $restricted_features;
+
+    #[Required]
+    public FinancialAccountStatus $status;
+
+    #[Required]
+    public TreasuryFinancialAccountsResourceStatusDetails $status_details;
+
+    #[Required]
+    public Strings $supported_currencies;
 }

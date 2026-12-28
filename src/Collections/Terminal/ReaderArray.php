@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\Terminal;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\Terminal\Reader> */
-final class ReaderArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\Terminal\Reader;
+use \TypedArray\TypedCollection;
+
+final class ReaderArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\Terminal\Reader::class;
+    protected Reader $type;
 }

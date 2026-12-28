@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.6.0] — 2026-12-28
+
+- **Breaking change.** Regenerate [all 612 operations](docs/OPERATIONS.md#operation-index) with SDK Generator 6.0.0. This release requires SDK Runtime 5, SDK Client 0.2 and Typed Array 2.
+- Replace the previous configuration with `SDKRuntime\Connector` and import resources from `StripeSDK\Api`. See the [quick start](README.md#quick-start) and [upgrade notes](README.md#upgrading-from-050).
+- Check the [changed Stripe types](docs/OPERATIONS.md#enum-imports) before reusing an existing account, price or source enum import.
+- Reuse matching inline enums and parameter groups. Check [enum imports](docs/OPERATIONS.md#enum-imports) when upgrading.
+- Update [DTO imports](docs/OPERATIONS.md#dto-imports). Named types follow the schema and inline types follow the route.
+- Create a PaymentIntent with typed form fields and a Runtime 5 connector. Verify HTTP Basic authentication, nested form encoding and response hydration with a simulated transport.
+
 ## [0.5.0] — 2026-12-11
 
 Regenerated all 612 operations from the same Stripe contract using sdk-generator 4.0.0. The package requires `sdk-generator/sdk-runtime:^3.0` and `sdk-generator/typed-array:^1.5`. The generated names of enums and collections changed. Empty objects use `stdClass` where a class has no fields, and closed optional empty form bodies are omitted from operation signatures. See the [generator migration guide](https://github.com/sdk-generator/sdk-generator/blob/v4.0.0/docs/SEPARATE_INPUTS.md) and [collection guide](https://github.com/sdk-generator/sdk-generator/blob/v4.0.0/docs/COLLECTIONS.md).

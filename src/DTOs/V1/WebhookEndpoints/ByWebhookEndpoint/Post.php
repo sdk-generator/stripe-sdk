@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\WebhookEndpoints\ByWebhookEndpoint;
+
+use \stdClass;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\WebhookEndpoints\ByWebhookEndpoint\Post\EnabledEvents;
+
+final class Post extends DTO
+{
+    public string $description;
+
+    public bool $disabled;
+
+    public EnabledEvents $enabled_events;
+
+    public StringMap $expand;
+
+    public string|stdClass $metadata;
+
+    public string $url;
+}

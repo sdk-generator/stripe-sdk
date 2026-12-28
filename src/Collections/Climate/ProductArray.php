@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\Climate;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\Climate\Product> */
-final class ProductArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\Climate\Product;
+use \TypedArray\TypedCollection;
+
+final class ProductArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\Climate\Product::class;
+    protected Product $type;
 }

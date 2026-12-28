@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\ApplePayDomain> */
-final class ApplePayDomainArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\ApplePayDomain;
+use \TypedArray\TypedCollection;
+
+final class ApplePayDomainArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\ApplePayDomain::class;
+    protected ApplePayDomain $type;
 }

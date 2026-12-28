@@ -5,67 +5,66 @@
 [![PHPStan level max](https://img.shields.io/badge/PHPStan-level%20max-brightgreen.svg)](phpstan.neon)
 [![Packagist](https://img.shields.io/packagist/v/sdk-generator/stripe-sdk.svg)](https://packagist.org/packages/sdk-generator/stripe-sdk)
 
-**The whole Stripe API as typed PHP, generated from Stripe's public OpenAPI document.**
+**Typed PHP for Stripe, generated from the public OpenAPI document included in this package.**
 
 612 operations and thousands of typed models, generated from the OpenAPI document Stripe publishes. Nested form fields such as `custom_fields[0][key]` are sent exactly as Stripe expects.
 
 > Unofficial. Not affiliated with, endorsed by or supported by Stripe. See [NOTICE.md](NOTICE.md).
 
-## Why this SDK
-
-- Every resource of the 2026-09-30 API version: payments, customers, billing, Connect, issuing, terminal, tax and more.
-- Expandable and nested objects are typed, including unions; errors are a typed model.
-- 7,805 generated PHP files pass PHPStan at its maximum level.
-- **Generated from the contract, never edited by hand.** `src/` is produced from `contract/stripe-spec3.json` by [sdk-generator](https://github.com/sdk-generator/sdk-generator) on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the contract changes you regenerate, you do not patch.
-- **Typed end to end.** Requests and responses use generated models. PHP 8.4 property hooks check supported rules on assignment, and typed collections check their own mutations.
-- **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
-- **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
-
 ## Install
 
-PHP 8.4 or later. This version uses `sdk-generator/sdk-runtime:^3.0` and `sdk-generator/typed-array:^1.5`.
+Version `0.6.0` requires PHP 8.4 or later. Composer installs [SDK Runtime 5](https://github.com/sdk-generator/sdk-runtime/tree/v5.0.0), [SDK Client](https://github.com/sdk-generator/sdk-client) and [Typed Array 2](https://github.com/sdk-generator/typed-array) with the SDK.
 
 ```bash
-composer require sdk-generator/stripe-sdk
+composer require "sdk-generator/stripe-sdk:^0.6.0"
 ```
 
 ## Quick start
 
+List PaymentIntents using a Stripe test secret key. The example reads existing records and leaves payments untouched. Set `STRIPE_SECRET_KEY` in your environment.
+
 ```php
 <?php
-use SDKGenerator\Runtime\Security\BasicAuthCredentials;
-use SDKGenerator\Runtime\Security\SecurityCredentials;
-use StripeSDK\Bodies\Form\V1\PaymentIntents\Post as PaymentIntentRequest;
-use StripeSDK\Configuration;
-use StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodsDTO;
-use StripeSDK\StripeAPISDK;
-use StripeSDK\V1\PaymentIntents;
-
 require __DIR__ . '/vendor/autoload.php';
 
-$secretKey = getenv('STRIPE_SECRET_KEY');
-if ($secretKey === false || $secretKey === '') {
-    throw new RuntimeException('Set STRIPE_SECRET_KEY to a Stripe test secret key.');
+use \SDKClient\Authentication\{Basic, Security};
+use \SDKRuntime\Connector;
+use \StripeSDK\Api\V1\PaymentIntentsApi;
+use \StripeSDK\DTOs\V1\PaymentIntents\Get\Response200;
+
+$key = getenv('STRIPE_SECRET_KEY') ?: throw new RuntimeException('Set STRIPE_SECRET_KEY.');
+$connector = new Connector(
+    PaymentIntentsApi::SERVERS[0]['url'],
+    http_errors: true,
+    security: new Security(['basicAuth' => new Basic($key, '')]),
+);
+
+$page = PaymentIntentsApi::get(connector: $connector);
+if ($page instanceof Response200) {
+    echo count($page->data), " payment intents on this page\n";
 }
-
-$configuration = new Configuration();
-$configuration->securityCredentials = new SecurityCredentials(['basicAuth' => new BasicAuthCredentials($secretKey, '')]);
-StripeAPISDK::configure($configuration);
-
-$intent = PaymentIntents::post(new PaymentIntentRequest(
-    amount: 2000,
-    currency: 'eur',
-    automatic_payment_methods: new PaymentMethodsDTO((object) ['enabled' => true]),
-));
-
-echo json_encode($intent, JSON_THROW_ON_ERROR), "\n";
 ```
 
-The same example is in [examples/quickstart.php](examples/quickstart.php). Every operation is listed in [docs/OPERATIONS.md](docs/OPERATIONS.md).
+Run [examples/quickstart.php](examples/quickstart.php) from a checkout after `composer install`. Browse the [operation index](docs/OPERATIONS.md#operation-index) for all 612 calls and their signatures.
+
+## Upgrading from 0.5.0
+
+The generated classes and method signatures have changed. The [previous guide](https://github.com/sdk-generator/stripe-sdk/blob/v0.5.0/README.md) covers the earlier release.
+
+- Import resources from `StripeSDK\Api` and check the [DTO imports](docs/OPERATIONS.md#dto-imports). Named DTOs follow the schema hierarchy. Inline DTOs follow their route.
+- Replace `Configuration` with `SDKRuntime\Connector`. Pass `connector:` to keep accounts separate, or call `\StripeSDK\StripeSDK::connect($connector)` once to set a default for this SDK.
+- PHP checks native types on assignment. The runtime checks request constraints before sending. Extra JSON fields on a response DTO can appear in its next payload. Review them before reusing a response as input.
+- Check the [enum imports](docs/OPERATIONS.md#enum-imports) before updating fields with a fixed set of choices.
+
+The [PaymentIntent example](docs/OPERATIONS.md#operation-example) uses the enum declared for `allow_redirects`. The [offline test](Tests/PaymentIntentExampleTest.php) verifies nested form encoding and HTTP Basic authentication.
+
+## Handling errors
+
+Keep `http_errors: true` on the connector. Catch `SDKRuntime\ApiException` for HTTP errors and failed response decoding. Read the status with `$error->response->getStatusCode()`. When available, `$error->error` contains the decoded error. A request that fails model validation raises `SDKRuntime\Models\ValidationException` before any HTTP call.
 
 ## What it covers
 
-612 operations. The biggest areas:
+612 operations. The table lists the largest areas.
 
 | Area | Operations |
 | --- | --- |
@@ -84,30 +83,12 @@ The same example is in [examples/quickstart.php](examples/quickstart.php). Every
 
 …and 66 more areas; the full list is in [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
-## Handling errors
-
-```php
-use SDKGenerator\Runtime\ApiException;
-
-try {
-    // ... any call from the quick start
-} catch (ApiException $e) {
-    echo $e->response->status, "\n";   // the HTTP status
-    echo $e->response->body, "\n";     // the raw body, always kept
-    var_dump($e->error);                // the decoded error model, when the API documents one
-}
-```
-
-## Configuration
-
-`Configuration` is the only place to set anything: `baseUrl`, `securityCredentials`, `headers`, `timeout`, `connectTimeout`, `retryPolicy`, `redirectPolicy`, `middleware`, `httpClient` (any PSR-18 client), `serverVariables`. Use `Client::connect($configuration)` instead of the static facades when you need several independent connections.
-
 ## Good to know
 
 - Stripe publishes an official PHP library, `stripe/stripe-php`, which most projects should use; this package is a generated, typed alternative.
 - Use a test key (`sk_test_…`) while you integrate.
-- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 - Release checks cover generation, static analysis and request serialization with a local transport.
+- The quick start was checked with a simulated HTTP response. Run it against a test account or development endpoint before using real data.
 
 ## Documentation
 

@@ -1,33 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * DiscountsResourceDiscountAmount
- */
-final class DiscountsResourceDiscountAmount extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Discriminator, Required};
+use \SDKRuntime\Models\DTO;
+
+final class DiscountsResourceDiscountAmount extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'amount',
-        'discount',
-    ];
-
-    /**
-     * The amount, in cents (or local equivalent), of the discount.
-     */
+    #[Required]
     public int $amount;
-    /**
-     * The discount that was applied to get this discount amount.
-     */
-    public \StripeSDK\DTOs\DiscountsResourceDiscountAmount\DiscountDTO $discount;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Discriminator('deleted', ['true' => DeletedDiscount::class], whenMissing: Discount::class), Required]
+    public string|Discount|DeletedDiscount $discount;
 }

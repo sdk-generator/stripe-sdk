@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\Billing\Alerts\Post\UsageThreshold\Filters;
+
+use \SDKRuntime\Attributes\{Length, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class Item extends DTO
+{
+    #[Length(max: 5000)]
+    public string $customer;
+
+    #[Wire('type')]
+    public const string TYPE = 'customer';
+}

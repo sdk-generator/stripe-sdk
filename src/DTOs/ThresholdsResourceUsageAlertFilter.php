@@ -1,29 +1,15 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * ThresholdsResourceUsageAlertFilter
- */
-final class ThresholdsResourceUsageAlertFilter extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Wire;
+use \SDKRuntime\Models\DTO;
+
+final class ThresholdsResourceUsageAlertFilter extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'type',
-    ];
+    public string|Customer|null $customer;
 
-    /**
-     * Limit the scope of the alert to this customer ID
-     */
-    public ?\StripeSDK\DTOs\ThresholdsResourceUsageAlertFilter\CustomerDTO $customer;
-    public \StripeSDK\Enums\Object\CustomerEnum $type;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Object\CustomerEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Wire('type')]
+    public const string TYPE = 'customer';
 }

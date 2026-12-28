@@ -1,32 +1,17 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * paypal_seller_protection
- */
-final class PaypalSellerProtection extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\PaypalSellerProtection\DisputeCategories;
+use \StripeSDK\Enums\PaypalSellerProtectionStatus;
+
+final class PaypalSellerProtection extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'status',
-    ];
+    public ?DisputeCategories $dispute_categories;
 
-    /**
-     * An array of conditions that are covered for the transaction, if applicable.
-     */
-    public ?\StripeSDK\Collections\DisputeCategoriesEnumArray $dispute_categories;
-    /**
-     * Indicates whether the transaction is eligible for PayPal's seller protection.
-     */
-    public \StripeSDK\Enums\Status\SellerProtectionEnum $status;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\Status\SellerProtectionEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public PaypalSellerProtectionStatus $status;
 }

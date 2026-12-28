@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post;
+
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\BillingCycleAnchorType;
+
+final class BillingCycleAnchor extends DTO
+{
+    #[Required]
+    public BillingCycleAnchorType $type;
+}

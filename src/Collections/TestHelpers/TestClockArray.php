@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\TestHelpers;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\TestHelpers\TestClock> */
-final class TestClockArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\TestHelpers\TestClock;
+use \TypedArray\TypedCollection;
+
+final class TestClockArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\TestHelpers\TestClock::class;
+    protected TestClock $type;
 }

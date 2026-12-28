@@ -1,49 +1,21 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * CancellationDetails
- */
-final class CancellationDetails extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, NullableField};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\DTOs\Billing\FeedbackOption;
+use \StripeSDK\Enums\{CancellationDetailsFeedback, CancellationDetailsReason};
+
+final class CancellationDetails extends DTO
 {
-    protected const array VALIDATION = [
-        'comment' => [
-            'maxLength' => 5000,
-        ],
-    ];
+    #[Length(max: 5000), NullableField]
+    public ?string $comment;
 
-    /**
-     * Additional comments about why the user canceled the subscription, if the subscription was canceled explicitly by the user.
-     */
-    public ?string $comment {
-        set {
-            $this->assigning('comment', $value);
-            $this->comment = $value;
-        }
-    }
-    /**
-     * The customer submitted reason for why they canceled, if the subscription was canceled explicitly by the user.
-     */
-    public ?\StripeSDK\Enums\Feedback\CancellationDetailsEnum $feedback;
-    /**
-     * Customized feedback options that provide deeper insight into why the subscription was canceled, if the subscription was canceled explicitly by the user.
-     */
-    public ?\StripeSDK\DTOs\CancellationDetails\FeedbackOptionDTO $feedback_option;
-    /**
-     * Why this subscription was canceled.
-     */
-    public ?\StripeSDK\Enums\Reason\CancellationDetailsEnum $reason;
+    public ?CancellationDetailsFeedback $feedback;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'comment' => $value === null || is_string($value) ? $this->comment = $value : parent::assignMember($name, $value),
-            'feedback' => $value === null || is_string($value) ? $this->feedback = $value === null ? null : \StripeSDK\Enums\Feedback\CancellationDetailsEnum::from($value) : parent::assignMember($name, $value),
-            'reason' => $value === null || is_string($value) ? $this->reason = $value === null ? null : \StripeSDK\Enums\Reason\CancellationDetailsEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public string|FeedbackOption|null $feedback_option;
+
+    public ?CancellationDetailsReason $reason;
 }

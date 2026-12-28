@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\AcssDebit\Option1;
+
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\CheckoutAcssDebitMandateOptionsTransactionType;
+
+final class MandateOptions extends DTO
+{
+    public CheckoutAcssDebitMandateOptionsTransactionType $transaction_type;
+}

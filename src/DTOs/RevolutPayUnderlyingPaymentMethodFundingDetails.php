@@ -1,26 +1,14 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * revolut_pay_underlying_payment_method_funding_details
- */
-final class RevolutPayUnderlyingPaymentMethodFundingDetails extends \SDKGenerator\Runtime\DTO
-{
-    public \StripeSDK\DTOs\Payment\MethodDetailsPassthroughCard $card;
-    /**
-     * funding type of the underlying payment method.
-     */
-    public ?\StripeSDK\Enums\Type\FundingDetailsEnum $type;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\AmazonPayUnderlyingPaymentMethodFundingDetailsType;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'card' => $value instanceof \stdClass ? $this->card = new \StripeSDK\DTOs\Payment\MethodDetailsPassthroughCard($value) : parent::assignMember($name, $value),
-            'type' => $value === null || is_string($value) ? $this->type = $value === null ? null : \StripeSDK\Enums\Type\FundingDetailsEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+final class RevolutPayUnderlyingPaymentMethodFundingDetails extends DTO
+{
+    public PaymentMethodDetailsPassthroughCard $card;
+
+    public ?AmazonPayUnderlyingPaymentMethodFundingDetailsType $type;
 }

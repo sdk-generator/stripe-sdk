@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\Plans\Post;
+
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\TransformQuantityRound;
+
+final class TransformUsage extends DTO
+{
+    #[Required]
+    public int $divide_by;
+
+    #[Required]
+    public TransformQuantityRound $round;
+}

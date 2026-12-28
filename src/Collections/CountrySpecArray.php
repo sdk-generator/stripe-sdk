@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\CountrySpec> */
-final class CountrySpecArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\CountrySpec;
+use \TypedArray\TypedCollection;
+
+final class CountrySpecArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\CountrySpec::class;
+    protected CountrySpec $type;
 }

@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\Radar;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\Radar\ValueList> */
-final class ValueListArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\Radar\ValueList;
+use \TypedArray\TypedCollection;
+
+final class ValueListArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\Radar\ValueList::class;
+    protected ValueList $type;
 }

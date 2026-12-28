@@ -1,46 +1,22 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * PackageDimensions
- */
-final class PackageDimensions extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class PackageDimensions extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'height',
-        'length',
-        'weight',
-        'width',
-    ];
-
-    /**
-     * Height, in inches.
-     */
+    #[Required]
     public float $height;
-    /**
-     * Length, in inches.
-     */
-    public float $length;
-    /**
-     * Weight, in ounces.
-     */
-    public float $weight;
-    /**
-     * Width, in inches.
-     */
-    public float $width;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'height' => is_float($value) ? $this->height = $value : parent::assignMember($name, $value),
-            'length' => is_float($value) ? $this->length = $value : parent::assignMember($name, $value),
-            'weight' => is_float($value) ? $this->weight = $value : parent::assignMember($name, $value),
-            'width' => is_float($value) ? $this->width = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public float $length;
+
+    #[Required]
+    public float $weight;
+
+    #[Required]
+    public float $width;
 }

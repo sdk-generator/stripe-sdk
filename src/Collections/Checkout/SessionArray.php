@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\Checkout;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\Checkout\Session> */
-final class SessionArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\Checkout\Session;
+use \TypedArray\TypedCollection;
+
+final class SessionArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\Checkout\Session::class;
+    protected Session $type;
 }

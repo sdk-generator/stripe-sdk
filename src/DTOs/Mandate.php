@@ -1,93 +1,42 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * Mandate
- *
- * A Mandate is a record of the permission that your customer gives you to debit their payment method.
- */
-final class Mandate extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, Required, Wire};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\{MandateStatus, MandateType};
+
+final class Mandate extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'customer_acceptance',
-        'id',
-        'livemode',
-        'object',
-        'payment_method',
-        'payment_method_details',
-        'status',
-        'type',
-    ];
+    #[Required]
+    public CustomerAcceptance $customer_acceptance;
 
-    protected const array VALIDATION = [
-        'id' => [
-            'maxLength' => 5000,
-        ],
-        'on_behalf_of' => [
-            'maxLength' => 5000,
-        ],
-    ];
+    #[Required, Length(max: 5000)]
+    public string $id;
 
-    public \StripeSDK\DTOs\Customer\Acceptance $customer_acceptance;
-    /**
-     * Unique identifier for the object.
-     */
-    public string $id {
-        set {
-            $this->assigning('id', $value);
-            $this->id = $value;
-        }
-    }
-    /**
-     * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
-     */
+    #[Required]
     public bool $livemode;
-    public \StripeSDK\DTOs\Mandate\MultiUse $multi_use;
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
-    public \StripeSDK\Enums\Object\MandateEnum $object;
-    /**
-     * The account (if any) that the mandate is intended for.
-     */
-    public string $on_behalf_of {
-        set {
-            $this->assigning('on_behalf_of', $value);
-            $this->on_behalf_of = $value;
-        }
-    }
-    /**
-     * ID of the payment method associated with this mandate.
-     */
-    public \StripeSDK\DTOs\Mandate\PaymentMethodDTO $payment_method;
-    public \StripeSDK\DTOs\Mandate\PaymentMethodDetails $payment_method_details;
-    public \StripeSDK\DTOs\Mandate\SingleUse $single_use;
-    /**
-     * The mandate status indicates whether or not you can use it to initiate a payment.
-     */
-    public \StripeSDK\Enums\AcssDebitPaymentsEnum $status;
-    /**
-     * The type of the mandate.
-     */
-    public \StripeSDK\Enums\Type\MandateEnum $type;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'customer_acceptance' => $value instanceof \stdClass ? $this->customer_acceptance = new \StripeSDK\DTOs\Customer\Acceptance($value) : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'multi_use' => $value instanceof \stdClass ? $this->multi_use = new \StripeSDK\DTOs\Mandate\MultiUse($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\MandateEnum::from($value) : parent::assignMember($name, $value),
-            'on_behalf_of' => is_string($value) ? $this->on_behalf_of = $value : parent::assignMember($name, $value),
-            'payment_method_details' => $value instanceof \stdClass ? $this->payment_method_details = new \StripeSDK\DTOs\Mandate\PaymentMethodDetails($value) : parent::assignMember($name, $value),
-            'single_use' => $value instanceof \stdClass ? $this->single_use = new \StripeSDK\DTOs\Mandate\SingleUse($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \StripeSDK\Enums\AcssDebitPaymentsEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\MandateEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public MandateMultiUse $multi_use;
+
+    #[Wire('object')]
+    public const string OBJECT = 'mandate';
+
+    #[Length(max: 5000)]
+    public string $on_behalf_of;
+
+    #[Required]
+    public string|PaymentMethod $payment_method;
+
+    #[Required]
+    public MandatePaymentMethodDetails $payment_method_details;
+
+    public MandateSingleUse $single_use;
+
+    #[Required]
+    public MandateStatus $status;
+
+    #[Required]
+    public MandateType $type;
 }

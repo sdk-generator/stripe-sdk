@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\Billing;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\Billing\MeterEventSummary> */
-final class MeterEventSummaryArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\Billing\MeterEventSummary;
+use \TypedArray\TypedCollection;
+
+final class MeterEventSummaryArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\Billing\MeterEventSummary::class;
+    protected MeterEventSummary $type;
 }

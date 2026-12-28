@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\Billing;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\Billing\FeedbackOption> */
-final class FeedbackOptionArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\Billing\FeedbackOption;
+use \TypedArray\TypedCollection;
+
+final class FeedbackOptionArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\Billing\FeedbackOption::class;
+    protected FeedbackOption $type;
 }

@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\Apps;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\Apps\Install> */
-final class InstallArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\Apps\Install;
+use \TypedArray\TypedCollection;
+
+final class InstallArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\Apps\Install::class;
+    protected Install $type;
 }

@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\BillingPortal\Configurations\Post\Features\SubscriptionUpdate\ScheduleAtPeriodEnd\Conditions;
+
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\PortalResourceScheduleUpdateAtPeriodEndConditionType;
+
+final class Item extends DTO
+{
+    #[Required]
+    public PortalResourceScheduleUpdateAtPeriodEndConditionType $type;
+}

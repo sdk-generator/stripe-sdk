@@ -1,106 +1,49 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs\FinancialConnections;
 
-/**
- * Session
- *
- * A Financial Connections Session is the secure way to programmatically launch the client-side Stripe.js modal that lets your users link their accounts.
- */
-final class Session extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\FinancialConnections\Session\{Permissions, Prefetch};
+use \StripeSDK\DTOs\{
+    BankConnectionsResourceAccountholder, BankConnectionsResourceLinkAccountSessionFilters,
+    BankConnectionsResourceLinkAccountSessionLimits, BankConnectionsResourceLinkAccountSessionManualEntry, Token
+};
+use \StripeSDK\DTOs\FinancialConnections\Session\Accounts;
+
+final class Session extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'accounts',
-        'id',
-        'livemode',
-        'object',
-        'permissions',
-    ];
+    public ?BankConnectionsResourceAccountholder $account_holder;
 
-    protected const array VALIDATION = [
-        'client_secret' => [
-            'maxLength' => 5000,
-        ],
-        'id' => [
-            'maxLength' => 5000,
-        ],
-        'return_url' => [
-            'maxLength' => 5000,
-        ],
-    ];
+    #[Required]
+    public Accounts $accounts;
 
-    /**
-     * The account holder for whom accounts are collected in this session.
-     */
-    public ?\StripeSDK\DTOs\BankConnectionsResource\Accountholder $account_holder;
-    /**
-     * The accounts that were collected as part of this Session.
-     */
-    public \StripeSDK\DTOs\FinancialConnections\Session\AccountsDTO $accounts;
-    public \StripeSDK\DTOs\Token $bank_account_token;
-    /**
-     * A value that will be passed to the client to launch the authentication flow.
-     */
-    public ?string $client_secret {
-        set {
-            $this->assigning('client_secret', $value);
-            $this->client_secret = $value;
-        }
-    }
-    public \StripeSDK\DTOs\BankConnectionsResource\LinkAccountSessionFilters $filters;
-    /**
-     * Unique identifier for the object.
-     */
-    public string $id {
-        set {
-            $this->assigning('id', $value);
-            $this->id = $value;
-        }
-    }
-    public \StripeSDK\DTOs\BankConnectionsResource\LinkAccountSessionLimits $limits;
-    /**
-     * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
-     */
+    public Token $bank_account_token;
+
+    #[Length(max: 5000), NullableField]
+    public ?string $client_secret;
+
+    public BankConnectionsResourceLinkAccountSessionFilters $filters;
+
+    #[Required, Length(max: 5000)]
+    public string $id;
+
+    public BankConnectionsResourceLinkAccountSessionLimits $limits;
+
+    #[Required]
     public bool $livemode;
-    public \StripeSDK\DTOs\BankConnectionsResource\LinkAccountSessionManualEntry $manual_entry;
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
-    public \StripeSDK\Enums\Object\ConnectionsSessionEnum $object;
-    /**
-     * Permissions requested for accounts collected during this session.
-     */
-    public \StripeSDK\Collections\PermissionsEnumArray $permissions;
-    /**
-     * Data features requested to be retrieved upon account creation.
-     */
-    public ?\StripeSDK\Collections\PrefetchEnumArray $prefetch;
-    /**
-     * For webview integrations only. Upon completing OAuth login in the native browser, the user will be redirected to this URL to return to your app.
-     */
-    public string $return_url {
-        set {
-            $this->assigning('return_url', $value);
-            $this->return_url = $value;
-        }
-    }
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'account_holder' => $value === null || $value instanceof \stdClass ? $this->account_holder = $value === null ? null : new \StripeSDK\DTOs\BankConnectionsResource\Accountholder($value) : parent::assignMember($name, $value),
-            'bank_account_token' => $value instanceof \stdClass ? $this->bank_account_token = new \StripeSDK\DTOs\Token($value) : parent::assignMember($name, $value),
-            'client_secret' => $value === null || is_string($value) ? $this->client_secret = $value : parent::assignMember($name, $value),
-            'filters' => $value instanceof \stdClass ? $this->filters = new \StripeSDK\DTOs\BankConnectionsResource\LinkAccountSessionFilters($value) : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'limits' => $value instanceof \stdClass ? $this->limits = new \StripeSDK\DTOs\BankConnectionsResource\LinkAccountSessionLimits($value) : parent::assignMember($name, $value),
-            'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'manual_entry' => $value instanceof \stdClass ? $this->manual_entry = new \StripeSDK\DTOs\BankConnectionsResource\LinkAccountSessionManualEntry($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ConnectionsSessionEnum::from($value) : parent::assignMember($name, $value),
-            'return_url' => is_string($value) ? $this->return_url = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public BankConnectionsResourceLinkAccountSessionManualEntry $manual_entry;
+
+    #[Wire('object')]
+    public const string OBJECT = 'financial_connections.session';
+
+    #[Required]
+    public Permissions $permissions;
+
+    public ?Prefetch $prefetch;
+
+    #[Length(max: 5000)]
+    public string $return_url;
 }

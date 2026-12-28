@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\StackableDiscountWithDiscountSettings> */
-final class StackableDiscountWithDiscountSettingsArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\StackableDiscountWithDiscountSettings;
+use \TypedArray\TypedCollection;
+
+final class StackableDiscountWithDiscountSettingsArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\StackableDiscountWithDiscountSettings::class;
+    protected StackableDiscountWithDiscountSettings $type;
 }

@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\Entitlements;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\Entitlements\ActiveEntitlement> */
-final class ActiveEntitlementArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\Entitlements\ActiveEntitlement;
+use \TypedArray\TypedCollection;
+
+final class ActiveEntitlementArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\Entitlements\ActiveEntitlement::class;
+    protected ActiveEntitlement $type;
 }

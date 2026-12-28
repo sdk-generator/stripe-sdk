@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\CustomerSessions\Post\Components\MobilePaymentElement;
+
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\V1\CustomerSessions\Post\Components\MobilePaymentElement\Features\PaymentMethodAllowRedisplayFilters;
+use \StripeSDK\Enums\{
+    CustomerSessionResourceComponentsResourceCustomerSheetResourceFeaturesPaymentMethodRemove,
+    CustomerSessionResourceComponentsResourceMobilePaymentElementResourceFeaturesPaymentMethodRedisplay,
+    CustomerSessionResourceComponentsResourceMobilePaymentElementResourceFeaturesPaymentMethodSave,
+    CustomerSessionResourceComponentsResourceMobilePaymentElementResourceFeaturesPaymentMethodSaveAllowRedisplayOverride
+};
+
+final class Features extends DTO
+{
+    public PaymentMethodAllowRedisplayFilters $payment_method_allow_redisplay_filters;
+
+    public CustomerSessionResourceComponentsResourceMobilePaymentElementResourceFeaturesPaymentMethodRedisplay $payment_method_redisplay;
+
+    public CustomerSessionResourceComponentsResourceCustomerSheetResourceFeaturesPaymentMethodRemove $payment_method_remove;
+
+    public CustomerSessionResourceComponentsResourceMobilePaymentElementResourceFeaturesPaymentMethodSave $payment_method_save;
+
+    public CustomerSessionResourceComponentsResourceMobilePaymentElementResourceFeaturesPaymentMethodSaveAllowRedisplayOverride $payment_method_save_allow_redisplay_override;
+}

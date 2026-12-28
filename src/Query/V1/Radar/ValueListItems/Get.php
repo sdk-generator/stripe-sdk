@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Query\V1\Radar\ValueListItems;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Request\QueryParams;
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\DTOs\V1\Radar\ValueListItems\Get\Query\Created\Option1;
+
+final class Get extends QueryParams
+{
+    public int|Option1 $created;
+
+    #[Length(max: 5000)]
+    public string $ending_before;
+
+    public StringMap $expand;
+
+    public int $limit;
+
+    #[Length(max: 5000)]
+    public string $starting_after;
+
+    #[Length(max: 800)]
+    public string $value;
+
+    #[Required, Length(max: 5000)]
+    public string $value_list;
+}

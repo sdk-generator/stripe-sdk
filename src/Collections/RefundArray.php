@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\Refund> */
-final class RefundArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\Refund;
+use \TypedArray\TypedCollection;
+
+final class RefundArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\Refund::class;
+    protected Refund $type;
 }

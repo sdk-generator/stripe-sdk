@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Enums;
+
+enum PaymentMethodDetailsCardPresentReceiptAccountType: string
+{
+    case Checking = 'checking';
+    case Credit = 'credit';
+    case Prepaid = 'prepaid';
+    case Unknown = 'unknown';
+}

@@ -1,34 +1,17 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * TransformUsage
- */
-final class TransformUsage extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\TransformQuantityRound;
+
+final class TransformUsage extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'divide_by',
-        'round',
-    ];
-
-    /**
-     * Divide usage by this number.
-     */
+    #[Required]
     public int $divide_by;
-    /**
-     * After division, either round the result `up` or `down`.
-     */
-    public \StripeSDK\Enums\RoundEnum $round;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'divide_by' => is_int($value) ? $this->divide_by = $value : parent::assignMember($name, $value),
-            'round' => is_string($value) ? $this->round = \StripeSDK\Enums\RoundEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public TransformQuantityRound $round;
 }

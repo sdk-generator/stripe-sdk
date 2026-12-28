@@ -1,55 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * Login Link
- *
- * Login Links are single-use URLs that takes an Express account to the login page for their Stripe dashboard.
- * A Login Link differs from an [Account Link](https://docs.stripe.com/api/account_links) in that it takes the user directly to their [Express dashboard for the specified account](https://docs.stripe.com/connect/integrate-express-dashboard#create-login-link)
- */
-final class LoginLink extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class LoginLink extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'created',
-        'object',
-        'url',
-    ];
-
-    protected const array VALIDATION = [
-        'url' => [
-            'maxLength' => 5000,
-        ],
-    ];
-
-    /**
-     * Time at which the object was created. Measured in seconds since the Unix epoch.
-     * Format: unix-time
-     */
+    #[Required]
     public int $created;
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
-    public \StripeSDK\Enums\Object\LoginLinkEnum $object;
-    /**
-     * The URL for the login link.
-     */
-    public string $url {
-        set {
-            $this->assigning('url', $value);
-            $this->url = $value;
-        }
-    }
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\LoginLinkEnum::from($value) : parent::assignMember($name, $value),
-            'url' => is_string($value) ? $this->url = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Wire('object')]
+    public const string OBJECT = 'login_link';
+
+    #[Required, Length(max: 5000)]
+    public string $url;
 }

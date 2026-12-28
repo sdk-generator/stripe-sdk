@@ -1,0 +1,27 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Query\V1\SetupAttempts;
+
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Request\QueryParams;
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\DTOs\V1\SetupAttempts\Get\Query\Created\Option1;
+
+final class Get extends QueryParams
+{
+    public int|Option1 $created;
+
+    #[Length(max: 5000)]
+    public string $ending_before;
+
+    public StringMap $expand;
+
+    public int $limit;
+
+    #[Required, Length(max: 5000)]
+    public string $setup_intent;
+
+    #[Length(max: 5000)]
+    public string $starting_after;
+}

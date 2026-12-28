@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\Event> */
-final class EventArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\Event;
+use \TypedArray\TypedCollection;
+
+final class EventArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\Event::class;
+    protected Event $type;
 }

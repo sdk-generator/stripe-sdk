@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\SetupIntents\Post\PaymentMethodOptions;
+
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\DTOs\V1\SetupIntents\Post\PaymentMethodOptions\AcssDebit\MandateOptions;
+use \StripeSDK\Enums\{
+    CheckoutAcssDebitPaymentMethodOptionsCurrency, CheckoutAcssDebitPaymentMethodOptionsVerificationMethod
+};
+
+final class AcssDebit extends DTO
+{
+    public CheckoutAcssDebitPaymentMethodOptionsCurrency $currency;
+
+    public MandateOptions $mandate_options;
+
+    public CheckoutAcssDebitPaymentMethodOptionsVerificationMethod $verification_method;
+}

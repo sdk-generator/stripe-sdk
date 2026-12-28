@@ -1,28 +1,14 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * TaxCodeRequirements
- */
-final class TaxCodeRequirements extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\TaxCodeRequirementsPerformanceLocation;
+
+final class TaxCodeRequirements extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'performance_location',
-    ];
-
-    /**
-     * Describes whether a performance location is required for a successful tax calculation with a tax code.
-     */
-    public \StripeSDK\Enums\PerformanceLocationEnum $performance_location;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'performance_location' => is_string($value) ? $this->performance_location = \StripeSDK\Enums\PerformanceLocationEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public TaxCodeRequirementsPerformanceLocation $performance_location;
 }

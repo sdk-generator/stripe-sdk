@@ -1,32 +1,15 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * DiscountSource
- */
-final class DiscountSource extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Wire;
+use \SDKRuntime\Models\DTO;
+
+final class DiscountSource extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'type',
-    ];
+    public string|Coupon|null $coupon;
 
-    /**
-     * The coupon that was redeemed to create this discount.
-     */
-    public ?\StripeSDK\DTOs\DiscountSource\CouponDTO $coupon;
-    /**
-     * The source type of the discount.
-     */
-    public \StripeSDK\Enums\Object\CouponEnum $type;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Object\CouponEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Wire('type')]
+    public const string TYPE = 'coupon';
 }

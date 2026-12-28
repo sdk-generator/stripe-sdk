@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\Customers\Post\InvoiceSettings\RenderingOptions;
+
+use \SDKRuntime\Attributes\Length;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\V1\Customers\Post\InvoiceSettings\RenderingOptions\Option1AmountTaxDisplay;
+
+final class Option1 extends DTO
+{
+    public Option1AmountTaxDisplay $amount_tax_display;
+
+    #[Length(max: 5000)]
+    public string $template;
+}

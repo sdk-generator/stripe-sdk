@@ -11,7 +11,7 @@
 
 ## Requirements
 
-- Generate `src/` from `contract/stripe-spec3.json` with `sdk-generator 4.0.0`. The SDK requires `sdk-generator/sdk-runtime:^3.0` and `sdk-generator/typed-array:^1.5`.
+- Generate `src/` with [SDK Generator 6.0.0](https://github.com/sdk-generator/sdk-generator/tree/v6.0.0) from the pinned contract. Confirm that `sdk-generator/sdk-runtime ^5.0`, `sdk-generator/sdk-client ^0.2.0` and `sdk-generator/typed-array ^2.0` are available from Packagist.
 - Run `composer test` and `composer analyse` after regeneration. Record the checks in `CHANGELOG.md`.
 
 ## Publishing

@@ -1,59 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs\DeletedRadar;
 
-/**
- * RadarListDeletedListItem
- */
-final class ValueListItem extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class ValueListItem extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'deleted',
-        'id',
-        'object',
-    ];
+    #[Wire('deleted')]
+    public const bool DELETED = true;
 
-    protected const array VALIDATION = [
-        'deleted' => [
-            'jsonSchema' => '{"enum":[true]}',
-        ],
-        'id' => [
-            'maxLength' => 5000,
-        ],
-    ];
+    #[Required, Length(max: 5000)]
+    public string $id;
 
-    /**
-     * Always true for a deleted object
-     */
-    public bool $deleted {
-        set {
-            $this->assigning('deleted', $value);
-            $this->deleted = $value;
-        }
-    }
-    /**
-     * Unique identifier for the object.
-     */
-    public string $id {
-        set {
-            $this->assigning('id', $value);
-            $this->id = $value;
-        }
-    }
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
-    public \StripeSDK\Enums\Object\ListItemEnum $object;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'deleted' => is_bool($value) ? $this->deleted = $value : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ListItemEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Wire('object')]
+    public const string OBJECT = 'radar.value_list_item';
 }

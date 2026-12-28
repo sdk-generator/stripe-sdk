@@ -1,0 +1,73 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm;
+
+use \stdClass;
+use \SDKRuntime\Attributes\Length;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\PaymentIntents\ByIntent\Confirm\Post\{
+    AllowedPaymentMethodTypes, ExcludedPaymentMethodTypes
+};
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\{
+    Hooks, PaymentMethodData, PaymentMethodOptions, RadarOptions
+};
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\AmountDetails\Option1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentDetails\Option1 as PaymentDetailsOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\Shipping\Option1 as ShippingOption1;
+use \StripeSDK\Enums\PaymentIntentCaptureMethod;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\PostSetupFutureUsage;
+
+final class Post extends DTO
+{
+    public AllowedPaymentMethodTypes $allowed_payment_method_types;
+
+    public string|Option1 $amount_details;
+
+    public int $amount_to_confirm;
+
+    public PaymentIntentCaptureMethod $capture_method;
+
+    #[Length(max: 5000)]
+    public string $client_secret;
+
+    #[Length(max: 5000)]
+    public string $confirmation_token;
+
+    public bool $error_on_requires_action;
+
+    public ExcludedPaymentMethodTypes|string $excluded_payment_method_types;
+
+    public StringMap $expand;
+
+    public Hooks $hooks;
+
+    #[Length(max: 5000)]
+    public string $mandate;
+
+    public string|stdClass $mandate_data;
+
+    public bool|string $off_session;
+
+    public string|PaymentDetailsOption1 $payment_details;
+
+    #[Length(max: 5000)]
+    public string $payment_method;
+
+    public PaymentMethodData $payment_method_data;
+
+    public PaymentMethodOptions $payment_method_options;
+
+    public RadarOptions $radar_options;
+
+    public string $receipt_email;
+
+    public string $return_url;
+
+    public PostSetupFutureUsage $setup_future_usage;
+
+    public string|ShippingOption1 $shipping;
+
+    public bool $use_stripe_sdk;
+}

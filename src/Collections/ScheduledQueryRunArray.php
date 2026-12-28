@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\ScheduledQueryRun> */
-final class ScheduledQueryRunArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\ScheduledQueryRun;
+use \TypedArray\TypedCollection;
+
+final class ScheduledQueryRunArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\ScheduledQueryRun::class;
+    protected ScheduledQueryRun $type;
 }

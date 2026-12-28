@@ -1,58 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * Application
- */
-final class Application extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
+use \SDKRuntime\Models\DTO;
+
+final class Application extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'id',
-        'object',
-    ];
+    #[Required, Length(max: 5000)]
+    public string $id;
 
-    protected const array VALIDATION = [
-        'id' => [
-            'maxLength' => 5000,
-        ],
-        'name' => [
-            'maxLength' => 5000,
-        ],
-    ];
+    #[Length(max: 5000), NullableField]
+    public ?string $name;
 
-    /**
-     * Unique identifier for the object.
-     */
-    public string $id {
-        set {
-            $this->assigning('id', $value);
-            $this->id = $value;
-        }
-    }
-    /**
-     * The name of the application.
-     */
-    public ?string $name {
-        set {
-            $this->assigning('name', $value);
-            $this->name = $value;
-        }
-    }
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
-    public \StripeSDK\Enums\Object\ApplicationEnum $object;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'name' => $value === null || is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ApplicationEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Wire('object')]
+    public const string OBJECT = 'application';
 }

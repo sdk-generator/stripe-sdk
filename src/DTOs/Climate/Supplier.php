@@ -1,93 +1,33 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs\Climate;
 
-/**
- * Climate supplier
- *
- * A supplier of carbon removal.
- */
-final class Supplier extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, Required, Wire};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\ClimateRemovalsLocationArray;
+use \StripeSDK\Enums\Climate\SupplierRemovalPathway;
+
+final class Supplier extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'id',
-        'info_url',
-        'livemode',
-        'locations',
-        'name',
-        'object',
-        'removal_pathway',
-    ];
+    #[Required, Length(max: 5000)]
+    public string $id;
 
-    protected const array VALIDATION = [
-        'id' => [
-            'maxLength' => 5000,
-        ],
-        'info_url' => [
-            'maxLength' => 5000,
-        ],
-        'name' => [
-            'maxLength' => 5000,
-        ],
-    ];
+    #[Required, Length(max: 5000)]
+    public string $info_url;
 
-    /**
-     * Unique identifier for the object.
-     */
-    public string $id {
-        set {
-            $this->assigning('id', $value);
-            $this->id = $value;
-        }
-    }
-    /**
-     * Link to a webpage to learn more about the supplier.
-     */
-    public string $info_url {
-        set {
-            $this->assigning('info_url', $value);
-            $this->info_url = $value;
-        }
-    }
-    /**
-     * Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
-     */
+    #[Required]
     public bool $livemode;
-    /**
-     * The locations in which this supplier operates.
-     */
-    public \StripeSDK\Collections\ClimateRemovals\LocationArray $locations;
-    /**
-     * Name of this carbon removal supplier.
-     */
-    public string $name {
-        set {
-            $this->assigning('name', $value);
-            $this->name = $value;
-        }
-    }
-    /**
-     * String representing the object’s type. Objects of the same type share the same value.
-     */
-    public \StripeSDK\Enums\Object\ClimateSupplierEnum $object;
-    /**
-     * The scientific pathway used for carbon removal.
-     */
-    public \StripeSDK\Enums\RemovalPathwayEnum $removal_pathway;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'info_url' => is_string($value) ? $this->info_url = $value : parent::assignMember($name, $value),
-            'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'locations' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->locations = new \StripeSDK\Collections\ClimateRemovals\LocationArray(\SDKGenerator\Runtime\Hydrator::models($value, \StripeSDK\DTOs\ClimateRemovals\Location::class)) : parent::assignMember($name, $value),
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ClimateSupplierEnum::from($value) : parent::assignMember($name, $value),
-            'removal_pathway' => is_string($value) ? $this->removal_pathway = \StripeSDK\Enums\RemovalPathwayEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public ClimateRemovalsLocationArray $locations;
+
+    #[Required, Length(max: 5000)]
+    public string $name;
+
+    #[Wire('object')]
+    public const string OBJECT = 'climate.supplier';
+
+    #[Required]
+    public SupplierRemovalPathway $removal_pathway;
 }

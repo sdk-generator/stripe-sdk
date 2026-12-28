@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\Radar;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\Radar\EarlyFraudWarning> */
-final class EarlyFraudWarningArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\Radar\EarlyFraudWarning;
+use \TypedArray\TypedCollection;
+
+final class EarlyFraudWarningArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\Radar\EarlyFraudWarning::class;
+    protected EarlyFraudWarning $type;
 }

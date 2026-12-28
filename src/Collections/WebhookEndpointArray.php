@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\WebhookEndpoint> */
-final class WebhookEndpointArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\WebhookEndpoint;
+use \TypedArray\TypedCollection;
+
+final class WebhookEndpointArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\WebhookEndpoint::class;
+    protected WebhookEndpoint $type;
 }

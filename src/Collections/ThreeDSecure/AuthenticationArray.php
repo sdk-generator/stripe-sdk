@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\ThreeDSecure;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\ThreeDSecure\Authentication> */
-final class AuthenticationArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\ThreeDSecure\Authentication;
+use \TypedArray\TypedCollection;
+
+final class AuthenticationArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\ThreeDSecure\Authentication::class;
+    protected Authentication $type;
 }

@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions\CardPresent;
+
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions\CardPresent\Option1\Routing;
+use \StripeSDK\Enums\PaymentMethodOptionsCardPresentCaptureMethod;
+
+final class Option1 extends DTO
+{
+    public PaymentMethodOptionsCardPresentCaptureMethod $capture_method;
+
+    public bool $request_extended_authorization;
+
+    public bool $request_incremental_authorization_support;
+
+    public Routing $routing;
+}

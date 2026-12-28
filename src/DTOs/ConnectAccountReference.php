@@ -1,32 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * ConnectAccountReference
- */
-final class ConnectAccountReference extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\ConnectAccountReferenceType;
+
+final class ConnectAccountReference extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'type',
-    ];
+    public string|Account $account;
 
-    /**
-     * The connected account being referenced when `type` is `account`.
-     */
-    public \StripeSDK\DTOs\ConnectAccountReference\AccountDTO $account;
-    /**
-     * Type of the account referenced.
-     */
-    public \StripeSDK\Enums\Type\AccountReferenceEnum $type;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\AccountReferenceEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public ConnectAccountReferenceType $type;
 }

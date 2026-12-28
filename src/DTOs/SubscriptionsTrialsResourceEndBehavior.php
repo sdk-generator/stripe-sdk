@@ -1,30 +1,14 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * End Behavior
- *
- * Defines how a subscription behaves when a free trial ends.
- */
-final class SubscriptionsTrialsResourceEndBehavior extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Enums\SubscriptionsResourceTrialSettingsEndBehaviorMissingPaymentMethod;
+
+final class SubscriptionsTrialsResourceEndBehavior extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'missing_payment_method',
-    ];
-
-    /**
-     * Indicates how the subscription should change when the trial ends if the user did not provide a payment method.
-     */
-    public \StripeSDK\Enums\MissingPaymentMethodEnum $missing_payment_method;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'missing_payment_method' => is_string($value) ? $this->missing_payment_method = \StripeSDK\Enums\MissingPaymentMethodEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public SubscriptionsResourceTrialSettingsEndBehaviorMissingPaymentMethod $missing_payment_method;
 }

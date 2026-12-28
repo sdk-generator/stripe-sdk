@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\Treasury;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\Treasury\CreditReversal> */
-final class CreditReversalArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\Treasury\CreditReversal;
+use \TypedArray\TypedCollection;
+
+final class CreditReversalArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\Treasury\CreditReversal::class;
+    protected CreditReversal $type;
 }

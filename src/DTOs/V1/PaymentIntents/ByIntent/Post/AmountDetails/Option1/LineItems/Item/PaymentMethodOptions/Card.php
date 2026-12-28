@@ -1,0 +1,13 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\AmountDetails\Option1\LineItems\Item\PaymentMethodOptions;
+
+use \SDKRuntime\Attributes\Length;
+use \SDKRuntime\Models\DTO;
+
+final class Card extends DTO
+{
+    #[Length(max: 12)]
+    public string $commodity_code;
+}

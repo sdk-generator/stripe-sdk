@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections\BillingPortal;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\BillingPortal\Configuration> */
-final class ConfigurationArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\BillingPortal\Configuration;
+use \TypedArray\TypedCollection;
+
+final class ConfigurationArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\BillingPortal\Configuration::class;
+    protected Configuration $type;
 }

@@ -1,108 +1,44 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\DTOs;
 
-/**
- * Shipping Rate
- *
- * Shipping rates describe the price of shipping presented to your customers and
- * applied to a purchase. For more information, see [Charge for shipping](https://docs.stripe.com/payments/during-payment/charge-shipping).
- */
-final class ShippingRate extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
+use \SDKRuntime\Models\DTO;
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Enums\CurrencyOptionTaxBehavior;
+
+final class ShippingRate extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'active',
-        'created',
-        'id',
-        'livemode',
-        'metadata',
-        'object',
-        'type',
-    ];
-
-    protected const array VALIDATION = [
-        'display_name' => [
-            'maxLength' => 5000,
-        ],
-        'id' => [
-            'maxLength' => 5000,
-        ],
-    ];
-
-    /**
-     * Whether the shipping rate can be used for new purchases. Defaults to `true`.
-     */
+    #[Required]
     public bool $active;
-    /**
-     * Time at which the object was created. Measured in seconds since the Unix epoch.
-     * Format: unix-time
-     */
-    public int $created;
-    /**
-     * The estimated range for how long shipping will take, meant to be displayable to the customer. This will appear on CheckoutSessions.
-     */
-    public ?\StripeSDK\DTOs\ShippingRate\DeliveryEstimate $delivery_estimate;
-    /**
-     * The name of the shipping rate, meant to be displayable to the customer. This will appear on CheckoutSessions.
-     */
-    public ?string $display_name {
-        set {
-            $this->assigning('display_name', $value);
-            $this->display_name = $value;
-        }
-    }
-    public \StripeSDK\DTOs\ShippingRate\FixedAmount $fixed_amount;
-    /**
-     * Unique identifier for the object.
-     */
-    public string $id {
-        set {
-            $this->assigning('id', $value);
-            $this->id = $value;
-        }
-    }
-    /**
-     * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
-     */
-    public bool $livemode;
-    /**
-     * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
-     */
-    public \StripeSDK\DTOs\ShippingRate\MetadataMap $metadata;
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
-    public \StripeSDK\Enums\Object\ShippingRateEnum $object;
-    /**
-     * Specifies whether the rate is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`.
-     */
-    public ?\StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum $tax_behavior;
-    /**
-     * A [tax code](https://docs.stripe.com/tax/tax-categories) ID. The Shipping tax code is `txcd_92010001`.
-     */
-    public ?\StripeSDK\DTOs\ShippingRate\TaxCodeDTO $tax_code;
-    /**
-     * The type of calculation to use on the shipping rate.
-     */
-    public \StripeSDK\Enums\Type\ShippingRateEnum $type;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'active' => is_bool($value) ? $this->active = $value : parent::assignMember($name, $value),
-            'created' => is_int($value) ? $this->created = $value : parent::assignMember($name, $value),
-            'delivery_estimate' => $value === null || $value instanceof \stdClass ? $this->delivery_estimate = $value === null ? null : new \StripeSDK\DTOs\ShippingRate\DeliveryEstimate($value) : parent::assignMember($name, $value),
-            'display_name' => $value === null || is_string($value) ? $this->display_name = $value : parent::assignMember($name, $value),
-            'fixed_amount' => $value instanceof \stdClass ? $this->fixed_amount = new \StripeSDK\DTOs\ShippingRate\FixedAmount($value) : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'livemode' => is_bool($value) ? $this->livemode = $value : parent::assignMember($name, $value),
-            'metadata' => $value instanceof \stdClass ? $this->metadata = new \StripeSDK\DTOs\ShippingRate\MetadataMap($value) : parent::assignMember($name, $value),
-            'object' => is_string($value) ? $this->object = \StripeSDK\Enums\Object\ShippingRateEnum::from($value) : parent::assignMember($name, $value),
-            'tax_behavior' => $value === null || is_string($value) ? $this->tax_behavior = $value === null ? null : \StripeSDK\Enums\TaxBehavior\CurrencyOptionEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \StripeSDK\Enums\Type\ShippingRateEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public int $created;
+
+    public ?ShippingRateDeliveryEstimate $delivery_estimate;
+
+    #[Length(max: 5000), NullableField]
+    public ?string $display_name;
+
+    public ShippingRateFixedAmount $fixed_amount;
+
+    #[Required, Length(max: 5000)]
+    public string $id;
+
+    #[Required]
+    public bool $livemode;
+
+    #[Required]
+    public StringMap $metadata;
+
+    #[Wire('object')]
+    public const string OBJECT = 'shipping_rate';
+
+    public ?CurrencyOptionTaxBehavior $tax_behavior;
+
+    public string|TaxCode|null $tax_code;
+
+    #[Wire('type')]
+    public const string TYPE = 'fixed_amount';
 }

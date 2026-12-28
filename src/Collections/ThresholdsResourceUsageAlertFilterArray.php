@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace StripeSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\StripeSDK\DTOs\ThresholdsResourceUsageAlertFilter> */
-final class ThresholdsResourceUsageAlertFilterArray extends \TypedArray\TypedArray
+use \StripeSDK\DTOs\ThresholdsResourceUsageAlertFilter;
+use \TypedArray\TypedCollection;
+
+final class ThresholdsResourceUsageAlertFilterArray extends TypedCollection
 {
-    protected string $expected_type = \StripeSDK\DTOs\ThresholdsResourceUsageAlertFilter::class;
+    protected ThresholdsResourceUsageAlertFilter $type;
 }
