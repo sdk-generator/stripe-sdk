@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Billing\Meters\Post\{CustomerMapping, DefaultAggregation, ValueSettings};
-use \StripeSDK\Enums\V1\Billing\Meters\PostEventTimeWindow;
+use \StripeSDK\Enums\Billing\MeterEventTimeWindow;
 
 final class Post extends DTO
 {
@@ -22,7 +22,7 @@ final class Post extends DTO
     #[Required, Length(max: 100)]
     public string $event_name;
 
-    public PostEventTimeWindow $event_time_window;
+    public MeterEventTimeWindow $event_time_window;
 
     public StringMap $expand;
 

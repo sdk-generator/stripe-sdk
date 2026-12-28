@@ -4,13 +4,12 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Mobilepay;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Mobilepay\{
-    Option1CaptureMethod, Option1SetupFutureUsage
-};
+use \StripeSDK\Enums\CheckoutAffirmPaymentMethodOptionsSetupFutureUsage;
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\PaypalCaptureMethod;
 
 final class Option1 extends DTO
 {
-    public Option1CaptureMethod $capture_method;
+    public PaypalCaptureMethod $capture_method;
 
-    public Option1SetupFutureUsage $setup_future_usage;
+    public CheckoutAffirmPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

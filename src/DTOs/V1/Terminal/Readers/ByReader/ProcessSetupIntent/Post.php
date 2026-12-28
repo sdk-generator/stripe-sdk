@@ -7,12 +7,12 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Terminal\Readers\ByReader\ProcessSetupIntent\Post\ProcessConfig;
-use \StripeSDK\Enums\V1\Terminal\Readers\ByReader\ProcessSetupIntent\PostAllowRedisplay;
+use \StripeSDK\Enums\CardAllowRedisplay;
 
 final class Post extends DTO
 {
     #[Required]
-    public PostAllowRedisplay $allow_redisplay;
+    public CardAllowRedisplay $allow_redisplay;
 
     public StringMap $expand;
 

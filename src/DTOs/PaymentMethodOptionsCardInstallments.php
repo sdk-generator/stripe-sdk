@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PaymentMethodOptionsCardInstallmentsAvailablePlans;
+use \StripeSDK\Collections\PaymentMethodDetailsCardInstallmentsPlanArray;
 
 final class PaymentMethodOptionsCardInstallments extends DTO
 {
-    public ?PaymentMethodOptionsCardInstallmentsAvailablePlans $available_plans;
+    public ?PaymentMethodDetailsCardInstallmentsPlanArray $available_plans;
 
     #[Required]
     public bool $enabled;

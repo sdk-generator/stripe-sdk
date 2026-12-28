@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\FlowPreference;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\ThreeDSecure\Authentications\Post\FlowPreference\FrictionlessType;
+use \StripeSDK\Enums\ThreeDSecureStandaloneResourceFrictionlessDetailsType;
 
 final class Frictionless extends DTO
 {
     #[Required]
-    public FrictionlessType $type;
+    public ThreeDSecureStandaloneResourceFrictionlessDetailsType $type;
 }

@@ -4,22 +4,21 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostPaymentLinksPaymentLinkBodyCustomFields, PostPaymentLinksPaymentLinkBodyLineItems,
-    PostPaymentLinksPaymentLinkBodyOptionalItems, PostPaymentLinksPaymentLinkBodyPaymentMethodTypes,
-    PostPaymentLinksPaymentLinkBodyShippingOptions, StringMap
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\PaymentLinks\ByPaymentLink\Post\{
+    CustomFields, LineItems, OptionalItems, PaymentMethodTypes, ShippingOptions
 };
 use \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\{
     AfterCompletion, AutomaticTax, ConsentCollection, CustomText, InvoiceCreation, PaymentIntentData,
     PhoneNumberCollection, SubscriptionData, TaxIdCollection
 };
 use \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\NameCollection\Option1;
-use \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\PaymentMethodOptions\Option1 as Option12;
-use \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\Restrictions\Option1 as Option13;
-use \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\ShippingAddressCollection\Option1 as Option14;
-use \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\TransferData\Option1 as Option15;
-use \StripeSDK\Enums\V1\PaymentLinks\ByPaymentLink\{
-    PostBillingAddressCollection, PostCustomerCreation, PostPaymentMethodCollection, PostSubmitType
+use \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\PaymentMethodOptions\Option1 as PaymentMethodOptionsOption1;
+use \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\Restrictions\Option1 as RestrictionsOption1;
+use \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\ShippingAddressCollection\Option1 as ShippingAddressCollectionOption1;
+use \StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\TransferData\Option1 as TransferDataOption1;
+use \StripeSDK\Enums\Checkout\{
+    SessionBillingAddressCollection, SessionCustomerCreation, SessionPaymentMethodCollection, SessionSubmitType
 };
 
 final class Post extends DTO
@@ -36,15 +35,15 @@ final class Post extends DTO
 
     public AutomaticTax $automatic_tax;
 
-    public PostBillingAddressCollection $billing_address_collection;
+    public SessionBillingAddressCollection $billing_address_collection;
 
     public ConsentCollection $consent_collection;
 
-    public PostPaymentLinksPaymentLinkBodyCustomFields|string $custom_fields;
+    public CustomFields|string $custom_fields;
 
     public CustomText $custom_text;
 
-    public PostCustomerCreation $customer_creation;
+    public SessionCustomerCreation $customer_creation;
 
     public StringMap $expand;
 
@@ -52,7 +51,7 @@ final class Post extends DTO
 
     public InvoiceCreation $invoice_creation;
 
-    public PostPaymentLinksPaymentLinkBodyLineItems $line_items;
+    public LineItems $line_items;
 
     public StringMap $metadata;
 
@@ -60,29 +59,29 @@ final class Post extends DTO
 
     public string $on_behalf_of;
 
-    public PostPaymentLinksPaymentLinkBodyOptionalItems|string $optional_items;
+    public OptionalItems|string $optional_items;
 
     public PaymentIntentData $payment_intent_data;
 
-    public PostPaymentMethodCollection $payment_method_collection;
+    public SessionPaymentMethodCollection $payment_method_collection;
 
-    public string|Option12 $payment_method_options;
+    public string|PaymentMethodOptionsOption1 $payment_method_options;
 
-    public PostPaymentLinksPaymentLinkBodyPaymentMethodTypes|string $payment_method_types;
+    public PaymentMethodTypes|string $payment_method_types;
 
     public PhoneNumberCollection $phone_number_collection;
 
-    public string|Option13 $restrictions;
+    public string|RestrictionsOption1 $restrictions;
 
-    public string|Option14 $shipping_address_collection;
+    public string|ShippingAddressCollectionOption1 $shipping_address_collection;
 
-    public PostPaymentLinksPaymentLinkBodyShippingOptions|string $shipping_options;
+    public ShippingOptions|string $shipping_options;
 
-    public PostSubmitType $submit_type;
+    public SessionSubmitType $submit_type;
 
     public SubscriptionData $subscription_data;
 
     public TaxIdCollection $tax_id_collection;
 
-    public string|Option15 $transfer_data;
+    public string|TransferDataOption1 $transfer_data;
 }

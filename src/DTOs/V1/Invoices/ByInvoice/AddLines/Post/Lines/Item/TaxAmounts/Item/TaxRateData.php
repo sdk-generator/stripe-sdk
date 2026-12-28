@@ -5,9 +5,7 @@ namespace StripeSDK\DTOs\V1\Invoices\ByInvoice\AddLines\Post\Lines\Item\TaxAmoun
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Invoices\ByInvoice\AddLines\Post\Lines\Item\TaxAmounts\Item\{
-    TaxRateDataJurisdictionLevel, TaxRateDataTaxType
-};
+use \StripeSDK\Enums\{TaxRateJurisdictionLevel, TaxRateTaxType};
 
 final class TaxRateData extends DTO
 {
@@ -26,7 +24,7 @@ final class TaxRateData extends DTO
     #[Length(max: 200)]
     public string $jurisdiction;
 
-    public TaxRateDataJurisdictionLevel $jurisdiction_level;
+    public TaxRateJurisdictionLevel $jurisdiction_level;
 
     #[Required]
     public float $percentage;
@@ -34,5 +32,5 @@ final class TaxRateData extends DTO
     #[Length(max: 5000)]
     public string $state;
 
-    public TaxRateDataTaxType $tax_type;
+    public TaxRateTaxType $tax_type;
 }

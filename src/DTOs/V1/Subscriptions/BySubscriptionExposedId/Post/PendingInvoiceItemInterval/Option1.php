@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PendingIn
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\PendingInvoiceItemInterval\Option1Interval;
+use \StripeSDK\Enums\PlanInterval;
 
 final class Option1 extends DTO
 {
     #[Required]
-    public Option1Interval $interval;
+    public PlanInterval $interval;
 
     public int $interval_count;
 }

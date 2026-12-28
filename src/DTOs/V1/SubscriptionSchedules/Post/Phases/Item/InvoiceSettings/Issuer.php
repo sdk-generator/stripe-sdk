@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\SubscriptionSchedules\Post\Phases\Item\InvoiceSettin
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\SubscriptionSchedules\Post\Phases\Item\InvoiceSettings\IssuerType;
+use \StripeSDK\Enums\ConnectAccountReferenceType;
 
 final class Issuer extends DTO
 {
     public string $account;
 
     #[Required]
-    public IssuerType $type;
+    public ConnectAccountReferenceType $type;
 }

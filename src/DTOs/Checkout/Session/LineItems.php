@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\Checkout\Session;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\CheckoutSessionLineItemsData;
+use \StripeSDK\Collections\ItemArray;
 
 final class LineItems extends DTO
 {
     #[Required]
-    public CheckoutSessionLineItemsData $data;
+    public ItemArray $data;
 
     #[Required]
     public bool $has_more;

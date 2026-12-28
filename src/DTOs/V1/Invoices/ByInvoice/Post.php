@@ -6,12 +6,13 @@ namespace StripeSDK\DTOs\V1\Invoices\ByInvoice;
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostInvoicesInvoiceBodyCustomFields, PostInvoicesInvoiceBodyDiscounts, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Invoices\ByInvoice\Post\{CustomFields, Discounts};
 use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\{AutomaticTax, Issuer, PaymentSettings, Rendering};
 use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ShippingCost\Option1;
-use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ShippingDetails\Option1 as Option12;
-use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\TransferData\Option1 as Option13;
-use \StripeSDK\Enums\V1\Invoices\ByInvoice\PostCollectionMethod;
+use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ShippingDetails\Option1 as ShippingDetailsOption1;
+use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\TransferData\Option1 as TransferDataOption1;
+use \StripeSDK\Enums\InvoiceCollectionMethod;
 
 final class Post extends DTO
 {
@@ -25,9 +26,9 @@ final class Post extends DTO
 
     public int $automatically_finalizes_at;
 
-    public PostCollectionMethod $collection_method;
+    public InvoiceCollectionMethod $collection_method;
 
-    public PostInvoicesInvoiceBodyCustomFields|string $custom_fields;
+    public CustomFields|string $custom_fields;
 
     public int $days_until_due;
 
@@ -41,7 +42,7 @@ final class Post extends DTO
     #[Length(max: 1500)]
     public string $description;
 
-    public PostInvoicesInvoiceBodyDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     public int $due_date;
 
@@ -66,10 +67,10 @@ final class Post extends DTO
 
     public string|Option1 $shipping_cost;
 
-    public string|Option12 $shipping_details;
+    public string|ShippingDetailsOption1 $shipping_details;
 
     #[Length(max: 22)]
     public string $statement_descriptor;
 
-    public string|Option13 $transfer_data;
+    public string|TransferDataOption1 $transfer_data;
 }

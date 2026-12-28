@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\Terminal\Readers\ByReader\CollectInputs\Post\Inputs\
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostTerminalReadersReaderCollectInputsBodyInputsItemSelectionChoices;
+use \StripeSDK\Collections\V1\Terminal\Readers\ByReader\CollectInputs\Post\Inputs\Item\Selection\Choices;
 
 final class Selection extends DTO
 {
     #[Required]
-    public PostTerminalReadersReaderCollectInputsBodyInputsItemSelectionChoices $choices;
+    public Choices $choices;
 }

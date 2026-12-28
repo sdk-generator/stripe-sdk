@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    CheckoutMobilepayPaymentMethodOptionsCaptureMethod, CheckoutMobilepayPaymentMethodOptionsSetupFutureUsage
+    CheckoutAffirmPaymentMethodOptionsCaptureMethod, CheckoutAffirmPaymentMethodOptionsSetupFutureUsage
 };
 
 final class CheckoutMobilepayPaymentMethodOptions extends DTO
 {
-    public CheckoutMobilepayPaymentMethodOptionsCaptureMethod $capture_method;
+    public CheckoutAffirmPaymentMethodOptionsCaptureMethod $capture_method;
 
-    public CheckoutMobilepayPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
+    public CheckoutAffirmPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

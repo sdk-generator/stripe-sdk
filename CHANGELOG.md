@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Name inline enums after their parent and field in the Runtime 4 preview. Check [enum imports](docs/OPERATIONS.md#enum-imports) when upgrading.
+- Check the [changed Stripe types](docs/OPERATIONS.md#enum-imports) before reusing an existing account, price or source enum import.
+- Reuse matching inline enums and parameter groups in the Runtime 4 preview. Check [enum imports](docs/OPERATIONS.md#enum-imports) when upgrading.
 - Update [DTO imports](docs/OPERATIONS.md#dto-imports) for the Runtime 4 preview. Named types follow the schema and inline types follow the route.
 - Create a PaymentIntent with typed form fields and a Runtime 4 connector. Verify HTTP Basic authentication, nested form encoding and response hydration with a simulated transport.
 

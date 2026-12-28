@@ -5,22 +5,20 @@ namespace StripeSDK\DTOs\FinancialConnections;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    FinancialConnectionsAccountAccountNumbers, FinancialConnectionsAccountPermissions,
-    FinancialConnectionsAccountSubscriptions, FinancialConnectionsAccountSupportedPaymentMethodTypes
-};
+use \StripeSDK\Collections\BankConnectionsResourceAccountNumberDetailsArray;
+use \StripeSDK\Collections\FinancialConnections\Account\{Permissions, Subscriptions, SupportedPaymentMethodTypes};
 use \StripeSDK\DTOs\{
     BankConnectionsResourceAccountStatusDetails, BankConnectionsResourceAccountholder, BankConnectionsResourceBalance,
     BankConnectionsResourceBalanceRefresh, BankConnectionsResourceOwnershipRefresh,
     BankConnectionsResourceTransactionRefresh
 };
-use \StripeSDK\Enums\FinancialConnections\{AccountCategory, AccountStatus, AccountSubcategory};
+use \StripeSDK\Enums\{AccountCategory, AccountStatus, AccountSubcategory};
 
 final class Account extends DTO
 {
     public ?BankConnectionsResourceAccountholder $account_holder;
 
-    public ?FinancialConnectionsAccountAccountNumbers $account_numbers;
+    public ?BankConnectionsResourceAccountNumberDetailsArray $account_numbers;
 
     public ?BankConnectionsResourceBalance $balance;
 
@@ -54,7 +52,7 @@ final class Account extends DTO
 
     public ?BankConnectionsResourceOwnershipRefresh $ownership_refresh;
 
-    public ?FinancialConnectionsAccountPermissions $permissions;
+    public ?Permissions $permissions;
 
     #[Required]
     public AccountStatus $status;
@@ -64,10 +62,10 @@ final class Account extends DTO
     #[Required]
     public AccountSubcategory $subcategory;
 
-    public ?FinancialConnectionsAccountSubscriptions $subscriptions;
+    public ?Subscriptions $subscriptions;
 
     #[Required]
-    public FinancialConnectionsAccountSupportedPaymentMethodTypes $supported_payment_method_types;
+    public SupportedPaymentMethodTypes $supported_payment_method_types;
 
     public ?BankConnectionsResourceTransactionRefresh $transaction_refresh;
 }

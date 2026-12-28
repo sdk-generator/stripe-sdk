@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Issuing;
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\IssuingPhysicalBundleFeatures;
-use \StripeSDK\Enums\Issuing\{PhysicalBundleStatus, PhysicalBundleType};
+use \StripeSDK\Enums\{PhysicalBundleStatus, PhysicalBundleType};
 
 final class PhysicalBundle extends DTO
 {

@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\Capabilities\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetAccountsAccountCapabilitiesResponse200Data;
+use \StripeSDK\Collections\CapabilityArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetAccountsAccountCapabilitiesResponse200Data $data;
+    public CapabilityArray $data;
 
     #[Required]
     public bool $has_more;

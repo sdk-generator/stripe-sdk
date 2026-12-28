@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    CheckoutPixPaymentMethodOptionsAmountIncludesIof, CheckoutPixPaymentMethodOptionsSetupFutureUsage
+    CheckoutAmazonPayPaymentMethodOptionsSetupFutureUsage, CheckoutPixPaymentMethodOptionsAmountIncludesIof
 };
 
 final class CheckoutPixPaymentMethodOptions extends DTO
@@ -16,5 +16,5 @@ final class CheckoutPixPaymentMethodOptions extends DTO
 
     public PaymentMethodOptionsMandateOptionsPix $mandate_options;
 
-    public CheckoutPixPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
+    public CheckoutAmazonPayPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

@@ -10,7 +10,7 @@ use \StripeSDK\DTOs\{
     BillingCreditGrantsResourceAmount, BillingCreditGrantsResourceApplicabilityConfig, Customer, DeletedCustomer
 };
 use \StripeSDK\DTOs\TestHelpers\TestClock;
-use \StripeSDK\Enums\Billing\CreditGrantCategory;
+use \StripeSDK\Enums\CreditGrantCategory;
 
 final class CreditGrant extends DTO
 {

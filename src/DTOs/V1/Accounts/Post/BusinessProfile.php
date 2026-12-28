@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\Accounts\Post;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostAccountsBodyBusinessProfileMinorityOwnedBusinessDesignation;
+use \StripeSDK\Collections\V1\Accounts\Post\BusinessProfile\MinorityOwnedBusinessDesignation;
 use \StripeSDK\DTOs\V1\Accounts\Post\BusinessProfile\{AnnualRevenue, MonthlyEstimatedRevenue, SupportAddress};
 
 final class BusinessProfile extends DTO
@@ -17,7 +17,7 @@ final class BusinessProfile extends DTO
     #[Length(max: 4)]
     public string $mcc;
 
-    public PostAccountsBodyBusinessProfileMinorityOwnedBusinessDesignation $minority_owned_business_designation;
+    public MinorityOwnedBusinessDesignation $minority_owned_business_designation;
 
     public MonthlyEstimatedRevenue $monthly_estimated_revenue;
 

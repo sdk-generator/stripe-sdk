@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\TreasuryReceivedCreditsResourceStatusTransitions;
-use \StripeSDK\Enums\Treasury\{CreditReversalNetwork, CreditReversalStatus};
+use \StripeSDK\Enums\{CreditReversalNetwork, CreditReversalStatus};
 
 final class CreditReversal extends DTO
 {

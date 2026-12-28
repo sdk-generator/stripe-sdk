@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\GelatoSelfieReportStatus;
+use \StripeSDK\Enums\GelatoDocumentReportStatus;
 
 final class GelatoSelfieReport extends DTO
 {
@@ -18,5 +18,5 @@ final class GelatoSelfieReport extends DTO
     public ?string $selfie;
 
     #[Required]
-    public GelatoSelfieReportStatus $status;
+    public GelatoDocumentReportStatus $status;
 }

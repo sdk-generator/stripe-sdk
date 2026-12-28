@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentsPrimitivesPaymentRecordsResourcePaymentMethodKonbiniDetailsResourceStoreChain;
+use \StripeSDK\Enums\PaymentFlowsPrivatePaymentMethodsKonbiniDetailsResourceStoreChain;
 
 final class PaymentsPrimitivesPaymentRecordsResourcePaymentMethodKonbiniDetailsResourceStore extends DTO
 {
-    public ?PaymentsPrimitivesPaymentRecordsResourcePaymentMethodKonbiniDetailsResourceStoreChain $chain;
+    public ?PaymentFlowsPrivatePaymentMethodsKonbiniDetailsResourceStoreChain $chain;
 }

@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\UsBankAccountNetworksSupported;
+use \StripeSDK\Collections\UsBankAccountNetworks\Supported;
 
 final class UsBankAccountNetworks extends DTO
 {
@@ -13,5 +13,5 @@ final class UsBankAccountNetworks extends DTO
     public ?string $preferred;
 
     #[Required]
-    public UsBankAccountNetworksSupported $supported;
+    public Supported $supported;
 }

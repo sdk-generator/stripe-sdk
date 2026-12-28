@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\ForwardedResponseDetailsHeaders;
+use \StripeSDK\Collections\ForwardedRequestHeaderArray;
 
 final class ForwardedResponseDetails extends DTO
 {
@@ -13,7 +13,7 @@ final class ForwardedResponseDetails extends DTO
     public string $body;
 
     #[Required]
-    public ForwardedResponseDetailsHeaders $headers;
+    public ForwardedRequestHeaderArray $headers;
 
     #[Required]
     public int $status;

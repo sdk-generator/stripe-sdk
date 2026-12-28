@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\BankAccounts\Post\Card\Option1\NetworkToken;
-use \StripeSDK\Enums\V1\Customers\ByCustomer\BankAccounts\Post\Card\Option1ObjectModel;
+use \StripeSDK\Enums\V1\Charges\Post\Card\Option1ObjectModel;
 
 final class Option1 extends DTO
 {

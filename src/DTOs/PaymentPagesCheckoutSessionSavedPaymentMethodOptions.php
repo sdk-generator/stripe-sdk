@@ -4,17 +4,17 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PaymentPagesCheckoutSessionSavedPaymentMethodOptionsAllowRedisplayFilters;
+use \StripeSDK\Collections\PaymentPagesCheckoutSessionSavedPaymentMethodOptions\AllowRedisplayFilters;
 use \StripeSDK\Enums\{
-    PaymentPagesCheckoutSessionSavedPaymentMethodOptionsPaymentMethodRemove,
-    PaymentPagesCheckoutSessionSavedPaymentMethodOptionsPaymentMethodSave
+    CustomerSessionResourceComponentsResourceCustomerSheetResourceFeaturesPaymentMethodRemove,
+    CustomerSessionResourceComponentsResourceMobilePaymentElementResourceFeaturesPaymentMethodSave
 };
 
 final class PaymentPagesCheckoutSessionSavedPaymentMethodOptions extends DTO
 {
-    public ?PaymentPagesCheckoutSessionSavedPaymentMethodOptionsAllowRedisplayFilters $allow_redisplay_filters;
+    public ?AllowRedisplayFilters $allow_redisplay_filters;
 
-    public ?PaymentPagesCheckoutSessionSavedPaymentMethodOptionsPaymentMethodRemove $payment_method_remove;
+    public ?CustomerSessionResourceComponentsResourceCustomerSheetResourceFeaturesPaymentMethodRemove $payment_method_remove;
 
-    public ?PaymentPagesCheckoutSessionSavedPaymentMethodOptionsPaymentMethodSave $payment_method_save;
+    public ?CustomerSessionResourceComponentsResourceMobilePaymentElementResourceFeaturesPaymentMethodSave $payment_method_save;
 }

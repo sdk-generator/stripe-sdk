@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GelatoReportDocumentOptionsAllowedTypes;
+use \StripeSDK\Collections\GelatoReportDocumentOptions\AllowedTypes;
 
 final class GelatoReportDocumentOptions extends DTO
 {
-    public GelatoReportDocumentOptionsAllowedTypes $allowed_types;
+    public AllowedTypes $allowed_types;
 
     public bool $require_id_number;
 

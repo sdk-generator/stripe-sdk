@@ -5,12 +5,13 @@ namespace StripeSDK\DTOs\V1\LinkedAccounts\ByAccount\Refresh;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostLinkedAccountsAccountRefreshBodyFeatures, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\LinkedAccounts\ByAccount\Refresh\Post\Features;
 
 final class Post extends DTO
 {
     public StringMap $expand;
 
     #[Required]
-    public PostLinkedAccountsAccountRefreshBodyFeatures $features;
+    public Features $features;
 }

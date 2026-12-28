@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PaymentLinksResourceCustomFieldsDropdownOptions;
+use \StripeSDK\Collections\PaymentLinksResourceCustomFieldsDropdownOptionArray;
 
 final class PaymentLinksResourceCustomFieldsDropdown extends DTO
 {
@@ -13,5 +13,5 @@ final class PaymentLinksResourceCustomFieldsDropdown extends DTO
     public ?string $default_value;
 
     #[Required]
-    public PaymentLinksResourceCustomFieldsDropdownOptions $options;
+    public PaymentLinksResourceCustomFieldsDropdownOptionArray $options;
 }

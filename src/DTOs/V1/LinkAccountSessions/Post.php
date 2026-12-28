@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs\V1\LinkAccountSessions;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostLinkAccountSessionsBodyPermissions, PostLinkAccountSessionsBodyPrefetch, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\LinkAccountSessions\Post\{Permissions, Prefetch};
 use \StripeSDK\DTOs\V1\LinkAccountSessions\Post\{AccountHolder, Filters, Limits, ManualEntry};
 
 final class Post extends DTO
@@ -22,9 +23,9 @@ final class Post extends DTO
     public ManualEntry $manual_entry;
 
     #[Required]
-    public PostLinkAccountSessionsBodyPermissions $permissions;
+    public Permissions $permissions;
 
-    public PostLinkAccountSessionsBodyPrefetch $prefetch;
+    public Prefetch $prefetch;
 
     #[Length(max: 5000)]
     public string $return_url;

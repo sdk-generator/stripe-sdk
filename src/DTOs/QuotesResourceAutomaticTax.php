@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\QuotesResourceAutomaticTaxStatus;
+use \StripeSDK\Enums\AutomaticTaxStatus;
 
 final class QuotesResourceAutomaticTax extends DTO
 {
@@ -17,5 +17,5 @@ final class QuotesResourceAutomaticTax extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $provider;
 
-    public ?QuotesResourceAutomaticTaxStatus $status;
+    public ?AutomaticTaxStatus $status;
 }

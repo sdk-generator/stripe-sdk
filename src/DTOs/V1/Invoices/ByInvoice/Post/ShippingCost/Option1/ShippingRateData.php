@@ -7,9 +7,8 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\ShippingCost\Option1\ShippingRateData\{DeliveryEstimate, FixedAmount};
-use \StripeSDK\Enums\V1\Invoices\ByInvoice\Post\ShippingCost\Option1\{
-    ShippingRateDataTaxBehavior, ShippingRateDataType
-};
+use \StripeSDK\Enums\CurrencyOptionTaxBehavior;
+use \StripeSDK\Enums\V1\ShippingRates\PostType;
 
 final class ShippingRateData extends DTO
 {
@@ -22,9 +21,9 @@ final class ShippingRateData extends DTO
 
     public StringMap $metadata;
 
-    public ShippingRateDataTaxBehavior $tax_behavior;
+    public CurrencyOptionTaxBehavior $tax_behavior;
 
     public string $tax_code;
 
-    public ShippingRateDataType $type;
+    public PostType $type;
 }

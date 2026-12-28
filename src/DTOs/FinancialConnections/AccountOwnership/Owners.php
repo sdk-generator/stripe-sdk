@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\FinancialConnections\AccountOwnership;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\FinancialConnectionsAccountOwnershipOwnersData;
+use \StripeSDK\Collections\FinancialConnections\AccountOwnerArray;
 
 final class Owners extends DTO
 {
     #[Required]
-    public FinancialConnectionsAccountOwnershipOwnersData $data;
+    public AccountOwnerArray $data;
 
     #[Required]
     public bool $has_more;

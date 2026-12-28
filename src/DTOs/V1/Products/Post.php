@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs\V1\Products;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostProductsBodyMarketingFeatures, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Products\Post\MarketingFeatures;
 use \StripeSDK\DTOs\V1\Products\Post\{DefaultPriceData, PackageDimensions, TaxDetails};
 
 final class Post extends DTO
@@ -24,7 +25,7 @@ final class Post extends DTO
 
     public StringMap $images;
 
-    public PostProductsBodyMarketingFeatures $marketing_features;
+    public MarketingFeatures $marketing_features;
 
     public StringMap $metadata;
 

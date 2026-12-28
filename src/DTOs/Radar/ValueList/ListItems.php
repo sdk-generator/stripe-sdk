@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\Radar\ValueList;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\RadarValueListListItemsData;
+use \StripeSDK\Collections\Radar\ValueListItemArray;
 
 final class ListItems extends DTO
 {
     #[Required]
-    public RadarValueListListItemsData $data;
+    public ValueListItemArray $data;
 
     #[Required]
     public bool $has_more;

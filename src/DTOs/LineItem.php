@@ -6,8 +6,10 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{
-    LineItemDiscountAmounts, LineItemDiscounts, LineItemPretaxCreditAmounts, LineItemTaxes, StringMap
+    BillingBillResourceInvoicingTaxesTaxArray, DiscountsResourceDiscountAmountArray,
+    InvoicesResourcePretaxCreditAmountArray, StringMap
 };
+use \StripeSDK\Collections\LineItem\Discounts;
 
 final class LineItem extends DTO
 {
@@ -20,13 +22,13 @@ final class LineItem extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $description;
 
-    public ?LineItemDiscountAmounts $discount_amounts;
+    public ?DiscountsResourceDiscountAmountArray $discount_amounts;
 
     #[Required]
     public bool $discountable;
 
     #[Required]
-    public LineItemDiscounts $discounts;
+    public Discounts $discounts;
 
     #[Required, Length(max: 5000)]
     public string $id;
@@ -48,7 +50,7 @@ final class LineItem extends DTO
     #[Required]
     public InvoiceLineItemPeriod $period;
 
-    public ?LineItemPretaxCreditAmounts $pretax_credit_amounts;
+    public ?InvoicesResourcePretaxCreditAmountArray $pretax_credit_amounts;
 
     public ?BillingBillResourceInvoicingPricingPricing $pricing;
 
@@ -61,5 +63,5 @@ final class LineItem extends DTO
     #[Required]
     public int $subtotal;
 
-    public ?LineItemTaxes $taxes;
+    public ?BillingBillResourceInvoicingTaxesTaxArray $taxes;
 }

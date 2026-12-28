@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\PaymentFlowsAmountDetails;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PaymentFlowsAmountDetailsLineItemsData;
+use \StripeSDK\Collections\PaymentIntentAmountDetailsLineItemArray;
 
 final class LineItems extends DTO
 {
     #[Required]
-    public PaymentFlowsAmountDetailsLineItemsData $data;
+    public PaymentIntentAmountDetailsLineItemArray $data;
 
     #[Required]
     public bool $has_more;

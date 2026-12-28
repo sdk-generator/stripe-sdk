@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\ShippingRateCurrencyOptionTaxBehavior;
+use \StripeSDK\Enums\CurrencyOptionTaxBehavior;
 
 final class ShippingRateCurrencyOption extends DTO
 {
@@ -13,5 +13,5 @@ final class ShippingRateCurrencyOption extends DTO
     public int $amount;
 
     #[Required]
-    public ShippingRateCurrencyOptionTaxBehavior $tax_behavior;
+    public CurrencyOptionTaxBehavior $tax_behavior;
 }

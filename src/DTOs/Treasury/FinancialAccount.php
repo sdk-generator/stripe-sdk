@@ -5,19 +5,17 @@ namespace StripeSDK\DTOs\Treasury;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    StringMap, Strings, TreasuryFinancialAccountActiveFeatures, TreasuryFinancialAccountFinancialAddresses,
-    TreasuryFinancialAccountPendingFeatures, TreasuryFinancialAccountRestrictedFeatures
-};
+use \StripeSDK\Collections\{StringMap, Strings, TreasuryFinancialAccountsResourceFinancialAddressArray};
+use \StripeSDK\Collections\Treasury\FinancialAccount\{ActiveFeatures, PendingFeatures, RestrictedFeatures};
 use \StripeSDK\DTOs\{
     TreasuryFinancialAccountsResourceBalance, TreasuryFinancialAccountsResourcePlatformRestrictions,
     TreasuryFinancialAccountsResourceStatusDetails
 };
-use \StripeSDK\Enums\Treasury\FinancialAccountStatus;
+use \StripeSDK\Enums\FinancialAccountStatus;
 
 final class FinancialAccount extends DTO
 {
-    public TreasuryFinancialAccountActiveFeatures $active_features;
+    public ActiveFeatures $active_features;
 
     #[Required]
     public TreasuryFinancialAccountsResourceBalance $balance;
@@ -31,7 +29,7 @@ final class FinancialAccount extends DTO
     public FinancialAccountFeatures $features;
 
     #[Required]
-    public TreasuryFinancialAccountFinancialAddresses $financial_addresses;
+    public TreasuryFinancialAccountsResourceFinancialAddressArray $financial_addresses;
 
     #[Required, Length(max: 5000)]
     public string $id;
@@ -49,11 +47,11 @@ final class FinancialAccount extends DTO
     #[Wire('object')]
     public const string OBJECT = 'treasury.financial_account';
 
-    public TreasuryFinancialAccountPendingFeatures $pending_features;
+    public PendingFeatures $pending_features;
 
     public ?TreasuryFinancialAccountsResourcePlatformRestrictions $platform_restrictions;
 
-    public TreasuryFinancialAccountRestrictedFeatures $restricted_features;
+    public RestrictedFeatures $restricted_features;
 
     #[Required]
     public FinancialAccountStatus $status;

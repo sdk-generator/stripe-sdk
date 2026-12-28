@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\BankAccounts\Post\BankAccount\Option1;
-use \StripeSDK\DTOs\V1\Customers\ByCustomer\BankAccounts\Post\Card\Option1 as Option12;
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\BankAccounts\Post\Card\Option1 as CardOption1;
 
 final class Post extends DTO
 {
@@ -16,7 +16,7 @@ final class Post extends DTO
 
     public string|Option1 $bank_account;
 
-    public string|Option12 $card;
+    public string|CardOption1 $card;
 
     public StringMap $expand;
 

@@ -5,14 +5,14 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    SubscriptionPaymentMethodOptionsCardNetwork, SubscriptionPaymentMethodOptionsCardRequestThreeDSecure
+    CheckoutCardPaymentMethodOptionsRequestThreeDSecure, PaymentIntentPaymentMethodOptionsCardNetwork
 };
 
 final class SubscriptionPaymentMethodOptionsCard extends DTO
 {
     public InvoiceMandateOptionsCard $mandate_options;
 
-    public ?SubscriptionPaymentMethodOptionsCardNetwork $network;
+    public ?PaymentIntentPaymentMethodOptionsCardNetwork $network;
 
-    public ?SubscriptionPaymentMethodOptionsCardRequestThreeDSecure $request_three_d_secure;
+    public ?CheckoutCardPaymentMethodOptionsRequestThreeDSecure $request_three_d_secure;
 }

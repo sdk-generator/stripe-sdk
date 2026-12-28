@@ -11,9 +11,9 @@ use \StripeSDK\DTOs\V1\Terminal\Configurations\Post\{
     VerifoneUx700, VerifoneV660p
 };
 use \StripeSDK\DTOs\V1\Terminal\Configurations\Post\Cellular\Option1;
-use \StripeSDK\DTOs\V1\Terminal\Configurations\Post\Offline\Option1 as Option12;
-use \StripeSDK\DTOs\V1\Terminal\Configurations\Post\Tipping\Option1 as Option13;
-use \StripeSDK\DTOs\V1\Terminal\Configurations\Post\Wifi\Option1 as Option14;
+use \StripeSDK\DTOs\V1\Terminal\Configurations\Post\Offline\Option1 as OfflineOption1;
+use \StripeSDK\DTOs\V1\Terminal\Configurations\Post\Tipping\Option1 as TippingOption1;
+use \StripeSDK\DTOs\V1\Terminal\Configurations\Post\Wifi\Option1 as WifiOption1;
 
 final class Post extends DTO
 {
@@ -28,7 +28,7 @@ final class Post extends DTO
     #[Length(max: 100)]
     public string $name;
 
-    public string|Option12 $offline;
+    public string|OfflineOption1 $offline;
 
     public RebootWindow $reboot_window;
 
@@ -36,7 +36,7 @@ final class Post extends DTO
 
     public StripeS710 $stripe_s710;
 
-    public string|Option13 $tipping;
+    public string|TippingOption1 $tipping;
 
     public VerifoneM425 $verifone_m425;
 
@@ -48,5 +48,5 @@ final class Post extends DTO
 
     public VerifoneV660p $verifone_v660p;
 
-    public string|Option14 $wifi;
+    public string|WifiOption1 $wifi;
 }

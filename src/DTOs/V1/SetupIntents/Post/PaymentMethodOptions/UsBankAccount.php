@@ -7,7 +7,7 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\SetupIntents\Post\PaymentMethodOptions\UsBankAccount\{
     FinancialConnections, MandateOptions, Networks
 };
-use \StripeSDK\Enums\V1\SetupIntents\Post\PaymentMethodOptions\UsBankAccountVerificationMethod;
+use \StripeSDK\Enums\CheckoutAcssDebitPaymentMethodOptionsVerificationMethod;
 
 final class UsBankAccount extends DTO
 {
@@ -17,5 +17,5 @@ final class UsBankAccount extends DTO
 
     public Networks $networks;
 
-    public UsBankAccountVerificationMethod $verification_method;
+    public CheckoutAcssDebitPaymentMethodOptionsVerificationMethod $verification_method;
 }

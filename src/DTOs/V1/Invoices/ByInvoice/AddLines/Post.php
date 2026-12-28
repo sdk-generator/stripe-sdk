@@ -6,7 +6,8 @@ namespace StripeSDK\DTOs\V1\Invoices\ByInvoice\AddLines;
 use \stdClass;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostInvoicesInvoiceAddLinesBodyLines, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Invoices\ByInvoice\AddLines\Post\Lines;
 
 final class Post extends DTO
 {
@@ -15,5 +16,5 @@ final class Post extends DTO
     public string|stdClass $invoice_metadata;
 
     #[Required]
-    public PostInvoicesInvoiceAddLinesBodyLines $lines;
+    public Lines $lines;
 }

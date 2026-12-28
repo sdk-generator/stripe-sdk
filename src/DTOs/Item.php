@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{ItemDiscounts, ItemTaxes, StringMap};
+use \StripeSDK\Collections\{LineItemsDiscountAmountArray, LineItemsTaxAmountArray, StringMap};
 
 final class Item extends DTO
 {
@@ -29,7 +29,7 @@ final class Item extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $description;
 
-    public ItemDiscounts $discounts;
+    public LineItemsDiscountAmountArray $discounts;
 
     #[Required, Length(max: 5000)]
     public string $id;
@@ -43,5 +43,5 @@ final class Item extends DTO
 
     public ?int $quantity;
 
-    public ItemTaxes $taxes;
+    public LineItemsTaxAmountArray $taxes;
 }

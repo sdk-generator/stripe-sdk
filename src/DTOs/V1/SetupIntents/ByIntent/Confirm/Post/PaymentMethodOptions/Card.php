@@ -6,16 +6,18 @@ namespace StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOpti
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\{MandateOptions, ThreeDSecure};
-use \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\{CardNetwork, CardRequestThreeDSecure};
+use \StripeSDK\Enums\{
+    CheckoutCardPaymentMethodOptionsRequestThreeDSecure, PaymentIntentPaymentMethodOptionsCardNetwork
+};
 
 final class Card extends DTO
 {
     public MandateOptions $mandate_options;
 
     #[Length(max: 5000)]
-    public CardNetwork $network;
+    public PaymentIntentPaymentMethodOptionsCardNetwork $network;
 
-    public CardRequestThreeDSecure $request_three_d_secure;
+    public CheckoutCardPaymentMethodOptionsRequestThreeDSecure $request_three_d_secure;
 
     public ThreeDSecure $three_d_secure;
 }

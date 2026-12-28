@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentMethodOptionsOxxoSetupFutureUsage;
+use \StripeSDK\Enums\CheckoutAffirmPaymentMethodOptionsSetupFutureUsage;
 
 final class PaymentMethodOptionsOxxo extends DTO
 {
     #[Required]
     public int $expires_after_days;
 
-    public PaymentMethodOptionsOxxoSetupFutureUsage $setup_future_usage;
+    public CheckoutAffirmPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

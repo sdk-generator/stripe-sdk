@@ -5,13 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    PaymentFlowsPrivatePaymentMethodsNaverPayPaymentMethodOptionsCaptureMethod,
-    PaymentFlowsPrivatePaymentMethodsNaverPayPaymentMethodOptionsSetupFutureUsage
+    CheckoutAffirmPaymentMethodOptionsCaptureMethod, CheckoutAmazonPayPaymentMethodOptionsSetupFutureUsage
 };
 
 final class PaymentFlowsPrivatePaymentMethodsNaverPayPaymentMethodOptions extends DTO
 {
-    public PaymentFlowsPrivatePaymentMethodsNaverPayPaymentMethodOptionsCaptureMethod $capture_method;
+    public CheckoutAffirmPaymentMethodOptionsCaptureMethod $capture_method;
 
-    public PaymentFlowsPrivatePaymentMethodsNaverPayPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
+    public CheckoutAmazonPayPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

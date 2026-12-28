@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentMethodDomainResourcePaymentMethodStatusStatus;
+use \StripeSDK\Enums\FeedbackOptionStatus;
 
 final class PaymentMethodDomainResourcePaymentMethodStatus extends DTO
 {
     #[Required]
-    public PaymentMethodDomainResourcePaymentMethodStatusStatus $status;
+    public FeedbackOptionStatus $status;
 
     public PaymentMethodDomainResourcePaymentMethodStatusDetails $status_details;
 }

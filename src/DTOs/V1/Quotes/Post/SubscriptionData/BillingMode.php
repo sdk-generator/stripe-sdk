@@ -6,12 +6,12 @@ namespace StripeSDK\DTOs\V1\Quotes\Post\SubscriptionData;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Quotes\Post\SubscriptionData\BillingMode\Flexible;
-use \StripeSDK\Enums\V1\Quotes\Post\SubscriptionData\BillingModeType;
+use \StripeSDK\Enums\QuotesResourceSubscriptionDataBillingModeType;
 
 final class BillingMode extends DTO
 {
     public Flexible $flexible;
 
     #[Required]
-    public BillingModeType $type;
+    public QuotesResourceSubscriptionDataBillingModeType $type;
 }

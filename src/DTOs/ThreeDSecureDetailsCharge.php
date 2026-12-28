@@ -6,27 +6,30 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    ThreeDSecureDetailsChargeAuthenticationFlow, ThreeDSecureDetailsChargeElectronicCommerceIndicator,
-    ThreeDSecureDetailsChargeExemptionIndicator, ThreeDSecureDetailsChargeResult, ThreeDSecureDetailsChargeResultReason,
-    ThreeDSecureDetailsChargeVersion
+    PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureAuthenticationFlow,
+    PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureExemptionIndicator,
+    PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureResult,
+    PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureResultReason,
+    PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureVersion,
+    ThreeDSecureDetailsElectronicCommerceIndicator
 };
 
 final class ThreeDSecureDetailsCharge extends DTO
 {
-    public ?ThreeDSecureDetailsChargeAuthenticationFlow $authentication_flow;
+    public ?PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureAuthenticationFlow $authentication_flow;
 
-    public ?ThreeDSecureDetailsChargeElectronicCommerceIndicator $electronic_commerce_indicator;
+    public ?ThreeDSecureDetailsElectronicCommerceIndicator $electronic_commerce_indicator;
 
-    public ?ThreeDSecureDetailsChargeExemptionIndicator $exemption_indicator;
+    public ?PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureExemptionIndicator $exemption_indicator;
 
     public bool $exemption_indicator_applied;
 
-    public ?ThreeDSecureDetailsChargeResult $result;
+    public ?PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureResult $result;
 
-    public ?ThreeDSecureDetailsChargeResultReason $result_reason;
+    public ?PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureResultReason $result_reason;
 
     #[Length(max: 5000), NullableField]
     public ?string $transaction_id;
 
-    public ?ThreeDSecureDetailsChargeVersion $version;
+    public ?PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureVersion $version;
 }

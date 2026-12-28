@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\WebhookEndpoints\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetWebhookEndpointsResponse200Data;
+use \StripeSDK\Collections\WebhookEndpointArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetWebhookEndpointsResponse200Data $data;
+    public WebhookEndpointArray $data;
 
     #[Required]
     public bool $has_more;

@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{CountrySpecSupportedBankAccountCurrencies, Strings};
+use \StripeSDK\Collections\Strings;
+use \StripeSDK\Collections\CountrySpec\SupportedBankAccountCurrencies;
 
 final class CountrySpec extends DTO
 {
@@ -19,7 +20,7 @@ final class CountrySpec extends DTO
     public const string OBJECT = 'country_spec';
 
     #[Required]
-    public CountrySpecSupportedBankAccountCurrencies $supported_bank_account_currencies;
+    public SupportedBankAccountCurrencies $supported_bank_account_currencies;
 
     #[Required]
     public Strings $supported_payment_currencies;

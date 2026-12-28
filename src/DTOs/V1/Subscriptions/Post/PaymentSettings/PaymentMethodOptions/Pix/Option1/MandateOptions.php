@@ -5,18 +5,16 @@ namespace StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOpti
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Pix\Option1\{
-    MandateOptionsAmountIncludesIof, MandateOptionsPaymentSchedule
-};
+use \StripeSDK\Enums\{CheckoutPixPaymentMethodOptionsAmountIncludesIof, MandatePixPaymentSchedule};
 
 final class MandateOptions extends DTO
 {
     public int $amount;
 
-    public MandateOptionsAmountIncludesIof $amount_includes_iof;
+    public CheckoutPixPaymentMethodOptionsAmountIncludesIof $amount_includes_iof;
 
     #[Length(max: 5000)]
     public string $end_date;
 
-    public MandateOptionsPaymentSchedule $payment_schedule;
+    public MandatePixPaymentSchedule $payment_schedule;
 }

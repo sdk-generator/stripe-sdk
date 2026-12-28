@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Terminal\Configurations\Post\Wifi;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Terminal\Configurations\Post\Wifi\Option1\{EnterpriseEapPeap, EnterpriseEapTls, PersonalPsk};
-use \StripeSDK\Enums\V1\Terminal\Configurations\Post\Wifi\Option1Type;
+use \StripeSDK\Enums\TerminalConfigurationConfigurationResourceWifiConfigType;
 
 final class Option1 extends DTO
 {
@@ -17,5 +17,5 @@ final class Option1 extends DTO
     public PersonalPsk $personal_psk;
 
     #[Required]
-    public Option1Type $type;
+    public TerminalConfigurationConfigurationResourceWifiConfigType $type;
 }

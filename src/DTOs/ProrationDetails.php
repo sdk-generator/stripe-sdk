@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\ProrationDetailsDiscountAmounts;
+use \StripeSDK\Collections\DiscountsResourceDiscountAmountArray;
 
 final class ProrationDetails extends DTO
 {
     public ?InvoiceItemProrationCreditedItems $credited_items;
 
     #[Required]
-    public ProrationDetailsDiscountAmounts $discount_amounts;
+    public DiscountsResourceDiscountAmountArray $discount_amounts;
 }

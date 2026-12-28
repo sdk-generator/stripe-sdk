@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\Strings;
-use \StripeSDK\Enums\PaymentMethodDetailsCardPresentReadMethod;
+use \StripeSDK\Enums\PaymentMethodCardPresentReadMethod;
 
 final class PaymentMethodDetailsCardPresent extends DTO
 {
@@ -72,7 +72,7 @@ final class PaymentMethodDetailsCardPresent extends DTO
 
     public ?Strings $preferred_locales;
 
-    public ?PaymentMethodDetailsCardPresentReadMethod $read_method;
+    public ?PaymentMethodCardPresentReadMethod $read_method;
 
     #[Length(max: 5000)]
     public string $reader;

@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\Transfer;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\TransferReversalsData;
+use \StripeSDK\Collections\TransferReversalArray;
 
 final class Reversals extends DTO
 {
     #[Required]
-    public TransferReversalsData $data;
+    public TransferReversalArray $data;
 
     #[Required]
     public bool $has_more;

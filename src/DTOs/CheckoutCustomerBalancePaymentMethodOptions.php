@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    CheckoutCustomerBalancePaymentMethodOptionsFundingType, CheckoutCustomerBalancePaymentMethodOptionsSetupFutureUsage
+    CheckoutAffirmPaymentMethodOptionsSetupFutureUsage, CheckoutCustomerBalancePaymentMethodOptionsFundingType
 };
 
 final class CheckoutCustomerBalancePaymentMethodOptions extends DTO
@@ -14,5 +14,5 @@ final class CheckoutCustomerBalancePaymentMethodOptions extends DTO
 
     public ?CheckoutCustomerBalancePaymentMethodOptionsFundingType $funding_type;
 
-    public CheckoutCustomerBalancePaymentMethodOptionsSetupFutureUsage $setup_future_usage;
+    public CheckoutAffirmPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

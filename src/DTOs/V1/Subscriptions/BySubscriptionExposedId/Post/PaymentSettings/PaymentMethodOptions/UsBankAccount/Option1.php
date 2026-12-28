@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PaymentSe
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PaymentSettings\PaymentMethodOptions\UsBankAccount\Option1\FinancialConnections;
-use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\PaymentSettings\PaymentMethodOptions\UsBankAccount\Option1VerificationMethod;
+use \StripeSDK\Enums\CheckoutAcssDebitPaymentMethodOptionsVerificationMethod;
 
 final class Option1 extends DTO
 {
     public FinancialConnections $financial_connections;
 
-    public Option1VerificationMethod $verification_method;
+    public CheckoutAcssDebitPaymentMethodOptionsVerificationMethod $verification_method;
 }

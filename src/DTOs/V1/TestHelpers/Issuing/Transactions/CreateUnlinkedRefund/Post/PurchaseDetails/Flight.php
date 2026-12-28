@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefun
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostTestHelpersIssuingTransactionsCreateUnlinkedRefundBodyPurchaseDetailsFlightSegments;
+use \StripeSDK\Collections\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefund\Post\PurchaseDetails\Flight\Segments;
 
 final class Flight extends DTO
 {
@@ -16,7 +16,7 @@ final class Flight extends DTO
 
     public bool $refundable;
 
-    public PostTestHelpersIssuingTransactionsCreateUnlinkedRefundBodyPurchaseDetailsFlightSegments $segments;
+    public Segments $segments;
 
     #[Length(max: 5000)]
     public string $travel_agency;

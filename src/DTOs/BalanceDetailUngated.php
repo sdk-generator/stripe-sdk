@@ -5,13 +5,13 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{BalanceDetailUngatedAvailable, BalanceDetailUngatedPending};
+use \StripeSDK\Collections\BalanceAmountArray;
 
 final class BalanceDetailUngated extends DTO
 {
     #[Required]
-    public BalanceDetailUngatedAvailable $available;
+    public BalanceAmountArray $available;
 
     #[Required]
-    public BalanceDetailUngatedPending $pending;
+    public BalanceAmountArray $pending;
 }

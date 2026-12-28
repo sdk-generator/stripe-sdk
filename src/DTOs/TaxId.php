@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\TaxIdType;
+use \StripeSDK\Enums\InvoicesResourceInvoiceTaxIdType;
 
 final class TaxId extends DTO
 {
@@ -32,7 +32,7 @@ final class TaxId extends DTO
     public ?TaxIDsOwner $owner;
 
     #[Required]
-    public TaxIdType $type;
+    public InvoicesResourceInvoiceTaxIdType $type;
 
     #[Required, Length(max: 5000)]
     public string $value;

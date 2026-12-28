@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\SetupIntents\Post\PaymentMethodData;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\SetupIntents\Post\PaymentMethodData\SofortCountry;
+use \StripeSDK\Enums\V1\PaymentMethods\Post\SofortCountry;
 
 final class Sofort extends DTO
 {

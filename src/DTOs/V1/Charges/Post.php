@@ -9,7 +9,7 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Charges\Post\{RadarOptions, Shipping, TransferData};
 use \StripeSDK\DTOs\V1\Charges\Post\Card\Option1;
-use \StripeSDK\DTOs\V1\Charges\Post\Destination\Option1 as Option12;
+use \StripeSDK\DTOs\V1\Charges\Post\Destination\Option1 as DestinationOption1;
 
 final class Post extends DTO
 {
@@ -31,7 +31,7 @@ final class Post extends DTO
     #[Length(max: 40000)]
     public string $description;
 
-    public string|Option12 $destination;
+    public string|DestinationOption1 $destination;
 
     public StringMap $expand;
 

@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\CreditNotes\ByCreditNote\Lines\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetCreditNotesCreditNoteLinesResponse200Data;
+use \StripeSDK\Collections\CreditNoteLineItemArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetCreditNotesCreditNoteLinesResponse200Data $data;
+    public CreditNoteLineItemArray $data;
 
     #[Required]
     public bool $has_more;

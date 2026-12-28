@@ -12,7 +12,7 @@ use \StripeSDK\DTOs\V1\Tokens\Post\Person\{
     UsCfpbData, Verification
 };
 use \StripeSDK\DTOs\V1\Tokens\Post\Person\Dob\Option1;
-use \StripeSDK\Enums\V1\Tokens\Post\PersonPoliticalExposure;
+use \StripeSDK\Enums\PersonPoliticalExposure;
 
 final class Person extends DTO
 {

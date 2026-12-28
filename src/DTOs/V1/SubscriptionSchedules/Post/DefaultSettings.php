@@ -7,8 +7,8 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\Post\DefaultSettings\{AutomaticTax, InvoiceSettings};
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\Post\DefaultSettings\BillingThresholds\Option1;
-use \StripeSDK\DTOs\V1\SubscriptionSchedules\Post\DefaultSettings\TransferData\Option1 as Option12;
-use \StripeSDK\Enums\V1\SubscriptionSchedules\Post\{DefaultSettingsBillingCycleAnchor, DefaultSettingsCollectionMethod};
+use \StripeSDK\DTOs\V1\SubscriptionSchedules\Post\DefaultSettings\TransferData\Option1 as TransferDataOption1;
+use \StripeSDK\Enums\{InvoiceCollectionMethod, SubscriptionSchedulePhaseConfigurationBillingCycleAnchor};
 
 final class DefaultSettings extends DTO
 {
@@ -16,11 +16,11 @@ final class DefaultSettings extends DTO
 
     public AutomaticTax $automatic_tax;
 
-    public DefaultSettingsBillingCycleAnchor $billing_cycle_anchor;
+    public SubscriptionSchedulePhaseConfigurationBillingCycleAnchor $billing_cycle_anchor;
 
     public string|Option1 $billing_thresholds;
 
-    public DefaultSettingsCollectionMethod $collection_method;
+    public InvoiceCollectionMethod $collection_method;
 
     #[Length(max: 5000)]
     public string $default_payment_method;
@@ -31,5 +31,5 @@ final class DefaultSettings extends DTO
 
     public string $on_behalf_of;
 
-    public string|Option12 $transfer_data;
+    public string|TransferDataOption1 $transfer_data;
 }

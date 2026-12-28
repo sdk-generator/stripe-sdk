@@ -5,9 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{
-    TaxProductResourceLineItemTaxBreakdownSourcing, TaxProductResourceLineItemTaxBreakdownTaxabilityReason
-};
+use \StripeSDK\Enums\{LineItemsTaxAmountTaxabilityReason, TaxProductResourceLineItemTaxBreakdownSourcing};
 
 final class TaxProductResourceLineItemTaxBreakdown extends DTO
 {
@@ -23,7 +21,7 @@ final class TaxProductResourceLineItemTaxBreakdown extends DTO
     public ?TaxProductResourceLineItemTaxRateDetails $tax_rate_details;
 
     #[Required]
-    public TaxProductResourceLineItemTaxBreakdownTaxabilityReason $taxability_reason;
+    public LineItemsTaxAmountTaxabilityReason $taxability_reason;
 
     #[Required]
     public int $taxable_amount;

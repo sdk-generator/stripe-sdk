@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Refunds\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetRefundsResponse200Data;
+use \StripeSDK\Collections\RefundArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetRefundsResponse200Data $data;
+    public RefundArray $data;
 
     #[Required]
     public bool $has_more;

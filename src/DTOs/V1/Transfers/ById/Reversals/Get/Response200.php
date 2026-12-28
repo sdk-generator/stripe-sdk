@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Transfers\ById\Reversals\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetTransfersIdReversalsResponse200Data;
+use \StripeSDK\Collections\TransferReversalArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetTransfersIdReversalsResponse200Data $data;
+    public TransferReversalArray $data;
 
     #[Required]
     public bool $has_more;

@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Customers\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetCustomersResponse200Data;
+use \StripeSDK\Collections\CustomerArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetCustomersResponse200Data $data;
+    public CustomerArray $data;
 
     #[Required]
     public bool $has_more;

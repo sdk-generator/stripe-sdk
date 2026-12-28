@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\SetupIntentPaymentMethodOptionsUsBankAccountVerificationMethod;
+use \StripeSDK\Enums\CheckoutAcssDebitPaymentMethodOptionsVerificationMethod;
 
 final class SetupIntentPaymentMethodOptionsUsBankAccount extends DTO
 {
@@ -12,5 +12,5 @@ final class SetupIntentPaymentMethodOptionsUsBankAccount extends DTO
 
     public PaymentMethodOptionsUsBankAccountMandateOptions $mandate_options;
 
-    public SetupIntentPaymentMethodOptionsUsBankAccountVerificationMethod $verification_method;
+    public CheckoutAcssDebitPaymentMethodOptionsVerificationMethod $verification_method;
 }

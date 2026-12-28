@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\Tax\Registrations\Post\CountryOptions\Us\StateSalesT
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Tax\Registrations\Post\CountryOptions\Us\StateSalesTax\Elections\ItemType;
+use \StripeSDK\Enums\TaxProductRegistrationsResourceCountryOptionsUsStateSalesTaxElectionType;
 
 final class Item extends DTO
 {
@@ -13,5 +13,5 @@ final class Item extends DTO
     public string $jurisdiction;
 
     #[Required]
-    public ItemType $type;
+    public TaxProductRegistrationsResourceCountryOptionsUsStateSalesTaxElectionType $type;
 }

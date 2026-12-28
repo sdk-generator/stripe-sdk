@@ -6,39 +6,39 @@ namespace StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings;
 use \stdClass;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\AcssDebit\Option1;
-use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Bancontact\Option1 as Option12;
-use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Billie\Option1 as Option13;
-use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Blik\Option1 as Option14;
-use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Card\Option1 as Option15;
-use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\CustomerBalance\Option1 as Option16;
-use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Payto\Option1 as Option17;
-use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Pix\Option1 as Option18;
-use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Upi\Option1 as Option19;
-use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\UsBankAccount\Option1 as Option110;
+use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Bancontact\Option1 as BancontactOption1;
+use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Billie\Option1 as BillieOption1;
+use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Blik\Option1 as BlikOption1;
+use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Card\Option1 as CardOption1;
+use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\CustomerBalance\Option1 as CustomerBalanceOption1;
+use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Payto\Option1 as PaytoOption1;
+use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Pix\Option1 as PixOption1;
+use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\Upi\Option1 as UpiOption1;
+use \StripeSDK\DTOs\V1\Subscriptions\Post\PaymentSettings\PaymentMethodOptions\UsBankAccount\Option1 as UsBankAccountOption1;
 
 final class PaymentMethodOptions extends DTO
 {
     public string|Option1 $acss_debit;
 
-    public string|Option12 $bancontact;
+    public string|BancontactOption1 $bancontact;
 
-    public string|Option13 $billie;
+    public string|BillieOption1 $billie;
 
-    public string|Option14 $blik;
+    public string|BlikOption1 $blik;
 
-    public string|Option15 $card;
+    public string|CardOption1 $card;
 
-    public string|Option16 $customer_balance;
+    public string|CustomerBalanceOption1 $customer_balance;
 
     public string|stdClass $konbini;
 
-    public string|Option17 $payto;
+    public string|PaytoOption1 $payto;
 
-    public string|Option18 $pix;
+    public string|PixOption1 $pix;
 
     public string|stdClass $sepa_debit;
 
-    public string|Option19 $upi;
+    public string|UpiOption1 $upi;
 
-    public string|Option110 $us_bank_account;
+    public string|UsBankAccountOption1 $us_bank_account;
 }

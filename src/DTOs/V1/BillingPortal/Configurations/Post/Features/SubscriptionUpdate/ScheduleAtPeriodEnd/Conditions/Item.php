@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\BillingPortal\Configurations\Post\Features\Subscript
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\BillingPortal\Configurations\Post\Features\SubscriptionUpdate\ScheduleAtPeriodEnd\Conditions\ItemType;
+use \StripeSDK\Enums\PortalResourceScheduleUpdateAtPeriodEndConditionType;
 
 final class Item extends DTO
 {
     #[Required]
-    public ItemType $type;
+    public PortalResourceScheduleUpdateAtPeriodEndConditionType $type;
 }

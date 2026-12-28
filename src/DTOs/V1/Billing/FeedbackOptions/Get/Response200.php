@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Billing\FeedbackOptions\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetBillingFeedbackOptionsResponse200Data;
+use \StripeSDK\Collections\Billing\FeedbackOptionArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetBillingFeedbackOptionsResponse200Data $data;
+    public FeedbackOptionArray $data;
 
     #[Required]
     public bool $has_more;

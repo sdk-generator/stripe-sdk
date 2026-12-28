@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\IssuingNetworkTokenWalletProviderReasonCodes;
+use \StripeSDK\Collections\IssuingNetworkTokenWalletProvider\ReasonCodes;
 use \StripeSDK\Enums\{
     IssuingNetworkTokenWalletProviderCardNumberSource, IssuingNetworkTokenWalletProviderSuggestedDecision
 };
@@ -29,7 +29,7 @@ final class IssuingNetworkTokenWalletProvider extends DTO
     #[Length(max: 5000)]
     public string $hashed_account_email_address;
 
-    public IssuingNetworkTokenWalletProviderReasonCodes $reason_codes;
+    public ReasonCodes $reason_codes;
 
     public IssuingNetworkTokenWalletProviderSuggestedDecision $suggested_decision;
 

@@ -6,12 +6,12 @@ namespace StripeSDK\DTOs\V1\Tax\Registrations\Post\CountryOptions;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Tax\Registrations\Post\CountryOptions\Lu\Standard;
-use \StripeSDK\Enums\V1\Tax\Registrations\Post\CountryOptions\LuType;
+use \StripeSDK\Enums\TaxProductRegistrationsResourceCountryOptionsEuropeType;
 
 final class Lu extends DTO
 {
     public Standard $standard;
 
     #[Required]
-    public LuType $type;
+    public TaxProductRegistrationsResourceCountryOptionsEuropeType $type;
 }

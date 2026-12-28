@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\ThresholdsResourceUsageThresholdConfigFilters;
+use \StripeSDK\Collections\ThresholdsResourceUsageAlertFilterArray;
 use \StripeSDK\DTOs\Billing\Meter;
 
 final class ThresholdsResourceUsageThresholdConfig extends DTO
 {
-    public ?ThresholdsResourceUsageThresholdConfigFilters $filters;
+    public ?ThresholdsResourceUsageAlertFilterArray $filters;
 
     #[Required]
     public int $gte;

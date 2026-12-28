@@ -9,7 +9,7 @@ use \StripeSDK\DTOs\{
     GelatoDocumentReport, GelatoEmailReport, GelatoIdNumberReport, GelatoPhoneReport, GelatoSelfieReport,
     GelatoVerificationReportOptions
 };
-use \StripeSDK\Enums\Identity\VerificationReportType;
+use \StripeSDK\Enums\VerificationReportType;
 
 final class VerificationReport extends DTO
 {

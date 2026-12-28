@@ -6,9 +6,10 @@ namespace StripeSDK\DTOs\V1\Coupons;
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostCouponsBodyCurrencyOptions, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Coupons\Post\CurrencyOptions;
 use \StripeSDK\DTOs\V1\Coupons\Post\AppliesTo;
-use \StripeSDK\Enums\V1\Coupons\PostDuration;
+use \StripeSDK\Enums\CouponDuration;
 
 final class Post extends DTO
 {
@@ -18,9 +19,9 @@ final class Post extends DTO
 
     public string $currency;
 
-    public PostCouponsBodyCurrencyOptions $currency_options;
+    public CurrencyOptions $currency_options;
 
-    public PostDuration $duration;
+    public CouponDuration $duration;
 
     public int $duration_in_months;
 

@@ -6,19 +6,18 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent;
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostPaymentIntentsIntentBodyAllowedPaymentMethodTypes, PostPaymentIntentsIntentBodyExcludedPaymentMethodTypes,
-    StringMap
-};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\PaymentIntents\ByIntent\Post\{AllowedPaymentMethodTypes, ExcludedPaymentMethodTypes};
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\{Hooks, PaymentMethodData, PaymentMethodOptions, TransferData};
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\AmountDetails\Option1;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentDetails\Option1 as Option12;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\Shipping\Option1 as Option13;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\{PostCaptureMethod, PostSetupFutureUsage};
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentDetails\Option1 as PaymentDetailsOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\Shipping\Option1 as ShippingOption1;
+use \StripeSDK\Enums\PaymentIntentCaptureMethod;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\PostSetupFutureUsage;
 
 final class Post extends DTO
 {
-    public PostPaymentIntentsIntentBodyAllowedPaymentMethodTypes $allowed_payment_method_types;
+    public AllowedPaymentMethodTypes $allowed_payment_method_types;
 
     public int $amount;
 
@@ -26,7 +25,7 @@ final class Post extends DTO
 
     public int|string $application_fee_amount;
 
-    public PostCaptureMethod $capture_method;
+    public PaymentIntentCaptureMethod $capture_method;
 
     public string $currency;
 
@@ -39,7 +38,7 @@ final class Post extends DTO
     #[Length(max: 1000)]
     public string $description;
 
-    public PostPaymentIntentsIntentBodyExcludedPaymentMethodTypes|string $excluded_payment_method_types;
+    public ExcludedPaymentMethodTypes|string $excluded_payment_method_types;
 
     public StringMap $expand;
 
@@ -47,7 +46,7 @@ final class Post extends DTO
 
     public string|stdClass $metadata;
 
-    public string|Option12 $payment_details;
+    public string|PaymentDetailsOption1 $payment_details;
 
     #[Length(max: 5000)]
     public string $payment_method;
@@ -63,7 +62,7 @@ final class Post extends DTO
 
     public PostSetupFutureUsage $setup_future_usage;
 
-    public string|Option13 $shipping;
+    public string|ShippingOption1 $shipping;
 
     #[Length(max: 22)]
     public string $statement_descriptor;

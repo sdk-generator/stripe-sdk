@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Settings\PaypayPayments;
 use \stdClass;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Accounts\ByAccount\Post\Settings\PaypayPayments\Site\{InDevelopment, Restricted};
-use \StripeSDK\Enums\V1\Accounts\ByAccount\Post\Settings\PaypayPayments\SiteType;
+use \StripeSDK\Enums\AccountPaypaySiteSettingsType;
 
 final class Site extends DTO
 {
@@ -16,5 +16,5 @@ final class Site extends DTO
 
     public Restricted $restricted;
 
-    public SiteType $type;
+    public AccountPaypaySiteSettingsType $type;
 }

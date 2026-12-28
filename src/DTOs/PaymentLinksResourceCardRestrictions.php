@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PaymentLinksResourceCardRestrictionsBrandsBlocked;
+use \StripeSDK\Collections\PaymentLinksResourceCardRestrictions\BrandsBlocked;
 
 final class PaymentLinksResourceCardRestrictions extends DTO
 {
     #[Required]
-    public PaymentLinksResourceCardRestrictionsBrandsBlocked $brands_blocked;
+    public BrandsBlocked $brands_blocked;
 }

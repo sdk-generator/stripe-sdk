@@ -6,25 +6,23 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId;
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostSubscriptionsSubscriptionExposedIdBodyAddInvoiceItems,
-    PostSubscriptionsSubscriptionExposedIdBodyBillingSchedules, PostSubscriptionsSubscriptionExposedIdBodyDiscounts,
-    PostSubscriptionsSubscriptionExposedIdBodyItems, StringMap
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Subscriptions\BySubscriptionExposedId\Post\{
+    AddInvoiceItems, BillingSchedules, Discounts, Items
 };
 use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\{
     AutomaticTax, BillingCycleAnchor, CancellationDetails, InvoiceSettings, PaymentSettings, TrialSettings
 };
 use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\BillingThresholds\Option1;
-use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PauseCollection\Option1 as Option12;
-use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PendingInvoiceItemInterval\Option1 as Option13;
-use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\TransferData\Option1 as Option14;
-use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\{
-    PostCollectionMethod, PostPaymentBehavior, PostProrationBehavior
-};
+use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PauseCollection\Option1 as PauseCollectionOption1;
+use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PendingInvoiceItemInterval\Option1 as PendingInvoiceItemIntervalOption1;
+use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\TransferData\Option1 as TransferDataOption1;
+use \StripeSDK\Enums\{InvoiceCollectionMethod, PortalSubscriptionCancelProrationBehavior};
+use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\PostPaymentBehavior;
 
 final class Post extends DTO
 {
-    public PostSubscriptionsSubscriptionExposedIdBodyAddInvoiceItems $add_invoice_items;
+    public AddInvoiceItems $add_invoice_items;
 
     public float|string $application_fee_percent;
 
@@ -32,7 +30,7 @@ final class Post extends DTO
 
     public BillingCycleAnchor $billing_cycle_anchor;
 
-    public PostSubscriptionsSubscriptionExposedIdBodyBillingSchedules|string $billing_schedules;
+    public BillingSchedules|string $billing_schedules;
 
     public string|Option1 $billing_thresholds;
 
@@ -42,7 +40,7 @@ final class Post extends DTO
 
     public CancellationDetails $cancellation_details;
 
-    public PostCollectionMethod $collection_method;
+    public InvoiceCollectionMethod $collection_method;
 
     public int $days_until_due;
 
@@ -55,13 +53,13 @@ final class Post extends DTO
 
     public string $description;
 
-    public PostSubscriptionsSubscriptionExposedIdBodyDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     public StringMap $expand;
 
     public InvoiceSettings $invoice_settings;
 
-    public PostSubscriptionsSubscriptionExposedIdBodyItems $items;
+    public Items $items;
 
     public string|stdClass $metadata;
 
@@ -69,19 +67,19 @@ final class Post extends DTO
 
     public string $on_behalf_of;
 
-    public string|Option12 $pause_collection;
+    public string|PauseCollectionOption1 $pause_collection;
 
     public PostPaymentBehavior $payment_behavior;
 
     public PaymentSettings $payment_settings;
 
-    public string|Option13 $pending_invoice_item_interval;
+    public string|PendingInvoiceItemIntervalOption1 $pending_invoice_item_interval;
 
-    public PostProrationBehavior $proration_behavior;
+    public PortalSubscriptionCancelProrationBehavior $proration_behavior;
 
     public int $proration_date;
 
-    public string|Option14 $transfer_data;
+    public string|TransferDataOption1 $transfer_data;
 
     public string|int $trial_end;
 

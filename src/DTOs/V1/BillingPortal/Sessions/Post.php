@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\BillingPortal\Sessions\Post\FlowData;
-use \StripeSDK\Enums\V1\BillingPortal\Sessions\PostLocale;
+use \StripeSDK\Enums\BillingPortal\SessionLocale;
 
 final class Post extends DTO
 {
@@ -24,7 +24,7 @@ final class Post extends DTO
 
     public FlowData $flow_data;
 
-    public PostLocale $locale;
+    public SessionLocale $locale;
 
     public string $on_behalf_of;
 

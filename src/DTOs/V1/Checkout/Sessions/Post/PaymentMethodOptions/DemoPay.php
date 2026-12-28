@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\DemoPaySetupFutureUsage;
+use \StripeSDK\Enums\CheckoutAmazonPayPaymentMethodOptionsSetupFutureUsage;
 
 final class DemoPay extends DTO
 {
-    public DemoPaySetupFutureUsage $setup_future_usage;
+    public CheckoutAmazonPayPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

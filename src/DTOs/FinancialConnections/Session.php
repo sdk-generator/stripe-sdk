@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\FinancialConnections;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{FinancialConnectionsSessionPermissions, FinancialConnectionsSessionPrefetch};
+use \StripeSDK\Collections\FinancialConnections\Session\{Permissions, Prefetch};
 use \StripeSDK\DTOs\{
     BankConnectionsResourceAccountholder, BankConnectionsResourceLinkAccountSessionFilters,
     BankConnectionsResourceLinkAccountSessionLimits, BankConnectionsResourceLinkAccountSessionManualEntry, Token
@@ -40,9 +40,9 @@ final class Session extends DTO
     public const string OBJECT = 'financial_connections.session';
 
     #[Required]
-    public FinancialConnectionsSessionPermissions $permissions;
+    public Permissions $permissions;
 
-    public ?FinancialConnectionsSessionPrefetch $prefetch;
+    public ?Prefetch $prefetch;
 
     #[Length(max: 5000)]
     public string $return_url;

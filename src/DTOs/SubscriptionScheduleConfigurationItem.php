@@ -5,16 +5,14 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Discriminator, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    StringMap, SubscriptionScheduleConfigurationItemDiscounts, SubscriptionScheduleConfigurationItemTaxRates
-};
+use \StripeSDK\Collections\{StackableDiscountWithDiscountSettingsArray, StringMap, TaxRateArray};
 
 final class SubscriptionScheduleConfigurationItem extends DTO
 {
     public ?SubscriptionItemBillingThresholds $billing_thresholds;
 
     #[Required]
-    public SubscriptionScheduleConfigurationItemDiscounts $discounts;
+    public StackableDiscountWithDiscountSettingsArray $discounts;
 
     public ?StringMap $metadata;
 
@@ -23,5 +21,5 @@ final class SubscriptionScheduleConfigurationItem extends DTO
 
     public int $quantity;
 
-    public ?SubscriptionScheduleConfigurationItemTaxRates $tax_rates;
+    public ?TaxRateArray $tax_rates;
 }

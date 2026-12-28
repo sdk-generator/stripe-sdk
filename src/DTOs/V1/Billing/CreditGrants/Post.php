@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Billing\CreditGrants\Post\{Amount, ApplicabilityConfig};
-use \StripeSDK\Enums\V1\Billing\CreditGrants\PostCategory;
+use \StripeSDK\Enums\CreditGrantCategory;
 
 final class Post extends DTO
 {
@@ -17,7 +17,7 @@ final class Post extends DTO
     #[Required]
     public ApplicabilityConfig $applicability_config;
 
-    public PostCategory $category;
+    public CreditGrantCategory $category;
 
     #[Length(max: 5000)]
     public string $customer;

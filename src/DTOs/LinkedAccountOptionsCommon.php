@@ -5,15 +5,15 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{LinkedAccountOptionsCommonPermissions, LinkedAccountOptionsCommonPrefetch};
+use \StripeSDK\Collections\LinkedAccountOptionsCommon\{Permissions, Prefetch};
 
 final class LinkedAccountOptionsCommon extends DTO
 {
     public PaymentFlowsPrivatePaymentMethodsFinancialConnectionsCommonLinkedAccountOptionsFilters $filters;
 
-    public LinkedAccountOptionsCommonPermissions $permissions;
+    public Permissions $permissions;
 
-    public ?LinkedAccountOptionsCommonPrefetch $prefetch;
+    public ?Prefetch $prefetch;
 
     #[Length(max: 5000)]
     public string $return_url;

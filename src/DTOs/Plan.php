@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PlanTiers, StringMap};
+use \StripeSDK\Collections\{PlanTierArray, StringMap};
 use \StripeSDK\Enums\{PlanBillingScheme, PlanInterval, PlanTiersMode, PlanUsageType};
 
 final class Plan extends DTO
@@ -52,7 +52,7 @@ final class Plan extends DTO
     #[Discriminator('deleted', ['true' => DeletedProduct::class], whenMissing: Product::class)]
     public string|Product|DeletedProduct|null $product;
 
-    public PlanTiers $tiers;
+    public PlanTierArray $tiers;
 
     public ?PlanTiersMode $tiers_mode;
 

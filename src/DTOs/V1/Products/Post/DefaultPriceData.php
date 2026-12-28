@@ -5,16 +5,17 @@ namespace StripeSDK\DTOs\V1\Products\Post;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostProductsBodyDefaultPriceDataCurrencyOptions, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Products\Post\DefaultPriceData\CurrencyOptions;
 use \StripeSDK\DTOs\V1\Products\Post\DefaultPriceData\{CustomUnitAmount, Recurring};
-use \StripeSDK\Enums\V1\Products\Post\DefaultPriceDataTaxBehavior;
+use \StripeSDK\Enums\CurrencyOptionTaxBehavior;
 
 final class DefaultPriceData extends DTO
 {
     #[Required]
     public string $currency;
 
-    public PostProductsBodyDefaultPriceDataCurrencyOptions $currency_options;
+    public CurrencyOptions $currency_options;
 
     public CustomUnitAmount $custom_unit_amount;
 
@@ -22,7 +23,7 @@ final class DefaultPriceData extends DTO
 
     public Recurring $recurring;
 
-    public DefaultPriceDataTaxBehavior $tax_behavior;
+    public CurrencyOptionTaxBehavior $tax_behavior;
 
     public int $unit_amount;
 

@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\AccountBusinessProfileMinorityOwnedBusinessDesignation;
+use \StripeSDK\Collections\AccountBusinessProfile\MinorityOwnedBusinessDesignation;
 
 final class AccountBusinessProfile extends DTO
 {
@@ -16,7 +16,7 @@ final class AccountBusinessProfile extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $mcc;
 
-    public ?AccountBusinessProfileMinorityOwnedBusinessDesignation $minority_owned_business_designation;
+    public ?MinorityOwnedBusinessDesignation $minority_owned_business_designation;
 
     public AccountMonthlyEstimatedRevenue $monthly_estimated_revenue;
 

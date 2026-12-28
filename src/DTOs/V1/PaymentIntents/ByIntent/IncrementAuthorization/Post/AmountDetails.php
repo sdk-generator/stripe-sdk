@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\IncrementAuthorization\Post;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostPaymentIntentsIntentIncrementAuthorizationBodyAmountDetailsLineItems;
+use \StripeSDK\Collections\V1\PaymentIntents\ByIntent\IncrementAuthorization\Post\AmountDetails\LineItems;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\IncrementAuthorization\Post\AmountDetails\Shipping\Option1;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\IncrementAuthorization\Post\AmountDetails\Tax\Option1 as Option12;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\IncrementAuthorization\Post\AmountDetails\Tax\Option1 as TaxOption1;
 
 final class AmountDetails extends DTO
 {
@@ -14,9 +14,9 @@ final class AmountDetails extends DTO
 
     public bool $enforce_arithmetic_validation;
 
-    public PostPaymentIntentsIntentIncrementAuthorizationBodyAmountDetailsLineItems|string $line_items;
+    public LineItems|string $line_items;
 
     public string|Option1 $shipping;
 
-    public string|Option12 $tax;
+    public string|TaxOption1 $tax;
 }

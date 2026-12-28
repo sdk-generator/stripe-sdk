@@ -5,7 +5,9 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{StringMap, SubscriptionSchedulePauseSchedules, SubscriptionSchedulePhases};
+use \StripeSDK\Collections\{
+    StringMap, SubscriptionSchedulePhaseConfigurationArray, SubscriptionSchedulesResourcePauseScheduleArray
+};
 use \StripeSDK\DTOs\TestHelpers\TestClock;
 use \StripeSDK\Enums\{SubscriptionScheduleEndBehavior, SubscriptionScheduleStatus};
 
@@ -49,10 +51,10 @@ final class SubscriptionSchedule extends DTO
     #[Wire('object')]
     public const string OBJECT = 'subscription_schedule';
 
-    public SubscriptionSchedulePauseSchedules $pause_schedules;
+    public SubscriptionSchedulesResourcePauseScheduleArray $pause_schedules;
 
     #[Required]
-    public SubscriptionSchedulePhases $phases;
+    public SubscriptionSchedulePhaseConfigurationArray $phases;
 
     public ?int $released_at;
 

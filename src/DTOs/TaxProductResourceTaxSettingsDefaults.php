@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{TaxProductResourceTaxSettingsDefaultsProvider, TaxProductResourceTaxSettingsDefaultsTaxBehavior};
+use \StripeSDK\Enums\{CustomerTaxProvider, TaxProductResourceTaxSettingsDefaultsTaxBehavior};
 
 final class TaxProductResourceTaxSettingsDefaults extends DTO
 {
     #[Required]
-    public TaxProductResourceTaxSettingsDefaultsProvider $provider;
+    public CustomerTaxProvider $provider;
 
     public ?TaxProductResourceTaxSettingsDefaultsTaxBehavior $tax_behavior;
 

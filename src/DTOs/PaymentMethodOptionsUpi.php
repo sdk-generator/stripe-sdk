@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentMethodOptionsUpiSetupFutureUsage;
+use \StripeSDK\Enums\ConfirmationTokenSetupFutureUsage;
 
 final class PaymentMethodOptionsUpi extends DTO
 {
-    public PaymentMethodOptionsUpiSetupFutureUsage $setup_future_usage;
+    public ConfirmationTokenSetupFutureUsage $setup_future_usage;
 }

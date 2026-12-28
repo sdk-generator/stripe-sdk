@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Issuing;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\IssuingNetworkTokenNetworkData;
-use \StripeSDK\Enums\Issuing\{TokenNetwork, TokenStatus, TokenWalletProvider};
+use \StripeSDK\Enums\{TokenNetwork, TokenStatus, TokenWalletProvider};
 
 final class Token extends DTO
 {

@@ -5,8 +5,8 @@ namespace StripeSDK\DTOs\Tax;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{StringMap, TaxCalculationLineItemTaxBreakdown};
-use \StripeSDK\Enums\Tax\CalculationLineItemTaxBehavior;
+use \StripeSDK\Collections\{StringMap, TaxProductResourceLineItemTaxBreakdownArray};
+use \StripeSDK\Enums\BillingBillResourceInvoicingTaxesTaxTaxBehavior;
 
 final class CalculationLineItem extends DTO
 {
@@ -40,9 +40,9 @@ final class CalculationLineItem extends DTO
     public string $reference;
 
     #[Required]
-    public CalculationLineItemTaxBehavior $tax_behavior;
+    public BillingBillResourceInvoicingTaxesTaxTaxBehavior $tax_behavior;
 
-    public ?TaxCalculationLineItemTaxBreakdown $tax_breakdown;
+    public ?TaxProductResourceLineItemTaxBreakdownArray $tax_breakdown;
 
     #[Required, Length(max: 5000)]
     public string $tax_code;

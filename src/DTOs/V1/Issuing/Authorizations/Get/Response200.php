@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Issuing\Authorizations\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetIssuingAuthorizationsResponse200Data;
+use \StripeSDK\Collections\Issuing\AuthorizationArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetIssuingAuthorizationsResponse200Data $data;
+    public AuthorizationArray $data;
 
     #[Required]
     public bool $has_more;

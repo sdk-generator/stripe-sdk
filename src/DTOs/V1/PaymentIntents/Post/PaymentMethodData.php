@@ -11,7 +11,8 @@ use \StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodData\{
     AcssDebit, AuBecsDebit, BacsDebit, BillingDetails, Boleto, Eps, Fpx, Ideal, Klarna, NaverPay, NzBankAccount, P24,
     Payto, RadarOptions, SepaDebit, Sofort, Upi, UsBankAccount
 };
-use \StripeSDK\Enums\V1\PaymentIntents\Post\{PaymentMethodDataAllowRedisplay, PaymentMethodDataType};
+use \StripeSDK\Enums\CardAllowRedisplay;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodDataType;
 
 final class PaymentMethodData extends DTO
 {
@@ -23,7 +24,7 @@ final class PaymentMethodData extends DTO
 
     public stdClass $alipay;
 
-    public PaymentMethodDataAllowRedisplay $allow_redisplay;
+    public CardAllowRedisplay $allow_redisplay;
 
     public stdClass $alma;
 

@@ -5,12 +5,13 @@ namespace StripeSDK\DTOs\Issuing;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{IssuingCardholderPreferredLocales, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\Issuing\Cardholder\PreferredLocales;
 use \StripeSDK\DTOs\{
     IssuingCardholderAddress, IssuingCardholderAuthorizationControls, IssuingCardholderCompany,
     IssuingCardholderIndividual, IssuingCardholderRequirements
 };
-use \StripeSDK\Enums\Issuing\{CardholderStatus, CardholderType};
+use \StripeSDK\Enums\{CardholderStatus, CardholderType};
 
 final class Cardholder extends DTO
 {
@@ -45,7 +46,7 @@ final class Cardholder extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $phone_number;
 
-    public ?IssuingCardholderPreferredLocales $preferred_locales;
+    public ?PreferredLocales $preferred_locales;
 
     #[Required]
     public IssuingCardholderRequirements $requirements;

@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{BankAccountAvailablePayoutMethods, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\BankAccount\AvailablePayoutMethods;
 
 final class BankAccount extends DTO
 {
@@ -20,7 +21,7 @@ final class BankAccount extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $account_type;
 
-    public ?BankAccountAvailablePayoutMethods $available_payout_methods;
+    public ?AvailablePayoutMethods $available_payout_methods;
 
     #[Length(max: 5000), NullableField]
     public ?string $bank_name;

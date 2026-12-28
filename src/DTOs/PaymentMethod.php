@@ -7,7 +7,7 @@ use \stdClass;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{PaymentMethodAllowRedisplay, PaymentMethodType};
+use \StripeSDK\Enums\{CardAllowRedisplay, ConfirmationTokensResourcePaymentMethodPreviewType};
 
 final class PaymentMethod extends DTO
 {
@@ -19,7 +19,7 @@ final class PaymentMethod extends DTO
 
     public stdClass $alipay;
 
-    public PaymentMethodAllowRedisplay $allow_redisplay;
+    public CardAllowRedisplay $allow_redisplay;
 
     public stdClass $alma;
 
@@ -148,7 +148,7 @@ final class PaymentMethod extends DTO
     public stdClass $twint;
 
     #[Required]
-    public PaymentMethodType $type;
+    public ConfirmationTokensResourcePaymentMethodPreviewType $type;
 
     public PaymentMethodUpi $upi;
 

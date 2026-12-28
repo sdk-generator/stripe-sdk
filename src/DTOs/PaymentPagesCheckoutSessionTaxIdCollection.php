@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentPagesCheckoutSessionTaxIdCollectionRequired;
+use \StripeSDK\Enums\PaymentLinksResourceTaxIdCollectionRequired;
 
 final class PaymentPagesCheckoutSessionTaxIdCollection extends DTO
 {
@@ -13,5 +13,5 @@ final class PaymentPagesCheckoutSessionTaxIdCollection extends DTO
     public bool $enabled;
 
     #[Required]
-    public PaymentPagesCheckoutSessionTaxIdCollectionRequired $required;
+    public PaymentLinksResourceTaxIdCollectionRequired $required;
 }

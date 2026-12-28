@@ -4,12 +4,12 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Billing\CreditBalanceSummary\Get\Query\Filter;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetBillingCreditBalanceSummaryQueryFilterApplicabilityScopePrices;
-use \StripeSDK\Enums\V1\Billing\CreditBalanceSummary\Get\Query\Filter\ApplicabilityScopePriceType;
+use \StripeSDK\Collections\V1\Billing\CreditBalanceSummary\Get\Query\Filter\ApplicabilityScope\Prices;
+use \StripeSDK\Enums\PriceType;
 
 final class ApplicabilityScope extends DTO
 {
-    public ApplicabilityScopePriceType $price_type;
+    public PriceType $price_type;
 
-    public GetBillingCreditBalanceSummaryQueryFilterApplicabilityScopePrices $prices;
+    public Prices $prices;
 }

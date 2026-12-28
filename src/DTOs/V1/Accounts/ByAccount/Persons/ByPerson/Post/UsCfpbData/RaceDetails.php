@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\Persons\ByPerson\Post\UsCfpbData;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostAccountsAccountPersonsPersonBodyUsCfpbDataRaceDetailsRace;
+use \StripeSDK\Collections\V1\Accounts\ByAccount\Persons\ByPerson\Post\UsCfpbData\RaceDetails\Race;
 
 final class RaceDetails extends DTO
 {
-    public PostAccountsAccountPersonsPersonBodyUsCfpbDataRaceDetailsRace $race;
+    public Race $race;
 
     #[Length(max: 5000)]
     public string $race_other;

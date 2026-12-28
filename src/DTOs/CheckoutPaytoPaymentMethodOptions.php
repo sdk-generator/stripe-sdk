@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\CheckoutPaytoPaymentMethodOptionsSetupFutureUsage;
+use \StripeSDK\Enums\CheckoutAmazonPayPaymentMethodOptionsSetupFutureUsage;
 
 final class CheckoutPaytoPaymentMethodOptions extends DTO
 {
     public MandateOptionsPayto $mandate_options;
 
-    public CheckoutPaytoPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
+    public CheckoutAmazonPayPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

@@ -6,175 +6,175 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post;
 use \stdClass;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\AcssDebit\Option1;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Affirm\Option1 as Option12;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\AfterpayClearpay\Option1 as Option13;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Alipay\Option1 as Option14;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Alma\Option1 as Option15;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\AmazonPay\Option1 as Option16;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\AuBecsDebit\Option1 as Option17;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\BacsDebit\Option1 as Option18;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Bancontact\Option1 as Option19;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Billie\Option1 as Option110;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Blik\Option1 as Option111;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Boleto\Option1 as Option112;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Card\Option1 as Option113;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\CardPresent\Option1 as Option114;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Cashapp\Option1 as Option115;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Crypto\Option1 as Option116;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\CustomerBalance\Option1 as Option117;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Eps\Option1 as Option118;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Fpx\Option1 as Option119;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Giropay\Option1 as Option120;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Grabpay\Option1 as Option121;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Ideal\Option1 as Option122;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\KakaoPay\Option1 as Option123;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Klarna\Option1 as Option124;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Konbini\Option1 as Option125;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\KrCard\Option1 as Option126;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Link\Option1 as Option127;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\MbWay\Option1 as Option128;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Mobilepay\Option1 as Option129;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Multibanco\Option1 as Option130;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\NaverPay\Option1 as Option131;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\NzBankAccount\Option1 as Option132;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Oxxo\Option1 as Option133;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\P24\Option1 as Option134;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Payco\Option1 as Option135;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Paynow\Option1 as Option136;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Paypal\Option1 as Option137;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Payto\Option1 as Option138;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Pix\Option1 as Option139;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Promptpay\Option1 as Option140;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\RevolutPay\Option1 as Option141;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\SamsungPay\Option1 as Option142;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Satispay\Option1 as Option143;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Scalapay\Option1 as Option144;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\SepaDebit\Option1 as Option145;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Sequra\Option1 as Option146;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Sofort\Option1 as Option147;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Sunbit\Option1 as Option148;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Swish\Option1 as Option149;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Twint\Option1 as Option150;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Upi\Option1 as Option151;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\Option1 as Option152;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\WechatPay\Option1 as Option153;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Zip\Option1 as Option154;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Affirm\Option1 as AffirmOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\AfterpayClearpay\Option1 as AfterpayClearpayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Alipay\Option1 as AlipayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Alma\Option1 as AlmaOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\AmazonPay\Option1 as AmazonPayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\AuBecsDebit\Option1 as AuBecsDebitOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\BacsDebit\Option1 as BacsDebitOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Bancontact\Option1 as BancontactOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Billie\Option1 as BillieOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Blik\Option1 as BlikOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Boleto\Option1 as BoletoOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Card\Option1 as CardOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\CardPresent\Option1 as CardPresentOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Cashapp\Option1 as CashappOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Crypto\Option1 as CryptoOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\CustomerBalance\Option1 as CustomerBalanceOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Eps\Option1 as EpsOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Fpx\Option1 as FpxOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Giropay\Option1 as GiropayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Grabpay\Option1 as GrabpayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Ideal\Option1 as IdealOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\KakaoPay\Option1 as KakaoPayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Klarna\Option1 as KlarnaOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Konbini\Option1 as KonbiniOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\KrCard\Option1 as KrCardOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Link\Option1 as LinkOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\MbWay\Option1 as MbWayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Mobilepay\Option1 as MobilepayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Multibanco\Option1 as MultibancoOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\NaverPay\Option1 as NaverPayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\NzBankAccount\Option1 as NzBankAccountOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Oxxo\Option1 as OxxoOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\P24\Option1 as P24Option1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Payco\Option1 as PaycoOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Paynow\Option1 as PaynowOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Paypal\Option1 as PaypalOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Payto\Option1 as PaytoOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Pix\Option1 as PixOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Promptpay\Option1 as PromptpayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\RevolutPay\Option1 as RevolutPayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\SamsungPay\Option1 as SamsungPayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Satispay\Option1 as SatispayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Scalapay\Option1 as ScalapayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\SepaDebit\Option1 as SepaDebitOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Sequra\Option1 as SequraOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Sofort\Option1 as SofortOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Sunbit\Option1 as SunbitOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Swish\Option1 as SwishOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Twint\Option1 as TwintOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Upi\Option1 as UpiOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\Option1 as UsBankAccountOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\WechatPay\Option1 as WechatPayOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Zip\Option1 as ZipOption1;
 
 final class PaymentMethodOptions extends DTO
 {
     public string|Option1 $acss_debit;
 
-    public string|Option12 $affirm;
+    public string|AffirmOption1 $affirm;
 
-    public string|Option13 $afterpay_clearpay;
+    public string|AfterpayClearpayOption1 $afterpay_clearpay;
 
-    public string|Option14 $alipay;
+    public string|AlipayOption1 $alipay;
 
-    public string|Option15 $alma;
+    public string|AlmaOption1 $alma;
 
-    public string|Option16 $amazon_pay;
+    public string|AmazonPayOption1 $amazon_pay;
 
-    public string|Option17 $au_becs_debit;
+    public string|AuBecsDebitOption1 $au_becs_debit;
 
-    public string|Option18 $bacs_debit;
+    public string|BacsDebitOption1 $bacs_debit;
 
-    public string|Option19 $bancontact;
+    public string|BancontactOption1 $bancontact;
 
-    public string|Option110 $billie;
+    public string|BillieOption1 $billie;
 
     public string|stdClass $bizum;
 
-    public string|Option111 $blik;
+    public string|BlikOption1 $blik;
 
-    public string|Option112 $boleto;
+    public string|BoletoOption1 $boleto;
 
-    public string|Option113 $card;
+    public string|CardOption1 $card;
 
-    public string|Option114 $card_present;
+    public string|CardPresentOption1 $card_present;
 
-    public string|Option115 $cashapp;
+    public string|CashappOption1 $cashapp;
 
-    public string|Option116 $crypto;
+    public string|CryptoOption1 $crypto;
 
-    public string|Option117 $customer_balance;
+    public string|CustomerBalanceOption1 $customer_balance;
 
-    public string|Option118 $eps;
+    public string|EpsOption1 $eps;
 
-    public string|Option119 $fpx;
+    public string|FpxOption1 $fpx;
 
-    public string|Option120 $giropay;
+    public string|GiropayOption1 $giropay;
 
-    public string|Option121 $grabpay;
+    public string|GrabpayOption1 $grabpay;
 
-    public string|Option122 $ideal;
+    public string|IdealOption1 $ideal;
 
     public string|stdClass $interac_present;
 
-    public string|Option123 $kakao_pay;
+    public string|KakaoPayOption1 $kakao_pay;
 
-    public string|Option124 $klarna;
+    public string|KlarnaOption1 $klarna;
 
-    public string|Option125 $konbini;
+    public string|KonbiniOption1 $konbini;
 
-    public string|Option126 $kr_card;
+    public string|KrCardOption1 $kr_card;
 
-    public string|Option127 $link;
+    public string|LinkOption1 $link;
 
-    public string|Option128 $mb_way;
+    public string|MbWayOption1 $mb_way;
 
-    public string|Option129 $mobilepay;
+    public string|MobilepayOption1 $mobilepay;
 
-    public string|Option130 $multibanco;
+    public string|MultibancoOption1 $multibanco;
 
-    public string|Option131 $naver_pay;
+    public string|NaverPayOption1 $naver_pay;
 
-    public string|Option132 $nz_bank_account;
+    public string|NzBankAccountOption1 $nz_bank_account;
 
-    public string|Option133 $oxxo;
+    public string|OxxoOption1 $oxxo;
 
-    public string|Option134 $p24;
+    public string|P24Option1 $p24;
 
     public string|stdClass $pay_by_bank;
 
-    public string|Option135 $payco;
+    public string|PaycoOption1 $payco;
 
-    public string|Option136 $paynow;
+    public string|PaynowOption1 $paynow;
 
-    public string|Option137 $paypal;
+    public string|PaypalOption1 $paypal;
 
     public string|stdClass $paypay;
 
-    public string|Option138 $payto;
+    public string|PaytoOption1 $payto;
 
-    public string|Option139 $pix;
+    public string|PixOption1 $pix;
 
-    public string|Option140 $promptpay;
+    public string|PromptpayOption1 $promptpay;
 
-    public string|Option141 $revolut_pay;
+    public string|RevolutPayOption1 $revolut_pay;
 
-    public string|Option142 $samsung_pay;
+    public string|SamsungPayOption1 $samsung_pay;
 
-    public string|Option143 $satispay;
+    public string|SatispayOption1 $satispay;
 
-    public string|Option144 $scalapay;
+    public string|ScalapayOption1 $scalapay;
 
-    public string|Option145 $sepa_debit;
+    public string|SepaDebitOption1 $sepa_debit;
 
-    public string|Option146 $sequra;
+    public string|SequraOption1 $sequra;
 
-    public string|Option147 $sofort;
+    public string|SofortOption1 $sofort;
 
-    public string|Option148 $sunbit;
+    public string|SunbitOption1 $sunbit;
 
-    public string|Option149 $swish;
+    public string|SwishOption1 $swish;
 
-    public string|Option150 $twint;
+    public string|TwintOption1 $twint;
 
-    public string|Option151 $upi;
+    public string|UpiOption1 $upi;
 
-    public string|Option152 $us_bank_account;
+    public string|UsBankAccountOption1 $us_bank_account;
 
-    public string|Option153 $wechat_pay;
+    public string|WechatPayOption1 $wechat_pay;
 
-    public string|Option154 $zip;
+    public string|ZipOption1 $zip;
 }

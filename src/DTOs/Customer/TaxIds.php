@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\Customer;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\CustomerTaxIdsData;
+use \StripeSDK\Collections\TaxIdArray;
 
 final class TaxIds extends DTO
 {
     #[Required]
-    public CustomerTaxIdsData $data;
+    public TaxIdArray $data;
 
     #[Required]
     public bool $has_more;

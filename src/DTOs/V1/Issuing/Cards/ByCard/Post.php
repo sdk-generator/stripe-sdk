@@ -8,7 +8,8 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Issuing\Cards\ByCard\Post\{Pin, Shipping, SpendingControls};
-use \StripeSDK\Enums\V1\Issuing\Cards\ByCard\{PostCancellationReason, PostStatus};
+use \StripeSDK\Enums\CardStatus;
+use \StripeSDK\Enums\V1\Issuing\Cards\ByCard\PostCancellationReason;
 
 final class Post extends DTO
 {
@@ -27,5 +28,5 @@ final class Post extends DTO
 
     public SpendingControls $spending_controls;
 
-    public PostStatus $status;
+    public CardStatus $status;
 }

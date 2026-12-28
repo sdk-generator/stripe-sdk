@@ -5,18 +5,19 @@ namespace StripeSDK\DTOs\V1\Treasury\OutboundPayments\Post\DestinationPaymentMet
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Treasury\OutboundPayments\Post\DestinationPaymentMethodData\{
-    UsBankAccountAccountHolderType, UsBankAccountAccountType
+use \StripeSDK\Enums\{
+    InboundTransfersPaymentMethodDetailsUsBankAccountAccountHolderType,
+    InboundTransfersPaymentMethodDetailsUsBankAccountAccountType
 };
 
 final class UsBankAccount extends DTO
 {
-    public UsBankAccountAccountHolderType $account_holder_type;
+    public InboundTransfersPaymentMethodDetailsUsBankAccountAccountHolderType $account_holder_type;
 
     #[Length(max: 5000)]
     public string $account_number;
 
-    public UsBankAccountAccountType $account_type;
+    public InboundTransfersPaymentMethodDetailsUsBankAccountAccountType $account_type;
 
     #[Length(max: 5000)]
     public string $financial_connections_account;

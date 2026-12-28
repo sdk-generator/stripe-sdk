@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\Items;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostCustomersCustomerSubscriptionsBodyItemsItemDiscounts, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Customers\ByCustomer\Subscriptions\Post\Items\Item\Discounts;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\Items\Item\{CurrentTrial, PriceData};
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\Items\Item\BillingThresholds\Option1;
 
@@ -15,7 +16,7 @@ final class Item extends DTO
 
     public CurrentTrial $current_trial;
 
-    public PostCustomersCustomerSubscriptionsBodyItemsItemDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     public StringMap $metadata;
 

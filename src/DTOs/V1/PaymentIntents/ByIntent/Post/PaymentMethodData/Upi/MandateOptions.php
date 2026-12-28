@@ -5,13 +5,13 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodData\Upi;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Post\PaymentMethodData\Upi\MandateOptionsAmountType;
+use \StripeSDK\Enums\InvoiceMandateOptionsCardAmountType;
 
 final class MandateOptions extends DTO
 {
     public int $amount;
 
-    public MandateOptionsAmountType $amount_type;
+    public InvoiceMandateOptionsCardAmountType $amount_type;
 
     #[Length(max: 20)]
     public string $description;

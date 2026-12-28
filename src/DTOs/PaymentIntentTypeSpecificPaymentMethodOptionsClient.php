@@ -5,9 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    PaymentIntentTypeSpecificPaymentMethodOptionsClientCaptureMethod,
-    PaymentIntentTypeSpecificPaymentMethodOptionsClientSetupFutureUsage,
-    PaymentIntentTypeSpecificPaymentMethodOptionsClientVerificationMethod
+    CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage, CheckoutAcssDebitPaymentMethodOptionsVerificationMethod,
+    PaymentIntentTypeSpecificPaymentMethodOptionsClientCaptureMethod
 };
 
 final class PaymentIntentTypeSpecificPaymentMethodOptionsClient extends DTO
@@ -24,7 +23,7 @@ final class PaymentIntentTypeSpecificPaymentMethodOptionsClient extends DTO
 
     public PaymentMethodOptionsCardPresentRouting $routing;
 
-    public PaymentIntentTypeSpecificPaymentMethodOptionsClientSetupFutureUsage $setup_future_usage;
+    public CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 
-    public PaymentIntentTypeSpecificPaymentMethodOptionsClientVerificationMethod $verification_method;
+    public CheckoutAcssDebitPaymentMethodOptionsVerificationMethod $verification_method;
 }

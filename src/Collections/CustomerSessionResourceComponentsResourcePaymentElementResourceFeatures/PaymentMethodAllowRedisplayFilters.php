@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Collections\CustomerSessionResourceComponentsResourcePaymentElementResourceFeatures;
+
+use \StripeSDK\Enums\CustomerSessionResourceComponentsResourceCustomerSheetResourceFeaturesPaymentMethodAllowRedisplayFilters;
+use \TypedArray\TypedCollection;
+
+final class PaymentMethodAllowRedisplayFilters extends TypedCollection
+{
+    protected CustomerSessionResourceComponentsResourceCustomerSheetResourceFeaturesPaymentMethodAllowRedisplayFilters $type;
+}

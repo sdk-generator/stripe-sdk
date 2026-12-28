@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\FinancialConnections\Sessions\Post;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\FinancialConnections\Sessions\Post\AccountHolderType;
+use \StripeSDK\Enums\BankConnectionsResourceAccountholderType;
 
 final class AccountHolder extends DTO
 {
@@ -19,5 +19,5 @@ final class AccountHolder extends DTO
     public string $customer_account;
 
     #[Required]
-    public AccountHolderType $type;
+    public BankConnectionsResourceAccountholderType $type;
 }

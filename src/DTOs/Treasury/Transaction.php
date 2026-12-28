@@ -10,7 +10,8 @@ use \StripeSDK\DTOs\{
     TreasuryTransactionsResourceFlowDetails
 };
 use \StripeSDK\DTOs\Treasury\Transaction\Entries;
-use \StripeSDK\Enums\Treasury\{TransactionFlowType, TransactionStatus};
+use \StripeSDK\Enums\TransactionFlowType;
+use \StripeSDK\Enums\Treasury\TransactionStatus;
 
 final class Transaction extends DTO
 {

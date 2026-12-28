@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\FinancialConnections\Session;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\FinancialConnectionsSessionAccountsData;
+use \StripeSDK\Collections\FinancialConnections\AccountArray;
 
 final class Accounts extends DTO
 {
     #[Required]
-    public FinancialConnectionsSessionAccountsData $data;
+    public AccountArray $data;
 
     #[Required]
     public bool $has_more;

@@ -5,16 +5,17 @@ namespace StripeSDK\DTOs\Issuing;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{IssuingDisputeBalanceTransactions, StringMap};
+use \StripeSDK\Collections\{BalanceTransactionArray, StringMap};
 use \StripeSDK\DTOs\{IssuingDisputeEvidence, IssuingDisputeTreasury};
-use \StripeSDK\Enums\Issuing\{DisputeLossReason, DisputeStatus};
+use \StripeSDK\Enums\DisputeLossReason;
+use \StripeSDK\Enums\Issuing\DisputeStatus;
 
 final class Dispute extends DTO
 {
     #[Required]
     public int $amount;
 
-    public ?IssuingDisputeBalanceTransactions $balance_transactions;
+    public ?BalanceTransactionArray $balance_transactions;
 
     #[Required]
     public int $created;

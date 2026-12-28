@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\IssuingTransactionPurchaseDetailsReceipt;
+use \StripeSDK\Collections\IssuingTransactionReceiptDataArray;
 
 final class IssuingTransactionPurchaseDetails extends DTO
 {
@@ -17,7 +17,7 @@ final class IssuingTransactionPurchaseDetails extends DTO
 
     public ?IssuingTransactionLodgingData $lodging;
 
-    public ?IssuingTransactionPurchaseDetailsReceipt $receipt;
+    public ?IssuingTransactionReceiptDataArray $receipt;
 
     #[Length(max: 5000), NullableField]
     public ?string $reference;

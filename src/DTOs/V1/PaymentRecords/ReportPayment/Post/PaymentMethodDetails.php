@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\PaymentRecords\ReportPayment\Post;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\PaymentRecords\ReportPayment\Post\PaymentMethodDetails\{BillingDetails, Custom};
-use \StripeSDK\Enums\V1\PaymentRecords\ReportPayment\Post\PaymentMethodDetailsType;
+use \StripeSDK\Enums\V1\PaymentRecords\ById\ReportPaymentAttempt\Post\PaymentMethodDetailsType;
 
 final class PaymentMethodDetails extends DTO
 {

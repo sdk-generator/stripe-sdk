@@ -9,7 +9,7 @@ use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\{
     TreasuryReceivedDebitsResourceDebitReversalLinkedFlows, TreasuryReceivedDebitsResourceStatusTransitions
 };
-use \StripeSDK\Enums\Treasury\{DebitReversalNetwork, DebitReversalStatus};
+use \StripeSDK\Enums\{DebitReversalNetwork, DebitReversalStatus};
 
 final class DebitReversal extends DTO
 {

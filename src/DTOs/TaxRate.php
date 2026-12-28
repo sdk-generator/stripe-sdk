@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{TaxRateJurisdictionLevel, TaxRateRateType, TaxRateTaxType};
+use \StripeSDK\Enums\{TaxProductResourceTaxRateDetailsRateType, TaxRateJurisdictionLevel, TaxRateTaxType};
 
 final class TaxRate extends DTO
 {
@@ -51,7 +51,7 @@ final class TaxRate extends DTO
     #[Required]
     public float $percentage;
 
-    public ?TaxRateRateType $rate_type;
+    public ?TaxProductResourceTaxRateDetailsRateType $rate_type;
 
     #[Length(max: 5000), NullableField]
     public ?string $state;

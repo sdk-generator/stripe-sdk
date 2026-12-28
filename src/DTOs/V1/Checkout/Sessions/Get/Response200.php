@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetCheckoutSessionsResponse200Data;
+use \StripeSDK\Collections\Checkout\SessionArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetCheckoutSessionsResponse200Data $data;
+    public SessionArray $data;
 
     #[Required]
     public bool $has_more;

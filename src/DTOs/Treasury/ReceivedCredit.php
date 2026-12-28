@@ -9,7 +9,7 @@ use \StripeSDK\DTOs\{
     TreasuryReceivedCreditsResourceLinkedFlows, TreasuryReceivedCreditsResourceReversalDetails,
     TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails
 };
-use \StripeSDK\Enums\Treasury\{ReceivedCreditFailureCode, ReceivedCreditNetwork, ReceivedCreditStatus};
+use \StripeSDK\Enums\{ReceivedCreditFailureCode, ReceivedCreditNetwork, ReceivedCreditStatus};
 
 final class ReceivedCredit extends DTO
 {

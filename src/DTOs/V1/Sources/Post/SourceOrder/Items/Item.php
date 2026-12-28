@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\Sources\Post\SourceOrder\Items;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Sources\Post\SourceOrder\Items\ItemType;
+use \StripeSDK\Enums\V1\Sources\BySource\Post\SourceOrder\Items\ItemType;
 
 final class Item extends DTO
 {

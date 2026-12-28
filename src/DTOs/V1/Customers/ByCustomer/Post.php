@@ -9,9 +9,9 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\{CashBalance, InvoiceSettings, Tax};
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\Address\Option1;
-use \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\BankAccount\Option1 as Option12;
-use \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\Card\Option1 as Option13;
-use \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\Shipping\Option1 as Option14;
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\BankAccount\Option1 as BankAccountOption1;
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\Card\Option1 as CardOption1;
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\Post\Shipping\Option1 as ShippingOption1;
 use \StripeSDK\Enums\V1\Customers\ByCustomer\PostTaxExempt;
 
 final class Post extends DTO
@@ -20,11 +20,11 @@ final class Post extends DTO
 
     public int $balance;
 
-    public string|Option12 $bank_account;
+    public string|BankAccountOption1 $bank_account;
 
     public string $business_name;
 
-    public string|Option13 $card;
+    public string|CardOption1 $card;
 
     public CashBalance $cash_balance;
 
@@ -67,7 +67,7 @@ final class Post extends DTO
 
     public StringMap $preferred_locales;
 
-    public string|Option14 $shipping;
+    public string|ShippingOption1 $shipping;
 
     #[Length(max: 5000)]
     public string $source;

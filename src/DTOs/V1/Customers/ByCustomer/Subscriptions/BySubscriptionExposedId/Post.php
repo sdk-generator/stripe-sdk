@@ -6,32 +6,32 @@ namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExp
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostCustomersCustomerSubscriptionsSubscriptionExposedIdBodyAddInvoiceItems,
-    PostCustomersCustomerSubscriptionsSubscriptionExposedIdBodyDiscounts,
-    PostCustomersCustomerSubscriptionsSubscriptionExposedIdBodyItems, StringMap
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\{
+    AddInvoiceItems, Discounts, Items
 };
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\{
     AutomaticTax, CancellationDetails, InvoiceSettings, PaymentSettings, TrialSettings
 };
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\BillingThresholds\Option1;
-use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\PauseCollection\Option1 as Option12;
-use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\PendingInvoiceItemInterval\Option1 as Option13;
-use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\TransferData\Option1 as Option14;
-use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\{
-    PostBillingCycleAnchor, PostCollectionMethod, PostPaymentBehavior, PostProrationBehavior
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\PauseCollection\Option1 as PauseCollectionOption1;
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\PendingInvoiceItemInterval\Option1 as PendingInvoiceItemIntervalOption1;
+use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\TransferData\Option1 as TransferDataOption1;
+use \StripeSDK\Enums\{
+    InvoiceCollectionMethod, PortalSubscriptionCancelProrationBehavior, PortalSubscriptionUpdateBillingCycleAnchor
 };
+use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\PostPaymentBehavior;
 
 final class Post extends DTO
 {
-    public PostCustomersCustomerSubscriptionsSubscriptionExposedIdBodyAddInvoiceItems $add_invoice_items;
+    public AddInvoiceItems $add_invoice_items;
 
     public float|string $application_fee_percent;
 
     public AutomaticTax $automatic_tax;
 
     #[Length(max: 5000)]
-    public PostBillingCycleAnchor $billing_cycle_anchor;
+    public PortalSubscriptionUpdateBillingCycleAnchor $billing_cycle_anchor;
 
     public string|Option1 $billing_thresholds;
 
@@ -41,7 +41,7 @@ final class Post extends DTO
 
     public CancellationDetails $cancellation_details;
 
-    public PostCollectionMethod $collection_method;
+    public InvoiceCollectionMethod $collection_method;
 
     public int $days_until_due;
 
@@ -52,31 +52,31 @@ final class Post extends DTO
 
     public StringMap|string $default_tax_rates;
 
-    public PostCustomersCustomerSubscriptionsSubscriptionExposedIdBodyDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     public StringMap $expand;
 
     public InvoiceSettings $invoice_settings;
 
-    public PostCustomersCustomerSubscriptionsSubscriptionExposedIdBodyItems $items;
+    public Items $items;
 
     public string|stdClass $metadata;
 
     public bool $off_session;
 
-    public string|Option12 $pause_collection;
+    public string|PauseCollectionOption1 $pause_collection;
 
     public PostPaymentBehavior $payment_behavior;
 
     public PaymentSettings $payment_settings;
 
-    public string|Option13 $pending_invoice_item_interval;
+    public string|PendingInvoiceItemIntervalOption1 $pending_invoice_item_interval;
 
-    public PostProrationBehavior $proration_behavior;
+    public PortalSubscriptionCancelProrationBehavior $proration_behavior;
 
     public int $proration_date;
 
-    public string|Option14 $transfer_data;
+    public string|TransferDataOption1 $transfer_data;
 
     public string|int $trial_end;
 

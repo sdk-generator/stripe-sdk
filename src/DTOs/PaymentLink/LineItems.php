@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\PaymentLink;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PaymentLinkLineItemsData;
+use \StripeSDK\Collections\ItemArray;
 
 final class LineItems extends DTO
 {
     #[Required]
-    public PaymentLinkLineItemsData $data;
+    public ItemArray $data;
 
     #[Required]
     public bool $has_more;

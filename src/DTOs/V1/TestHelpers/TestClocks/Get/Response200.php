@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\TestHelpers\TestClocks\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetTestHelpersTestClocksResponse200Data;
+use \StripeSDK\Collections\TestHelpers\TestClockArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetTestHelpersTestClocksResponse200Data $data;
+    public TestClockArray $data;
 
     #[Required]
     public bool $has_more;

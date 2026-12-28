@@ -5,8 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\BalanceTransactionFeeDetails;
-use \StripeSDK\DTOs\Issuing\{Authorization, Dispute as Dispute2, Transaction};
+use \StripeSDK\Collections\FeeArray;
+use \StripeSDK\DTOs\Issuing\{Authorization, Dispute as IssuingDispute, Transaction};
 use \StripeSDK\Enums\{BalanceTransactionBalanceType, BalanceTransactionType};
 
 final class BalanceTransaction extends DTO
@@ -35,7 +35,7 @@ final class BalanceTransaction extends DTO
     public int $fee;
 
     #[Required]
-    public BalanceTransactionFeeDetails $fee_details;
+    public FeeArray $fee_details;
 
     #[Required, Length(max: 5000)]
     public string $id;
@@ -50,7 +50,7 @@ final class BalanceTransaction extends DTO
     public string $reporting_category;
 
     #[Discriminator('object')]
-    public string|ApplicationFee|Charge|ConnectCollectionTransfer|CustomerCashBalanceTransaction|Dispute|FeeRefund|Authorization|Dispute2|Transaction|Payout|Refund|ReserveTransaction|TaxDeductedAtSource|Topup|Transfer|TransferReversal|null $source;
+    public string|ApplicationFee|Charge|ConnectCollectionTransfer|CustomerCashBalanceTransaction|Dispute|FeeRefund|Authorization|IssuingDispute|Transaction|Payout|Refund|ReserveTransaction|TaxDeductedAtSource|Topup|Transfer|TransferReversal|null $source;
 
     #[Required, Length(max: 5000)]
     public string $status;

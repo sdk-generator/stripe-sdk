@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\FundingInstructionsBankTransferFinancialAddresses;
+use \StripeSDK\Collections\FundingInstructionsBankTransferFinancialAddressArray;
 use \StripeSDK\Enums\FundingInstructionsBankTransferType;
 
 final class FundingInstructionsBankTransfer extends DTO
@@ -14,7 +14,7 @@ final class FundingInstructionsBankTransfer extends DTO
     public string $country;
 
     #[Required]
-    public FundingInstructionsBankTransferFinancialAddresses $financial_addresses;
+    public FundingInstructionsBankTransferFinancialAddressArray $financial_addresses;
 
     #[Required]
     public FundingInstructionsBankTransferType $type;

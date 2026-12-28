@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PromotionCodesResourceRestrictionsCurrencyOptions;
+use \StripeSDK\Collections\PromotionCodesResourceRestrictions\CurrencyOptions;
 
 final class PromotionCodesResourceRestrictions extends DTO
 {
-    public PromotionCodesResourceRestrictionsCurrencyOptions $currency_options;
+    public CurrencyOptions $currency_options;
 
     #[Required]
     public bool $first_time_transaction;

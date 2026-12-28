@@ -5,9 +5,8 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\Us
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostPaymentIntentsIntentBodyPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsPermissions,
-    PostPaymentIntentsIntentBodyPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsPrefetch
+use \StripeSDK\Collections\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\Option1\FinancialConnections\{
+    Permissions, Prefetch
 };
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\Option1\FinancialConnections\Filters;
 
@@ -15,9 +14,9 @@ final class FinancialConnections extends DTO
 {
     public Filters $filters;
 
-    public PostPaymentIntentsIntentBodyPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsPermissions $permissions;
+    public Permissions $permissions;
 
-    public PostPaymentIntentsIntentBodyPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsPrefetch $prefetch;
+    public Prefetch $prefetch;
 
     #[Length(max: 5000)]
     public string $return_url;

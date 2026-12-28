@@ -5,14 +5,15 @@ namespace StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\Phases\Item\Ad
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostSubscriptionSchedulesScheduleBodyPhasesItemAddInvoiceItemsItemDiscounts, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\SubscriptionSchedules\BySchedule\Post\Phases\Item\AddInvoiceItems\Item\Discounts;
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\Phases\Item\AddInvoiceItems\Item\{Period, PriceData};
 
 final class Item extends DTO
 {
     public bool $discountable;
 
-    public PostSubscriptionSchedulesScheduleBodyPhasesItemAddInvoiceItemsItemDiscounts $discounts;
+    public Discounts $discounts;
 
     public StringMap $metadata;
 

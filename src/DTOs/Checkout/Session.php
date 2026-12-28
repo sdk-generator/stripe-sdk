@@ -6,8 +6,8 @@ namespace StripeSDK\DTOs\Checkout;
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{
-    CheckoutSessionCustomFields, CheckoutSessionDiscounts, CheckoutSessionOptionalItems, CheckoutSessionShippingOptions,
-    StringMap, Strings
+    PaymentPagesCheckoutSessionCustomFieldsArray, PaymentPagesCheckoutSessionDiscountArray,
+    PaymentPagesCheckoutSessionOptionalItemArray, PaymentPagesCheckoutSessionShippingOptionArray, StringMap, Strings
 };
 use \StripeSDK\DTOs\{
     CheckoutSessionPaymentMethodOptions, CheckoutSessionWalletOptions, Customer, DeletedCustomer, Invoice,
@@ -75,7 +75,7 @@ final class Session extends DTO
     public ?PaymentPagesCheckoutSessionCurrencyConversion $currency_conversion;
 
     #[Required]
-    public CheckoutSessionCustomFields $custom_fields;
+    public PaymentPagesCheckoutSessionCustomFieldsArray $custom_fields;
 
     #[Required]
     public PaymentPagesCheckoutSessionCustomText $custom_text;
@@ -93,7 +93,7 @@ final class Session extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $customer_email;
 
-    public ?CheckoutSessionDiscounts $discounts;
+    public ?PaymentPagesCheckoutSessionDiscountArray $discounts;
 
     public Strings $excluded_payment_method_types;
 
@@ -129,7 +129,7 @@ final class Session extends DTO
     #[Wire('object')]
     public const string OBJECT = 'checkout.session';
 
-    public ?CheckoutSessionOptionalItems $optional_items;
+    public ?PaymentPagesCheckoutSessionOptionalItemArray $optional_items;
 
     public ?SessionOriginContext $origin_context;
 
@@ -172,7 +172,7 @@ final class Session extends DTO
     public ?PaymentPagesCheckoutSessionShippingCost $shipping_cost;
 
     #[Required]
-    public CheckoutSessionShippingOptions $shipping_options;
+    public PaymentPagesCheckoutSessionShippingOptionArray $shipping_options;
 
     public ?SessionStatus $status;
 

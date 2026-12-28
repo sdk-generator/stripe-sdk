@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs\Climate;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{ClimateProductCurrentPricesPerMetricTon, ClimateProductSuppliers};
+use \StripeSDK\Collections\Climate\SupplierArray;
+use \StripeSDK\Collections\Climate\Product\CurrentPricesPerMetricTon;
 
 final class Product extends DTO
 {
@@ -13,7 +14,7 @@ final class Product extends DTO
     public int $created;
 
     #[Required]
-    public ClimateProductCurrentPricesPerMetricTon $current_prices_per_metric_ton;
+    public CurrentPricesPerMetricTon $current_prices_per_metric_ton;
 
     public ?int $delivery_year;
 
@@ -33,5 +34,5 @@ final class Product extends DTO
     public const string OBJECT = 'climate.product';
 
     #[Required]
-    public ClimateProductSuppliers $suppliers;
+    public SupplierArray $suppliers;
 }

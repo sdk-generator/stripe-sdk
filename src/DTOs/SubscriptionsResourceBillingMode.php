@@ -5,14 +5,14 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\SubscriptionsResourceBillingModeType;
+use \StripeSDK\Enums\QuotesResourceSubscriptionDataBillingModeType;
 
 final class SubscriptionsResourceBillingMode extends DTO
 {
     public ?SubscriptionsResourceBillingModeFlexible $flexible;
 
     #[Required]
-    public SubscriptionsResourceBillingModeType $type;
+    public QuotesResourceSubscriptionDataBillingModeType $type;
 
     public int $updated_at;
 }

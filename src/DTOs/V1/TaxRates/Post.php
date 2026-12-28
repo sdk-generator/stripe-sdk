@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\TaxRates;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\V1\TaxRates\PostTaxType;
+use \StripeSDK\Enums\TaxRateTaxType;
 
 final class Post extends DTO
 {
@@ -37,5 +37,5 @@ final class Post extends DTO
     #[Length(max: 5000)]
     public string $state;
 
-    public PostTaxType $tax_type;
+    public TaxRateTaxType $tax_type;
 }

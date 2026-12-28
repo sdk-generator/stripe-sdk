@@ -7,7 +7,8 @@ use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\TerminalReaderReaderResourceReaderAction;
-use \StripeSDK\Enums\Terminal\{ReaderDeviceType, ReaderStatus};
+use \StripeSDK\Enums\ReaderStatus;
+use \StripeSDK\Enums\DeletedTerminal\ReaderDeviceType;
 
 final class Reader extends DTO
 {

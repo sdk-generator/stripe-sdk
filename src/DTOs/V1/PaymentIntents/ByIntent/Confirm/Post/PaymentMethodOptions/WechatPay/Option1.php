@@ -5,16 +5,14 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOp
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\WechatPay\{
-    Option1Client, Option1SetupFutureUsage
-};
+use \StripeSDK\Enums\{CheckoutAffirmPaymentMethodOptionsSetupFutureUsage, CheckoutWechatPayPaymentMethodOptionsClient};
 
 final class Option1 extends DTO
 {
     #[Length(max: 5000)]
     public string $app_id;
 
-    public Option1Client $client;
+    public CheckoutWechatPayPaymentMethodOptionsClient $client;
 
-    public Option1SetupFutureUsage $setup_future_usage;
+    public CheckoutAffirmPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

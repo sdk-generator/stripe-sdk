@@ -6,11 +6,12 @@ namespace StripeSDK\DTOs\V1\Coupons\ByCoupon;
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostCouponsCouponBodyCurrencyOptions, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Coupons\ByCoupon\Post\CurrencyOptions;
 
 final class Post extends DTO
 {
-    public PostCouponsCouponBodyCurrencyOptions $currency_options;
+    public CurrencyOptions $currency_options;
 
     public StringMap $expand;
 

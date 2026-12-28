@@ -6,7 +6,8 @@ namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExp
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostCustomersCustomerSubscriptionsSubscriptionExposedIdBodyItemsItemDiscounts, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\Items\Item\Discounts;
 use \StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\Items\Item\{
     CurrentTrial, PriceData
 };
@@ -22,7 +23,7 @@ final class Item extends DTO
 
     public bool $deleted;
 
-    public PostCustomersCustomerSubscriptionsSubscriptionExposedIdBodyItemsItemDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     #[Length(max: 5000)]
     public string $id;

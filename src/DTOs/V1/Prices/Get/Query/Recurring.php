@@ -5,14 +5,14 @@ namespace StripeSDK\DTOs\V1\Prices\Get\Query;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Prices\Get\Query\{RecurringInterval, RecurringUsageType};
+use \StripeSDK\Enums\{PlanInterval, PlanUsageType};
 
 final class Recurring extends DTO
 {
-    public RecurringInterval $interval;
+    public PlanInterval $interval;
 
     #[Length(max: 5000)]
     public string $meter;
 
-    public RecurringUsageType $usage_type;
+    public PlanUsageType $usage_type;
 }

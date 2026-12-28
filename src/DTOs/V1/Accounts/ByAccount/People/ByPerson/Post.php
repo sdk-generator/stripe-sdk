@@ -12,7 +12,7 @@ use \StripeSDK\DTOs\V1\Accounts\ByAccount\People\ByPerson\Post\{
     UsCfpbData, Verification
 };
 use \StripeSDK\DTOs\V1\Accounts\ByAccount\People\ByPerson\Post\Dob\Option1;
-use \StripeSDK\Enums\V1\Accounts\ByAccount\People\ByPerson\PostPoliticalExposure;
+use \StripeSDK\Enums\PersonPoliticalExposure;
 
 final class Post extends DTO
 {
@@ -73,7 +73,7 @@ final class Post extends DTO
 
     public string $phone;
 
-    public PostPoliticalExposure $political_exposure;
+    public PersonPoliticalExposure $political_exposure;
 
     public RegisteredAddress $registered_address;
 

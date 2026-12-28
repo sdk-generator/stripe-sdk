@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\Treasury\Transaction;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\TreasuryTransactionEntriesData;
+use \StripeSDK\Collections\Treasury\TransactionEntryArray;
 
 final class Entries extends DTO
 {
     #[Required]
-    public TreasuryTransactionEntriesData $data;
+    public TransactionEntryArray $data;
 
     #[Required]
     public bool $has_more;

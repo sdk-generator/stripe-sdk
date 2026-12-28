@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Quotes\ByQuote\ComputedUpfrontLineItems\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetQuotesQuoteComputedUpfrontLineItemsResponse200Data;
+use \StripeSDK\Collections\ItemArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetQuotesQuoteComputedUpfrontLineItemsResponse200Data $data;
+    public ItemArray $data;
 
     #[Required]
     public bool $has_more;

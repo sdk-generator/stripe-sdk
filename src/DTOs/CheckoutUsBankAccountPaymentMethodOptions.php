@@ -6,15 +6,14 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    CheckoutUsBankAccountPaymentMethodOptionsSetupFutureUsage,
-    CheckoutUsBankAccountPaymentMethodOptionsVerificationMethod
+    CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage, CheckoutUsBankAccountPaymentMethodOptionsVerificationMethod
 };
 
 final class CheckoutUsBankAccountPaymentMethodOptions extends DTO
 {
     public CheckoutFinancialConnectionsPaymentMethodOptions $financial_connections;
 
-    public CheckoutUsBankAccountPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
+    public CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000)]
     public string $target_date;

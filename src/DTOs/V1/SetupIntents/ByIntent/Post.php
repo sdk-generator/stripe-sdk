@@ -6,15 +6,15 @@ namespace StripeSDK\DTOs\V1\SetupIntents\ByIntent;
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostSetupIntentsIntentBodyAllowedPaymentMethodTypes, PostSetupIntentsIntentBodyExcludedPaymentMethodTypes,
-    PostSetupIntentsIntentBodyFlowDirections, StringMap
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\SetupIntents\ByIntent\Post\{
+    AllowedPaymentMethodTypes, ExcludedPaymentMethodTypes, FlowDirections
 };
 use \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Post\{PaymentMethodData, PaymentMethodOptions};
 
 final class Post extends DTO
 {
-    public PostSetupIntentsIntentBodyAllowedPaymentMethodTypes|string $allowed_payment_method_types;
+    public AllowedPaymentMethodTypes|string $allowed_payment_method_types;
 
     public bool $attach_to_self;
 
@@ -27,11 +27,11 @@ final class Post extends DTO
     #[Length(max: 1000)]
     public string $description;
 
-    public PostSetupIntentsIntentBodyExcludedPaymentMethodTypes|string $excluded_payment_method_types;
+    public ExcludedPaymentMethodTypes|string $excluded_payment_method_types;
 
     public StringMap $expand;
 
-    public PostSetupIntentsIntentBodyFlowDirections $flow_directions;
+    public FlowDirections $flow_directions;
 
     public string|stdClass $metadata;
 

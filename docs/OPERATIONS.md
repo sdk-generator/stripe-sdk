@@ -20,30 +20,50 @@ $setup->usage = SetupUsage::OffSession;
 $source->usage = SourceUsage::Reusable;
 ```
 
+The contract distinguishes a resource's `type` from fields such as `source_type`. When migrating from the field-only preview, use the DTO property to choose the import.
+
+| Field | Type under `StripeSDK\Enums` |
+| --- | --- |
+| `Account::$type` | [`Account\Type`](../src/Enums/Account/Type.php) |
+| `PaymentMethodUsBankAccount::$account_type` | [`InboundTransfersPaymentMethodDetailsUsBankAccountAccountType`](../src/Enums/InboundTransfersPaymentMethodDetailsUsBankAccountAccountType.php) |
+| `Price::$type` | [`Price\Type`](../src/Enums/Price/Type.php) |
+| `BillingCreditGrantsResourceScope::$price_type` | [`PriceType`](../src/Enums/PriceType.php) |
+| `Source::$type` | [`Source\Type`](../src/Enums/Source/Type.php) |
+| `source_type` in payout and transfer requests | [`SourceType`](../src/Enums/SourceType.php) |
+
+Payouts and transfers use the same choice for `source_type`.
+
+```php
+use \StripeSDK\Enums\SourceType;
+
+$payout->source_type = SourceType::Card;
+$transfer->source_type = SourceType::Card;
+```
+
 ## Runtime 4 preview
 
 Set `http_errors: true` on the connector. Use a test key with the `basicAuth` scheme and an empty password. The [offline test](../Tests/PaymentIntentExampleTest.php) shows how to configure `$connector` and inspect the submitted form.
 
 ```php
-use \StripeSDK\Api\V1PaymentIntentsApi;
+use \StripeSDK\Api\V1\PaymentIntentsApi;
 use \StripeSDK\DTOs\PaymentIntent;
 use \StripeSDK\DTOs\V1\PaymentIntents\{Post, Post\AutomaticPaymentMethods};
-use \StripeSDK\Enums\V1\PaymentIntents\Post\AutomaticPaymentMethodsAllowRedirects;
+use \StripeSDK\Enums\PaymentFlowsAutomaticPaymentMethodsPaymentIntentAllowRedirects as AllowRedirects;
 
 $body = new Post();
 $body->amount = 2000;
 $body->currency = 'eur';
 $body->automatic_payment_methods = new AutomaticPaymentMethods();
 $body->automatic_payment_methods->enabled = true;
-$body->automatic_payment_methods->allow_redirects = AutomaticPaymentMethodsAllowRedirects::Always;
+$body->automatic_payment_methods->allow_redirects = AllowRedirects::Always;
 
-$intent = V1PaymentIntentsApi::post($body, connector: $connector);
+$intent = PaymentIntentsApi::post($body, connector: $connector);
 if ($intent instanceof PaymentIntent) {
     $id = $intent->id;
 }
 ```
 
-The form sends `automatic_payment_methods[enabled]=true` and `automatic_payment_methods[allow_redirects]=always`. For the Pix tax setting, import [`Option1AmountIncludesIof`](../src/Enums/V1/PaymentIntents/Post/PaymentMethodOptions/Pix/Option1AmountIncludesIof.php). HTTP errors raise `SDKRuntime\ApiException`.
+The form sends `automatic_payment_methods[enabled]=true` and `automatic_payment_methods[allow_redirects]=always`. For the Pix tax setting, import [`CheckoutPixPaymentMethodOptionsAmountIncludesIof`](../src/Enums/CheckoutPixPaymentMethodOptionsAmountIncludesIof.php). HTTP errors raise `SDKRuntime\ApiException`.
 
 ## Runtime 3 operation index
 

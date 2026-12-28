@@ -4,13 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions\Cashapp;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\PaymentIntents\Post\PaymentMethodOptions\Cashapp\{
-    Option1CaptureMethod, Option1SetupFutureUsage
-};
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\{PaypalCaptureMethod, UpiSetupFutureUsage};
 
 final class Option1 extends DTO
 {
-    public Option1CaptureMethod $capture_method;
+    public PaypalCaptureMethod $capture_method;
 
-    public Option1SetupFutureUsage $setup_future_usage;
+    public UpiSetupFutureUsage $setup_future_usage;
 }

@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\{
-    PaypalCaptureMethod, PaypalPreferredLocale, PaypalSetupFutureUsage
+    BlikSetupFutureUsage, PaypalCaptureMethod, PaypalPreferredLocale
 };
 
 final class Paypal extends DTO
@@ -21,5 +21,5 @@ final class Paypal extends DTO
     #[Length(max: 32)]
     public string $risk_correlation_id;
 
-    public PaypalSetupFutureUsage $setup_future_usage;
+    public BlikSetupFutureUsage $setup_future_usage;
 }

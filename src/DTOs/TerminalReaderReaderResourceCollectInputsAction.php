@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{StringMap, TerminalReaderReaderResourceCollectInputsActionInputs};
+use \StripeSDK\Collections\{StringMap, TerminalReaderReaderResourceInputArray};
 
 final class TerminalReaderReaderResourceCollectInputsAction extends DTO
 {
     #[Required]
-    public TerminalReaderReaderResourceCollectInputsActionInputs $inputs;
+    public TerminalReaderReaderResourceInputArray $inputs;
 
     public ?StringMap $metadata;
 }

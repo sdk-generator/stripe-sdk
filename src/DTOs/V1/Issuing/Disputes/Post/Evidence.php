@@ -5,32 +5,32 @@ namespace StripeSDK\DTOs\V1\Issuing\Disputes\Post;
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\Canceled\Option1;
-use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\Duplicate\Option1 as Option12;
-use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\Fraudulent\Option1 as Option13;
-use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\MerchandiseNotAsDescribed\Option1 as Option14;
-use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\NoValidAuthorization\Option1 as Option15;
-use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\NotReceived\Option1 as Option16;
-use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\Other\Option1 as Option17;
-use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\ServiceNotAsDescribed\Option1 as Option18;
-use \StripeSDK\Enums\V1\Issuing\Disputes\Post\EvidenceReason;
+use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\Duplicate\Option1 as DuplicateOption1;
+use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\Fraudulent\Option1 as FraudulentOption1;
+use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\MerchandiseNotAsDescribed\Option1 as MerchandiseNotAsDescribedOption1;
+use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\NoValidAuthorization\Option1 as NoValidAuthorizationOption1;
+use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\NotReceived\Option1 as NotReceivedOption1;
+use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\Other\Option1 as OtherOption1;
+use \StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\ServiceNotAsDescribed\Option1 as ServiceNotAsDescribedOption1;
+use \StripeSDK\Enums\IssuingDisputeEvidenceReason;
 
 final class Evidence extends DTO
 {
     public string|Option1 $canceled;
 
-    public string|Option12 $duplicate;
+    public string|DuplicateOption1 $duplicate;
 
-    public string|Option13 $fraudulent;
+    public string|FraudulentOption1 $fraudulent;
 
-    public string|Option14 $merchandise_not_as_described;
+    public string|MerchandiseNotAsDescribedOption1 $merchandise_not_as_described;
 
-    public string|Option15 $no_valid_authorization;
+    public string|NoValidAuthorizationOption1 $no_valid_authorization;
 
-    public string|Option16 $not_received;
+    public string|NotReceivedOption1 $not_received;
 
-    public string|Option17 $other;
+    public string|OtherOption1 $other;
 
-    public EvidenceReason $reason;
+    public IssuingDisputeEvidenceReason $reason;
 
-    public string|Option18 $service_not_as_described;
+    public string|ServiceNotAsDescribedOption1 $service_not_as_described;
 }

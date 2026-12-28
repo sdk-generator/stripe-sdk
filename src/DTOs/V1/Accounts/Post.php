@@ -11,7 +11,8 @@ use \StripeSDK\DTOs\V1\Accounts\Post\{
     BusinessProfile, Capabilities, Company, Controller, Documents, Groups, Individual, Settings, TosAcceptance
 };
 use \StripeSDK\DTOs\V1\Accounts\Post\BankAccount\Option1;
-use \StripeSDK\Enums\V1\Accounts\{PostBusinessType, PostType};
+use \StripeSDK\Enums\AccountBusinessType;
+use \StripeSDK\Enums\V1\Accounts\PostType;
 
 final class Post extends DTO
 {
@@ -22,7 +23,7 @@ final class Post extends DTO
 
     public BusinessProfile $business_profile;
 
-    public PostBusinessType $business_type;
+    public AccountBusinessType $business_type;
 
     public Capabilities $capabilities;
 

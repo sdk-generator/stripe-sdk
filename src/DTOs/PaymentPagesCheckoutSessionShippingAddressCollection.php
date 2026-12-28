@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PaymentPagesCheckoutSessionShippingAddressCollectionAllowedCountries;
+use \StripeSDK\Collections\PaymentPagesCheckoutSessionShippingAddressCollection\AllowedCountries;
 
 final class PaymentPagesCheckoutSessionShippingAddressCollection extends DTO
 {
     #[Required]
-    public PaymentPagesCheckoutSessionShippingAddressCollectionAllowedCountries $allowed_countries;
+    public AllowedCountries $allowed_countries;
 }

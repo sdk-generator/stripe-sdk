@@ -6,12 +6,13 @@ namespace StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm;
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostSetupIntentsIntentConfirmBodyAllowedPaymentMethodTypes, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\SetupIntents\ByIntent\Confirm\Post\AllowedPaymentMethodTypes;
 use \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\{PaymentMethodData, PaymentMethodOptions};
 
 final class Post extends DTO
 {
-    public PostSetupIntentsIntentConfirmBodyAllowedPaymentMethodTypes $allowed_payment_method_types;
+    public AllowedPaymentMethodTypes $allowed_payment_method_types;
 
     #[Length(max: 5000)]
     public string $client_secret;

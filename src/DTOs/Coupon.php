@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{CouponCurrencyOptions, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\Coupon\CurrencyOptions;
 use \StripeSDK\Enums\CouponDuration;
 
 final class Coupon extends DTO
@@ -19,7 +20,7 @@ final class Coupon extends DTO
 
     public ?string $currency;
 
-    public CouponCurrencyOptions $currency_options;
+    public CurrencyOptions $currency_options;
 
     #[Required]
     public CouponDuration $duration;

@@ -7,11 +7,11 @@ use \stdClass;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\PaymentMethods\ByPaymentMethod\Post\{BillingDetails, Card, UsBankAccount};
-use \StripeSDK\Enums\V1\PaymentMethods\ByPaymentMethod\PostAllowRedisplay;
+use \StripeSDK\Enums\CardAllowRedisplay;
 
 final class Post extends DTO
 {
-    public PostAllowRedisplay $allow_redisplay;
+    public CardAllowRedisplay $allow_redisplay;
 
     public BillingDetails $billing_details;
 

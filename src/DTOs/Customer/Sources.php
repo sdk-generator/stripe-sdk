@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\Customer;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\CustomerSourcesData;
+use \StripeSDK\Collections\Customer\Sources\Data;
 
 final class Sources extends DTO
 {
     #[Required]
-    public CustomerSourcesData $data;
+    public Data $data;
 
     #[Required]
     public bool $has_more;

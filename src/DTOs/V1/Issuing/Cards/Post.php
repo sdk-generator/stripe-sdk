@@ -7,7 +7,8 @@ use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Issuing\Cards\Post\{LifecycleControls, Pin, Shipping, SpendingControls};
-use \StripeSDK\Enums\V1\Issuing\Cards\{PostReplacementReason, PostStatus, PostType};
+use \StripeSDK\Enums\{CardType, FeedbackOptionStatus};
+use \StripeSDK\Enums\V1\Issuing\Cards\PostReplacementReason;
 
 final class Post extends DTO
 {
@@ -45,8 +46,8 @@ final class Post extends DTO
 
     public SpendingControls $spending_controls;
 
-    public PostStatus $status;
+    public FeedbackOptionStatus $status;
 
     #[Required]
-    public PostType $type;
+    public CardType $type;
 }

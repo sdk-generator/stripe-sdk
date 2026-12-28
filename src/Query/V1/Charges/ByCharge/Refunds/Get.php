@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Query\V1\Charges\ByCharge\Refunds;
+
+use \SDKRuntime\Request\QueryParams;
+use \StripeSDK\Collections\StringMap;
+
+final class Get extends QueryParams
+{
+    public string $ending_before;
+
+    public StringMap $expand;
+
+    public int $limit;
+
+    public string $starting_after;
+}

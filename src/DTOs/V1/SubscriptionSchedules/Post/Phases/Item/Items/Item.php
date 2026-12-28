@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs\V1\SubscriptionSchedules\Post\Phases\Item\Items;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostSubscriptionSchedulesBodyPhasesItemItemsItemDiscounts, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\SubscriptionSchedules\Post\Phases\Item\Items\Item\Discounts;
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\Post\Phases\Item\Items\Item\PriceData;
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\Post\Phases\Item\Items\Item\BillingThresholds\Option1;
 
@@ -13,7 +14,7 @@ final class Item extends DTO
 {
     public string|Option1 $billing_thresholds;
 
-    public PostSubscriptionSchedulesBodyPhasesItemItemsItemDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     public StringMap $metadata;
 

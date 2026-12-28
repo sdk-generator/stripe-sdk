@@ -5,9 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    InvoiceitemDiscounts, InvoiceitemFrozenFields, InvoiceitemInvoicingRules, InvoiceitemTaxRates, StringMap
-};
+use \StripeSDK\Collections\{InvoicingRuleArray, StringMap, TaxRateArray};
+use \StripeSDK\Collections\Invoiceitem\{Discounts, FrozenFields};
 use \StripeSDK\DTOs\TestHelpers\TestClock;
 
 final class Invoiceitem extends DTO
@@ -33,16 +32,16 @@ final class Invoiceitem extends DTO
     #[Required]
     public bool $discountable;
 
-    public ?InvoiceitemDiscounts $discounts;
+    public ?Discounts $discounts;
 
-    public InvoiceitemFrozenFields $frozen_fields;
+    public FrozenFields $frozen_fields;
 
     #[Required, Length(max: 5000)]
     public string $id;
 
     public string|Invoice|null $invoice;
 
-    public InvoiceitemInvoicingRules $invoicing_rules;
+    public InvoicingRuleArray $invoicing_rules;
 
     #[Required]
     public bool $livemode;
@@ -72,7 +71,7 @@ final class Invoiceitem extends DTO
     #[Required]
     public string $quantity_decimal;
 
-    public ?InvoiceitemTaxRates $tax_rates;
+    public ?TaxRateArray $tax_rates;
 
     public string|TestClock|null $test_clock;
 }

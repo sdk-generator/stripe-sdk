@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Invoices\Search\Get;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetInvoicesSearchResponse200Data;
+use \StripeSDK\Collections\InvoiceArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetInvoicesSearchResponse200Data $data;
+    public InvoiceArray $data;
 
     #[Required]
     public bool $has_more;

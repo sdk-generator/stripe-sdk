@@ -5,8 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\TreasuryFinancialAccountsResourceToggleSettingsStatusDetails;
-use \StripeSDK\Enums\TreasuryFinancialAccountsResourceToggleSettingsStatus;
+use \StripeSDK\Collections\TreasuryFinancialAccountsResourceTogglesSettingStatusDetailsArray;
+use \StripeSDK\Enums\TreasuryFinancialAccountsResourceAbaToggleSettingsStatus;
 
 final class TreasuryFinancialAccountsResourceToggleSettings extends DTO
 {
@@ -14,8 +14,8 @@ final class TreasuryFinancialAccountsResourceToggleSettings extends DTO
     public bool $requested;
 
     #[Required]
-    public TreasuryFinancialAccountsResourceToggleSettingsStatus $status;
+    public TreasuryFinancialAccountsResourceAbaToggleSettingsStatus $status;
 
     #[Required]
-    public TreasuryFinancialAccountsResourceToggleSettingsStatusDetails $status_details;
+    public TreasuryFinancialAccountsResourceTogglesSettingStatusDetailsArray $status_details;
 }

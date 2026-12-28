@@ -5,9 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PortalSubscriptionUpdateDefaultAllowedUpdates, PortalSubscriptionUpdateProducts};
+use \StripeSDK\Collections\PortalSubscriptionUpdateProductArray;
+use \StripeSDK\Collections\PortalSubscriptionUpdate\DefaultAllowedUpdates;
 use \StripeSDK\Enums\{
-    PortalSubscriptionUpdateBillingCycleAnchor, PortalSubscriptionUpdateProrationBehavior,
+    PortalSubscriptionCancelProrationBehavior, PortalSubscriptionUpdateBillingCycleAnchor,
     PortalSubscriptionUpdateTrialUpdateBehavior
 };
 
@@ -16,15 +17,15 @@ final class PortalSubscriptionUpdate extends DTO
     public ?PortalSubscriptionUpdateBillingCycleAnchor $billing_cycle_anchor;
 
     #[Required]
-    public PortalSubscriptionUpdateDefaultAllowedUpdates $default_allowed_updates;
+    public DefaultAllowedUpdates $default_allowed_updates;
 
     #[Required]
     public bool $enabled;
 
-    public ?PortalSubscriptionUpdateProducts $products;
+    public ?PortalSubscriptionUpdateProductArray $products;
 
     #[Required]
-    public PortalSubscriptionUpdateProrationBehavior $proration_behavior;
+    public PortalSubscriptionCancelProrationBehavior $proration_behavior;
 
     #[Required]
     public PortalResourceScheduleUpdateAtPeriodEnd $schedule_at_period_end;

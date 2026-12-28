@@ -11,7 +11,8 @@ use \StripeSDK\DTOs\V1\PaymentRecords\ReportPayment\Post\{
     AmountRequested, Canceled, CustomerDetails, Failed, Guaranteed, PaymentMethodDetails, ProcessorDetails,
     ShippingDetails
 };
-use \StripeSDK\Enums\V1\PaymentRecords\ReportPayment\{PostCustomerPresence, PostOutcome};
+use \StripeSDK\Enums\InsightsResourcesPaymentEvaluationMoneyMovementCardCustomerPresence;
+use \StripeSDK\Enums\V1\PaymentRecords\ById\ReportPaymentAttempt\PostOutcome;
 
 final class Post extends DTO
 {
@@ -22,7 +23,7 @@ final class Post extends DTO
 
     public CustomerDetails $customer_details;
 
-    public PostCustomerPresence $customer_presence;
+    public InsightsResourcesPaymentEvaluationMoneyMovementCardCustomerPresence $customer_presence;
 
     #[Length(max: 5000)]
     public string $description;

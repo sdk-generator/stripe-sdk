@@ -6,27 +6,28 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm;
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostPaymentIntentsIntentConfirmBodyAllowedPaymentMethodTypes,
-    PostPaymentIntentsIntentConfirmBodyExcludedPaymentMethodTypes, StringMap
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\PaymentIntents\ByIntent\Confirm\Post\{
+    AllowedPaymentMethodTypes, ExcludedPaymentMethodTypes
 };
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\{
     Hooks, PaymentMethodData, PaymentMethodOptions, RadarOptions
 };
 use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\AmountDetails\Option1;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentDetails\Option1 as Option12;
-use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\Shipping\Option1 as Option13;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\{PostCaptureMethod, PostSetupFutureUsage};
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentDetails\Option1 as PaymentDetailsOption1;
+use \StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\Shipping\Option1 as ShippingOption1;
+use \StripeSDK\Enums\PaymentIntentCaptureMethod;
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\PostSetupFutureUsage;
 
 final class Post extends DTO
 {
-    public PostPaymentIntentsIntentConfirmBodyAllowedPaymentMethodTypes $allowed_payment_method_types;
+    public AllowedPaymentMethodTypes $allowed_payment_method_types;
 
     public string|Option1 $amount_details;
 
     public int $amount_to_confirm;
 
-    public PostCaptureMethod $capture_method;
+    public PaymentIntentCaptureMethod $capture_method;
 
     #[Length(max: 5000)]
     public string $client_secret;
@@ -36,7 +37,7 @@ final class Post extends DTO
 
     public bool $error_on_requires_action;
 
-    public PostPaymentIntentsIntentConfirmBodyExcludedPaymentMethodTypes|string $excluded_payment_method_types;
+    public ExcludedPaymentMethodTypes|string $excluded_payment_method_types;
 
     public StringMap $expand;
 
@@ -49,7 +50,7 @@ final class Post extends DTO
 
     public bool|string $off_session;
 
-    public string|Option12 $payment_details;
+    public string|PaymentDetailsOption1 $payment_details;
 
     #[Length(max: 5000)]
     public string $payment_method;
@@ -66,7 +67,7 @@ final class Post extends DTO
 
     public PostSetupFutureUsage $setup_future_usage;
 
-    public string|Option13 $shipping;
+    public string|ShippingOption1 $shipping;
 
     public bool $use_stripe_sdk;
 }

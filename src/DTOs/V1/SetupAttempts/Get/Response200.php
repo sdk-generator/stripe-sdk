@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\SetupAttempts\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetSetupAttemptsResponse200Data;
+use \StripeSDK\Collections\SetupAttemptArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetSetupAttemptsResponse200Data $data;
+    public SetupAttemptArray $data;
 
     #[Required]
     public bool $has_more;

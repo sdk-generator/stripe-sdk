@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\CurrencyOptionTiers;
+use \StripeSDK\Collections\PriceTierArray;
 use \StripeSDK\Enums\CurrencyOptionTaxBehavior;
 
 final class CurrencyOption extends DTO
@@ -13,7 +13,7 @@ final class CurrencyOption extends DTO
 
     public ?CurrencyOptionTaxBehavior $tax_behavior;
 
-    public CurrencyOptionTiers $tiers;
+    public PriceTierArray $tiers;
 
     public ?int $unit_amount;
 

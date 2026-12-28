@@ -5,9 +5,8 @@ namespace StripeSDK\DTOs\V1\Invoices\CreatePreview;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostInvoicesCreatePreviewBodyDiscounts, PostInvoicesCreatePreviewBodyInvoiceItems, StringMap
-};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Invoices\CreatePreview\Post\{Discounts, InvoiceItems};
 use \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\{
     AutomaticTax, CustomerDetails, Issuer, ScheduleDetails, SubscriptionDetails
 };
@@ -27,11 +26,11 @@ final class Post extends DTO
 
     public CustomerDetails $customer_details;
 
-    public PostInvoicesCreatePreviewBodyDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     public StringMap $expand;
 
-    public PostInvoicesCreatePreviewBodyInvoiceItems $invoice_items;
+    public InvoiceItems $invoice_items;
 
     public Issuer $issuer;
 

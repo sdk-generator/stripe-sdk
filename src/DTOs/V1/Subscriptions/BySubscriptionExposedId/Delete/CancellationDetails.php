@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Delete;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Delete\CancellationDetailsFeedback;
+use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\Post\CancellationDetailsFeedback;
 
 final class CancellationDetails extends DTO
 {

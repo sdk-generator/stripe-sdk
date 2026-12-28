@@ -5,16 +5,16 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\Customer
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostCheckoutSessionsBodyPaymentMethodOptionsCustomerBalanceBankTransferRequestedAddressTypes;
+use \StripeSDK\Collections\V1\Checkout\Sessions\Post\PaymentMethodOptions\CustomerBalance\BankTransfer\RequestedAddressTypes;
 use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\CustomerBalance\BankTransfer\EuBankTransfer;
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\CustomerBalance\BankTransferType;
+use \StripeSDK\Enums\CheckoutCustomerBalanceBankTransferPaymentMethodOptionsType;
 
 final class BankTransfer extends DTO
 {
     public EuBankTransfer $eu_bank_transfer;
 
-    public PostCheckoutSessionsBodyPaymentMethodOptionsCustomerBalanceBankTransferRequestedAddressTypes $requested_address_types;
+    public RequestedAddressTypes $requested_address_types;
 
     #[Required]
-    public BankTransferType $type;
+    public CheckoutCustomerBalanceBankTransferPaymentMethodOptionsType $type;
 }

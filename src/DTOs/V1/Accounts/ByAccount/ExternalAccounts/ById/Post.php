@@ -8,7 +8,7 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Accounts\ByAccount\ExternalAccounts\ById\Post\Documents;
-use \StripeSDK\Enums\V1\Accounts\ByAccount\ExternalAccounts\ById\{PostAccountHolderType, PostAccountType};
+use \StripeSDK\Enums\V1\Accounts\ByAccount\BankAccounts\ById\{PostAccountHolderType, PostAccountType};
 
 final class Post extends DTO
 {

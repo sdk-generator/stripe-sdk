@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Issuing\Tokens\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetIssuingTokensResponse200Data;
+use \StripeSDK\Collections\Issuing\TokenArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetIssuingTokensResponse200Data $data;
+    public TokenArray $data;
 
     #[Required]
     public bool $has_more;

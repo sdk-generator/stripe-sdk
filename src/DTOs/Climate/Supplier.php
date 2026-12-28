@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\Climate;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\ClimateSupplierLocations;
+use \StripeSDK\Collections\ClimateRemovalsLocationArray;
 use \StripeSDK\Enums\Climate\SupplierRemovalPathway;
 
 final class Supplier extends DTO
@@ -20,7 +20,7 @@ final class Supplier extends DTO
     public bool $livemode;
 
     #[Required]
-    public ClimateSupplierLocations $locations;
+    public ClimateRemovalsLocationArray $locations;
 
     #[Required, Length(max: 5000)]
     public string $name;

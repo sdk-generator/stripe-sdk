@@ -6,15 +6,15 @@ namespace StripeSDK\DTOs\Issuing;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{
-    IssuingAuthorizationBalanceTransactions, IssuingAuthorizationFraudChallenges, IssuingAuthorizationRequestHistory,
-    IssuingAuthorizationTransactions, StringMap
+    BalanceTransactionArray, IssuingAuthorizationFraudChallengeArray, IssuingAuthorizationRequestArray, StringMap
 };
+use \StripeSDK\Collections\Issuing\TransactionArray;
 use \StripeSDK\DTOs\{
     IssuingAuthorizationAmountDetails, IssuingAuthorizationFleetData, IssuingAuthorizationFuelData,
     IssuingAuthorizationMerchantData, IssuingAuthorizationNetworkData, IssuingAuthorizationPendingRequest,
     IssuingAuthorizationTreasury, IssuingAuthorizationVerificationData
 };
-use \StripeSDK\Enums\Issuing\{AuthorizationAuthorizationMethod, AuthorizationCardPresence, AuthorizationStatus};
+use \StripeSDK\Enums\{AuthorizationAuthorizationMethod, AuthorizationCardPresence, AuthorizationStatus};
 
 final class Authorization extends DTO
 {
@@ -30,7 +30,7 @@ final class Authorization extends DTO
     public AuthorizationAuthorizationMethod $authorization_method;
 
     #[Required]
-    public IssuingAuthorizationBalanceTransactions $balance_transactions;
+    public BalanceTransactionArray $balance_transactions;
 
     #[Required]
     public Card $card;
@@ -47,7 +47,7 @@ final class Authorization extends DTO
 
     public ?IssuingAuthorizationFleetData $fleet;
 
-    public ?IssuingAuthorizationFraudChallenges $fraud_challenges;
+    public ?IssuingAuthorizationFraudChallengeArray $fraud_challenges;
 
     public ?IssuingAuthorizationFuelData $fuel;
 
@@ -77,7 +77,7 @@ final class Authorization extends DTO
     public ?IssuingAuthorizationPendingRequest $pending_request;
 
     #[Required]
-    public IssuingAuthorizationRequestHistory $request_history;
+    public IssuingAuthorizationRequestArray $request_history;
 
     #[Required]
     public AuthorizationStatus $status;
@@ -85,7 +85,7 @@ final class Authorization extends DTO
     public string|Token|null $token;
 
     #[Required]
-    public IssuingAuthorizationTransactions $transactions;
+    public TransactionArray $transactions;
 
     public ?IssuingAuthorizationTreasury $treasury;
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Issuing\Disputes\Post\Evidence\MerchandiseNotAsDescribed;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Issuing\Disputes\Post\Evidence\MerchandiseNotAsDescribed\Option1ReturnStatus;
+use \StripeSDK\Enums\V1\Issuing\Disputes\ByDispute\Post\Evidence\Canceled\Option1ReturnStatus;
 
 final class Option1 extends DTO
 {

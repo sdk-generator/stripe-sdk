@@ -6,7 +6,9 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{PaymentAttemptRecordCustomerPresence, PaymentAttemptRecordReportedBy};
+use \StripeSDK\Enums\{
+    InsightsResourcesPaymentEvaluationMoneyMovementCardCustomerPresence, PaymentAttemptRecordReportedBy
+};
 
 final class PaymentAttemptRecord extends DTO
 {
@@ -39,7 +41,7 @@ final class PaymentAttemptRecord extends DTO
 
     public ?PaymentsPrimitivesPaymentRecordsResourceCustomerDetails $customer_details;
 
-    public ?PaymentAttemptRecordCustomerPresence $customer_presence;
+    public ?InsightsResourcesPaymentEvaluationMoneyMovementCardCustomerPresence $customer_presence;
 
     #[Length(max: 5000), NullableField]
     public ?string $description;

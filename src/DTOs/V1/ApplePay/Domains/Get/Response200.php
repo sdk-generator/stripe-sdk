@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\ApplePay\Domains\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetApplePayDomainsResponse200Data;
+use \StripeSDK\Collections\ApplePayDomainArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetApplePayDomainsResponse200Data $data;
+    public ApplePayDomainArray $data;
 
     #[Required]
     public bool $has_more;

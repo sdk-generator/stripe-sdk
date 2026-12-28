@@ -4,28 +4,28 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\BillingPortal\Configurations\ByConfiguration\Post\Features;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostBillingPortalConfigurationsConfigurationBodyFeaturesSubscriptionUpdateDefaultAllowedUpdates,
-    PostBillingPortalConfigurationsConfigurationBodyFeaturesSubscriptionUpdateProducts
+use \StripeSDK\Collections\V1\BillingPortal\Configurations\ByConfiguration\Post\Features\SubscriptionUpdate\{
+    DefaultAllowedUpdates, Products
 };
 use \StripeSDK\DTOs\V1\BillingPortal\Configurations\ByConfiguration\Post\Features\SubscriptionUpdate\ScheduleAtPeriodEnd;
-use \StripeSDK\Enums\V1\BillingPortal\Configurations\ByConfiguration\Post\Features\{
-    SubscriptionUpdateBillingCycleAnchor, SubscriptionUpdateProrationBehavior, SubscriptionUpdateTrialUpdateBehavior
+use \StripeSDK\Enums\{
+    PortalSubscriptionCancelProrationBehavior, PortalSubscriptionUpdateBillingCycleAnchor,
+    PortalSubscriptionUpdateTrialUpdateBehavior
 };
 
 final class SubscriptionUpdate extends DTO
 {
-    public SubscriptionUpdateBillingCycleAnchor $billing_cycle_anchor;
+    public PortalSubscriptionUpdateBillingCycleAnchor $billing_cycle_anchor;
 
-    public PostBillingPortalConfigurationsConfigurationBodyFeaturesSubscriptionUpdateDefaultAllowedUpdates|string $default_allowed_updates;
+    public DefaultAllowedUpdates|string $default_allowed_updates;
 
     public bool $enabled;
 
-    public PostBillingPortalConfigurationsConfigurationBodyFeaturesSubscriptionUpdateProducts|string $products;
+    public Products|string $products;
 
-    public SubscriptionUpdateProrationBehavior $proration_behavior;
+    public PortalSubscriptionCancelProrationBehavior $proration_behavior;
 
     public ScheduleAtPeriodEnd $schedule_at_period_end;
 
-    public SubscriptionUpdateTrialUpdateBehavior $trial_update_behavior;
+    public PortalSubscriptionUpdateTrialUpdateBehavior $trial_update_behavior;
 }

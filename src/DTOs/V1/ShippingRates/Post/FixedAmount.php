@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\ShippingRates\Post;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostShippingRatesBodyFixedAmountCurrencyOptions;
+use \StripeSDK\Collections\V1\ShippingRates\Post\FixedAmount\CurrencyOptions;
 
 final class FixedAmount extends DTO
 {
@@ -15,5 +15,5 @@ final class FixedAmount extends DTO
     #[Required]
     public string $currency;
 
-    public PostShippingRatesBodyFixedAmountCurrencyOptions $currency_options;
+    public CurrencyOptions $currency_options;
 }

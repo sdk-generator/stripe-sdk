@@ -4,14 +4,15 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\DefaultSettings;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostSubscriptionSchedulesScheduleBodyDefaultSettingsInvoiceSettingsCustomFields, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\SubscriptionSchedules\BySchedule\Post\DefaultSettings\InvoiceSettings\CustomFields;
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\DefaultSettings\InvoiceSettings\Issuer;
 
 final class InvoiceSettings extends DTO
 {
     public StringMap|string $account_tax_ids;
 
-    public PostSubscriptionSchedulesScheduleBodyDefaultSettingsInvoiceSettingsCustomFields|string $custom_fields;
+    public CustomFields|string $custom_fields;
 
     public int $days_until_due;
 

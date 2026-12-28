@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PaymentPagesCheckoutSessionCustomFieldsDropdownOptions;
+use \StripeSDK\Collections\PaymentPagesCheckoutSessionCustomFieldsOptionArray;
 
 final class PaymentPagesCheckoutSessionCustomFieldsDropdown extends DTO
 {
@@ -13,7 +13,7 @@ final class PaymentPagesCheckoutSessionCustomFieldsDropdown extends DTO
     public ?string $default_value;
 
     #[Required]
-    public PaymentPagesCheckoutSessionCustomFieldsDropdownOptions $options;
+    public PaymentPagesCheckoutSessionCustomFieldsOptionArray $options;
 
     #[Length(max: 5000), NullableField]
     public ?string $value;

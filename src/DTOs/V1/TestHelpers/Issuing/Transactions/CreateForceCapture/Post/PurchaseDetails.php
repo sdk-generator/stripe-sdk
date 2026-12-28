@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Issuing\Transactions\CreateForceCapture\
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostTestHelpersIssuingTransactionsCreateForceCaptureBodyPurchaseDetailsReceipt;
+use \StripeSDK\Collections\V1\TestHelpers\Issuing\Transactions\CreateForceCapture\Post\PurchaseDetails\Receipt;
 use \StripeSDK\DTOs\V1\TestHelpers\Issuing\Transactions\CreateForceCapture\Post\PurchaseDetails\{
     Fleet, Flight, Fuel, Lodging
 };
@@ -20,7 +20,7 @@ final class PurchaseDetails extends DTO
 
     public Lodging $lodging;
 
-    public PostTestHelpersIssuingTransactionsCreateForceCaptureBodyPurchaseDetailsReceipt $receipt;
+    public Receipt $receipt;
 
     #[Length(max: 5000)]
     public string $reference;

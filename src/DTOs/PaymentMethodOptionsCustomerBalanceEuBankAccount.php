@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentMethodOptionsCustomerBalanceEuBankAccountCountry;
+use \StripeSDK\Enums\InvoicePaymentMethodOptionsCustomerBalanceBankTransferEuBankTransferCountry;
 
 final class PaymentMethodOptionsCustomerBalanceEuBankAccount extends DTO
 {
     #[Required]
-    public PaymentMethodOptionsCustomerBalanceEuBankAccountCountry $country;
+    public InvoicePaymentMethodOptionsCustomerBalanceBankTransferEuBankTransferCountry $country;
 }

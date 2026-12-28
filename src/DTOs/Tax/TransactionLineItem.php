@@ -7,7 +7,8 @@ use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\TaxProductResourceTaxTransactionLineItemResourceReversal;
-use \StripeSDK\Enums\Tax\{TransactionLineItemTaxBehavior, TransactionLineItemType};
+use \StripeSDK\Enums\BillingBillResourceInvoicingTaxesTaxTaxBehavior;
+use \StripeSDK\Enums\Tax\TransactionType;
 
 final class TransactionLineItem extends DTO
 {
@@ -40,11 +41,11 @@ final class TransactionLineItem extends DTO
     public ?TaxProductResourceTaxTransactionLineItemResourceReversal $reversal;
 
     #[Required]
-    public TransactionLineItemTaxBehavior $tax_behavior;
+    public BillingBillResourceInvoicingTaxesTaxTaxBehavior $tax_behavior;
 
     #[Required, Length(max: 5000)]
     public string $tax_code;
 
     #[Required]
-    public TransactionLineItemType $type;
+    public TransactionType $type;
 }

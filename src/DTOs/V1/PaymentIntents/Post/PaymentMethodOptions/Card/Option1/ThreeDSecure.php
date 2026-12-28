@@ -6,10 +6,12 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions\Card\Option
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\PaymentIntents\Post\PaymentMethodOptions\Card\Option1\ThreeDSecure\NetworkOptions;
-use \StripeSDK\Enums\V1\PaymentIntents\Post\PaymentMethodOptions\Card\Option1\{
-    ThreeDSecureAresTransStatus, ThreeDSecureElectronicCommerceIndicator, ThreeDSecureExemptionIndicator,
-    ThreeDSecureVersion
+use \StripeSDK\Enums\{
+    PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureExemptionIndicator,
+    PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureVersion,
+    ThreeDSecureDetailsElectronicCommerceIndicator
 };
+use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\Option1\ThreeDSecureAresTransStatus;
 
 final class ThreeDSecure extends DTO
 {
@@ -18,9 +20,9 @@ final class ThreeDSecure extends DTO
     #[Required, Length(max: 5000)]
     public string $cryptogram;
 
-    public ThreeDSecureElectronicCommerceIndicator $electronic_commerce_indicator;
+    public ThreeDSecureDetailsElectronicCommerceIndicator $electronic_commerce_indicator;
 
-    public ThreeDSecureExemptionIndicator $exemption_indicator;
+    public PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureExemptionIndicator $exemption_indicator;
 
     public NetworkOptions $network_options;
 
@@ -31,5 +33,5 @@ final class ThreeDSecure extends DTO
     public string $transaction_id;
 
     #[Required]
-    public ThreeDSecureVersion $version;
+    public PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureVersion $version;
 }

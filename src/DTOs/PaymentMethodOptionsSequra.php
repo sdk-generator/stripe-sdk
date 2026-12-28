@@ -4,11 +4,13 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{PaymentMethodOptionsSequraCaptureMethod, PaymentMethodOptionsSequraSetupFutureUsage};
+use \StripeSDK\Enums\{
+    CheckoutAffirmPaymentMethodOptionsCaptureMethod, CheckoutAffirmPaymentMethodOptionsSetupFutureUsage
+};
 
 final class PaymentMethodOptionsSequra extends DTO
 {
-    public PaymentMethodOptionsSequraCaptureMethod $capture_method;
+    public CheckoutAffirmPaymentMethodOptionsCaptureMethod $capture_method;
 
-    public PaymentMethodOptionsSequraSetupFutureUsage $setup_future_usage;
+    public CheckoutAffirmPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

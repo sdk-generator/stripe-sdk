@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentMethodOptionsMbWaySetupFutureUsage;
+use \StripeSDK\Enums\CheckoutAffirmPaymentMethodOptionsSetupFutureUsage;
 
 final class PaymentMethodOptionsMbWay extends DTO
 {
-    public PaymentMethodOptionsMbWaySetupFutureUsage $setup_future_usage;
+    public CheckoutAffirmPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

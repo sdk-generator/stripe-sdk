@@ -5,9 +5,8 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\BySession;
 
 use \stdClass;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostCheckoutSessionsSessionBodyLineItems, PostCheckoutSessionsSessionBodyShippingOptions, StringMap
-};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Checkout\Sessions\BySession\Post\{LineItems, ShippingOptions};
 use \StripeSDK\DTOs\V1\Checkout\Sessions\BySession\Post\CollectedInformation;
 
 final class Post extends DTO
@@ -16,9 +15,9 @@ final class Post extends DTO
 
     public StringMap $expand;
 
-    public PostCheckoutSessionsSessionBodyLineItems $line_items;
+    public LineItems $line_items;
 
     public string|stdClass $metadata;
 
-    public PostCheckoutSessionsSessionBodyShippingOptions|string $shipping_options;
+    public ShippingOptions|string $shipping_options;
 }

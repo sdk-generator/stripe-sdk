@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\SubscriptionSchedules\Post\PauseSchedules\Item\Resum
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\SubscriptionSchedules\Post\PauseSchedules\Item\Resume\ResumeAt\DurationInterval;
+use \StripeSDK\Enums\PlanInterval;
 
 final class Duration extends DTO
 {
     #[Required]
-    public DurationInterval $interval;
+    public PlanInterval $interval;
 
     public int $interval_count;
 }

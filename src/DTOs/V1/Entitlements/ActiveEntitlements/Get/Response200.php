@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Entitlements\ActiveEntitlements\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetEntitlementsActiveEntitlementsResponse200Data;
+use \StripeSDK\Collections\Entitlements\ActiveEntitlementArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetEntitlementsActiveEntitlementsResponse200Data $data;
+    public ActiveEntitlementArray $data;
 
     #[Required]
     public bool $has_more;

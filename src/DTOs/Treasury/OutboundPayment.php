@@ -12,7 +12,7 @@ use \StripeSDK\DTOs\{
     TreasuryOutboundPaymentsResourceOutboundPaymentResourceTrackingDetails,
     TreasuryOutboundPaymentsResourceReturnedStatus
 };
-use \StripeSDK\Enums\Treasury\OutboundPaymentStatus;
+use \StripeSDK\Enums\OutboundPaymentStatus;
 
 final class OutboundPayment extends DTO
 {

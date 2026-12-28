@@ -6,18 +6,18 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\UsBankAccount\FinancialConnections;
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\{
-    UsBankAccountSetupFutureUsage, UsBankAccountVerificationMethod
+use \StripeSDK\Enums\{
+    CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage, CheckoutUsBankAccountPaymentMethodOptionsVerificationMethod
 };
 
 final class UsBankAccount extends DTO
 {
     public FinancialConnections $financial_connections;
 
-    public UsBankAccountSetupFutureUsage $setup_future_usage;
+    public CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000)]
     public string $target_date;
 
-    public UsBankAccountVerificationMethod $verification_method;
+    public CheckoutUsBankAccountPaymentMethodOptionsVerificationMethod $verification_method;
 }

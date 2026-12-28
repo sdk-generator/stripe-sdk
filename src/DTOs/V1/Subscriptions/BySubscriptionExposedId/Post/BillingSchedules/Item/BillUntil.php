@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\BillingSc
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\BillingSchedules\Item\BillUntil\Duration;
-use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\BillingSchedules\Item\BillUntilType;
+use \StripeSDK\Enums\SubscriptionsResourceBillingSchedulesBillUntilType;
 
 final class BillUntil extends DTO
 {
@@ -15,5 +15,5 @@ final class BillUntil extends DTO
     public int $timestamp;
 
     #[Required]
-    public BillUntilType $type;
+    public SubscriptionsResourceBillingSchedulesBillUntilType $type;
 }

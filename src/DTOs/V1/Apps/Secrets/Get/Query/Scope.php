@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Apps\Secrets\Get\Query;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Apps\Secrets\Get\Query\ScopeType;
+use \StripeSDK\Enums\SecretServiceResourceScopeType;
 
 final class Scope extends DTO
 {
     #[Required]
-    public ScopeType $type;
+    public SecretServiceResourceScopeType $type;
 
     #[Length(max: 5000)]
     public string $user;

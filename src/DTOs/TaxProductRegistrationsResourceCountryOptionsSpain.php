@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\TaxProductRegistrationsResourceCountryOptionsSpainType;
+use \StripeSDK\Enums\TaxProductRegistrationsResourceCountryOptionsEuropeType;
 
 final class TaxProductRegistrationsResourceCountryOptionsSpain extends DTO
 {
     public TaxProductRegistrationsResourceCountryOptionsEuStandard $standard;
 
     #[Required]
-    public TaxProductRegistrationsResourceCountryOptionsSpainType $type;
+    public TaxProductRegistrationsResourceCountryOptionsEuropeType $type;
 }

@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Radar\ValueListItems\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetRadarValueListItemsResponse200Data;
+use \StripeSDK\Collections\Radar\ValueListItemArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetRadarValueListItemsResponse200Data $data;
+    public ValueListItemArray $data;
 
     #[Required]
     public bool $has_more;

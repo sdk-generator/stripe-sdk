@@ -6,19 +6,19 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    InsightsResourcesPaymentEvaluationSucceededCardAddressLine1Check,
-    InsightsResourcesPaymentEvaluationSucceededCardAddressPostalCodeCheck,
-    InsightsResourcesPaymentEvaluationSucceededCardCvcCheck
+    InsightsResourcesPaymentEvaluationRejectedCardAddressLine1Check,
+    InsightsResourcesPaymentEvaluationRejectedCardAddressPostalCodeCheck,
+    InsightsResourcesPaymentEvaluationRejectedCardCvcCheck
 };
 
 final class InsightsResourcesPaymentEvaluationSucceededCard extends DTO
 {
     #[Required]
-    public InsightsResourcesPaymentEvaluationSucceededCardAddressLine1Check $address_line1_check;
+    public InsightsResourcesPaymentEvaluationRejectedCardAddressLine1Check $address_line1_check;
 
     #[Required]
-    public InsightsResourcesPaymentEvaluationSucceededCardAddressPostalCodeCheck $address_postal_code_check;
+    public InsightsResourcesPaymentEvaluationRejectedCardAddressPostalCodeCheck $address_postal_code_check;
 
     #[Required]
-    public InsightsResourcesPaymentEvaluationSucceededCardCvcCheck $cvc_check;
+    public InsightsResourcesPaymentEvaluationRejectedCardCvcCheck $cvc_check;
 }

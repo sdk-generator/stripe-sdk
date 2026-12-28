@@ -5,17 +5,15 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PortalSubscriptionCancellationReasonFeedbackOptions, PortalSubscriptionCancellationReasonOptions
-};
+use \StripeSDK\Collections\PortalSubscriptionCancellationReason\{FeedbackOptions, Options};
 
 final class PortalSubscriptionCancellationReason extends DTO
 {
     #[Required]
     public bool $enabled;
 
-    public ?PortalSubscriptionCancellationReasonFeedbackOptions $feedback_options;
+    public ?FeedbackOptions $feedback_options;
 
     #[Required]
-    public PortalSubscriptionCancellationReasonOptions $options;
+    public Options $options;
 }

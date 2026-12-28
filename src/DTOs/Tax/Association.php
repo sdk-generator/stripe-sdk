@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\Tax;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\TaxAssociationTaxTransactionAttempts;
+use \StripeSDK\Collections\TaxProductResourceTaxAssociationTransactionAttemptsArray;
 
 final class Association extends DTO
 {
@@ -21,5 +21,5 @@ final class Association extends DTO
     #[Required, Length(max: 5000)]
     public string $payment_intent;
 
-    public ?TaxAssociationTaxTransactionAttempts $tax_transaction_attempts;
+    public ?TaxProductResourceTaxAssociationTransactionAttemptsArray $tax_transaction_attempts;
 }

@@ -5,16 +5,14 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    SubscriptionsResourceSubscriptionInvoiceSettingsAccountTaxIds,
-    SubscriptionsResourceSubscriptionInvoiceSettingsCustomFields
-};
+use \StripeSDK\Collections\InvoiceSettingCustomFieldArray;
+use \StripeSDK\Collections\SubscriptionsResourceSubscriptionInvoiceSettings\AccountTaxIds;
 
 final class SubscriptionsResourceSubscriptionInvoiceSettings extends DTO
 {
-    public ?SubscriptionsResourceSubscriptionInvoiceSettingsAccountTaxIds $account_tax_ids;
+    public ?AccountTaxIds $account_tax_ids;
 
-    public ?SubscriptionsResourceSubscriptionInvoiceSettingsCustomFields $custom_fields;
+    public ?InvoiceSettingCustomFieldArray $custom_fields;
 
     #[Length(max: 5000), NullableField]
     public ?string $description;

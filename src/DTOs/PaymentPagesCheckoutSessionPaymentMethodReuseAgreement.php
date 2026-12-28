@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentPagesCheckoutSessionPaymentMethodReuseAgreementPosition;
+use \StripeSDK\Enums\PaymentLinksResourcePaymentMethodReuseAgreementPosition;
 
 final class PaymentPagesCheckoutSessionPaymentMethodReuseAgreement extends DTO
 {
     #[Required]
-    public PaymentPagesCheckoutSessionPaymentMethodReuseAgreementPosition $position;
+    public PaymentLinksResourcePaymentMethodReuseAgreementPosition $position;
 }

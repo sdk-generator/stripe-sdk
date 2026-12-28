@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentMethodDetailsCardRegulatedStatus;
+use \StripeSDK\Enums\CardRegulatedStatus;
 
 final class PaymentMethodDetailsCard extends DTO
 {
@@ -33,7 +33,7 @@ final class PaymentMethodDetailsCard extends DTO
     #[Required]
     public int $exp_year;
 
-    public PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesExtendedAuthorizationEx285899a76aeb9762 $extended_authorization;
+    public PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesExtendedAuthorizationExtendedAuthorization $extended_authorization;
 
     #[Length(max: 5000), NullableField]
     public ?string $fingerprint;
@@ -41,7 +41,7 @@ final class PaymentMethodDetailsCard extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $funding;
 
-    public PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesIncrementalAuthorizatioa6add8e87491c37d $incremental_authorization;
+    public PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesIncrementalAuthorizationIncrementalAuthorization $incremental_authorization;
 
     public ?PaymentMethodDetailsCardInstallments $installments;
 
@@ -62,7 +62,7 @@ final class PaymentMethodDetailsCard extends DTO
 
     public PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesOvercaptureOvercapture $overcapture;
 
-    public ?PaymentMethodDetailsCardRegulatedStatus $regulated_status;
+    public ?CardRegulatedStatus $regulated_status;
 
     public ?ThreeDSecureDetailsCharge $three_d_secure;
 

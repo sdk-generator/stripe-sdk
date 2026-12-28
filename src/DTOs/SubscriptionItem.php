@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{StringMap, SubscriptionItemDiscounts, SubscriptionItemTaxRates};
+use \StripeSDK\Collections\{StringMap, TaxRateArray};
+use \StripeSDK\Collections\SubscriptionItem\Discounts;
 
 final class SubscriptionItem extends DTO
 {
@@ -25,7 +26,7 @@ final class SubscriptionItem extends DTO
     public ?SubscriptionsTrialsResourceCurrentTrial $current_trial;
 
     #[Required]
-    public SubscriptionItemDiscounts $discounts;
+    public Discounts $discounts;
 
     #[Required, Length(max: 5000)]
     public string $id;
@@ -44,5 +45,5 @@ final class SubscriptionItem extends DTO
     #[Required, Length(max: 5000)]
     public string $subscription;
 
-    public ?SubscriptionItemTaxRates $tax_rates;
+    public ?TaxRateArray $tax_rates;
 }

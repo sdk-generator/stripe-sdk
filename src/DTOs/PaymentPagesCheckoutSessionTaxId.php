@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentPagesCheckoutSessionTaxIdType;
+use \StripeSDK\Enums\InvoicesResourceInvoiceTaxIdType;
 
 final class PaymentPagesCheckoutSessionTaxId extends DTO
 {
     #[Required]
-    public PaymentPagesCheckoutSessionTaxIdType $type;
+    public InvoicesResourceInvoiceTaxIdType $type;
 
     #[Length(max: 5000), NullableField]
     public ?string $value;

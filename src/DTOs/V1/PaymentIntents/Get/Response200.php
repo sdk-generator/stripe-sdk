@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetPaymentIntentsResponse200Data;
+use \StripeSDK\Collections\PaymentIntentArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetPaymentIntentsResponse200Data $data;
+    public PaymentIntentArray $data;
 
     #[Required]
     public bool $has_more;

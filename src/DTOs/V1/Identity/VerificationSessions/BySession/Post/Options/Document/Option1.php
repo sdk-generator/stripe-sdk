@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Identity\VerificationSessions\BySession\Post\Options\Document;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostIdentityVerificationSessionsSessionBodyOptionsDocumentOption1AllowedTypes;
+use \StripeSDK\Collections\V1\Identity\VerificationSessions\BySession\Post\Options\Document\Option1\AllowedTypes;
 
 final class Option1 extends DTO
 {
-    public PostIdentityVerificationSessionsSessionBodyOptionsDocumentOption1AllowedTypes $allowed_types;
+    public AllowedTypes $allowed_types;
 
     public bool $require_id_number;
 

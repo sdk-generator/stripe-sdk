@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Products\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetProductsResponse200Data;
+use \StripeSDK\Collections\ProductArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetProductsResponse200Data $data;
+    public ProductArray $data;
 
     #[Required]
     public bool $has_more;

@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\SetupAttemptFlowDirections;
+use \StripeSDK\Collections\SetupAttempt\FlowDirections;
 
 final class SetupAttempt extends DTO
 {
@@ -22,7 +22,7 @@ final class SetupAttempt extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $customer_account;
 
-    public ?SetupAttemptFlowDirections $flow_directions;
+    public ?FlowDirections $flow_directions;
 
     #[Required, Length(max: 5000)]
     public string $id;

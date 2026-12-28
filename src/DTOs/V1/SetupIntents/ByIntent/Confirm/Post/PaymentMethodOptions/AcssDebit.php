@@ -5,15 +5,15 @@ namespace StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOpti
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\AcssDebit\MandateOptions;
-use \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\{
-    AcssDebitCurrency, AcssDebitVerificationMethod
+use \StripeSDK\Enums\{
+    CheckoutAcssDebitPaymentMethodOptionsCurrency, CheckoutAcssDebitPaymentMethodOptionsVerificationMethod
 };
 
 final class AcssDebit extends DTO
 {
-    public AcssDebitCurrency $currency;
+    public CheckoutAcssDebitPaymentMethodOptionsCurrency $currency;
 
     public MandateOptions $mandate_options;
 
-    public AcssDebitVerificationMethod $verification_method;
+    public CheckoutAcssDebitPaymentMethodOptionsVerificationMethod $verification_method;
 }

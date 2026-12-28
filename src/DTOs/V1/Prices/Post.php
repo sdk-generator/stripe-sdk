@@ -5,20 +5,21 @@ namespace StripeSDK\DTOs\V1\Prices;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostPricesBodyCurrencyOptions, PostPricesBodyTiers, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Prices\Post\{CurrencyOptions, Tiers};
 use \StripeSDK\DTOs\V1\Prices\Post\{CustomUnitAmount, ProductData, Recurring, TransformQuantity};
-use \StripeSDK\Enums\V1\Prices\{PostBillingScheme, PostTaxBehavior, PostTiersMode};
+use \StripeSDK\Enums\{CurrencyOptionTaxBehavior, PlanBillingScheme, PlanTiersMode};
 
 final class Post extends DTO
 {
     public bool $active;
 
-    public PostBillingScheme $billing_scheme;
+    public PlanBillingScheme $billing_scheme;
 
     #[Required]
     public string $currency;
 
-    public PostPricesBodyCurrencyOptions $currency_options;
+    public CurrencyOptions $currency_options;
 
     public CustomUnitAmount $custom_unit_amount;
 
@@ -39,11 +40,11 @@ final class Post extends DTO
 
     public Recurring $recurring;
 
-    public PostTaxBehavior $tax_behavior;
+    public CurrencyOptionTaxBehavior $tax_behavior;
 
-    public PostPricesBodyTiers $tiers;
+    public Tiers $tiers;
 
-    public PostTiersMode $tiers_mode;
+    public PlanTiersMode $tiers_mode;
 
     public bool $transfer_lookup_key;
 

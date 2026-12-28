@@ -6,17 +6,16 @@ namespace StripeSDK\DTOs;
 use \stdClass;
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PaymentIntentAllowedPaymentMethodTypes, PaymentIntentExcludedPaymentMethodTypes, StringMap, Strings
-};
+use \StripeSDK\Collections\{StringMap, Strings};
+use \StripeSDK\Collections\PaymentIntent\{AllowedPaymentMethodTypes, ExcludedPaymentMethodTypes};
 use \StripeSDK\Enums\{
-    PaymentIntentCancellationReason, PaymentIntentCaptureMethod, PaymentIntentConfirmationMethod,
-    PaymentIntentSetupFutureUsage, PaymentIntentStatus
+    ConfirmationTokenSetupFutureUsage, PaymentIntentCancellationReason, PaymentIntentCaptureMethod,
+    PaymentIntentConfirmationMethod, PaymentIntentStatus
 };
 
 final class PaymentIntent extends DTO
 {
-    public ?PaymentIntentAllowedPaymentMethodTypes $allowed_payment_method_types;
+    public ?AllowedPaymentMethodTypes $allowed_payment_method_types;
 
     public int $amount;
 
@@ -57,7 +56,7 @@ final class PaymentIntent extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $description;
 
-    public ?PaymentIntentExcludedPaymentMethodTypes $excluded_payment_method_types;
+    public ?ExcludedPaymentMethodTypes $excluded_payment_method_types;
 
     public PaymentFlowsPaymentIntentAsyncWorkflows $hooks;
 
@@ -103,7 +102,7 @@ final class PaymentIntent extends DTO
 
     public string|Review|null $review;
 
-    public ?PaymentIntentSetupFutureUsage $setup_future_usage;
+    public ?ConfirmationTokenSetupFutureUsage $setup_future_usage;
 
     public ?Shipping $shipping;
 

@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\InvoiceSettingCustomerSettingCustomFields;
+use \StripeSDK\Collections\InvoiceSettingCustomFieldArray;
 
 final class InvoiceSettingCustomerSetting extends DTO
 {
-    public ?InvoiceSettingCustomerSettingCustomFields $custom_fields;
+    public ?InvoiceSettingCustomFieldArray $custom_fields;
 
     public string|PaymentMethod|null $default_payment_method;
 

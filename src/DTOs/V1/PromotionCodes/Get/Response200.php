@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\PromotionCodes\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetPromotionCodesResponse200Data;
+use \StripeSDK\Collections\PromotionCodeArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetPromotionCodesResponse200Data $data;
+    public PromotionCodeArray $data;
 
     #[Required]
     public bool $has_more;

@@ -9,7 +9,7 @@ use \StripeSDK\DTOs\{
     TreasuryReceivedDebitsResourceLinkedFlows, TreasuryReceivedDebitsResourceReversalDetails,
     TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails
 };
-use \StripeSDK\Enums\Treasury\{ReceivedDebitFailureCode, ReceivedDebitNetwork, ReceivedDebitStatus};
+use \StripeSDK\Enums\{ReceivedCreditStatus, ReceivedDebitFailureCode, ReceivedDebitNetwork};
 
 final class ReceivedDebit extends DTO
 {
@@ -53,7 +53,7 @@ final class ReceivedDebit extends DTO
     public ?TreasuryReceivedDebitsResourceReversalDetails $reversal_details;
 
     #[Required]
-    public ReceivedDebitStatus $status;
+    public ReceivedCreditStatus $status;
 
     public string|Transaction|null $transaction;
 }

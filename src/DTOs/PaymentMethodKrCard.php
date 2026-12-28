@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentMethodKrCardBrand;
+use \StripeSDK\Enums\PaymentMethodDetailsKrCardBrand;
 
 final class PaymentMethodKrCard extends DTO
 {
-    public ?PaymentMethodKrCardBrand $brand;
+    public ?PaymentMethodDetailsKrCardBrand $brand;
 
     #[Length(max: 4), NullableField]
     public ?string $last4;

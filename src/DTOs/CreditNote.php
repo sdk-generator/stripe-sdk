@@ -6,7 +6,8 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{
-    CreditNoteDiscountAmounts, CreditNotePretaxCreditAmounts, CreditNoteRefunds, CreditNoteTotalTaxes, StringMap
+    BillingBillResourceInvoicingTaxesTaxArray, CreditNoteRefundArray, CreditNotesPretaxCreditAmountArray,
+    DiscountsResourceDiscountAmountArray, StringMap
 };
 use \StripeSDK\DTOs\CreditNote\Lines;
 use \StripeSDK\Enums\{CreditNoteReason, CreditNoteStatus, CreditNoteType};
@@ -37,7 +38,7 @@ final class CreditNote extends DTO
     public int $discount_amount;
 
     #[Required]
-    public CreditNoteDiscountAmounts $discount_amounts;
+    public DiscountsResourceDiscountAmountArray $discount_amounts;
 
     public ?int $effective_at;
 
@@ -76,12 +77,12 @@ final class CreditNote extends DTO
     public int $pre_payment_amount;
 
     #[Required]
-    public CreditNotePretaxCreditAmounts $pretax_credit_amounts;
+    public CreditNotesPretaxCreditAmountArray $pretax_credit_amounts;
 
     public ?CreditNoteReason $reason;
 
     #[Required]
-    public CreditNoteRefunds $refunds;
+    public CreditNoteRefundArray $refunds;
 
     public ?InvoicesResourceShippingCost $shipping_cost;
 
@@ -98,7 +99,7 @@ final class CreditNote extends DTO
 
     public ?int $total_excluding_tax;
 
-    public ?CreditNoteTotalTaxes $total_taxes;
+    public ?BillingBillResourceInvoicingTaxesTaxArray $total_taxes;
 
     #[Required]
     public CreditNoteType $type;

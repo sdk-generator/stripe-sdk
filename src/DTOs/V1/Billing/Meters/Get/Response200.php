@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Billing\Meters\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetBillingMetersResponse200Data;
+use \StripeSDK\Collections\Billing\MeterArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetBillingMetersResponse200Data $data;
+    public MeterArray $data;
 
     #[Required]
     public bool $has_more;

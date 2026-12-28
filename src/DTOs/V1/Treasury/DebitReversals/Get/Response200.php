@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Treasury\DebitReversals\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetTreasuryDebitReversalsResponse200Data;
+use \StripeSDK\Collections\Treasury\DebitReversalArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetTreasuryDebitReversalsResponse200Data $data;
+    public DebitReversalArray $data;
 
     #[Required]
     public bool $has_more;

@@ -5,12 +5,13 @@ namespace StripeSDK\DTOs\V1\FinancialConnections\Accounts\ByAccount\Subscribe;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostFinancialConnectionsAccountsAccountSubscribeBodyFeatures, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\FinancialConnections\Accounts\ByAccount\Subscribe\Post\Features;
 
 final class Post extends DTO
 {
     public StringMap $expand;
 
     #[Required]
-    public PostFinancialConnectionsAccountsAccountSubscribeBodyFeatures $features;
+    public Features $features;
 }

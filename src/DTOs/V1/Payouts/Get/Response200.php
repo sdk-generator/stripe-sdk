@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Payouts\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetPayoutsResponse200Data;
+use \StripeSDK\Collections\PayoutArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetPayoutsResponse200Data $data;
+    public PayoutArray $data;
 
     #[Required]
     public bool $has_more;

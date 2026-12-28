@@ -6,7 +6,8 @@ namespace StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\SubscriptionDetails\Item
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostInvoicesCreatePreviewBodySubscriptionDetailsItemsItemDiscounts, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Invoices\CreatePreview\Post\SubscriptionDetails\Items\Item\Discounts;
 use \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\SubscriptionDetails\Items\Item\{CurrentTrial, PriceData};
 use \StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\SubscriptionDetails\Items\Item\BillingThresholds\Option1;
 
@@ -20,7 +21,7 @@ final class Item extends DTO
 
     public bool $deleted;
 
-    public PostInvoicesCreatePreviewBodySubscriptionDetailsItemsItemDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     #[Length(max: 5000)]
     public string $id;

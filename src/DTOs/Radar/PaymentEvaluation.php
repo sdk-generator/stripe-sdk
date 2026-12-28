@@ -5,13 +5,13 @@ namespace StripeSDK\DTOs\Radar;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{RadarPaymentEvaluationEvents, StringMap};
+use \StripeSDK\Collections\{InsightsResourcesPaymentEvaluationEventArray, StringMap};
 use \StripeSDK\DTOs\{
     InsightsResourcesPaymentEvaluationClientDeviceMetadata, InsightsResourcesPaymentEvaluationCustomerDetails,
     InsightsResourcesPaymentEvaluationOutcome, InsightsResourcesPaymentEvaluationPaymentDetails,
     InsightsResourcesPaymentEvaluationSignals
 };
-use \StripeSDK\Enums\Radar\PaymentEvaluationRecommendedAction;
+use \StripeSDK\Enums\PaymentEvaluationRecommendedAction;
 
 final class PaymentEvaluation extends DTO
 {
@@ -23,7 +23,7 @@ final class PaymentEvaluation extends DTO
     public InsightsResourcesPaymentEvaluationCustomerDetails $customer_details;
 
     #[Required]
-    public RadarPaymentEvaluationEvents $events;
+    public InsightsResourcesPaymentEvaluationEventArray $events;
 
     #[Required, Length(max: 5000)]
     public string $id;

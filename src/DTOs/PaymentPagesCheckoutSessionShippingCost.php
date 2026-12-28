@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PaymentPagesCheckoutSessionShippingCostTaxes;
+use \StripeSDK\Collections\LineItemsTaxAmountArray;
 
 final class PaymentPagesCheckoutSessionShippingCost extends DTO
 {
@@ -20,5 +20,5 @@ final class PaymentPagesCheckoutSessionShippingCost extends DTO
 
     public string|ShippingRate|null $shipping_rate;
 
-    public PaymentPagesCheckoutSessionShippingCostTaxes $taxes;
+    public LineItemsTaxAmountArray $taxes;
 }

@@ -5,15 +5,14 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PaymentLinksResourceInvoiceSettingsAccountTaxIds, PaymentLinksResourceInvoiceSettingsCustomFields, StringMap
-};
+use \StripeSDK\Collections\{InvoiceSettingCustomFieldArray, StringMap};
+use \StripeSDK\Collections\PaymentLinksResourceInvoiceSettings\AccountTaxIds;
 
 final class PaymentLinksResourceInvoiceSettings extends DTO
 {
-    public ?PaymentLinksResourceInvoiceSettingsAccountTaxIds $account_tax_ids;
+    public ?AccountTaxIds $account_tax_ids;
 
-    public ?PaymentLinksResourceInvoiceSettingsCustomFields $custom_fields;
+    public ?InvoiceSettingCustomFieldArray $custom_fields;
 
     #[Length(max: 5000), NullableField]
     public ?string $description;

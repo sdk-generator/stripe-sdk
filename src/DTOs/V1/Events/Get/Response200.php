@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Events\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetEventsResponse200Data;
+use \StripeSDK\Collections\EventArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetEventsResponse200Data $data;
+    public EventArray $data;
 
     #[Required]
     public bool $has_more;

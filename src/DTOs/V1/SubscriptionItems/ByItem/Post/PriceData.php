@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\SubscriptionItems\ByItem\Post;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\SubscriptionItems\ByItem\Post\PriceData\Recurring;
-use \StripeSDK\Enums\V1\SubscriptionItems\ByItem\Post\PriceDataTaxBehavior;
+use \StripeSDK\Enums\CurrencyOptionTaxBehavior;
 
 final class PriceData extends DTO
 {
@@ -19,7 +19,7 @@ final class PriceData extends DTO
     #[Required]
     public Recurring $recurring;
 
-    public PriceDataTaxBehavior $tax_behavior;
+    public CurrencyOptionTaxBehavior $tax_behavior;
 
     public int $unit_amount;
 

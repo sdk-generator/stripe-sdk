@@ -5,14 +5,16 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{PaymentMethodOptionsKlarnaCaptureMethod, PaymentMethodOptionsKlarnaSetupFutureUsage};
+use \StripeSDK\Enums\{
+    CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage, CheckoutAffirmPaymentMethodOptionsCaptureMethod
+};
 
 final class PaymentMethodOptionsKlarna extends DTO
 {
-    public PaymentMethodOptionsKlarnaCaptureMethod $capture_method;
+    public CheckoutAffirmPaymentMethodOptionsCaptureMethod $capture_method;
 
     #[Length(max: 5000), NullableField]
     public ?string $preferred_locale;
 
-    public PaymentMethodOptionsKlarnaSetupFutureUsage $setup_future_usage;
+    public CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

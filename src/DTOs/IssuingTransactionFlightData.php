@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\IssuingTransactionFlightDataSegments;
+use \StripeSDK\Collections\IssuingTransactionFlightDataLegArray;
 
 final class IssuingTransactionFlightData extends DTO
 {
@@ -16,7 +16,7 @@ final class IssuingTransactionFlightData extends DTO
 
     public ?bool $refundable;
 
-    public ?IssuingTransactionFlightDataSegments $segments;
+    public ?IssuingTransactionFlightDataLegArray $segments;
 
     #[Length(max: 5000), NullableField]
     public ?string $travel_agency;

@@ -7,7 +7,8 @@ use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\V1\Refunds\{PostOrigin, PostReason};
+use \StripeSDK\Enums\TerminalReaderReaderResourceRefundPaymentActionReason;
+use \StripeSDK\Enums\V1\Charges\ByCharge\Refunds\PostOrigin;
 
 final class Post extends DTO
 {
@@ -33,7 +34,7 @@ final class Post extends DTO
     public string $payment_intent;
 
     #[Length(max: 5000)]
-    public PostReason $reason;
+    public TerminalReaderReaderResourceRefundPaymentActionReason $reason;
 
     public bool $refund_application_fee;
 

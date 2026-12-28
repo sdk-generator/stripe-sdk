@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\C
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostTestHelpersIssuingAuthorizationsAuthorizationCaptureBodyPurchaseDetailsFlightSegments;
+use \StripeSDK\Collections\V1\TestHelpers\Issuing\Authorizations\ByAuthorization\Capture\Post\PurchaseDetails\Flight\Segments;
 
 final class Flight extends DTO
 {
@@ -16,7 +16,7 @@ final class Flight extends DTO
 
     public bool $refundable;
 
-    public PostTestHelpersIssuingAuthorizationsAuthorizationCaptureBodyPurchaseDetailsFlightSegments $segments;
+    public Segments $segments;
 
     #[Length(max: 5000)]
     public string $travel_agency;

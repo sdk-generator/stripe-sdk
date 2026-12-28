@@ -5,14 +5,16 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{PaymentMethodOptionsAffirmCaptureMethod, PaymentMethodOptionsAffirmSetupFutureUsage};
+use \StripeSDK\Enums\{
+    CheckoutAffirmPaymentMethodOptionsCaptureMethod, CheckoutAffirmPaymentMethodOptionsSetupFutureUsage
+};
 
 final class PaymentMethodOptionsAffirm extends DTO
 {
-    public PaymentMethodOptionsAffirmCaptureMethod $capture_method;
+    public CheckoutAffirmPaymentMethodOptionsCaptureMethod $capture_method;
 
     #[Length(max: 30)]
     public string $preferred_locale;
 
-    public PaymentMethodOptionsAffirmSetupFutureUsage $setup_future_usage;
+    public CheckoutAffirmPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

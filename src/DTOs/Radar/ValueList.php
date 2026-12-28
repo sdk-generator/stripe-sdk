@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\Radar\ValueList\ListItems;
-use \StripeSDK\Enums\Radar\ValueListItemType;
+use \StripeSDK\Enums\ValueListItemType;
 
 final class ValueList extends DTO
 {

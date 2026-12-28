@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Invoices\CreatePreview\Post\SubscriptionDetails\Item
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Invoices\CreatePreview\Post\SubscriptionDetails\Items\Item\PriceData\RecurringInterval;
+use \StripeSDK\Enums\PlanInterval;
 
 final class Recurring extends DTO
 {
     #[Required]
-    public RecurringInterval $interval;
+    public PlanInterval $interval;
 
     public int $interval_count;
 }

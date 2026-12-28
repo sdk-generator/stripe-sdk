@@ -5,19 +5,18 @@ namespace StripeSDK\DTOs\V1\PaymentIntents;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostPaymentIntentsBodyAllowedPaymentMethodTypes, PostPaymentIntentsBodyExcludedPaymentMethodTypes, StringMap
-};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\PaymentIntents\Post\{AllowedPaymentMethodTypes, ExcludedPaymentMethodTypes};
 use \StripeSDK\DTOs\V1\PaymentIntents\Post\{
     AmountDetails, AutomaticPaymentMethods, Hooks, PaymentDetails, PaymentMethodData, PaymentMethodOptions,
     RadarOptions, Shipping, TransferData
 };
 use \StripeSDK\DTOs\V1\PaymentIntents\Post\MandateData\Option1;
-use \StripeSDK\Enums\V1\PaymentIntents\{PostCaptureMethod, PostConfirmationMethod, PostSetupFutureUsage};
+use \StripeSDK\Enums\{ConfirmationTokenSetupFutureUsage, PaymentIntentCaptureMethod, PaymentIntentConfirmationMethod};
 
 final class Post extends DTO
 {
-    public PostPaymentIntentsBodyAllowedPaymentMethodTypes $allowed_payment_method_types;
+    public AllowedPaymentMethodTypes $allowed_payment_method_types;
 
     #[Required]
     public int $amount;
@@ -28,11 +27,11 @@ final class Post extends DTO
 
     public AutomaticPaymentMethods $automatic_payment_methods;
 
-    public PostCaptureMethod $capture_method;
+    public PaymentIntentCaptureMethod $capture_method;
 
     public bool $confirm;
 
-    public PostConfirmationMethod $confirmation_method;
+    public PaymentIntentConfirmationMethod $confirmation_method;
 
     #[Length(max: 5000)]
     public string $confirmation_token;
@@ -51,7 +50,7 @@ final class Post extends DTO
 
     public bool $error_on_requires_action;
 
-    public PostPaymentIntentsBodyExcludedPaymentMethodTypes $excluded_payment_method_types;
+    public ExcludedPaymentMethodTypes $excluded_payment_method_types;
 
     public StringMap $expand;
 
@@ -86,7 +85,7 @@ final class Post extends DTO
 
     public string $return_url;
 
-    public PostSetupFutureUsage $setup_future_usage;
+    public ConfirmationTokenSetupFutureUsage $setup_future_usage;
 
     public Shipping $shipping;
 

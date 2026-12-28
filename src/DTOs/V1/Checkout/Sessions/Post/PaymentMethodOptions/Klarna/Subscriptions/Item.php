@@ -6,12 +6,12 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\Klarna\S
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\Klarna\Subscriptions\Item\NextBilling;
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\Klarna\Subscriptions\ItemInterval;
+use \StripeSDK\Enums\PlanInterval;
 
 final class Item extends DTO
 {
     #[Required]
-    public ItemInterval $interval;
+    public PlanInterval $interval;
 
     public int $interval_count;
 

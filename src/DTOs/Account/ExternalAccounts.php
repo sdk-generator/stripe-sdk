@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\Account;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\AccountExternalAccountsData;
+use \StripeSDK\Collections\Account\ExternalAccounts\Data;
 
 final class ExternalAccounts extends DTO
 {
     #[Required]
-    public AccountExternalAccountsData $data;
+    public Data $data;
 
     #[Required]
     public bool $has_more;

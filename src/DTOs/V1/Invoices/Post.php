@@ -6,11 +6,13 @@ namespace StripeSDK\DTOs\V1\Invoices;
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostInvoicesBodyCustomFields, PostInvoicesBodyDiscounts, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Invoices\Post\{CustomFields, Discounts};
 use \StripeSDK\DTOs\V1\Invoices\Post\{
     AutomaticTax, FromInvoice, Issuer, PaymentSettings, Rendering, ShippingCost, ShippingDetails, TransferData
 };
-use \StripeSDK\Enums\V1\Invoices\{PostCollectionMethod, PostPendingInvoiceItemsBehavior};
+use \StripeSDK\Enums\InvoiceCollectionMethod;
+use \StripeSDK\Enums\V1\Invoices\PostPendingInvoiceItemsBehavior;
 
 final class Post extends DTO
 {
@@ -24,11 +26,11 @@ final class Post extends DTO
 
     public int $automatically_finalizes_at;
 
-    public PostCollectionMethod $collection_method;
+    public InvoiceCollectionMethod $collection_method;
 
     public string $currency;
 
-    public PostInvoicesBodyCustomFields|string $custom_fields;
+    public CustomFields|string $custom_fields;
 
     #[Length(max: 5000)]
     public string $customer;
@@ -49,7 +51,7 @@ final class Post extends DTO
     #[Length(max: 1500)]
     public string $description;
 
-    public PostInvoicesBodyDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     public int $due_date;
 

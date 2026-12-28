@@ -5,10 +5,8 @@ namespace StripeSDK\DTOs\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOpti
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostSetupIntentsIntentConfirmBodyPaymentMethodOptionsCardMandateOptionsSupportedTypes;
-use \StripeSDK\Enums\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\{
-    MandateOptionsAmountType, MandateOptionsInterval
-};
+use \StripeSDK\Collections\V1\SetupIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Card\MandateOptions\SupportedTypes;
+use \StripeSDK\Enums\{InvoiceMandateOptionsCardAmountType, PaymentMethodOptionsCardMandateOptionsInterval};
 
 final class MandateOptions extends DTO
 {
@@ -16,7 +14,7 @@ final class MandateOptions extends DTO
     public int $amount;
 
     #[Required]
-    public MandateOptionsAmountType $amount_type;
+    public InvoiceMandateOptionsCardAmountType $amount_type;
 
     #[Required]
     public string $currency;
@@ -27,7 +25,7 @@ final class MandateOptions extends DTO
     public int $end_date;
 
     #[Required]
-    public MandateOptionsInterval $interval;
+    public PaymentMethodOptionsCardMandateOptionsInterval $interval;
 
     public int $interval_count;
 
@@ -37,5 +35,5 @@ final class MandateOptions extends DTO
     #[Required]
     public int $start_date;
 
-    public PostSetupIntentsIntentConfirmBodyPaymentMethodOptionsCardMandateOptionsSupportedTypes $supported_types;
+    public SupportedTypes $supported_types;
 }

@@ -5,17 +5,14 @@ namespace StripeSDK\DTOs\V1\BillingPortal\Sessions\Post\FlowData;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostBillingPortalSessionsBodyFlowDataSubscriptionUpdateConfirmDiscounts,
-    PostBillingPortalSessionsBodyFlowDataSubscriptionUpdateConfirmItems
-};
+use \StripeSDK\Collections\V1\BillingPortal\Sessions\Post\FlowData\SubscriptionUpdateConfirm\{Discounts, Items};
 
 final class SubscriptionUpdateConfirm extends DTO
 {
-    public PostBillingPortalSessionsBodyFlowDataSubscriptionUpdateConfirmDiscounts $discounts;
+    public Discounts $discounts;
 
     #[Required]
-    public PostBillingPortalSessionsBodyFlowDataSubscriptionUpdateConfirmItems $items;
+    public Items $items;
 
     #[Required, Length(max: 5000)]
     public string $subscription;

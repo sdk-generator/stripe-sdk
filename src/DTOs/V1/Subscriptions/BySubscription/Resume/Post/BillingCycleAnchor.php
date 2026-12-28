@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscription\Resume\Post;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Subscriptions\BySubscription\Resume\Post\BillingCycleAnchorType;
+use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\BillingCycleAnchorType;
 
 final class BillingCycleAnchor extends DTO
 {

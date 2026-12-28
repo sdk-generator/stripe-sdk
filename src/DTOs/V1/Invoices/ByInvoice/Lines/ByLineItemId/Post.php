@@ -6,9 +6,8 @@ namespace StripeSDK\DTOs\V1\Invoices\ByInvoice\Lines\ByLineItemId;
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostInvoicesInvoiceLinesLineItemIdBodyDiscounts, PostInvoicesInvoiceLinesLineItemIdBodyTaxAmounts, StringMap
-};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Invoices\ByInvoice\Lines\ByLineItemId\Post\{Discounts, TaxAmounts};
 use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Lines\ByLineItemId\Post\{Period, PriceData, Pricing};
 
 final class Post extends DTO
@@ -20,7 +19,7 @@ final class Post extends DTO
 
     public bool $discountable;
 
-    public PostInvoicesInvoiceLinesLineItemIdBodyDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     public StringMap $expand;
 
@@ -36,7 +35,7 @@ final class Post extends DTO
 
     public string $quantity_decimal;
 
-    public PostInvoicesInvoiceLinesLineItemIdBodyTaxAmounts|string $tax_amounts;
+    public TaxAmounts|string $tax_amounts;
 
     public StringMap|string $tax_rates;
 }

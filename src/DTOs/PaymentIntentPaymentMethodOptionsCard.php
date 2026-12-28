@@ -6,16 +6,16 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    PaymentIntentPaymentMethodOptionsCardCaptureMethod, PaymentIntentPaymentMethodOptionsCardNetwork,
-    PaymentIntentPaymentMethodOptionsCardRequestExtendedAuthorization,
-    PaymentIntentPaymentMethodOptionsCardRequestIncrementalAuthorization,
-    PaymentIntentPaymentMethodOptionsCardRequestMulticapture, PaymentIntentPaymentMethodOptionsCardRequestOvercapture,
-    PaymentIntentPaymentMethodOptionsCardRequestThreeDSecure, PaymentIntentPaymentMethodOptionsCardSetupFutureUsage
+    CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage, CheckoutAffirmPaymentMethodOptionsCaptureMethod,
+    CheckoutCardPaymentMethodOptionsRequestExtendedAuthorization,
+    CheckoutCardPaymentMethodOptionsRequestIncrementalAuthorization,
+    CheckoutCardPaymentMethodOptionsRequestMulticapture, CheckoutCardPaymentMethodOptionsRequestOvercapture,
+    CheckoutCardPaymentMethodOptionsRequestThreeDSecure, PaymentIntentPaymentMethodOptionsCardNetwork
 };
 
 final class PaymentIntentPaymentMethodOptionsCard extends DTO
 {
-    public PaymentIntentPaymentMethodOptionsCardCaptureMethod $capture_method;
+    public CheckoutAffirmPaymentMethodOptionsCaptureMethod $capture_method;
 
     public ?PaymentMethodOptionsCardInstallments $installments;
 
@@ -23,19 +23,19 @@ final class PaymentIntentPaymentMethodOptionsCard extends DTO
 
     public ?PaymentIntentPaymentMethodOptionsCardNetwork $network;
 
-    public PaymentIntentPaymentMethodOptionsCardRequestExtendedAuthorization $request_extended_authorization;
+    public CheckoutCardPaymentMethodOptionsRequestExtendedAuthorization $request_extended_authorization;
 
-    public PaymentIntentPaymentMethodOptionsCardRequestIncrementalAuthorization $request_incremental_authorization;
+    public CheckoutCardPaymentMethodOptionsRequestIncrementalAuthorization $request_incremental_authorization;
 
-    public PaymentIntentPaymentMethodOptionsCardRequestMulticapture $request_multicapture;
+    public CheckoutCardPaymentMethodOptionsRequestMulticapture $request_multicapture;
 
-    public PaymentIntentPaymentMethodOptionsCardRequestOvercapture $request_overcapture;
+    public CheckoutCardPaymentMethodOptionsRequestOvercapture $request_overcapture;
 
-    public ?PaymentIntentPaymentMethodOptionsCardRequestThreeDSecure $request_three_d_secure;
+    public ?CheckoutCardPaymentMethodOptionsRequestThreeDSecure $request_three_d_secure;
 
     public bool $require_cvc_recollection;
 
-    public PaymentIntentPaymentMethodOptionsCardSetupFutureUsage $setup_future_usage;
+    public CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000)]
     public string $statement_descriptor_suffix_kana;

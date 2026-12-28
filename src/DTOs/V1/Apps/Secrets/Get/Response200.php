@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Apps\Secrets\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetAppsSecretsResponse200Data;
+use \StripeSDK\Collections\Apps\SecretArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetAppsSecretsResponse200Data $data;
+    public SecretArray $data;
 
     #[Required]
     public bool $has_more;

@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs\V1\Tax\Calculations;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostTaxCalculationsBodyLineItems, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Tax\Calculations\Post\LineItems;
 use \StripeSDK\DTOs\V1\Tax\Calculations\Post\{CustomerDetails, ShipFromDetails, ShippingCost};
 
 final class Post extends DTO
@@ -21,7 +22,7 @@ final class Post extends DTO
     public StringMap $expand;
 
     #[Required]
-    public PostTaxCalculationsBodyLineItems $line_items;
+    public LineItems $line_items;
 
     public ShipFromDetails $ship_from_details;
 

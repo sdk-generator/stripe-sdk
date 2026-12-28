@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\SubscriptionPaymentMethodOptionsBillieCompanyDetailsRegistrationType;
+use \StripeSDK\Enums\InvoicePaymentMethodOptionsBillieCompanyDetailsRegistrationType;
 
 final class SubscriptionPaymentMethodOptionsBillieCompanyDetails extends DTO
 {
@@ -17,7 +17,7 @@ final class SubscriptionPaymentMethodOptionsBillieCompanyDetails extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $registration_number;
 
-    public SubscriptionPaymentMethodOptionsBillieCompanyDetailsRegistrationType $registration_type;
+    public InvoicePaymentMethodOptionsBillieCompanyDetailsRegistrationType $registration_type;
 
     #[Length(max: 5000), NullableField]
     public ?string $vat;

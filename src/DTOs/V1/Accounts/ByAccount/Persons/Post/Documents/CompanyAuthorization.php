@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Accounts\ByAccount\Persons\Post\Documents;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostAccountsAccountPersonsBodyDocumentsCompanyAuthorizationFiles;
+use \StripeSDK\Collections\V1\Accounts\ByAccount\Persons\Post\Documents\CompanyAuthorization\Files;
 
 final class CompanyAuthorization extends DTO
 {
-    public PostAccountsAccountPersonsBodyDocumentsCompanyAuthorizationFiles $files;
+    public Files $files;
 }

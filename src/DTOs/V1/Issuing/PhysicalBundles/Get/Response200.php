@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Issuing\PhysicalBundles\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetIssuingPhysicalBundlesResponse200Data;
+use \StripeSDK\Collections\Issuing\PhysicalBundleArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetIssuingPhysicalBundlesResponse200Data $data;
+    public PhysicalBundleArray $data;
 
     #[Required]
     public bool $has_more;

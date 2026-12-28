@@ -6,17 +6,17 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Issuing\Authorizations\Post;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\TestHelpers\Issuing\Authorizations\Post\Fleet\{CardholderPromptData, ReportedBreakdown};
-use \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\{FleetPurchaseType, FleetServiceType};
+use \StripeSDK\Enums\{IssuingAuthorizationFleetDataPurchaseType, IssuingAuthorizationFleetDataServiceType};
 
 final class Fleet extends DTO
 {
     public CardholderPromptData $cardholder_prompt_data;
 
     #[Length(max: 5000)]
-    public FleetPurchaseType $purchase_type;
+    public IssuingAuthorizationFleetDataPurchaseType $purchase_type;
 
     public ReportedBreakdown $reported_breakdown;
 
     #[Length(max: 5000)]
-    public FleetServiceType $service_type;
+    public IssuingAuthorizationFleetDataServiceType $service_type;
 }

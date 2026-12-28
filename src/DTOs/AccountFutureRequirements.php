@@ -4,12 +4,12 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{AccountFutureRequirementsAlternatives, AccountFutureRequirementsErrors, Strings};
+use \StripeSDK\Collections\{AccountRequirementsAlternativeArray, AccountRequirementsErrorArray, Strings};
 use \StripeSDK\Enums\AccountFutureRequirementsDisabledReason;
 
 final class AccountFutureRequirements extends DTO
 {
-    public ?AccountFutureRequirementsAlternatives $alternatives;
+    public ?AccountRequirementsAlternativeArray $alternatives;
 
     public ?int $current_deadline;
 
@@ -17,7 +17,7 @@ final class AccountFutureRequirements extends DTO
 
     public ?AccountFutureRequirementsDisabledReason $disabled_reason;
 
-    public ?AccountFutureRequirementsErrors $errors;
+    public ?AccountRequirementsErrorArray $errors;
 
     public ?Strings $eventually_due;
 

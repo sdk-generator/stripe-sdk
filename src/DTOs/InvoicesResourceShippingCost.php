@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\InvoicesResourceShippingCostTaxes;
+use \StripeSDK\Collections\LineItemsTaxAmountArray;
 
 final class InvoicesResourceShippingCost extends DTO
 {
@@ -20,5 +20,5 @@ final class InvoicesResourceShippingCost extends DTO
 
     public string|ShippingRate|null $shipping_rate;
 
-    public InvoicesResourceShippingCostTaxes $taxes;
+    public LineItemsTaxAmountArray $taxes;
 }

@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\Charge;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\ChargeRefundsData;
+use \StripeSDK\Collections\RefundArray;
 
 final class Refunds extends DTO
 {
     #[Required]
-    public ChargeRefundsData $data;
+    public RefundArray $data;
 
     #[Required]
     public bool $has_more;

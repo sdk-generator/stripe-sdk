@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\Tax\Calculations\Post;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Tax\Calculations\Post\ShippingCostTaxBehavior;
+use \StripeSDK\Enums\BillingBillResourceInvoicingTaxesTaxTaxBehavior;
 
 final class ShippingCost extends DTO
 {
@@ -14,7 +14,7 @@ final class ShippingCost extends DTO
     #[Length(max: 5000)]
     public string $shipping_rate;
 
-    public ShippingCostTaxBehavior $tax_behavior;
+    public BillingBillResourceInvoicingTaxesTaxTaxBehavior $tax_behavior;
 
     public string $tax_code;
 }

@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\Subscription;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\SubscriptionItemsData;
+use \StripeSDK\Collections\SubscriptionItemArray;
 
 final class Items extends DTO
 {
     #[Required]
-    public SubscriptionItemsData $data;
+    public SubscriptionItemArray $data;
 
     #[Required]
     public bool $has_more;

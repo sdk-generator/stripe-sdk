@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Billing;
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\ThresholdsResourceUsageThresholdConfig;
-use \StripeSDK\Enums\Billing\AlertStatus;
+use \StripeSDK\Enums\AlertStatus;
 
 final class Alert extends DTO
 {

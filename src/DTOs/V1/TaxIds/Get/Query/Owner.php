@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\TaxIds\Get\Query;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\TaxIds\Get\Query\OwnerType;
+use \StripeSDK\Enums\TaxIDsOwnerType;
 
 final class Owner extends DTO
 {
@@ -18,5 +18,5 @@ final class Owner extends DTO
     public string $customer_account;
 
     #[Required]
-    public OwnerType $type;
+    public TaxIDsOwnerType $type;
 }

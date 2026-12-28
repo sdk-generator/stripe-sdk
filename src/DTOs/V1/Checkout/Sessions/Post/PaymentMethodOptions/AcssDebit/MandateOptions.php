@@ -5,21 +5,19 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentMethodOptions\AcssDebi
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostCheckoutSessionsBodyPaymentMethodOptionsAcssDebitMandateOptionsDefaultFor;
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\AcssDebit\{
-    MandateOptionsPaymentSchedule, MandateOptionsTransactionType
-};
+use \StripeSDK\Collections\V1\Checkout\Sessions\Post\PaymentMethodOptions\AcssDebit\MandateOptions\DefaultFor;
+use \StripeSDK\Enums\{CheckoutAcssDebitMandateOptionsPaymentSchedule, CheckoutAcssDebitMandateOptionsTransactionType};
 
 final class MandateOptions extends DTO
 {
     public string $custom_mandate_url;
 
-    public PostCheckoutSessionsBodyPaymentMethodOptionsAcssDebitMandateOptionsDefaultFor $default_for;
+    public DefaultFor $default_for;
 
     #[Length(max: 500)]
     public string $interval_description;
 
-    public MandateOptionsPaymentSchedule $payment_schedule;
+    public CheckoutAcssDebitMandateOptionsPaymentSchedule $payment_schedule;
 
-    public MandateOptionsTransactionType $transaction_type;
+    public CheckoutAcssDebitMandateOptionsTransactionType $transaction_type;
 }

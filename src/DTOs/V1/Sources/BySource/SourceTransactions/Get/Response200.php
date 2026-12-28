@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Sources\BySource\SourceTransactions\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetSourcesSourceSourceTransactionsResponse200Data;
+use \StripeSDK\Collections\SourceTransactionArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetSourcesSourceSourceTransactionsResponse200Data $data;
+    public SourceTransactionArray $data;
 
     #[Required]
     public bool $has_more;

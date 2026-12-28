@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\SourceOrderItems;
+use \StripeSDK\Collections\SourceOrderItemArray;
 
 final class SourceOrder extends DTO
 {
@@ -18,7 +18,7 @@ final class SourceOrder extends DTO
     #[Length(max: 5000)]
     public string $email;
 
-    public ?SourceOrderItems $items;
+    public ?SourceOrderItemArray $items;
 
     public Shipping $shipping;
 }

@@ -6,9 +6,9 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
+    PortalSubscriptionCancelProrationBehavior,
     SubscriptionSchedulesResourcePauseScheduleResumeSettingsBillingCycleAnchor,
-    SubscriptionSchedulesResourcePauseScheduleResumeSettingsPaymentBehavior,
-    SubscriptionSchedulesResourcePauseScheduleResumeSettingsProrationBehavior
+    SubscriptionSchedulesResourcePauseScheduleResumeSettingsPaymentBehavior
 };
 
 final class SubscriptionSchedulesResourcePauseScheduleResumeSettings extends DTO
@@ -20,5 +20,5 @@ final class SubscriptionSchedulesResourcePauseScheduleResumeSettings extends DTO
     public SubscriptionSchedulesResourcePauseScheduleResumeSettingsPaymentBehavior $payment_behavior;
 
     #[Required]
-    public SubscriptionSchedulesResourcePauseScheduleResumeSettingsProrationBehavior $proration_behavior;
+    public PortalSubscriptionCancelProrationBehavior $proration_behavior;
 }

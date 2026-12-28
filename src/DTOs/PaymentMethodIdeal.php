@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{PaymentMethodIdealBank, PaymentMethodIdealBic};
+use \StripeSDK\Enums\{PaymentMethodDetailsIdealBank, PaymentMethodDetailsIdealBic};
 
 final class PaymentMethodIdeal extends DTO
 {
-    public ?PaymentMethodIdealBank $bank;
+    public ?PaymentMethodDetailsIdealBank $bank;
 
-    public ?PaymentMethodIdealBic $bic;
+    public ?PaymentMethodDetailsIdealBic $bic;
 }

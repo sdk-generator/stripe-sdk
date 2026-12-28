@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentPagesCheckoutSessionAutomaticTaxStatus;
+use \StripeSDK\Enums\AutomaticTaxStatus;
 
 final class PaymentPagesCheckoutSessionAutomaticTax extends DTO
 {
@@ -17,5 +17,5 @@ final class PaymentPagesCheckoutSessionAutomaticTax extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $provider;
 
-    public ?PaymentPagesCheckoutSessionAutomaticTaxStatus $status;
+    public ?AutomaticTaxStatus $status;
 }

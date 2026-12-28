@@ -6,15 +6,15 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{
-    PortalFlowsFlowSubscriptionUpdateConfirmDiscounts, PortalFlowsFlowSubscriptionUpdateConfirmItems
+    PortalFlowsSubscriptionUpdateConfirmDiscountArray, PortalFlowsSubscriptionUpdateConfirmItemArray
 };
 
 final class PortalFlowsFlowSubscriptionUpdateConfirm extends DTO
 {
-    public ?PortalFlowsFlowSubscriptionUpdateConfirmDiscounts $discounts;
+    public ?PortalFlowsSubscriptionUpdateConfirmDiscountArray $discounts;
 
     #[Required]
-    public PortalFlowsFlowSubscriptionUpdateConfirmItems $items;
+    public PortalFlowsSubscriptionUpdateConfirmItemArray $items;
 
     #[Required, Length(max: 5000)]
     public string $subscription;

@@ -5,8 +5,9 @@ namespace StripeSDK\DTOs\V1\CreditNotes\Post\Lines;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostCreditNotesBodyLinesItemTaxAmounts, StringMap};
-use \StripeSDK\Enums\V1\CreditNotes\Post\Lines\ItemType;
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\CreditNotes\Post\Lines\Item\TaxAmounts;
+use \StripeSDK\Enums\CreditNoteLineItemType;
 
 final class Item extends DTO
 {
@@ -22,12 +23,12 @@ final class Item extends DTO
 
     public int $quantity;
 
-    public PostCreditNotesBodyLinesItemTaxAmounts|string $tax_amounts;
+    public TaxAmounts|string $tax_amounts;
 
     public StringMap|string $tax_rates;
 
     #[Required]
-    public ItemType $type;
+    public CreditNoteLineItemType $type;
 
     public int $unit_amount;
 

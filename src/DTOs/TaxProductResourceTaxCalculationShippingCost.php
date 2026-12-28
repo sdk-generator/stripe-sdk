@@ -5,8 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\TaxProductResourceTaxCalculationShippingCostTaxBreakdown;
-use \StripeSDK\Enums\TaxProductResourceTaxCalculationShippingCostTaxBehavior;
+use \StripeSDK\Collections\TaxProductResourceLineItemTaxBreakdownArray;
+use \StripeSDK\Enums\BillingBillResourceInvoicingTaxesTaxTaxBehavior;
 
 final class TaxProductResourceTaxCalculationShippingCost extends DTO
 {
@@ -20,9 +20,9 @@ final class TaxProductResourceTaxCalculationShippingCost extends DTO
     public string $shipping_rate;
 
     #[Required]
-    public TaxProductResourceTaxCalculationShippingCostTaxBehavior $tax_behavior;
+    public BillingBillResourceInvoicingTaxesTaxTaxBehavior $tax_behavior;
 
-    public TaxProductResourceTaxCalculationShippingCostTaxBreakdown $tax_breakdown;
+    public TaxProductResourceLineItemTaxBreakdownArray $tax_breakdown;
 
     #[Required, Length(max: 5000)]
     public string $tax_code;

@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Climate\Suppliers\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetClimateSuppliersResponse200Data;
+use \StripeSDK\Collections\Climate\SupplierArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetClimateSuppliersResponse200Data $data;
+    public SupplierArray $data;
 
     #[Required]
     public bool $has_more;

@@ -5,12 +5,13 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{BalanceSettingsResourcePayoutsAutomaticTransferRulesByCurrency, IntegerMap};
+use \StripeSDK\Collections\IntegerMap;
+use \StripeSDK\Collections\BalanceSettingsResourcePayouts\AutomaticTransferRulesByCurrency;
 use \StripeSDK\Enums\BalanceSettingsResourcePayoutsStatus;
 
 final class BalanceSettingsResourcePayouts extends DTO
 {
-    public ?BalanceSettingsResourcePayoutsAutomaticTransferRulesByCurrency $automatic_transfer_rules_by_currency;
+    public ?AutomaticTransferRulesByCurrency $automatic_transfer_rules_by_currency;
 
     public ?IntegerMap $minimum_balance_by_currency;
 

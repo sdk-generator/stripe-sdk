@@ -5,12 +5,14 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{PaymentMethodOptionsBancontactPreferredLanguage, PaymentMethodOptionsBancontactSetupFutureUsage};
+use \StripeSDK\Enums\{
+    CheckoutAmazonPayPaymentMethodOptionsSetupFutureUsage, InvoicePaymentMethodOptionsBancontactPreferredLanguage
+};
 
 final class PaymentMethodOptionsBancontact extends DTO
 {
     #[Required]
-    public PaymentMethodOptionsBancontactPreferredLanguage $preferred_language;
+    public InvoicePaymentMethodOptionsBancontactPreferredLanguage $preferred_language;
 
-    public PaymentMethodOptionsBancontactSetupFutureUsage $setup_future_usage;
+    public CheckoutAmazonPayPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

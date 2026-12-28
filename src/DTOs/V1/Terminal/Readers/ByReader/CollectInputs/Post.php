@@ -5,14 +5,15 @@ namespace StripeSDK\DTOs\V1\Terminal\Readers\ByReader\CollectInputs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostTerminalReadersReaderCollectInputsBodyInputs, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Terminal\Readers\ByReader\CollectInputs\Post\Inputs;
 
 final class Post extends DTO
 {
     public StringMap $expand;
 
     #[Required]
-    public PostTerminalReadersReaderCollectInputsBodyInputs $inputs;
+    public Inputs $inputs;
 
     public StringMap $metadata;
 }

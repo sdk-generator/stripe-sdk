@@ -11,7 +11,7 @@ use \StripeSDK\DTOs\{
     TreasuryInboundTransfersResourceInboundTransferResourceLinkedFlows,
     TreasuryInboundTransfersResourceInboundTransferResourceStatusTransitions
 };
-use \StripeSDK\Enums\Treasury\InboundTransferStatus;
+use \StripeSDK\Enums\InboundTransferStatus;
 
 final class InboundTransfer extends DTO
 {

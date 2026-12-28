@@ -5,17 +5,17 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PersonRequirementsAlternatives, PersonRequirementsErrors, Strings};
+use \StripeSDK\Collections\{AccountRequirementsAlternativeArray, AccountRequirementsErrorArray, Strings};
 
 final class PersonRequirements extends DTO
 {
-    public ?PersonRequirementsAlternatives $alternatives;
+    public ?AccountRequirementsAlternativeArray $alternatives;
 
     #[Required]
     public Strings $currently_due;
 
     #[Required]
-    public PersonRequirementsErrors $errors;
+    public AccountRequirementsErrorArray $errors;
 
     #[Required]
     public Strings $eventually_due;

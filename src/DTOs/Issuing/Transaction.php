@@ -10,7 +10,7 @@ use \StripeSDK\DTOs\{
     BalanceTransaction, IssuingAuthorizationMerchantData, IssuingTransactionAmountDetails,
     IssuingTransactionNetworkData, IssuingTransactionPurchaseDetails, IssuingTransactionTreasury
 };
-use \StripeSDK\Enums\Issuing\{TransactionType, TransactionWallet};
+use \StripeSDK\Enums\{TransactionType, TransactionWallet};
 
 final class Transaction extends DTO
 {

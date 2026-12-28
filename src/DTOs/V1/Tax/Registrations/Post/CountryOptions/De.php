@@ -6,12 +6,12 @@ namespace StripeSDK\DTOs\V1\Tax\Registrations\Post\CountryOptions;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Tax\Registrations\Post\CountryOptions\De\Standard;
-use \StripeSDK\Enums\V1\Tax\Registrations\Post\CountryOptions\DeType;
+use \StripeSDK\Enums\TaxProductRegistrationsResourceCountryOptionsEuropeType;
 
 final class De extends DTO
 {
     public Standard $standard;
 
     #[Required]
-    public DeType $type;
+    public TaxProductRegistrationsResourceCountryOptionsEuropeType $type;
 }

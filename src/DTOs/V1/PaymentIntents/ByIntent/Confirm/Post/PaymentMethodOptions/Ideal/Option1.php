@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Ideal;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\PaymentIntents\ByIntent\Confirm\Post\PaymentMethodOptions\Ideal\Option1SetupFutureUsage;
+use \StripeSDK\Enums\V1\Checkout\Sessions\Post\PaymentMethodOptions\BlikSetupFutureUsage;
 
 final class Option1 extends DTO
 {
-    public Option1SetupFutureUsage $setup_future_usage;
+    public BlikSetupFutureUsage $setup_future_usage;
 }

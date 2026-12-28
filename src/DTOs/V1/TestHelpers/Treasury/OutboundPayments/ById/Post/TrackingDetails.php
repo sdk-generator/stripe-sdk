@@ -6,14 +6,14 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Treasury\OutboundPayments\ById\Post;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\TestHelpers\Treasury\OutboundPayments\ById\Post\TrackingDetails\{Ach, UsDomesticWire};
-use \StripeSDK\Enums\V1\TestHelpers\Treasury\OutboundPayments\ById\Post\TrackingDetailsType;
+use \StripeSDK\Enums\TreasuryOutboundPaymentsResourceOutboundPaymentResourceTrackingDetailsType;
 
 final class TrackingDetails extends DTO
 {
     public Ach $ach;
 
     #[Required]
-    public TrackingDetailsType $type;
+    public TreasuryOutboundPaymentsResourceOutboundPaymentResourceTrackingDetailsType $type;
 
     public UsDomesticWire $us_domestic_wire;
 }

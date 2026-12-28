@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs\V1\Forwarding\Requests;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostForwardingRequestsBodyReplacements, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Forwarding\Requests\Post\Replacements;
 use \StripeSDK\DTOs\V1\Forwarding\Requests\Post\Request;
 
 final class Post extends DTO
@@ -18,7 +19,7 @@ final class Post extends DTO
     public string $payment_method;
 
     #[Required]
-    public PostForwardingRequestsBodyReplacements $replacements;
+    public Replacements $replacements;
 
     public Request $request;
 

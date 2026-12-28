@@ -4,9 +4,10 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Issuing\Cardholders\ByCardholder;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostIssuingCardholdersCardholderBodyPreferredLocales, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Issuing\Cardholders\ByCardholder\Post\PreferredLocales;
 use \StripeSDK\DTOs\V1\Issuing\Cardholders\ByCardholder\Post\{Billing, Company, Individual, SpendingControls};
-use \StripeSDK\Enums\V1\Issuing\Cardholders\ByCardholder\PostStatus;
+use \StripeSDK\Enums\FeedbackOptionStatus;
 
 final class Post extends DTO
 {
@@ -24,9 +25,9 @@ final class Post extends DTO
 
     public string $phone_number;
 
-    public PostIssuingCardholdersCardholderBodyPreferredLocales $preferred_locales;
+    public PreferredLocales $preferred_locales;
 
     public SpendingControls $spending_controls;
 
-    public PostStatus $status;
+    public FeedbackOptionStatus $status;
 }

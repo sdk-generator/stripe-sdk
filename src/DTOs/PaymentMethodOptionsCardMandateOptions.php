@@ -5,8 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PaymentMethodOptionsCardMandateOptionsSupportedTypes;
-use \StripeSDK\Enums\{PaymentMethodOptionsCardMandateOptionsAmountType, PaymentMethodOptionsCardMandateOptionsInterval};
+use \StripeSDK\Collections\PaymentMethodOptionsCardMandateOptions\SupportedTypes;
+use \StripeSDK\Enums\{InvoiceMandateOptionsCardAmountType, PaymentMethodOptionsCardMandateOptionsInterval};
 
 final class PaymentMethodOptionsCardMandateOptions extends DTO
 {
@@ -14,7 +14,7 @@ final class PaymentMethodOptionsCardMandateOptions extends DTO
     public int $amount;
 
     #[Required]
-    public PaymentMethodOptionsCardMandateOptionsAmountType $amount_type;
+    public InvoiceMandateOptionsCardAmountType $amount_type;
 
     #[Length(max: 200), NullableField]
     public ?string $description;
@@ -32,5 +32,5 @@ final class PaymentMethodOptionsCardMandateOptions extends DTO
     #[Required]
     public int $start_date;
 
-    public ?PaymentMethodOptionsCardMandateOptionsSupportedTypes $supported_types;
+    public ?SupportedTypes $supported_types;
 }

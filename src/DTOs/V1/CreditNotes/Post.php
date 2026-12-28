@@ -5,9 +5,11 @@ namespace StripeSDK\DTOs\V1\CreditNotes;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostCreditNotesBodyLines, PostCreditNotesBodyRefunds, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\CreditNotes\Post\{Lines, Refunds};
 use \StripeSDK\DTOs\V1\CreditNotes\Post\ShippingCost;
-use \StripeSDK\Enums\V1\CreditNotes\{PostEmailType, PostReason};
+use \StripeSDK\Enums\CreditNoteReason;
+use \StripeSDK\Enums\V1\CreditNotes\PostEmailType;
 
 final class Post extends DTO
 {
@@ -24,7 +26,7 @@ final class Post extends DTO
     #[Required, Length(max: 5000)]
     public string $invoice;
 
-    public PostCreditNotesBodyLines $lines;
+    public Lines $lines;
 
     #[Length(max: 5000)]
     public string $memo;
@@ -33,11 +35,11 @@ final class Post extends DTO
 
     public int $out_of_band_amount;
 
-    public PostReason $reason;
+    public CreditNoteReason $reason;
 
     public int $refund_amount;
 
-    public PostCreditNotesBodyRefunds $refunds;
+    public Refunds $refunds;
 
     public ShippingCost $shipping_cost;
 }

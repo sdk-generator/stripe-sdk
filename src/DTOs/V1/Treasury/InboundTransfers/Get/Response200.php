@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Treasury\InboundTransfers\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetTreasuryInboundTransfersResponse200Data;
+use \StripeSDK\Collections\Treasury\InboundTransferArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetTreasuryInboundTransfersResponse200Data $data;
+    public InboundTransferArray $data;
 
     #[Required]
     public bool $has_more;

@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentMethodP24Bank;
+use \StripeSDK\Enums\PaymentMethodDetailsP24Bank;
 
 final class PaymentMethodP24 extends DTO
 {
-    public ?PaymentMethodP24Bank $bank;
+    public ?PaymentMethodDetailsP24Bank $bank;
 }

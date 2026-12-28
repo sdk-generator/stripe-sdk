@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefun
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\TestHelpers\Issuing\Transactions\CreateUnlinkedRefund\Post\MerchantDataCategory;
+use \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\MerchantDataCategory;
 
 final class MerchantData extends DTO
 {

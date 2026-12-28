@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\TestHelpers\ConfirmationTokens\Post\PaymentMethodDat
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\TestHelpers\ConfirmationTokens\Post\PaymentMethodData\IdealBank;
+use \StripeSDK\Enums\PaymentMethodDetailsIdealBank;
 
 final class Ideal extends DTO
 {
     #[Length(max: 5000)]
-    public IdealBank $bank;
+    public PaymentMethodDetailsIdealBank $bank;
 }

@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs\V1\Tax\Transactions\CreateReversal;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostTaxTransactionsCreateReversalBodyLineItems, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Tax\Transactions\CreateReversal\Post\LineItems;
 use \StripeSDK\DTOs\V1\Tax\Transactions\CreateReversal\Post\ShippingCost;
 use \StripeSDK\Enums\V1\Tax\Transactions\CreateReversal\PostMode;
 
@@ -15,7 +16,7 @@ final class Post extends DTO
 
     public int $flat_amount;
 
-    public PostTaxTransactionsCreateReversalBodyLineItems $line_items;
+    public LineItems $line_items;
 
     public StringMap $metadata;
 

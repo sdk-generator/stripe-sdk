@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{DisputeBalanceTransactions, DisputeEnhancedEligibilityTypes, StringMap};
+use \StripeSDK\Collections\{BalanceTransactionArray, StringMap};
+use \StripeSDK\Collections\Dispute\EnhancedEligibilityTypes;
 use \StripeSDK\Enums\DisputeStatus;
 
 final class Dispute extends DTO
@@ -14,7 +15,7 @@ final class Dispute extends DTO
     public int $amount;
 
     #[Required]
-    public DisputeBalanceTransactions $balance_transactions;
+    public BalanceTransactionArray $balance_transactions;
 
     #[Required]
     public string|Charge $charge;
@@ -26,7 +27,7 @@ final class Dispute extends DTO
     public string $currency;
 
     #[Required]
-    public DisputeEnhancedEligibilityTypes $enhanced_eligibility_types;
+    public EnhancedEligibilityTypes $enhanced_eligibility_types;
 
     #[Required]
     public DisputeEvidence $evidence;

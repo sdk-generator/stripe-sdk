@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Subscriptions\BySubscriptionExposedId\Post\PauseColl
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Subscriptions\BySubscriptionExposedId\Post\PauseCollection\Option1Behavior;
+use \StripeSDK\Enums\SubscriptionsResourcePauseCollectionBehavior;
 
 final class Option1 extends DTO
 {
     #[Required]
-    public Option1Behavior $behavior;
+    public SubscriptionsResourcePauseCollectionBehavior $behavior;
 
     public int $resumes_at;
 }

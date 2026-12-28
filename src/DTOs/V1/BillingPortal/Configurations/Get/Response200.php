@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\BillingPortal\Configurations\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetBillingPortalConfigurationsResponse200Data;
+use \StripeSDK\Collections\BillingPortal\ConfigurationArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetBillingPortalConfigurationsResponse200Data $data;
+    public ConfigurationArray $data;
 
     #[Required]
     public bool $has_more;

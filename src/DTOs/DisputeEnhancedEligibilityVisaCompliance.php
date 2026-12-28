@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\DisputeEnhancedEligibilityVisaComplianceStatus;
+use \StripeSDK\Enums\DisputeEnhancedEligibilityMastercardComplianceStatus;
 
 final class DisputeEnhancedEligibilityVisaCompliance extends DTO
 {
     #[Required]
-    public DisputeEnhancedEligibilityVisaComplianceStatus $status;
+    public DisputeEnhancedEligibilityMastercardComplianceStatus $status;
 }

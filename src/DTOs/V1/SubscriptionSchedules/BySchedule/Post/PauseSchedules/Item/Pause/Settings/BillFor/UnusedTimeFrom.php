@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\PauseSchedules\Item\Pause\Settings\BillFor;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\SubscriptionSchedules\BySchedule\Post\PauseSchedules\Item\Pause\Settings\BillFor\UnusedTimeFromType;
+use \StripeSDK\Enums\SubscriptionSchedulesResourcePauseScheduleUnusedTimeFromType;
 
 final class UnusedTimeFrom extends DTO
 {
-    public UnusedTimeFromType $type;
+    public SubscriptionSchedulesResourcePauseScheduleUnusedTimeFromType $type;
 }

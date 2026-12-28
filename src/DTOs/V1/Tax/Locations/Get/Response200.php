@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Tax\Locations\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetTaxLocationsResponse200Data;
+use \StripeSDK\Collections\Tax\LocationArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetTaxLocationsResponse200Data $data;
+    public LocationArray $data;
 
     #[Required]
     public bool $has_more;

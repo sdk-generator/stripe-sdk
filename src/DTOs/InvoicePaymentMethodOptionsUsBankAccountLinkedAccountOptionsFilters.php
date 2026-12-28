@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsFiltersAccountSubcategories;
+use \StripeSDK\Collections\InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsFilters\AccountSubcategories;
 
 final class InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsFilters extends DTO
 {
-    public InvoicePaymentMethodOptionsUsBankAccountLinkedAccountOptionsFiltersAccountSubcategories $account_subcategories;
+    public AccountSubcategories $account_subcategories;
 }

@@ -5,14 +5,15 @@ namespace StripeSDK\DTOs\V1\Subscriptions\Post;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostSubscriptionsBodyInvoiceSettingsCustomFields, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Subscriptions\Post\InvoiceSettings\CustomFields;
 use \StripeSDK\DTOs\V1\Subscriptions\Post\InvoiceSettings\Issuer;
 
 final class InvoiceSettings extends DTO
 {
     public StringMap|string $account_tax_ids;
 
-    public PostSubscriptionsBodyInvoiceSettingsCustomFields|string $custom_fields;
+    public CustomFields|string $custom_fields;
 
     #[Length(max: 1500)]
     public string $description;

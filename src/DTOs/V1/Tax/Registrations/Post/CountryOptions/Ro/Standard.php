@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\Tax\Registrations\Post\CountryOptions\Ro;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Tax\Registrations\Post\CountryOptions\Ro\StandardPlaceOfSupplyScheme;
+use \StripeSDK\Enums\TaxProductRegistrationsResourceCountryOptionsEuStandardPlaceOfSupplyScheme;
 
 final class Standard extends DTO
 {
     #[Required]
-    public StandardPlaceOfSupplyScheme $place_of_supply_scheme;
+    public TaxProductRegistrationsResourceCountryOptionsEuStandardPlaceOfSupplyScheme $place_of_supply_scheme;
 }

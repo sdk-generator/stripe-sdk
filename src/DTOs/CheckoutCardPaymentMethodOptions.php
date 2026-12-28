@@ -6,15 +6,16 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    CheckoutCardPaymentMethodOptionsCaptureMethod, CheckoutCardPaymentMethodOptionsRequestExtendedAuthorization,
+    CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage, CheckoutAffirmPaymentMethodOptionsCaptureMethod,
+    CheckoutCardPaymentMethodOptionsRequestExtendedAuthorization,
     CheckoutCardPaymentMethodOptionsRequestIncrementalAuthorization,
     CheckoutCardPaymentMethodOptionsRequestMulticapture, CheckoutCardPaymentMethodOptionsRequestOvercapture,
-    CheckoutCardPaymentMethodOptionsRequestThreeDSecure, CheckoutCardPaymentMethodOptionsSetupFutureUsage
+    CheckoutCardPaymentMethodOptionsRequestThreeDSecure
 };
 
 final class CheckoutCardPaymentMethodOptions extends DTO
 {
-    public CheckoutCardPaymentMethodOptionsCaptureMethod $capture_method;
+    public CheckoutAffirmPaymentMethodOptionsCaptureMethod $capture_method;
 
     public CheckoutCardInstallmentsOptions $installments;
 
@@ -31,7 +32,7 @@ final class CheckoutCardPaymentMethodOptions extends DTO
 
     public PaymentPagesPrivateCardPaymentMethodOptionsResourceRestrictions $restrictions;
 
-    public CheckoutCardPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
+    public CheckoutAcssDebitPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000)]
     public string $statement_descriptor_suffix_kana;

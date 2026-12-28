@@ -5,29 +5,28 @@ namespace StripeSDK\DTOs\V1\SubscriptionSchedules\Post\Phases;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostSubscriptionSchedulesBodyPhasesItemAddInvoiceItems, PostSubscriptionSchedulesBodyPhasesItemDiscounts,
-    PostSubscriptionSchedulesBodyPhasesItemItems, StringMap
-};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\SubscriptionSchedules\Post\Phases\Item\{AddInvoiceItems, Discounts, Items};
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\Post\Phases\Item\{AutomaticTax, Duration, InvoiceSettings, TransferData};
 use \StripeSDK\DTOs\V1\SubscriptionSchedules\Post\Phases\Item\BillingThresholds\Option1;
-use \StripeSDK\Enums\V1\SubscriptionSchedules\Post\Phases\{
-    ItemBillingCycleAnchor, ItemCollectionMethod, ItemProrationBehavior
+use \StripeSDK\Enums\{
+    InvoiceCollectionMethod, PortalSubscriptionCancelProrationBehavior,
+    SubscriptionSchedulePhaseConfigurationBillingCycleAnchor
 };
 
 final class Item extends DTO
 {
-    public PostSubscriptionSchedulesBodyPhasesItemAddInvoiceItems $add_invoice_items;
+    public AddInvoiceItems $add_invoice_items;
 
     public float $application_fee_percent;
 
     public AutomaticTax $automatic_tax;
 
-    public ItemBillingCycleAnchor $billing_cycle_anchor;
+    public SubscriptionSchedulePhaseConfigurationBillingCycleAnchor $billing_cycle_anchor;
 
     public string|Option1 $billing_thresholds;
 
-    public ItemCollectionMethod $collection_method;
+    public InvoiceCollectionMethod $collection_method;
 
     public string $currency;
 
@@ -38,7 +37,7 @@ final class Item extends DTO
 
     public string $description;
 
-    public PostSubscriptionSchedulesBodyPhasesItemDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     public Duration $duration;
 
@@ -47,13 +46,13 @@ final class Item extends DTO
     public InvoiceSettings $invoice_settings;
 
     #[Required]
-    public PostSubscriptionSchedulesBodyPhasesItemItems $items;
+    public Items $items;
 
     public StringMap $metadata;
 
     public string $on_behalf_of;
 
-    public ItemProrationBehavior $proration_behavior;
+    public PortalSubscriptionCancelProrationBehavior $proration_behavior;
 
     public TransferData $transfer_data;
 

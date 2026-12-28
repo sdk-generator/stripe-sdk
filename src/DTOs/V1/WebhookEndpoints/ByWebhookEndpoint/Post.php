@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs\V1\WebhookEndpoints\ByWebhookEndpoint;
 
 use \stdClass;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostWebhookEndpointsWebhookEndpointBodyEnabledEvents, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\WebhookEndpoints\ByWebhookEndpoint\Post\EnabledEvents;
 
 final class Post extends DTO
 {
@@ -13,7 +14,7 @@ final class Post extends DTO
 
     public bool $disabled;
 
-    public PostWebhookEndpointsWebhookEndpointBodyEnabledEvents $enabled_events;
+    public EnabledEvents $enabled_events;
 
     public StringMap $expand;
 

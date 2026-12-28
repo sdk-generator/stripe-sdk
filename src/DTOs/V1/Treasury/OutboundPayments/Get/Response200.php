@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Treasury\OutboundPayments\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetTreasuryOutboundPaymentsResponse200Data;
+use \StripeSDK\Collections\Treasury\OutboundPaymentArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetTreasuryOutboundPaymentsResponse200Data $data;
+    public OutboundPaymentArray $data;
 
     #[Required]
     public bool $has_more;

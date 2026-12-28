@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Identity\VerificationReports\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetIdentityVerificationReportsResponse200Data;
+use \StripeSDK\Collections\Identity\VerificationReportArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetIdentityVerificationReportsResponse200Data $data;
+    public VerificationReportArray $data;
 
     #[Required]
     public bool $has_more;

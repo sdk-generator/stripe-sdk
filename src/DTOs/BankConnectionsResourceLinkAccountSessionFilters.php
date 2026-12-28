@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\BankConnectionsResourceLinkAccountSessionFiltersAccountSubcategories;
+use \StripeSDK\Collections\BankConnectionsResourceLinkAccountSessionFilters\AccountSubcategories;
 use \StripeSDK\Enums\BankConnectionsResourceLinkAccountSessionFiltersRequirePaymentMethodSupport;
 
 final class BankConnectionsResourceLinkAccountSessionFilters extends DTO
 {
-    public ?BankConnectionsResourceLinkAccountSessionFiltersAccountSubcategories $account_subcategories;
+    public ?AccountSubcategories $account_subcategories;
 
     #[Length(max: 5000), NullableField]
     public ?string $country;

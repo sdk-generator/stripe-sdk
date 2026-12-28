@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\Billing;
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\FeedbackOptionsStatusTransitions;
-use \StripeSDK\Enums\Billing\FeedbackOptionStatus;
+use \StripeSDK\Enums\FeedbackOptionStatus;
 
 final class FeedbackOption extends DTO
 {

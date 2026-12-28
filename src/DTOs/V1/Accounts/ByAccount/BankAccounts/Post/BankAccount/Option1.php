@@ -6,9 +6,9 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\BankAccounts\Post\BankAccount;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Accounts\ByAccount\BankAccounts\Post\BankAccount\Option1\Documents;
-use \StripeSDK\Enums\V1\Accounts\ByAccount\BankAccounts\Post\BankAccount\{
-    Option1AccountHolderType, Option1AccountType, Option1ObjectModel
-};
+use \StripeSDK\Enums\InboundTransfersPaymentMethodDetailsUsBankAccountAccountHolderType;
+use \StripeSDK\Enums\V1\Accounts\ByAccount\BankAccounts\ById\PostAccountType;
+use \StripeSDK\Enums\V1\Accounts\ByAccount\BankAccounts\Post\BankAccount\Option1ObjectModel;
 
 final class Option1 extends DTO
 {
@@ -16,13 +16,13 @@ final class Option1 extends DTO
     public string $account_holder_name;
 
     #[Length(max: 5000)]
-    public Option1AccountHolderType $account_holder_type;
+    public InboundTransfersPaymentMethodDetailsUsBankAccountAccountHolderType $account_holder_type;
 
     #[Required, Length(max: 5000)]
     public string $account_number;
 
     #[Length(max: 5000)]
-    public Option1AccountType $account_type;
+    public PostAccountType $account_type;
 
     #[Required, Length(max: 5000)]
     public string $country;

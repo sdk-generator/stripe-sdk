@@ -4,13 +4,11 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    IssuingPersonalizationDesignRejectionReasonsCardLogo, IssuingPersonalizationDesignRejectionReasonsCarrierText
-};
+use \StripeSDK\Collections\IssuingPersonalizationDesignRejectionReasons\{CardLogo, CarrierText};
 
 final class IssuingPersonalizationDesignRejectionReasons extends DTO
 {
-    public ?IssuingPersonalizationDesignRejectionReasonsCardLogo $card_logo;
+    public ?CardLogo $card_logo;
 
-    public ?IssuingPersonalizationDesignRejectionReasonsCarrierText $carrier_text;
+    public ?CarrierText $carrier_text;
 }

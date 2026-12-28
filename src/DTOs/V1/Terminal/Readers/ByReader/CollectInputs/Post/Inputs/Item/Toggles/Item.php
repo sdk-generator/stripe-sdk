@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\Terminal\Readers\ByReader\CollectInputs\Post\Inputs\
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Terminal\Readers\ByReader\CollectInputs\Post\Inputs\Item\Toggles\ItemDefaultValue;
+use \StripeSDK\Enums\TerminalReaderReaderResourceToggleDefaultValue;
 
 final class Item extends DTO
 {
-    public ItemDefaultValue $default_value;
+    public TerminalReaderReaderResourceToggleDefaultValue $default_value;
 
     #[Length(max: 50)]
     public string $description;

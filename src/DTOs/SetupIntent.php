@@ -5,15 +5,13 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    SetupIntentAllowedPaymentMethodTypes, SetupIntentExcludedPaymentMethodTypes, SetupIntentFlowDirections, StringMap,
-    Strings
-};
+use \StripeSDK\Collections\{StringMap, Strings};
+use \StripeSDK\Collections\SetupIntent\{AllowedPaymentMethodTypes, ExcludedPaymentMethodTypes, FlowDirections};
 use \StripeSDK\Enums\{SetupIntentCancellationReason, SetupIntentStatus};
 
 final class SetupIntent extends DTO
 {
-    public ?SetupIntentAllowedPaymentMethodTypes $allowed_payment_method_types;
+    public ?AllowedPaymentMethodTypes $allowed_payment_method_types;
 
     public string|Application|null $application;
 
@@ -38,9 +36,9 @@ final class SetupIntent extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $description;
 
-    public ?SetupIntentExcludedPaymentMethodTypes $excluded_payment_method_types;
+    public ?ExcludedPaymentMethodTypes $excluded_payment_method_types;
 
-    public ?SetupIntentFlowDirections $flow_directions;
+    public ?FlowDirections $flow_directions;
 
     #[Required, Length(max: 5000)]
     public string $id;

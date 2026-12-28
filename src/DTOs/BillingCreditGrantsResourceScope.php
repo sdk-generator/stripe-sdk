@@ -4,12 +4,12 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\BillingCreditGrantsResourceScopePrices;
-use \StripeSDK\Enums\BillingCreditGrantsResourceScopePriceType;
+use \StripeSDK\Collections\BillingCreditGrantsResourceApplicablePriceArray;
+use \StripeSDK\Enums\PriceType;
 
 final class BillingCreditGrantsResourceScope extends DTO
 {
-    public BillingCreditGrantsResourceScopePriceType $price_type;
+    public PriceType $price_type;
 
-    public BillingCreditGrantsResourceScopePrices $prices;
+    public BillingCreditGrantsResourceApplicablePriceArray $prices;
 }

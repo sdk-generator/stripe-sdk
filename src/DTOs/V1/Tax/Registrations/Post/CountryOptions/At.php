@@ -6,12 +6,12 @@ namespace StripeSDK\DTOs\V1\Tax\Registrations\Post\CountryOptions;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Tax\Registrations\Post\CountryOptions\At\Standard;
-use \StripeSDK\Enums\V1\Tax\Registrations\Post\CountryOptions\AtType;
+use \StripeSDK\Enums\TaxProductRegistrationsResourceCountryOptionsEuropeType;
 
 final class At extends DTO
 {
     public Standard $standard;
 
     #[Required]
-    public AtType $type;
+    public TaxProductRegistrationsResourceCountryOptionsEuropeType $type;
 }

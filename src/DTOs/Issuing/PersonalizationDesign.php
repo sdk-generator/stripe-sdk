@@ -10,7 +10,7 @@ use \StripeSDK\DTOs\{
     File, IssuingPersonalizationDesignCarrierText, IssuingPersonalizationDesignPreferences,
     IssuingPersonalizationDesignRejectionReasons
 };
-use \StripeSDK\Enums\Issuing\PersonalizationDesignStatus;
+use \StripeSDK\Enums\PersonalizationDesignStatus;
 
 final class PersonalizationDesign extends DTO
 {

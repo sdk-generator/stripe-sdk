@@ -6,11 +6,12 @@ namespace StripeSDK\DTOs\V1\Customers;
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostCustomersBodyTaxIdData, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Customers\Post\TaxIdData;
 use \StripeSDK\DTOs\V1\Customers\Post\{CashBalance, InvoiceSettings, Tax};
 use \StripeSDK\DTOs\V1\Customers\Post\Address\Option1;
-use \StripeSDK\DTOs\V1\Customers\Post\Shipping\Option1 as Option12;
-use \StripeSDK\Enums\V1\Customers\PostTaxExempt;
+use \StripeSDK\DTOs\V1\Customers\Post\Shipping\Option1 as ShippingOption1;
+use \StripeSDK\Enums\V1\Customers\ByCustomer\PostTaxExempt;
 
 final class Post extends DTO
 {
@@ -52,7 +53,7 @@ final class Post extends DTO
 
     public StringMap $preferred_locales;
 
-    public string|Option12 $shipping;
+    public string|ShippingOption1 $shipping;
 
     #[Length(max: 5000)]
     public string $source;
@@ -61,7 +62,7 @@ final class Post extends DTO
 
     public PostTaxExempt $tax_exempt;
 
-    public PostCustomersBodyTaxIdData $tax_id_data;
+    public TaxIdData $tax_id_data;
 
     #[Length(max: 5000)]
     public string $test_clock;

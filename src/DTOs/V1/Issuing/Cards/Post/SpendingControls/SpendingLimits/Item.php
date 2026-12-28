@@ -5,16 +5,16 @@ namespace StripeSDK\DTOs\V1\Issuing\Cards\Post\SpendingControls\SpendingLimits;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostIssuingCardsBodySpendingControlsSpendingLimitsItemCategories;
-use \StripeSDK\Enums\V1\Issuing\Cards\Post\SpendingControls\SpendingLimits\ItemInterval;
+use \StripeSDK\Collections\V1\Issuing\Cards\Post\SpendingControls\SpendingLimits\Item\Categories;
+use \StripeSDK\Enums\IssuingCardSpendingLimitInterval;
 
 final class Item extends DTO
 {
     #[Required]
     public int $amount;
 
-    public PostIssuingCardsBodySpendingControlsSpendingLimitsItemCategories $categories;
+    public Categories $categories;
 
     #[Required]
-    public ItemInterval $interval;
+    public IssuingCardSpendingLimitInterval $interval;
 }

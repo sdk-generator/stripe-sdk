@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\TerminalReaderReaderResourceCartLineItems;
+use \StripeSDK\Collections\TerminalReaderReaderResourceLineItemArray;
 
 final class TerminalReaderReaderResourceCart extends DTO
 {
@@ -13,7 +13,7 @@ final class TerminalReaderReaderResourceCart extends DTO
     public string $currency;
 
     #[Required]
-    public TerminalReaderReaderResourceCartLineItems $line_items;
+    public TerminalReaderReaderResourceLineItemArray $line_items;
 
     public ?int $tax;
 

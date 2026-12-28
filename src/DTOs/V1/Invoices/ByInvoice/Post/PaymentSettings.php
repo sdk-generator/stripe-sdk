@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Invoices\ByInvoice\Post;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostInvoicesInvoiceBodyPaymentSettingsPaymentMethodTypes;
+use \StripeSDK\Collections\V1\Invoices\ByInvoice\Post\PaymentSettings\PaymentMethodTypes;
 use \StripeSDK\DTOs\V1\Invoices\ByInvoice\Post\PaymentSettings\PaymentMethodOptions;
 
 final class PaymentSettings extends DTO
@@ -13,5 +13,5 @@ final class PaymentSettings extends DTO
 
     public PaymentMethodOptions $payment_method_options;
 
-    public PostInvoicesInvoiceBodyPaymentSettingsPaymentMethodTypes|string $payment_method_types;
+    public PaymentMethodTypes|string $payment_method_types;
 }

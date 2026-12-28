@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Forwarding\Requests\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetForwardingRequestsResponse200Data;
+use \StripeSDK\Collections\Forwarding\RequestArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetForwardingRequestsResponse200Data $data;
+    public RequestArray $data;
 
     #[Required]
     public bool $has_more;

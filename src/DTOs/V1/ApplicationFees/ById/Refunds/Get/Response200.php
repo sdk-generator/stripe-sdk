@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\ApplicationFees\ById\Refunds\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetApplicationFeesIdRefundsResponse200Data;
+use \StripeSDK\Collections\FeeRefundArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetApplicationFeesIdRefundsResponse200Data $data;
+    public FeeRefundArray $data;
 
     #[Required]
     public bool $has_more;

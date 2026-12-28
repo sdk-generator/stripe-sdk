@@ -6,25 +6,23 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Enums\{
-    SetupIntentPaymentMethodOptionsMandateOptionsPaytoAmountType,
-    SetupIntentPaymentMethodOptionsMandateOptionsPaytoPaymentSchedule,
-    SetupIntentPaymentMethodOptionsMandateOptionsPaytoPurpose
+    InvoiceMandateOptionsCardAmountType, InvoiceMandateOptionsPaytoPurpose, MandateOptionsPaytoPaymentSchedule
 };
 
 final class SetupIntentPaymentMethodOptionsMandateOptionsPayto extends DTO
 {
     public ?int $amount;
 
-    public ?SetupIntentPaymentMethodOptionsMandateOptionsPaytoAmountType $amount_type;
+    public ?InvoiceMandateOptionsCardAmountType $amount_type;
 
     #[Length(max: 5000), NullableField]
     public ?string $end_date;
 
-    public ?SetupIntentPaymentMethodOptionsMandateOptionsPaytoPaymentSchedule $payment_schedule;
+    public ?MandateOptionsPaytoPaymentSchedule $payment_schedule;
 
     public ?int $payments_per_period;
 
-    public ?SetupIntentPaymentMethodOptionsMandateOptionsPaytoPurpose $purpose;
+    public ?InvoiceMandateOptionsPaytoPurpose $purpose;
 
     #[Length(max: 5000), NullableField]
     public ?string $start_date;

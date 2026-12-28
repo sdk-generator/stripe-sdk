@@ -6,9 +6,11 @@ namespace StripeSDK\DTOs\V1\Invoiceitems\ByInvoiceitem;
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostInvoiceitemsInvoiceitemBodyDiscounts, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Invoiceitems\ByInvoiceitem\Post\Discounts;
 use \StripeSDK\DTOs\V1\Invoiceitems\ByInvoiceitem\Post\{Period, PriceData, Pricing};
-use \StripeSDK\Enums\V1\Invoiceitems\ByInvoiceitem\{PostInvoicingRules, PostTaxBehavior};
+use \StripeSDK\Enums\CurrencyOptionTaxBehavior;
+use \StripeSDK\Enums\V1\Invoiceitems\ByInvoiceitem\PostInvoicingRules;
 
 final class Post extends DTO
 {
@@ -19,7 +21,7 @@ final class Post extends DTO
 
     public bool $discountable;
 
-    public PostInvoiceitemsInvoiceitemBodyDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     public StringMap $expand;
 
@@ -37,7 +39,7 @@ final class Post extends DTO
 
     public string $quantity_decimal;
 
-    public PostTaxBehavior $tax_behavior;
+    public CurrencyOptionTaxBehavior $tax_behavior;
 
     public string $tax_code;
 

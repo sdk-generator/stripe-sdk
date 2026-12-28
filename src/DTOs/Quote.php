@@ -5,10 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{QuoteDefaultTaxRates, QuoteDiscounts, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\Quote\{DefaultTaxRates, Discounts};
 use \StripeSDK\DTOs\Quote\LineItems;
 use \StripeSDK\DTOs\TestHelpers\TestClock;
-use \StripeSDK\Enums\{QuoteCollectionMethod, QuoteStatus};
+use \StripeSDK\Enums\{InvoiceCollectionMethod, QuoteStatus};
 
 final class Quote extends DTO
 {
@@ -29,7 +30,7 @@ final class Quote extends DTO
     public QuotesResourceAutomaticTax $automatic_tax;
 
     #[Required]
-    public QuoteCollectionMethod $collection_method;
+    public InvoiceCollectionMethod $collection_method;
 
     #[Required]
     public QuotesResourceComputed $computed;
@@ -46,13 +47,13 @@ final class Quote extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $customer_account;
 
-    public QuoteDefaultTaxRates $default_tax_rates;
+    public DefaultTaxRates $default_tax_rates;
 
     #[Length(max: 5000), NullableField]
     public ?string $description;
 
     #[Required]
-    public QuoteDiscounts $discounts;
+    public Discounts $discounts;
 
     #[Required]
     public int $expires_at;

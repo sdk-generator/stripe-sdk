@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Subscriptions\Post\BillingSchedules;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostSubscriptionsBodyBillingSchedulesItemAppliesTo;
+use \StripeSDK\Collections\V1\Subscriptions\Post\BillingSchedules\Item\AppliesTo;
 use \StripeSDK\DTOs\V1\Subscriptions\Post\BillingSchedules\Item\BillUntil;
 
 final class Item extends DTO
 {
-    public PostSubscriptionsBodyBillingSchedulesItemAppliesTo $applies_to;
+    public AppliesTo $applies_to;
 
     #[Required]
     public BillUntil $bill_until;

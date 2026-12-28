@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\ForwardedRequestDetailsHeaders;
+use \StripeSDK\Collections\ForwardedRequestHeaderArray;
 
 final class ForwardedRequestDetails extends DTO
 {
@@ -13,7 +13,7 @@ final class ForwardedRequestDetails extends DTO
     public string $body;
 
     #[Required]
-    public ForwardedRequestDetailsHeaders $headers;
+    public ForwardedRequestHeaderArray $headers;
 
     #[Wire('http_method')]
     public const string HTTP_METHOD = 'POST';

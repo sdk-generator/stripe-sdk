@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\ExchangeRates\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetExchangeRatesResponse200Data;
+use \StripeSDK\Collections\ExchangeRateArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetExchangeRatesResponse200Data $data;
+    public ExchangeRateArray $data;
 
     #[Required]
     public bool $has_more;

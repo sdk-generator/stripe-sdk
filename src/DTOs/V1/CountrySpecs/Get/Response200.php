@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\CountrySpecs\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetCountrySpecsResponse200Data;
+use \StripeSDK\Collections\CountrySpecArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetCountrySpecsResponse200Data $data;
+    public CountrySpecArray $data;
 
     #[Required]
     public bool $has_more;

@@ -5,17 +5,15 @@ namespace StripeSDK\DTOs\V1\SetupIntents;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostSetupIntentsBodyAllowedPaymentMethodTypes, PostSetupIntentsBodyExcludedPaymentMethodTypes,
-    PostSetupIntentsBodyFlowDirections, StringMap
-};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\SetupIntents\Post\{AllowedPaymentMethodTypes, ExcludedPaymentMethodTypes, FlowDirections};
 use \StripeSDK\DTOs\V1\SetupIntents\Post\{AutomaticPaymentMethods, PaymentMethodData, PaymentMethodOptions, SingleUse};
 use \StripeSDK\DTOs\V1\SetupIntents\Post\MandateData\Option1;
 use \StripeSDK\Enums\V1\SetupIntents\PostUsage;
 
 final class Post extends DTO
 {
-    public PostSetupIntentsBodyAllowedPaymentMethodTypes $allowed_payment_method_types;
+    public AllowedPaymentMethodTypes $allowed_payment_method_types;
 
     public bool $attach_to_self;
 
@@ -35,11 +33,11 @@ final class Post extends DTO
     #[Length(max: 1000)]
     public string $description;
 
-    public PostSetupIntentsBodyExcludedPaymentMethodTypes $excluded_payment_method_types;
+    public ExcludedPaymentMethodTypes $excluded_payment_method_types;
 
     public StringMap $expand;
 
-    public PostSetupIntentsBodyFlowDirections $flow_directions;
+    public FlowDirections $flow_directions;
 
     public string|Option1 $mandate_data;
 

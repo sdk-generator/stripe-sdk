@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs\Forwarding;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{ForwardingRequestReplacements, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\Forwarding\Request\Replacements;
 use \StripeSDK\DTOs\{ForwardedRequestContext, ForwardedRequestDetails, ForwardedResponseDetails};
 
 final class Request extends DTO
@@ -28,7 +29,7 @@ final class Request extends DTO
     public string $payment_method;
 
     #[Required]
-    public ForwardingRequestReplacements $replacements;
+    public Replacements $replacements;
 
     public ?ForwardedRequestContext $request_context;
 

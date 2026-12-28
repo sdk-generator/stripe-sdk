@@ -7,13 +7,13 @@ use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\PaymentIntentData\{Shipping, TransferData};
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\{PaymentIntentDataCaptureMethod, PaymentIntentDataSetupFutureUsage};
+use \StripeSDK\Enums\{ConfirmationTokenSetupFutureUsage, PaymentIntentCaptureMethod};
 
 final class PaymentIntentData extends DTO
 {
     public int $application_fee_amount;
 
-    public PaymentIntentDataCaptureMethod $capture_method;
+    public PaymentIntentCaptureMethod $capture_method;
 
     #[Length(max: 1000)]
     public string $description;
@@ -24,7 +24,7 @@ final class PaymentIntentData extends DTO
 
     public string $receipt_email;
 
-    public PaymentIntentDataSetupFutureUsage $setup_future_usage;
+    public ConfirmationTokenSetupFutureUsage $setup_future_usage;
 
     public Shipping $shipping;
 

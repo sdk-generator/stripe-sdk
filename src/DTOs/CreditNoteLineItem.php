@@ -6,8 +6,8 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{
-    CreditNoteLineItemDiscountAmounts, CreditNoteLineItemPretaxCreditAmounts, CreditNoteLineItemTaxRates,
-    CreditNoteLineItemTaxes, StringMap
+    BillingBillResourceInvoicingTaxesTaxArray, CreditNotesPretaxCreditAmountArray, DiscountsResourceDiscountAmountArray,
+    StringMap, TaxRateArray
 };
 use \StripeSDK\Enums\CreditNoteLineItemType;
 
@@ -23,7 +23,7 @@ final class CreditNoteLineItem extends DTO
     public int $discount_amount;
 
     #[Required]
-    public CreditNoteLineItemDiscountAmounts $discount_amounts;
+    public DiscountsResourceDiscountAmountArray $discount_amounts;
 
     #[Required, Length(max: 5000)]
     public string $id;
@@ -40,14 +40,14 @@ final class CreditNoteLineItem extends DTO
     public const string OBJECT = 'credit_note_line_item';
 
     #[Required]
-    public CreditNoteLineItemPretaxCreditAmounts $pretax_credit_amounts;
+    public CreditNotesPretaxCreditAmountArray $pretax_credit_amounts;
 
     public ?int $quantity;
 
     #[Required]
-    public CreditNoteLineItemTaxRates $tax_rates;
+    public TaxRateArray $tax_rates;
 
-    public ?CreditNoteLineItemTaxes $taxes;
+    public ?BillingBillResourceInvoicingTaxesTaxArray $taxes;
 
     #[Required]
     public CreditNoteLineItemType $type;

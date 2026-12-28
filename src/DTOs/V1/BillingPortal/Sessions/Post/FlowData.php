@@ -8,7 +8,7 @@ use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\BillingPortal\Sessions\Post\FlowData\{
     AfterCompletion, SubscriptionCancel, SubscriptionUpdate, SubscriptionUpdateConfirm
 };
-use \StripeSDK\Enums\V1\BillingPortal\Sessions\Post\FlowDataType;
+use \StripeSDK\Enums\PortalFlowsFlowType;
 
 final class FlowData extends DTO
 {
@@ -21,5 +21,5 @@ final class FlowData extends DTO
     public SubscriptionUpdateConfirm $subscription_update_confirm;
 
     #[Required]
-    public FlowDataType $type;
+    public PortalFlowsFlowType $type;
 }

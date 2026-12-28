@@ -6,13 +6,11 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\StringMap;
-use \StripeSDK\Enums\{
-    PaymentLinksResourcePaymentIntentDataCaptureMethod, PaymentLinksResourcePaymentIntentDataSetupFutureUsage
-};
+use \StripeSDK\Enums\{ConfirmationTokenSetupFutureUsage, PaymentIntentCaptureMethod};
 
 final class PaymentLinksResourcePaymentIntentData extends DTO
 {
-    public ?PaymentLinksResourcePaymentIntentDataCaptureMethod $capture_method;
+    public ?PaymentIntentCaptureMethod $capture_method;
 
     #[Length(max: 5000), NullableField]
     public ?string $description;
@@ -20,7 +18,7 @@ final class PaymentLinksResourcePaymentIntentData extends DTO
     #[Required]
     public StringMap $metadata;
 
-    public ?PaymentLinksResourcePaymentIntentDataSetupFutureUsage $setup_future_usage;
+    public ?ConfirmationTokenSetupFutureUsage $setup_future_usage;
 
     #[Length(max: 5000), NullableField]
     public ?string $statement_descriptor;

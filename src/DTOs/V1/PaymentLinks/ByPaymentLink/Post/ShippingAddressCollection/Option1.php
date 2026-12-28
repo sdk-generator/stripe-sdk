@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\ShippingAddressColle
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostPaymentLinksPaymentLinkBodyShippingAddressCollectionOption1AllowedCountries;
+use \StripeSDK\Collections\V1\PaymentLinks\ByPaymentLink\Post\ShippingAddressCollection\Option1\AllowedCountries;
 
 final class Option1 extends DTO
 {
     #[Required]
-    public PostPaymentLinksPaymentLinkBodyShippingAddressCollectionOption1AllowedCountries $allowed_countries;
+    public AllowedCountries $allowed_countries;
 }

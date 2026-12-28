@@ -5,9 +5,8 @@ namespace StripeSDK\DTOs\V1\BillingPortal\Configurations\ByConfiguration\Post\Fe
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostBillingPortalConfigurationsConfigurationBodyFeaturesSubscriptionCancelCancellationReasonOptions, StringMap
-};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\BillingPortal\Configurations\ByConfiguration\Post\Features\SubscriptionCancel\CancellationReason\Options;
 
 final class CancellationReason extends DTO
 {
@@ -16,5 +15,5 @@ final class CancellationReason extends DTO
 
     public StringMap|string $feedback_options;
 
-    public PostBillingPortalConfigurationsConfigurationBodyFeaturesSubscriptionCancelCancellationReasonOptions|string $options;
+    public Options|string $options;
 }

@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\PaymentLinks\ByPaymentLink\Post\CustomFields\Item;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostPaymentLinksPaymentLinkBodyCustomFieldsItemDropdownOptions;
+use \StripeSDK\Collections\V1\PaymentLinks\ByPaymentLink\Post\CustomFields\Item\Dropdown\Options;
 
 final class Dropdown extends DTO
 {
@@ -13,5 +13,5 @@ final class Dropdown extends DTO
     public string $default_value;
 
     #[Required]
-    public PostPaymentLinksPaymentLinkBodyCustomFieldsItemDropdownOptions $options;
+    public Options $options;
 }

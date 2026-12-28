@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\Invoice;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\InvoicePaymentsData;
+use \StripeSDK\Collections\InvoicePaymentArray;
 
 final class Payments extends DTO
 {
     #[Required]
-    public InvoicePaymentsData $data;
+    public InvoicePaymentArray $data;
 
     #[Required]
     public bool $has_more;

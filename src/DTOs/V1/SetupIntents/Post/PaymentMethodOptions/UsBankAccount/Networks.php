@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\SetupIntents\Post\PaymentMethodOptions\UsBankAccount;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostSetupIntentsBodyPaymentMethodOptionsUsBankAccountNetworksRequested;
+use \StripeSDK\Collections\V1\SetupIntents\Post\PaymentMethodOptions\UsBankAccount\Networks\Requested;
 
 final class Networks extends DTO
 {
-    public PostSetupIntentsBodyPaymentMethodOptionsUsBankAccountNetworksRequested $requested;
+    public Requested $requested;
 }

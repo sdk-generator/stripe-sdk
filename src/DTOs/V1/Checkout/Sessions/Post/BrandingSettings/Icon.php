@@ -5,14 +5,14 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post\BrandingSettings;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Checkout\Sessions\Post\BrandingSettings\IconType;
+use \StripeSDK\Enums\PaymentPagesCheckoutSessionBrandingSettingsIconType;
 
 final class Icon extends DTO
 {
     public string $file;
 
     #[Required]
-    public IconType $type;
+    public PaymentPagesCheckoutSessionBrandingSettingsIconType $type;
 
     public string $url;
 }

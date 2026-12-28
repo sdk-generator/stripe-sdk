@@ -6,9 +6,10 @@ namespace StripeSDK\DTOs\V1\Products\ById;
 use \stdClass;
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostProductsIdBodyMarketingFeatures, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Products\ById\Post\MarketingFeatures;
 use \StripeSDK\DTOs\V1\Products\ById\Post\PackageDimensions\Option1;
-use \StripeSDK\DTOs\V1\Products\ById\Post\TaxDetails\Option1 as Option12;
+use \StripeSDK\DTOs\V1\Products\ById\Post\TaxDetails\Option1 as TaxDetailsOption1;
 
 final class Post extends DTO
 {
@@ -23,7 +24,7 @@ final class Post extends DTO
 
     public StringMap|string $images;
 
-    public PostProductsIdBodyMarketingFeatures|string $marketing_features;
+    public MarketingFeatures|string $marketing_features;
 
     public string|stdClass $metadata;
 
@@ -39,7 +40,7 @@ final class Post extends DTO
 
     public string $tax_code;
 
-    public string|Option12 $tax_details;
+    public string|TaxDetailsOption1 $tax_details;
 
     public string $unit_label;
 

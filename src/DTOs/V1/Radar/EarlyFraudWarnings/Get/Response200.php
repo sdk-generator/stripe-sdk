@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Radar\EarlyFraudWarnings\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetRadarEarlyFraudWarningsResponse200Data;
+use \StripeSDK\Collections\Radar\EarlyFraudWarningArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetRadarEarlyFraudWarningsResponse200Data $data;
+    public EarlyFraudWarningArray $data;
 
     #[Required]
     public bool $has_more;

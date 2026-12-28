@@ -5,8 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PaymentIntentNextActionDisplayBankTransferInstructionsFinancialAddresses;
-use \StripeSDK\Enums\PaymentIntentNextActionDisplayBankTransferInstructionsType;
+use \StripeSDK\Collections\FundingInstructionsBankTransferFinancialAddressArray;
+use \StripeSDK\Enums\CheckoutCustomerBalanceBankTransferPaymentMethodOptionsType;
 
 final class PaymentIntentNextActionDisplayBankTransferInstructions extends DTO
 {
@@ -14,7 +14,7 @@ final class PaymentIntentNextActionDisplayBankTransferInstructions extends DTO
 
     public ?string $currency;
 
-    public PaymentIntentNextActionDisplayBankTransferInstructionsFinancialAddresses $financial_addresses;
+    public FundingInstructionsBankTransferFinancialAddressArray $financial_addresses;
 
     #[Length(max: 5000), NullableField]
     public ?string $hosted_instructions_url;
@@ -23,5 +23,5 @@ final class PaymentIntentNextActionDisplayBankTransferInstructions extends DTO
     public ?string $reference;
 
     #[Required]
-    public PaymentIntentNextActionDisplayBankTransferInstructionsType $type;
+    public CheckoutCustomerBalanceBankTransferPaymentMethodOptionsType $type;
 }

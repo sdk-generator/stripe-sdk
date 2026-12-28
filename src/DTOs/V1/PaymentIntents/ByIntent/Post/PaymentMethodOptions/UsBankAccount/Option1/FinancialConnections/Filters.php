@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\Option1\FinancialConnections;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostPaymentIntentsIntentBodyPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsFiltersA60fb45dae8d11fdf;
+use \StripeSDK\Collections\V1\PaymentIntents\ByIntent\Post\PaymentMethodOptions\UsBankAccount\Option1\FinancialConnections\Filters\AccountSubcategories;
 
 final class Filters extends DTO
 {
-    public PostPaymentIntentsIntentBodyPaymentMethodOptionsUsBankAccountOption1FinancialConnectionsFiltersA60fb45dae8d11fdf $account_subcategories;
+    public AccountSubcategories $account_subcategories;
 }

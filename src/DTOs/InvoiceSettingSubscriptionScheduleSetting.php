@@ -5,15 +5,14 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    InvoiceSettingSubscriptionScheduleSettingAccountTaxIds, InvoiceSettingSubscriptionScheduleSettingCustomFields
-};
+use \StripeSDK\Collections\InvoiceSettingCustomFieldArray;
+use \StripeSDK\Collections\InvoiceSettingSubscriptionScheduleSetting\AccountTaxIds;
 
 final class InvoiceSettingSubscriptionScheduleSetting extends DTO
 {
-    public ?InvoiceSettingSubscriptionScheduleSettingAccountTaxIds $account_tax_ids;
+    public ?AccountTaxIds $account_tax_ids;
 
-    public ?InvoiceSettingSubscriptionScheduleSettingCustomFields $custom_fields;
+    public ?InvoiceSettingCustomFieldArray $custom_fields;
 
     public ?int $days_until_due;
 

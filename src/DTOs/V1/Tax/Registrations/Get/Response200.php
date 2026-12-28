@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Tax\Registrations\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetTaxRegistrationsResponse200Data;
+use \StripeSDK\Collections\Tax\RegistrationArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetTaxRegistrationsResponse200Data $data;
+    public RegistrationArray $data;
 
     #[Required]
     public bool $has_more;

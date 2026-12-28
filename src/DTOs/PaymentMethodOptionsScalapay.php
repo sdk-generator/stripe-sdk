@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\PaymentMethodOptionsScalapayCaptureMethod;
+use \StripeSDK\Enums\CheckoutAffirmPaymentMethodOptionsCaptureMethod;
 
 final class PaymentMethodOptionsScalapay extends DTO
 {
-    public PaymentMethodOptionsScalapayCaptureMethod $capture_method;
+    public CheckoutAffirmPaymentMethodOptionsCaptureMethod $capture_method;
 }

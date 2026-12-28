@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\Accounts\ByAccount\People\Post\UsCfpbData;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostAccountsAccountPeopleBodyUsCfpbDataEthnicityDetailsEthnicity;
+use \StripeSDK\Collections\V1\Accounts\ByAccount\People\Post\UsCfpbData\EthnicityDetails\Ethnicity;
 
 final class EthnicityDetails extends DTO
 {
-    public PostAccountsAccountPeopleBodyUsCfpbDataEthnicityDetailsEthnicity $ethnicity;
+    public Ethnicity $ethnicity;
 
     #[Length(max: 5000)]
     public string $ethnicity_other;

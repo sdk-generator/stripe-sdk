@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\Tax;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\TaxCalculationTaxBreakdown;
+use \StripeSDK\Collections\TaxProductResourceTaxBreakdownArray;
 use \StripeSDK\DTOs\{
     TaxProductResourceCustomerDetails, TaxProductResourceShipFromDetails, TaxProductResourceTaxCalculationShippingCost
 };
@@ -49,7 +49,7 @@ final class Calculation extends DTO
     public int $tax_amount_inclusive;
 
     #[Required]
-    public TaxCalculationTaxBreakdown $tax_breakdown;
+    public TaxProductResourceTaxBreakdownArray $tax_breakdown;
 
     #[Required]
     public int $tax_date;

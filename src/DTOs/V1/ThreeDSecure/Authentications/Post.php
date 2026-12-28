@@ -10,7 +10,8 @@ use \StripeSDK\Collections\StringMap;
 use \StripeSDK\DTOs\V1\ThreeDSecure\Authentications\Post\{
     AcquirerDetails, Channel, FlowPreference, FutureUsage, PaymentMethodData, ShippingAddress
 };
-use \StripeSDK\Enums\V1\ThreeDSecure\Authentications\{PostDirectoryServer, PostMessageCategory, PostReason, PostSubmit};
+use \StripeSDK\Enums\ThreeDSecure\{AuthenticationDirectoryServer, AuthenticationMessageCategory, AuthenticationReason};
+use \StripeSDK\Enums\V1\ThreeDSecure\Authentications\PostSubmit;
 
 final class Post extends DTO
 {
@@ -23,7 +24,7 @@ final class Post extends DTO
 
     public string $currency;
 
-    public PostDirectoryServer $directory_server;
+    public AuthenticationDirectoryServer $directory_server;
 
     public StringMap $expand;
 
@@ -32,7 +33,7 @@ final class Post extends DTO
     public FutureUsage $future_usage;
 
     #[Required]
-    public PostMessageCategory $message_category;
+    public AuthenticationMessageCategory $message_category;
 
     public string|stdClass $metadata;
 
@@ -41,7 +42,7 @@ final class Post extends DTO
 
     public PaymentMethodData $payment_method_data;
 
-    public PostReason $reason;
+    public AuthenticationReason $reason;
 
     public ShippingAddress $shipping_address;
 

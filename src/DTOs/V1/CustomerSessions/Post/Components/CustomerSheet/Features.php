@@ -4,12 +4,12 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\CustomerSessions\Post\Components\CustomerSheet;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostCustomerSessionsBodyComponentsCustomerSheetFeaturesPaymentMethodAllowRedisplayFilters;
-use \StripeSDK\Enums\V1\CustomerSessions\Post\Components\CustomerSheet\FeaturesPaymentMethodRemove;
+use \StripeSDK\Collections\V1\CustomerSessions\Post\Components\CustomerSheet\Features\PaymentMethodAllowRedisplayFilters;
+use \StripeSDK\Enums\CustomerSessionResourceComponentsResourceCustomerSheetResourceFeaturesPaymentMethodRemove;
 
 final class Features extends DTO
 {
-    public PostCustomerSessionsBodyComponentsCustomerSheetFeaturesPaymentMethodAllowRedisplayFilters $payment_method_allow_redisplay_filters;
+    public PaymentMethodAllowRedisplayFilters $payment_method_allow_redisplay_filters;
 
-    public FeaturesPaymentMethodRemove $payment_method_remove;
+    public CustomerSessionResourceComponentsResourceCustomerSheetResourceFeaturesPaymentMethodRemove $payment_method_remove;
 }

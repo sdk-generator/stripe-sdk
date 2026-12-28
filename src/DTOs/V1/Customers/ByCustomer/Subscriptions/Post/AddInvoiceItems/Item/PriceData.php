@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\Customers\ByCustomer\Subscriptions\Post\AddInvoiceIt
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\Post\AddInvoiceItems\Item\PriceDataTaxBehavior;
+use \StripeSDK\Enums\CurrencyOptionTaxBehavior;
 
 final class PriceData extends DTO
 {
@@ -15,7 +15,7 @@ final class PriceData extends DTO
     #[Required, Length(max: 5000)]
     public string $product;
 
-    public PriceDataTaxBehavior $tax_behavior;
+    public CurrencyOptionTaxBehavior $tax_behavior;
 
     public int $unit_amount;
 

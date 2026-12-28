@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\IssuingDisputeMerchandiseNotAsDescribedEvidenceReturnStatus;
+use \StripeSDK\Enums\IssuingDisputeCanceledEvidenceReturnStatus;
 
 final class IssuingDisputeMerchandiseNotAsDescribedEvidence extends DTO
 {
@@ -19,7 +19,7 @@ final class IssuingDisputeMerchandiseNotAsDescribedEvidence extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $return_description;
 
-    public ?IssuingDisputeMerchandiseNotAsDescribedEvidenceReturnStatus $return_status;
+    public ?IssuingDisputeCanceledEvidenceReturnStatus $return_status;
 
     public ?int $returned_at;
 }

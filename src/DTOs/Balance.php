@@ -5,16 +5,16 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{BalanceAvailable, BalanceConnectReserved, BalanceInstantAvailable, BalancePending};
+use \StripeSDK\Collections\{BalanceAmountArray, BalanceAmountNetArray};
 
 final class Balance extends DTO
 {
     #[Required]
-    public BalanceAvailable $available;
+    public BalanceAmountArray $available;
 
-    public BalanceConnectReserved $connect_reserved;
+    public BalanceAmountArray $connect_reserved;
 
-    public BalanceInstantAvailable $instant_available;
+    public BalanceAmountNetArray $instant_available;
 
     public BalanceDetail $issuing;
 
@@ -25,7 +25,7 @@ final class Balance extends DTO
     public const string OBJECT = 'balance';
 
     #[Required]
-    public BalancePending $pending;
+    public BalanceAmountArray $pending;
 
     public BalanceDetailUngated $refund_and_dispute_prefunding;
 }

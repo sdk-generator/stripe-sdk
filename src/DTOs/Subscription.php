@@ -5,12 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    StringMap, SubscriptionBillingSchedules, SubscriptionDefaultTaxRates, SubscriptionDiscounts
-};
+use \StripeSDK\Collections\{StringMap, SubscriptionsResourceBillingSchedulesArray, TaxRateArray};
+use \StripeSDK\Collections\Subscription\Discounts;
 use \StripeSDK\DTOs\Subscription\Items;
 use \StripeSDK\DTOs\TestHelpers\TestClock;
-use \StripeSDK\Enums\{SubscriptionCollectionMethod, SubscriptionStatus};
+use \StripeSDK\Enums\{InvoiceCollectionMethod, SubscriptionStatus};
 
 final class Subscription extends DTO
 {
@@ -31,7 +30,7 @@ final class Subscription extends DTO
     public SubscriptionsResourceBillingMode $billing_mode;
 
     #[Required]
-    public SubscriptionBillingSchedules $billing_schedules;
+    public SubscriptionsResourceBillingSchedulesArray $billing_schedules;
 
     public ?SubscriptionBillingThresholds $billing_thresholds;
 
@@ -45,7 +44,7 @@ final class Subscription extends DTO
     public ?CancellationDetails $cancellation_details;
 
     #[Required]
-    public SubscriptionCollectionMethod $collection_method;
+    public InvoiceCollectionMethod $collection_method;
 
     #[Required]
     public int $created;
@@ -66,13 +65,13 @@ final class Subscription extends DTO
     #[Discriminator('object')]
     public string|BankAccount|Card|Source|null $default_source;
 
-    public ?SubscriptionDefaultTaxRates $default_tax_rates;
+    public ?TaxRateArray $default_tax_rates;
 
     #[Length(max: 500), NullableField]
     public ?string $description;
 
     #[Required]
-    public SubscriptionDiscounts $discounts;
+    public Discounts $discounts;
 
     public ?int $ended_at;
 

@@ -5,7 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{Integers, TransferScheduleWeeklyPayoutDays};
+use \StripeSDK\Collections\Integers;
+use \StripeSDK\Collections\TransferSchedule\WeeklyPayoutDays;
 
 final class TransferSchedule extends DTO
 {
@@ -22,5 +23,5 @@ final class TransferSchedule extends DTO
     #[Length(max: 5000)]
     public string $weekly_anchor;
 
-    public TransferScheduleWeeklyPayoutDays $weekly_payout_days;
+    public WeeklyPayoutDays $weekly_payout_days;
 }

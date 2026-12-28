@@ -5,15 +5,13 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    QuotesResourceTotalDetailsResourceBreakdownDiscounts, QuotesResourceTotalDetailsResourceBreakdownTaxes
-};
+use \StripeSDK\Collections\{LineItemsDiscountAmountArray, LineItemsTaxAmountArray};
 
 final class QuotesResourceTotalDetailsResourceBreakdown extends DTO
 {
     #[Required]
-    public QuotesResourceTotalDetailsResourceBreakdownDiscounts $discounts;
+    public LineItemsDiscountAmountArray $discounts;
 
     #[Required]
-    public QuotesResourceTotalDetailsResourceBreakdownTaxes $taxes;
+    public LineItemsTaxAmountArray $taxes;
 }

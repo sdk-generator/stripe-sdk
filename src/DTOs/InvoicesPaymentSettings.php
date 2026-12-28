@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\InvoicesPaymentSettingsPaymentMethodTypes;
+use \StripeSDK\Collections\InvoicesPaymentSettings\PaymentMethodTypes;
 
 final class InvoicesPaymentSettings extends DTO
 {
@@ -14,5 +14,5 @@ final class InvoicesPaymentSettings extends DTO
 
     public ?InvoicesPaymentMethodOptions $payment_method_options;
 
-    public ?InvoicesPaymentSettingsPaymentMethodTypes $payment_method_types;
+    public ?PaymentMethodTypes $payment_method_types;
 }

@@ -5,9 +5,8 @@ namespace StripeSDK\DTOs\V1\FinancialConnections\Sessions;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostFinancialConnectionsSessionsBodyPermissions, PostFinancialConnectionsSessionsBodyPrefetch, StringMap
-};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\FinancialConnections\Sessions\Post\{Permissions, Prefetch};
 use \StripeSDK\DTOs\V1\FinancialConnections\Sessions\Post\{AccountHolder, Filters, Limits, ManualEntry};
 
 final class Post extends DTO
@@ -24,9 +23,9 @@ final class Post extends DTO
     public ManualEntry $manual_entry;
 
     #[Required]
-    public PostFinancialConnectionsSessionsBodyPermissions $permissions;
+    public Permissions $permissions;
 
-    public PostFinancialConnectionsSessionsBodyPrefetch $prefetch;
+    public Prefetch $prefetch;
 
     #[Length(max: 5000)]
     public string $return_url;

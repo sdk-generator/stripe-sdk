@@ -4,13 +4,13 @@ declare(strict_types=1);
 namespace StripeSDK\DTOs\V1\Subscriptions\Post\TrialSettings;
 
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Subscriptions\Post\TrialSettings\{
-    EndBehaviorBillingCycleAnchor, EndBehaviorMissingPaymentMethod
+use \StripeSDK\Enums\{
+    PortalSubscriptionUpdateBillingCycleAnchor, SubscriptionsResourceTrialSettingsEndBehaviorMissingPaymentMethod
 };
 
 final class EndBehavior extends DTO
 {
-    public EndBehaviorBillingCycleAnchor $billing_cycle_anchor;
+    public PortalSubscriptionUpdateBillingCycleAnchor $billing_cycle_anchor;
 
-    public EndBehaviorMissingPaymentMethod $missing_payment_method;
+    public SubscriptionsResourceTrialSettingsEndBehaviorMissingPaymentMethod $missing_payment_method;
 }

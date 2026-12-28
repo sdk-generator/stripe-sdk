@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\PaymentIntents\Search\Get;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetPaymentIntentsSearchResponse200Data;
+use \StripeSDK\Collections\PaymentIntentArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetPaymentIntentsSearchResponse200Data $data;
+    public PaymentIntentArray $data;
 
     #[Required]
     public bool $has_more;

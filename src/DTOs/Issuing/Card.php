@@ -10,7 +10,7 @@ use \StripeSDK\DTOs\{
     IssuingCardAuthorizationControls, IssuingCardFraudWarning, IssuingCardLifecycleControls, IssuingCardShipping,
     IssuingCardWallets
 };
-use \StripeSDK\Enums\Issuing\{CardCancellationReason, CardReplacementReason, CardStatus, CardType};
+use \StripeSDK\Enums\{CardCancellationReason, CardReplacementReason, CardStatus, CardType};
 
 final class Card extends DTO
 {

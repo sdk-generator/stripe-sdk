@@ -5,18 +5,15 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    CheckoutFinancialConnectionsPaymentMethodOptionsPermissions,
-    CheckoutFinancialConnectionsPaymentMethodOptionsPrefetch
-};
+use \StripeSDK\Collections\CheckoutFinancialConnectionsPaymentMethodOptions\{Permissions, Prefetch};
 
 final class CheckoutFinancialConnectionsPaymentMethodOptions extends DTO
 {
     public CheckoutFinancialConnectionsPaymentMethodOptionsFilters $filters;
 
-    public CheckoutFinancialConnectionsPaymentMethodOptionsPermissions $permissions;
+    public Permissions $permissions;
 
-    public ?CheckoutFinancialConnectionsPaymentMethodOptionsPrefetch $prefetch;
+    public ?Prefetch $prefetch;
 
     #[Length(max: 5000)]
     public string $return_url;

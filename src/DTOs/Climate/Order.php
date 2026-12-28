@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\Climate;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{ClimateOrderDeliveryDetails, StringMap};
+use \StripeSDK\Collections\{ClimateRemovalsOrderDeliveriesArray, StringMap};
 use \StripeSDK\DTOs\ClimateRemovalsBeneficiary;
 use \StripeSDK\Enums\Climate\{OrderCancellationReason, OrderStatus};
 
@@ -42,7 +42,7 @@ final class Order extends DTO
     public ?int $delivered_at;
 
     #[Required]
-    public ClimateOrderDeliveryDetails $delivery_details;
+    public ClimateRemovalsOrderDeliveriesArray $delivery_details;
 
     #[Required]
     public int $expected_delivery_year;

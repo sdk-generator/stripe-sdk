@@ -5,13 +5,13 @@ namespace StripeSDK\DTOs\Billing;
 
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\BillingCreditBalanceSummaryBalances;
+use \StripeSDK\Collections\CreditBalanceArray;
 use \StripeSDK\DTOs\{Customer, DeletedCustomer};
 
 final class CreditBalanceSummary extends DTO
 {
     #[Required]
-    public BillingCreditBalanceSummaryBalances $balances;
+    public CreditBalanceArray $balances;
 
     #[Discriminator('deleted', ['true' => DeletedCustomer::class], whenMissing: Customer::class), Required]
     public string|Customer|DeletedCustomer $customer;

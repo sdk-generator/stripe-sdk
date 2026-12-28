@@ -7,7 +7,7 @@ use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\{BillingCreditGrantsResourceBalanceCredit, BillingCreditGrantsResourceBalanceDebit};
 use \StripeSDK\DTOs\TestHelpers\TestClock;
-use \StripeSDK\Enums\Billing\CreditBalanceTransactionType;
+use \StripeSDK\Enums\CreditBalanceTransactionType;
 
 final class CreditBalanceTransaction extends DTO
 {

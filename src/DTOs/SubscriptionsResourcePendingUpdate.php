@@ -5,9 +5,8 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    StringMap, SubscriptionsResourcePendingUpdateDiscounts, SubscriptionsResourcePendingUpdateSubscriptionItems
-};
+use \StripeSDK\Collections\{StringMap, SubscriptionItemArray};
+use \StripeSDK\Collections\SubscriptionsResourcePendingUpdate\Discounts;
 
 final class SubscriptionsResourcePendingUpdate extends DTO
 {
@@ -17,14 +16,14 @@ final class SubscriptionsResourcePendingUpdate extends DTO
 
     public ?Discount $discount;
 
-    public ?SubscriptionsResourcePendingUpdateDiscounts $discounts;
+    public ?Discounts $discounts;
 
     #[Required]
     public int $expires_at;
 
     public ?StringMap $metadata;
 
-    public ?SubscriptionsResourcePendingUpdateSubscriptionItems $subscription_items;
+    public ?SubscriptionItemArray $subscription_items;
 
     public ?int $trial_end;
 

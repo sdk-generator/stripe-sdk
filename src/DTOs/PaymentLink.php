@@ -6,13 +6,13 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{
-    PaymentLinkCustomFields, PaymentLinkOptionalItems, PaymentLinkPaymentMethodTypes, PaymentLinkShippingOptions,
-    StringMap
+    PaymentLinksResourceCustomFieldsArray, PaymentLinksResourceOptionalItemArray,
+    PaymentLinksResourceShippingOptionArray, StringMap
 };
+use \StripeSDK\Collections\PaymentLink\PaymentMethodTypes;
 use \StripeSDK\DTOs\PaymentLink\LineItems;
-use \StripeSDK\Enums\{
-    PaymentLinkBillingAddressCollection, PaymentLinkCustomerCreation, PaymentLinkPaymentMethodCollection,
-    PaymentLinkSubmitType
+use \StripeSDK\Enums\Checkout\{
+    SessionBillingAddressCollection, SessionCustomerCreation, SessionPaymentMethodCollection, SessionSubmitType
 };
 
 final class PaymentLink extends DTO
@@ -37,7 +37,7 @@ final class PaymentLink extends DTO
     public PaymentLinksResourceAutomaticTax $automatic_tax;
 
     #[Required]
-    public PaymentLinkBillingAddressCollection $billing_address_collection;
+    public SessionBillingAddressCollection $billing_address_collection;
 
     public ?PaymentLinksResourceConsentCollection $consent_collection;
 
@@ -45,13 +45,13 @@ final class PaymentLink extends DTO
     public string $currency;
 
     #[Required]
-    public PaymentLinkCustomFields $custom_fields;
+    public PaymentLinksResourceCustomFieldsArray $custom_fields;
 
     #[Required]
     public PaymentLinksResourceCustomText $custom_text;
 
     #[Required]
-    public PaymentLinkCustomerCreation $customer_creation;
+    public SessionCustomerCreation $customer_creation;
 
     #[Required, Length(max: 5000)]
     public string $id;
@@ -78,16 +78,16 @@ final class PaymentLink extends DTO
 
     public string|Account|null $on_behalf_of;
 
-    public ?PaymentLinkOptionalItems $optional_items;
+    public ?PaymentLinksResourceOptionalItemArray $optional_items;
 
     public ?PaymentLinksResourcePaymentIntentData $payment_intent_data;
 
     #[Required]
-    public PaymentLinkPaymentMethodCollection $payment_method_collection;
+    public SessionPaymentMethodCollection $payment_method_collection;
 
     public ?PaymentLinksResourcePaymentMethodOptions $payment_method_options;
 
-    public ?PaymentLinkPaymentMethodTypes $payment_method_types;
+    public ?PaymentMethodTypes $payment_method_types;
 
     #[Required]
     public PaymentLinksResourcePhoneNumberCollection $phone_number_collection;
@@ -97,10 +97,10 @@ final class PaymentLink extends DTO
     public ?PaymentLinksResourceShippingAddressCollection $shipping_address_collection;
 
     #[Required]
-    public PaymentLinkShippingOptions $shipping_options;
+    public PaymentLinksResourceShippingOptionArray $shipping_options;
 
     #[Required]
-    public PaymentLinkSubmitType $submit_type;
+    public SessionSubmitType $submit_type;
 
     public ?PaymentLinksResourceSubscriptionData $subscription_data;
 

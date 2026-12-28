@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\C
 
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\Card\Option1\Installments;
-use \StripeSDK\Enums\V1\Invoices\Post\PaymentSettings\PaymentMethodOptions\Card\Option1RequestThreeDSecure;
+use \StripeSDK\Enums\CheckoutCardPaymentMethodOptionsRequestThreeDSecure;
 
 final class Option1 extends DTO
 {
     public Installments $installments;
 
-    public Option1RequestThreeDSecure $request_three_d_secure;
+    public CheckoutCardPaymentMethodOptionsRequestThreeDSecure $request_three_d_secure;
 }

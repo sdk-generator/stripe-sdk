@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Treasury\ReceivedDebits\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetTreasuryReceivedDebitsResponse200Data;
+use \StripeSDK\Collections\Treasury\ReceivedDebitArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetTreasuryReceivedDebitsResponse200Data $data;
+    public ReceivedDebitArray $data;
 
     #[Required]
     public bool $has_more;

@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace StripeSDK\Collections;
+
+use \StripeSDK\DTOs\Price;
+use \TypedArray\TypedCollection;
+
+final class PriceArray extends TypedCollection
+{
+    protected Price $type;
+}

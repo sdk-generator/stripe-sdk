@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\BalanceAmountNetNetAvailable;
+use \StripeSDK\Collections\BalanceNetAvailableArray;
 
 final class BalanceAmountNet extends DTO
 {
@@ -15,7 +15,7 @@ final class BalanceAmountNet extends DTO
     #[Required]
     public string $currency;
 
-    public BalanceAmountNetNetAvailable $net_available;
+    public BalanceNetAvailableArray $net_available;
 
     public BalanceAmountBySourceType $source_types;
 }

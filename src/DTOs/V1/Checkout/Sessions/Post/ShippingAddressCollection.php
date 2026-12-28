@@ -5,10 +5,10 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions\Post;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostCheckoutSessionsBodyShippingAddressCollectionAllowedCountries;
+use \StripeSDK\Collections\V1\Checkout\Sessions\Post\ShippingAddressCollection\AllowedCountries;
 
 final class ShippingAddressCollection extends DTO
 {
     #[Required]
-    public PostCheckoutSessionsBodyShippingAddressCollectionAllowedCountries $allowed_countries;
+    public AllowedCountries $allowed_countries;
 }

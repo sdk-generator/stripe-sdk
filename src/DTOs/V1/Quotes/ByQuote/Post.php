@@ -5,10 +5,11 @@ namespace StripeSDK\DTOs\V1\Quotes\ByQuote;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostQuotesQuoteBodyDiscounts, PostQuotesQuoteBodyLineItems, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Quotes\ByQuote\Post\{Discounts, LineItems};
 use \StripeSDK\DTOs\V1\Quotes\ByQuote\Post\{AutomaticTax, InvoiceSettings, SubscriptionData};
 use \StripeSDK\DTOs\V1\Quotes\ByQuote\Post\TransferData\Option1;
-use \StripeSDK\Enums\V1\Quotes\ByQuote\PostCollectionMethod;
+use \StripeSDK\Enums\InvoiceCollectionMethod;
 
 final class Post extends DTO
 {
@@ -18,7 +19,7 @@ final class Post extends DTO
 
     public AutomaticTax $automatic_tax;
 
-    public PostCollectionMethod $collection_method;
+    public InvoiceCollectionMethod $collection_method;
 
     #[Length(max: 5000)]
     public string $customer;
@@ -30,7 +31,7 @@ final class Post extends DTO
 
     public string $description;
 
-    public PostQuotesQuoteBodyDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     public StringMap $expand;
 
@@ -42,7 +43,7 @@ final class Post extends DTO
 
     public InvoiceSettings $invoice_settings;
 
-    public PostQuotesQuoteBodyLineItems $line_items;
+    public LineItems $line_items;
 
     public StringMap $metadata;
 

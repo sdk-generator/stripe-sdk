@@ -6,9 +6,10 @@ namespace StripeSDK\DTOs;
 use \SDKRuntime\Attributes\{Discriminator, Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\Collections\{
-    InvoiceAccountTaxIds, InvoiceCustomFields, InvoiceCustomerTaxIds, InvoiceDefaultTaxRates, InvoiceDiscounts,
-    InvoiceTotalDiscountAmounts, InvoiceTotalPretaxCreditAmounts, InvoiceTotalTaxes, StringMap
+    BillingBillResourceInvoicingTaxesTaxArray, DiscountsResourceDiscountAmountArray, InvoiceSettingCustomFieldArray,
+    InvoicesResourceInvoiceTaxIdArray, InvoicesResourcePretaxCreditAmountArray, StringMap, TaxRateArray
 };
+use \StripeSDK\Collections\Invoice\{AccountTaxIds, Discounts};
 use \StripeSDK\DTOs\Invoice\{Lines, Payments};
 use \StripeSDK\DTOs\TestHelpers\TestClock;
 use \StripeSDK\Enums\{InvoiceBillingReason, InvoiceCollectionMethod, InvoiceCustomerTaxExempt, InvoiceStatus};
@@ -21,7 +22,7 @@ final class Invoice extends DTO
     #[Length(max: 5000), NullableField]
     public ?string $account_name;
 
-    public ?InvoiceAccountTaxIds $account_tax_ids;
+    public ?AccountTaxIds $account_tax_ids;
 
     #[Required]
     public int $amount_due;
@@ -71,7 +72,7 @@ final class Invoice extends DTO
     #[Required]
     public string $currency;
 
-    public ?InvoiceCustomFields $custom_fields;
+    public ?InvoiceSettingCustomFieldArray $custom_fields;
 
     #[Discriminator('deleted', ['true' => DeletedCustomer::class], whenMissing: Customer::class), Required]
     public string|Customer|DeletedCustomer $customer;
@@ -94,7 +95,7 @@ final class Invoice extends DTO
 
     public ?InvoiceCustomerTaxExempt $customer_tax_exempt;
 
-    public ?InvoiceCustomerTaxIds $customer_tax_ids;
+    public ?InvoicesResourceInvoiceTaxIdArray $customer_tax_ids;
 
     public string|PaymentMethod|null $default_payment_method;
 
@@ -102,13 +103,13 @@ final class Invoice extends DTO
     public string|BankAccount|Card|Source|null $default_source;
 
     #[Required]
-    public InvoiceDefaultTaxRates $default_tax_rates;
+    public TaxRateArray $default_tax_rates;
 
     #[Length(max: 5000), NullableField]
     public ?string $description;
 
     #[Required]
-    public InvoiceDiscounts $discounts;
+    public Discounts $discounts;
 
     public ?int $due_date;
 
@@ -208,13 +209,13 @@ final class Invoice extends DTO
     #[Required]
     public int $total;
 
-    public ?InvoiceTotalDiscountAmounts $total_discount_amounts;
+    public ?DiscountsResourceDiscountAmountArray $total_discount_amounts;
 
     public ?int $total_excluding_tax;
 
-    public ?InvoiceTotalPretaxCreditAmounts $total_pretax_credit_amounts;
+    public ?InvoicesResourcePretaxCreditAmountArray $total_pretax_credit_amounts;
 
-    public ?InvoiceTotalTaxes $total_taxes;
+    public ?BillingBillResourceInvoicingTaxesTaxArray $total_taxes;
 
     public ?int $webhooks_delivered_at;
 }

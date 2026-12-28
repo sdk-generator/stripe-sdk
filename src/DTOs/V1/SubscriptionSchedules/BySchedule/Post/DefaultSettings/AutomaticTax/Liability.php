@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\SubscriptionSchedules\BySchedule\Post\DefaultSetting
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\SubscriptionSchedules\BySchedule\Post\DefaultSettings\AutomaticTax\LiabilityType;
+use \StripeSDK\Enums\ConnectAccountReferenceType;
 
 final class Liability extends DTO
 {
     public string $account;
 
     #[Required]
-    public LiabilityType $type;
+    public ConnectAccountReferenceType $type;
 }

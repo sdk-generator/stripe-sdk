@@ -5,9 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\{
-    CheckoutWechatPayPaymentMethodOptionsClient, CheckoutWechatPayPaymentMethodOptionsSetupFutureUsage
-};
+use \StripeSDK\Enums\{CheckoutAffirmPaymentMethodOptionsSetupFutureUsage, CheckoutWechatPayPaymentMethodOptionsClient};
 
 final class CheckoutWechatPayPaymentMethodOptions extends DTO
 {
@@ -16,5 +14,5 @@ final class CheckoutWechatPayPaymentMethodOptions extends DTO
 
     public ?CheckoutWechatPayPaymentMethodOptionsClient $client;
 
-    public CheckoutWechatPayPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
+    public CheckoutAffirmPaymentMethodOptionsSetupFutureUsage $setup_future_usage;
 }

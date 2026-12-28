@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\InvoiceSettingQuoteSettingCustomFields;
+use \StripeSDK\Collections\InvoiceSettingCustomFieldArray;
 
 final class InvoiceSettingQuoteSetting extends DTO
 {
-    public ?InvoiceSettingQuoteSettingCustomFields $custom_fields;
+    public ?InvoiceSettingCustomFieldArray $custom_fields;
 
     public ?int $days_until_due;
 

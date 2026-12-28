@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\V1\PaymentLinks\Post\CustomFields;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\V1\PaymentLinks\Post\CustomFields\Item\{Dropdown, Label, Numeric, Text};
-use \StripeSDK\Enums\V1\PaymentLinks\Post\CustomFields\ItemType;
+use \StripeSDK\Enums\PaymentLinksResourceCustomFieldsType;
 
 final class Item extends DTO
 {
@@ -25,5 +25,5 @@ final class Item extends DTO
     public Text $text;
 
     #[Required]
-    public ItemType $type;
+    public PaymentLinksResourceCustomFieldsType $type;
 }

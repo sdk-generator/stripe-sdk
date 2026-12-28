@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\TestHelpers\Issuing\Transactions\CreateForceCapture\
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\TestHelpers\Issuing\Transactions\CreateForceCapture\Post\MerchantDataCategory;
+use \StripeSDK\Enums\V1\TestHelpers\Issuing\Authorizations\Post\MerchantDataCategory;
 
 final class MerchantData extends DTO
 {

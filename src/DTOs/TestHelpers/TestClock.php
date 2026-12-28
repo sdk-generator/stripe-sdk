@@ -6,7 +6,7 @@ namespace StripeSDK\DTOs\TestHelpers;
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
 use \StripeSDK\DTOs\BillingClocksResourceStatusDetailsStatusDetails;
-use \StripeSDK\Enums\TestHelpers\TestClockStatus;
+use \StripeSDK\Enums\TestClockStatus;
 
 final class TestClock extends DTO
 {

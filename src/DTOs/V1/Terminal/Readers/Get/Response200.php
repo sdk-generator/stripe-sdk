@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Terminal\Readers\Get;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetTerminalReadersResponse200Data;
+use \StripeSDK\Collections\Terminal\ReaderArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetTerminalReadersResponse200Data $data;
+    public ReaderArray $data;
 
     #[Required]
     public bool $has_more;

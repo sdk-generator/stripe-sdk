@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\Tax\Calculation;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\TaxCalculationLineItemsData;
+use \StripeSDK\Collections\Tax\CalculationLineItemArray;
 
 final class LineItems extends DTO
 {
     #[Required]
-    public TaxCalculationLineItemsData $data;
+    public CalculationLineItemArray $data;
 
     #[Required]
     public bool $has_more;

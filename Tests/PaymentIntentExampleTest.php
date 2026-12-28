@@ -10,10 +10,10 @@ use \Psr\Http\Message\RequestInterface;
 use \SDKClient\Authentication\{Basic, Security};
 use \SDKClient\Transport\Transport;
 use \SDKRuntime\Connector;
-use \StripeSDK\Api\V1PaymentIntentsApi;
+use \StripeSDK\Api\V1\PaymentIntentsApi;
 use \StripeSDK\DTOs\PaymentIntent;
 use \StripeSDK\DTOs\V1\PaymentIntents\{Post, Post\AutomaticPaymentMethods};
-use \StripeSDK\Enums\V1\PaymentIntents\Post\AutomaticPaymentMethodsAllowRedirects;
+use \StripeSDK\Enums\PaymentFlowsAutomaticPaymentMethodsPaymentIntentAllowRedirects as AllowRedirects;
 
 final class PaymentIntentExampleTest extends TestCase
 {
@@ -47,9 +47,9 @@ final class PaymentIntentExampleTest extends TestCase
         $body->currency = 'eur';
         $body->automatic_payment_methods = new AutomaticPaymentMethods();
         $body->automatic_payment_methods->enabled = true;
-        $body->automatic_payment_methods->allow_redirects = AutomaticPaymentMethodsAllowRedirects::Always;
+        $body->automatic_payment_methods->allow_redirects = AllowRedirects::Always;
 
-        $intent = V1PaymentIntentsApi::post($body, connector: $connector);
+        $intent = PaymentIntentsApi::post($body, connector: $connector);
 
         self::assertInstanceOf(PaymentIntent::class, $intent);
         self::assertSame('pi_example', $intent->id);

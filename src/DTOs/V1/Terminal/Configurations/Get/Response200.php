@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Terminal\Configurations\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetTerminalConfigurationsResponse200Data;
+use \StripeSDK\Collections\Terminal\ConfigurationArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetTerminalConfigurationsResponse200Data $data;
+    public ConfigurationArray $data;
 
     #[Required]
     public bool $has_more;

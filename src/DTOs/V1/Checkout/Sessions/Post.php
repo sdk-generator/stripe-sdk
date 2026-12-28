@@ -5,11 +5,10 @@ namespace StripeSDK\DTOs\V1\Checkout\Sessions;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PostCheckoutSessionsBodyAllowedPaymentMethodTypes, PostCheckoutSessionsBodyCustomFields,
-    PostCheckoutSessionsBodyDiscounts, PostCheckoutSessionsBodyExcludedPaymentMethodTypes,
-    PostCheckoutSessionsBodyLineItems, PostCheckoutSessionsBodyOptionalItems, PostCheckoutSessionsBodyShippingOptions,
-    StringMap
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\Checkout\Sessions\Post\{
+    AllowedPaymentMethodTypes, CustomFields, Discounts, ExcludedPaymentMethodTypes, LineItems, OptionalItems,
+    ShippingOptions
 };
 use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\{
     AdaptivePricing, AfterExpiration, AutomaticTax, BrandingSettings, ConsentCollection, CustomText, CustomerUpdate,
@@ -17,9 +16,9 @@ use \StripeSDK\DTOs\V1\Checkout\Sessions\Post\{
     Permissions, PhoneNumberCollection, SavedPaymentMethodOptions, SetupIntentData, ShippingAddressCollection,
     SubscriptionData, TaxIdCollection, WalletOptions
 };
-use \StripeSDK\Enums\V1\Checkout\Sessions\{
-    PostBillingAddressCollection, PostCustomerCreation, PostLocale, PostMode, PostOriginContext,
-    PostPaymentMethodCollection, PostRedirectOnCompletion, PostSubmitType, PostUiMode
+use \StripeSDK\Enums\Checkout\{
+    SessionBillingAddressCollection, SessionCustomerCreation, SessionLocale, SessionMode, SessionOriginContext,
+    SessionPaymentMethodCollection, SessionRedirectOnCompletion, SessionSubmitType, SessionUiMode
 };
 
 final class Post extends DTO
@@ -30,11 +29,11 @@ final class Post extends DTO
 
     public bool $allow_promotion_codes;
 
-    public PostCheckoutSessionsBodyAllowedPaymentMethodTypes $allowed_payment_method_types;
+    public AllowedPaymentMethodTypes $allowed_payment_method_types;
 
     public AutomaticTax $automatic_tax;
 
-    public PostBillingAddressCollection $billing_address_collection;
+    public SessionBillingAddressCollection $billing_address_collection;
 
     public BrandingSettings $branding_settings;
 
@@ -47,7 +46,7 @@ final class Post extends DTO
 
     public string $currency;
 
-    public PostCheckoutSessionsBodyCustomFields $custom_fields;
+    public CustomFields $custom_fields;
 
     public CustomText $custom_text;
 
@@ -57,15 +56,15 @@ final class Post extends DTO
     #[Length(max: 5000)]
     public string $customer_account;
 
-    public PostCustomerCreation $customer_creation;
+    public SessionCustomerCreation $customer_creation;
 
     public string $customer_email;
 
     public CustomerUpdate $customer_update;
 
-    public PostCheckoutSessionsBodyDiscounts $discounts;
+    public Discounts $discounts;
 
-    public PostCheckoutSessionsBodyExcludedPaymentMethodTypes $excluded_payment_method_types;
+    public ExcludedPaymentMethodTypes $excluded_payment_method_types;
 
     public StringMap $expand;
 
@@ -76,25 +75,25 @@ final class Post extends DTO
 
     public InvoiceCreation $invoice_creation;
 
-    public PostCheckoutSessionsBodyLineItems $line_items;
+    public LineItems $line_items;
 
-    public PostLocale $locale;
+    public SessionLocale $locale;
 
     public ManagedPayments $managed_payments;
 
     public StringMap $metadata;
 
-    public PostMode $mode;
+    public SessionMode $mode;
 
     public NameCollection $name_collection;
 
-    public PostCheckoutSessionsBodyOptionalItems $optional_items;
+    public OptionalItems $optional_items;
 
-    public PostOriginContext $origin_context;
+    public SessionOriginContext $origin_context;
 
     public PaymentIntentData $payment_intent_data;
 
-    public PostPaymentMethodCollection $payment_method_collection;
+    public SessionPaymentMethodCollection $payment_method_collection;
 
     #[Length(max: 100)]
     public string $payment_method_configuration;
@@ -107,7 +106,7 @@ final class Post extends DTO
 
     public PhoneNumberCollection $phone_number_collection;
 
-    public PostRedirectOnCompletion $redirect_on_completion;
+    public SessionRedirectOnCompletion $redirect_on_completion;
 
     public string $return_url;
 
@@ -117,9 +116,9 @@ final class Post extends DTO
 
     public ShippingAddressCollection $shipping_address_collection;
 
-    public PostCheckoutSessionsBodyShippingOptions $shipping_options;
+    public ShippingOptions $shipping_options;
 
-    public PostSubmitType $submit_type;
+    public SessionSubmitType $submit_type;
 
     public SubscriptionData $subscription_data;
 
@@ -127,7 +126,7 @@ final class Post extends DTO
 
     public TaxIdCollection $tax_id_collection;
 
-    public PostUiMode $ui_mode;
+    public SessionUiMode $ui_mode;
 
     public WalletOptions $wallet_options;
 }

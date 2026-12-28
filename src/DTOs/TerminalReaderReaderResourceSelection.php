@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\TerminalReaderReaderResourceSelectionChoices;
+use \StripeSDK\Collections\TerminalReaderReaderResourceChoiceArray;
 
 final class TerminalReaderReaderResourceSelection extends DTO
 {
     #[Required]
-    public TerminalReaderReaderResourceSelectionChoices $choices;
+    public TerminalReaderReaderResourceChoiceArray $choices;
 
     #[Length(max: 5000), NullableField]
     public ?string $id;

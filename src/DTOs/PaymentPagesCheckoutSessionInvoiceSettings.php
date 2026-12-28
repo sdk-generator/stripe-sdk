@@ -5,16 +5,14 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{
-    PaymentPagesCheckoutSessionInvoiceSettingsAccountTaxIds, PaymentPagesCheckoutSessionInvoiceSettingsCustomFields,
-    StringMap
-};
+use \StripeSDK\Collections\{InvoiceSettingCustomFieldArray, StringMap};
+use \StripeSDK\Collections\PaymentPagesCheckoutSessionInvoiceSettings\AccountTaxIds;
 
 final class PaymentPagesCheckoutSessionInvoiceSettings extends DTO
 {
-    public ?PaymentPagesCheckoutSessionInvoiceSettingsAccountTaxIds $account_tax_ids;
+    public ?AccountTaxIds $account_tax_ids;
 
-    public ?PaymentPagesCheckoutSessionInvoiceSettingsCustomFields $custom_fields;
+    public ?InvoiceSettingCustomFieldArray $custom_fields;
 
     #[Length(max: 5000), NullableField]
     public ?string $description;

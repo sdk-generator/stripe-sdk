@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\V1\Billing\CreditGrants\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\GetBillingCreditGrantsResponse200Data;
+use \StripeSDK\Collections\Billing\CreditGrantArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public GetBillingCreditGrantsResponse200Data $data;
+    public CreditGrantArray $data;
 
     #[Required]
     public bool $has_more;

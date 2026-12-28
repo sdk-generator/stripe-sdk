@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, NullableField, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{ProductMarketingFeatures, StringMap, Strings};
+use \StripeSDK\Collections\{ProductMarketingFeatureArray, StringMap, Strings};
 
 final class Product extends DTO
 {
@@ -30,7 +30,7 @@ final class Product extends DTO
     public bool $livemode;
 
     #[Required]
-    public ProductMarketingFeatures $marketing_features;
+    public ProductMarketingFeatureArray $marketing_features;
 
     #[Required]
     public StringMap $metadata;

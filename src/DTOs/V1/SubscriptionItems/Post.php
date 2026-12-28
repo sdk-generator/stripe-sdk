@@ -5,10 +5,12 @@ namespace StripeSDK\DTOs\V1\SubscriptionItems;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\{PostSubscriptionItemsBodyDiscounts, StringMap};
+use \StripeSDK\Collections\StringMap;
+use \StripeSDK\Collections\V1\SubscriptionItems\Post\Discounts;
 use \StripeSDK\DTOs\V1\SubscriptionItems\Post\{CurrentTrial, PriceData};
 use \StripeSDK\DTOs\V1\SubscriptionItems\Post\BillingThresholds\Option1;
-use \StripeSDK\Enums\V1\SubscriptionItems\{PostPaymentBehavior, PostProrationBehavior};
+use \StripeSDK\Enums\PortalSubscriptionCancelProrationBehavior;
+use \StripeSDK\Enums\V1\Customers\ByCustomer\Subscriptions\BySubscriptionExposedId\PostPaymentBehavior;
 
 final class Post extends DTO
 {
@@ -16,7 +18,7 @@ final class Post extends DTO
 
     public CurrentTrial $current_trial;
 
-    public PostSubscriptionItemsBodyDiscounts|string $discounts;
+    public Discounts|string $discounts;
 
     public StringMap $expand;
 
@@ -29,7 +31,7 @@ final class Post extends DTO
 
     public PriceData $price_data;
 
-    public PostProrationBehavior $proration_behavior;
+    public PortalSubscriptionCancelProrationBehavior $proration_behavior;
 
     public int $proration_date;
 

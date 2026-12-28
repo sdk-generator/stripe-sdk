@@ -5,11 +5,11 @@ namespace StripeSDK\DTOs\V1\Billing\Alerts\Post;
 
 use \SDKRuntime\Attributes\{Length, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\PostBillingAlertsBodyUsageThresholdFilters;
+use \StripeSDK\Collections\V1\Billing\Alerts\Post\UsageThreshold\Filters;
 
 final class UsageThreshold extends DTO
 {
-    public PostBillingAlertsBodyUsageThresholdFilters $filters;
+    public Filters $filters;
 
     #[Required]
     public int $gte;

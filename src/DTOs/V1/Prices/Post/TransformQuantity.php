@@ -5,7 +5,7 @@ namespace StripeSDK\DTOs\V1\Prices\Post;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Enums\V1\Prices\Post\TransformQuantityRound;
+use \StripeSDK\Enums\TransformQuantityRound;
 
 final class TransformQuantity extends DTO
 {

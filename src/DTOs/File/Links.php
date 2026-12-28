@@ -5,12 +5,12 @@ namespace StripeSDK\DTOs\File;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required, Wire};
 use \SDKRuntime\Models\DTO;
-use \StripeSDK\Collections\FileLinksData;
+use \StripeSDK\Collections\FileLinkArray;
 
 final class Links extends DTO
 {
     #[Required]
-    public FileLinksData $data;
+    public FileLinkArray $data;
 
     #[Required]
     public bool $has_more;
